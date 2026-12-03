@@ -13,6 +13,8 @@ Listen to and watch information in German, British and American English, and Spa
 ## Features
 
 - Live radio from public broadcasters, with a persistent player
+- Live TV, news, podcasts and channel videos with dates, durations and view counts when published
+- Feed aggregation through GitHub Actions for sources without CORS
 - Interface in Spanish, English and German
 - Source catalog filtered by edition, category and CEFR level
 
@@ -29,6 +31,8 @@ npm run dev
 |---|---|
 | `npm test` | Unit and component tests |
 | `npm run build` | Type check and production build |
+| `npm run aggregate` | Fetch all feeds into `public/data/feeds` |
+| `npm run check-sources` | Report unreachable sources |
 | `npm run lint` | Static analysis |
 | `npm run check-version` | Verify that the git tag matches `package.json` |
 

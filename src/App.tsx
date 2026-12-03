@@ -1,5 +1,6 @@
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
 import { useEffect, useState } from 'react'
+import { FeedPage } from './features/news/FeedPage'
 import { LivePage } from './features/live/LivePage'
 import { LANGS, type Lang, type MessageKey } from './shared/i18n/messages'
 import { usePrefs, useT } from './shared/i18n/prefs'
@@ -7,6 +8,10 @@ import { PlayerBar } from './shared/player/PlayerBar'
 
 const PAGES = {
   radio: () => <LivePage kind="radio" />,
+  tv: () => <LivePage key="tv" kind="tv" />,
+  news: () => <FeedPage key="news" kind="news" />,
+  podcast: () => <FeedPage key="podcast" kind="podcast" />,
+  youtube: () => <FeedPage key="youtube" kind="youtube" />,
 } as const
 type Page = keyof typeof PAGES
 
