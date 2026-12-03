@@ -4,6 +4,6 @@ import type { Source, Track } from '../types'
 export function sourceTrack(source: Source): Track {
   const live = source.kind === 'radio' || source.kind === 'tv'
   return live
-    ? { id: source.id, title: source.name, url: source.url, live: true, video: source.kind === 'tv', logo: source.logo }
+    ? { id: source.id, title: source.name, url: source.url, live: true, video: source.kind === 'tv', logo: source.logo, nowPlaying: source.nowPlaying }
     : { id: source.id, title: source.name, url: source.homepage, live: false, page: true, logo: source.logo }
 }

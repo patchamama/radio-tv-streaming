@@ -50,6 +50,9 @@ Listen to and watch information in German, British and American English, and Spa
 - Spotify Premium podcasts: pick an episode from the search results or from a show and play it inside the app
 - Export and import sources and settings
 - Player on the right, left, top or bottom on tablets and desktops
+- On air titles for stations that publish them to browsers (ARD channels through the ARD programme guide, WDR 5, ORF Ö1), with a live indicator
+- Long titles slide when they do not fit, pause on hover and stay still with reduced motion
+- Latest entry of each news, podcast and video source, showing only the time when it is from today
 - Interface in Spanish, English and German
 - Source catalog filtered by edition, category and CEFR level
 
@@ -96,10 +99,12 @@ Every push to `main` runs the tests and publishes the site to GitHub Pages: http
 | MIT license, installable app, channel logos, show-all view, transcription fallback | 1.2.0 | Done |
 | Favorites on every card, folded filters, language inside settings | 1.3.0 | Done |
 | Several repositories, Spotify Premium playback, backup, player position | 1.4.0 | Done |
+| On air titles, moving titles, latest entry time | 1.5.0 | Done |
 
 ## Pending
 
 - [ ] Play a Spotify episode with a real Premium account (the player is only tested against a simulated Spotify)
+- [ ] On air titles for more radios: most streams reject the browser request for their metadata
 - [ ] Test installation, offline use and transcription on real iPhone, iPad and Safari on macOS
 - [ ] Run `build.bat` on Windows and `build.sh` on Linux
 - [ ] Verify GitHub synchronization and Spotify, Podcast Index and YouTube search with real accounts

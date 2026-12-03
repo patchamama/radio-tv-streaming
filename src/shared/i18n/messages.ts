@@ -2,6 +2,7 @@ export const LANGS = ['es', 'en', 'de'] as const
 export type Lang = (typeof LANGS)[number]
 
 const es = {
+  latest: "Última",
   playerPlace: "Posición del reproductor",
   playerPlaceNote: "Se aplica en tablet y escritorio; en el móvil siempre queda abajo.",
   "place.right": "Derecha",
@@ -165,6 +166,7 @@ const es = {
 export type MessageKey = keyof typeof es
 
 const en: typeof es = {
+  latest: "Latest",
   playerPlace: "Player position",
   playerPlaceNote: "Applies on tablets and desktops; on phones it stays at the bottom.",
   "place.right": "Right",
@@ -326,6 +328,7 @@ const en: typeof es = {
 }
 
 const de: typeof es = {
+  latest: "Neueste",
   playerPlace: "Position des Players",
   playerPlaceNote: "Gilt für Tablet und Desktop; auf dem Handy bleibt er unten.",
   "place.right": "Rechts",

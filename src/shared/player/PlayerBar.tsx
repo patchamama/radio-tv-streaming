@@ -1,6 +1,8 @@
 import { useState, type ReactNode } from 'react'
 import { Icon } from '../components/Icon'
+import { LiveNow } from '../components/LiveNow'
 import { Logo } from '../components/Logo'
+import { Marquee } from '../components/Marquee'
 import { Labeled } from '../components/Labeled'
 import { usePrefs, useT } from '../i18n/prefs'
 import { BookmarkForm } from '../library/BookmarkForm'
@@ -29,8 +31,9 @@ export function PlayerBar({ tools }: { tools?: (track: Track) => ReactNode }) {
       <div className={`mx-auto flex max-w-6xl flex-wrap items-center gap-3 ${position === 'left' || position === 'right' ? 'md:content-start' : ''}`}>
         {track.logo && <Logo src={track.logo} name={track.title} />}
         <div className="min-w-0 flex-1">
-          <p className="truncate font-semibold">{track.title}</p>
-          <p className="truncate text-sm opacity-70">{[track.live ? t('live') : track.subtitle, !autoplay && t('resume')].filter(Boolean).join(' — ')}</p>
+          <p className="font-semibold"><Marquee text={track.title} /></p>
+          {track.live && <LiveNow guide={track.nowPlaying} />}
+          <p className="truncate text-sm opacity-70">{[!track.live && track.subtitle, !autoplay && t('resume')].filter(Boolean).join(' — ')}</p>
         </div>
         {spotify ? <SpotifyPlayer key={track.url} track={track} /> : <MediaPlayer track={track} />}
         <FavoriteButton track={track} />

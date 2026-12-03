@@ -63,3 +63,16 @@ body {
 .swatch-graphite { background: linear-gradient(135deg, #334155, #0f172a); }
 .chip { @apply cursor-pointer rounded-full border border-slate-300 bg-white/80 px-3 py-1.5 text-sm transition-colors hover:border-accent aria-checked:border-accent aria-checked:bg-accent aria-checked:text-white dark:border-slate-700 dark:bg-slate-900/80; }
 .top-button { @apply flex h-11 w-11 cursor-pointer items-center justify-center rounded-full transition-colors hover:bg-white/20 aria-checked:bg-white/30 aria-checked:ring-2 aria-checked:ring-white aria-[current=page]:bg-white aria-[current=page]:text-slate-900; }
+
+.marquee { display: block; min-width: 0; overflow: hidden; white-space: nowrap; }
+.marquee-text { display: inline-block; max-width: 100%; vertical-align: bottom; }
+.marquee-moving { max-width: none; animation-name: marquee; animation-timing-function: linear; animation-iteration-count: infinite; animation-direction: alternate; }
+.marquee:hover .marquee-moving, .card:focus-within .marquee-moving { animation-play-state: paused; }
+@keyframes marquee { 0%, 15% { transform: translateX(0); } 85%, 100% { transform: translateX(var(--shift)); } }
+.live-dot { @apply inline-block h-2 w-2 rounded-full bg-red-600; animation: live-pulse 1.4s ease-in-out infinite; }
+@keyframes live-pulse { 50% { opacity: 0.25; transform: scale(0.8); } }
+@media (prefers-reduced-motion: reduce) {
+  .marquee { white-space: normal; }
+  .marquee-moving { animation: none; }
+  .live-dot { animation: none; }
+}

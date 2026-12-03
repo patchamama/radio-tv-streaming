@@ -7,8 +7,9 @@ import { Icon } from '../../shared/components/Icon'
 import { LiveActions } from '../../shared/components/LiveActions'
 import { SourceCard } from '../../shared/components/SourceCard'
 import { Status } from '../../shared/components/Status'
+import { useFeeds } from '../../shared/feeds/useFeeds'
 import { useT } from '../../shared/i18n/prefs'
-import type { SourceKind } from '../../shared/types'
+import type { FeedItem, SourceKind } from '../../shared/types'
 
 const KINDS: SourceKind[] = ['radio', 'tv', 'news', 'podcast', 'youtube', 'audiobook']
 const section = (kind: SourceKind) => (kind === 'audiobook' ? 'audiobooks' : kind)
@@ -20,6 +21,10 @@ export function AllPage() {
   const [kind, setKind] = useState<SourceKind | ''>('')
   const [filter, setFilter] = useState<SourceFilter>({})
   const list = filterSources(catalog.data ?? [], { ...filter, kinds: kind ? [kind] : undefined })
+  const feeds = useFeeds(list.filter((s) => s.kind === 'news' || s.kind === 'podcast' || s.kind === 'youtube'))
+  // Items arrive newest first.
+  const latest = new Map<string, FeedItem>()
+  for (const item of feeds.items) if (!latest.has(item.sourceId)) latest.set(item.sourceId, item)
   return (
     <>
       <Filters value={filter} onChange={setFilter} activeBefore={kind ? t(`nav.${section(kind)}`) : undefined}
@@ -33,7 +38,7 @@ export function AllPage() {
       <Status loading={catalog.isLoading} error={catalog.isError} empty={list.length === 0} />
       <ul className="cards">
         {list.map((s) => (
-          <SourceCard key={s.id} source={s}>
+          <SourceCard key={s.id} source={s} latest={latest.get(s.id)}>
             {(s.kind === 'radio' || s.kind === 'tv') && <LiveActions source={s} />}
             {(s.kind === 'news' || s.kind === 'podcast' || s.kind === 'youtube') && (
               <a className="icon-action" href={`#${s.kind}`} aria-label={`${t(`nav.${s.kind}`)}: ${s.name}`} title={t(`nav.${s.kind}`)}>

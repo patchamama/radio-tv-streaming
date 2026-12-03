@@ -35,6 +35,9 @@ Static web app to listen/watch information in German (plus en-GB, en-US, es-ES, 
 - S31: "si se pulsa en el botón de settings se muestran estas pero si se vuelve a pulsar,se ocultan. Por otro lado, pon los iconos o favicon de las radios y otras fuentes. En cada card el icono de favoritos debe de aparecer en la parte superior derecha, los iconos del idioma de la app van dentro de settings. Las categorías y sus filtros van ocultas hasta que se pulse en un icono después de los tipos de fuente, con un icono de filtro que permitiria que se muestren u oculten." (T23; assumption: non-playable items can also be favorites, as links)
 - S32: "la app en settings debe de permitir exportar e importar las fuentes y configuración. También en modo escritorio/tablet debe de poderse configurar en settings si el reproductor se muestra a la derecha, izquierda, arriba o abajo." (T24)
 - S33: "en el caso de los streamin de radio, podcast, tv, si se sabe el nombre de lo que se está transmitiendo, debe de mostrarse con algún efecto de en vivo, quizás con un texto en movimiento, el titulo de lo que se está transmitiendo, también si se tiene la fecha y hora de la última entrada que aparece en un card que se muestre con letra pequeña la última pero si es del mismo día, solo la hora." (T25)
+- S34: "los titulos de las noticias y tv si se llevan mucho espacio, deben de mostrarse en movimiento." (T25)
+- S35: "si es en vivo claro que no poner hora ni fecha" (T25)
+- S36: "poner icono de random para mostrar canal radomize cambiando randomize del idioma seleccionado y si hay un filtro o tipo de canal, de este filtro. Los idiomas de la app deben de aparecer en settings, y donde aparece ahora el listbox a elegir un idioma de la app, ahí debe de aparecer los idiomas de las fuentes." (T26)
 - S9: app version shown in the frontend banner and matching git tag `vX.Y.Z`; no `.claude/` in commits; no AI co-author.
 
 ## Tasks
@@ -55,7 +58,8 @@ Static web app to listen/watch information in German (plus en-GB, en-US, es-ES, 
 | T22 | v1.2.0 transcription falls back between direct and player audio | S30 | inline | done (tag v1.2.0) |
 | T23 | v1.3.0 settings toggle, favorite corner, language in settings, folded filters | S31 | inline | done (tag v1.3.0) |
 | T24 | v1.4.0 backup of sources and settings, player position | S32 | inline | done (tag v1.4.0) |
-| T25 | v1.5.0 now playing and last entry time | S33 | inline | pending |
+| T25 | v1.5.0 on air titles, moving titles, last entry time | S33-S35 | inline | done (tag v1.5.0) |
+| T26 | v1.6.0 random channel, source language selector in the header | S36 | inline | pending |
 | T1 | v0.1.0 skeleton, i18n, banner, catalog, live radio, player | S1,S3,S9 | inline | done 31e3826 (RED/GREEN, v0.1.0) |
 | T2 | v0.2.0 aggregator, news, podcasts, filters | S1,S3,S4 | inline | done (tag v0.2.0) |
 | T3 | v0.3.0 live TV, YouTube views, unified search | S1,S8 | inline | done 469d73f (tag v0.3.0) |
@@ -82,3 +86,4 @@ Static web app to listen/watch information in German (plus en-GB, en-US, es-ES, 
 - L13: S29-S30 logged. 78 of 80 sources have a verified logo (none found for srf4, cambridge-readers). Duplicate favorite was fixed in 1.1.1.
 - L14: S31 logged. Logos were already delivered in 1.2.0; now also shown in player, library and lock screen. Folded filters still name the ones applied.
 - L15: S32-S33 logged. v1.4.0 touches credentials (vault export is ciphertext only, opt-in) and Content Security Policy (sdk.scdn.co).
+- L16: S34-S36 logged. Radio metadata inside streams needs a request header that most servers do not allow from browsers; supported guides: ARD programme API, WDR radio text, ORF API. 1.5.0 also fixes the narrow content area of the top player position shipped in 1.4.0.

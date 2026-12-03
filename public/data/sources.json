@@ -41,7 +41,11 @@
   "url": "https://wdr-wdr5-live.icecastssl.wdr.de/wdr/wdr5/live/mp3/128/stream.mp3",
   "homepage": "https://www1.wdr.de/radio/wdr5/index.html",
   "cors": true,
-  "logo": "https://www1.wdr.de/resources-v5.183.1/img/favicon/apple-touch-icon.png"
+  "logo": "https://www1.wdr.de/resources-v5.183.1/img/favicon/apple-touch-icon.png",
+  "nowPlaying": {
+   "type": "wdr",
+   "key": "wdr5"
+  }
  },
  {
   "id": "cosmo",
@@ -106,7 +110,11 @@
   "url": "https://orf-live.ors-shoutcast.at/oe1-q2a",
   "homepage": "https://oe1.orf.at/",
   "cors": true,
-  "logo": "https://orf.at/favicon.ico"
+  "logo": "https://orf.at/favicon.ico",
+  "nowPlaying": {
+   "type": "orf",
+   "key": "oe1"
+  }
  },
  {
   "id": "bbc-ws",
@@ -183,7 +191,11 @@
   "url": "https://tagesschau.akamaized.net/hls/live/2020115/tagesschau/tagesschau_1/master.m3u8",
   "homepage": "https://www.tagesschau.de/",
   "cors": true,
-  "logo": "https://www.tagesschau.de/resources/assets/image/favicon/apple-icon-152x152.png"
+  "logo": "https://www.tagesschau.de/resources/assets/image/favicon/apple-icon-152x152.png",
+  "nowPlaying": {
+   "type": "ard",
+   "key": "tagesschau24"
+  }
  },
  {
   "id": "phoenix-tv",
@@ -194,7 +206,11 @@
   "url": "https://zdf-hls-19.akamaized.net/hls/live/2016502/de/high/master.m3u8",
   "homepage": "https://www.phoenix.de/",
   "cors": true,
-  "logo": "https://www.phoenix.de/apple-touch-icon-precomposed.png"
+  "logo": "https://www.phoenix.de/apple-touch-icon-precomposed.png",
+  "nowPlaying": {
+   "type": "ard",
+   "key": "phoenix"
+  }
  },
  {
   "id": "arte-de",
@@ -205,7 +221,11 @@
   "url": "https://artesimulcast.akamaized.net/hls/live/2030993/artelive_de/index.m3u8",
   "homepage": "https://www.arte.tv/de/",
   "cors": true,
-  "logo": "https://www.arte.tv/favicon.ico"
+  "logo": "https://www.arte.tv/favicon.ico",
+  "nowPlaying": {
+   "type": "ard",
+   "key": "arte"
+  }
  },
  {
   "id": "dw-de",

@@ -1,10 +1,12 @@
 import { useState } from 'react'
+import { formatWhen } from '../format'
 import { useT, usePrefs } from '../i18n/prefs'
 import { FavoriteButton } from '../library/FavoriteButton'
 import { usePlayer } from '../player/store'
 import type { FeedItem } from '../types'
 import { ArticleLink } from './ArticleLink'
 import { Logo } from './Logo'
+import { Marquee } from './Marquee'
 import { PlayButton } from './PlayButton'
 
 export function ItemCard({ item, sourceName, logo }: { item: FeedItem; sourceName: string; logo?: string }) {
@@ -17,7 +19,7 @@ export function ItemCard({ item, sourceName, logo }: { item: FeedItem; sourceNam
     : null
   const favorite = track ?? { id: item.id, title: item.title, subtitle: sourceName, url: item.link, live: false, page: true, logo }
   const meta = [
-    item.date && new Date(item.date).toLocaleString(lang, { dateStyle: 'medium', timeStyle: 'short' }),
+    formatWhen(item.date, lang),
     item.views !== undefined && `${item.views.toLocaleString(lang)} ${t('views')}`,
     item.duration,
   ].filter(Boolean)
@@ -45,7 +47,7 @@ export function ItemCard({ item, sourceName, logo }: { item: FeedItem; sourceNam
         <Logo src={logo} name={sourceName} size={24} />
         {sourceName}
       </p>
-      <h3 className="font-semibold">{item.title}</h3>
+      <h3 className="font-semibold"><Marquee text={item.title} /></h3>
       <p className="text-sm opacity-70">{meta.join(' — ')}</p>
       {item.summary && <p className="mt-1 line-clamp-3 text-sm">{item.summary}</p>}
       <div className="mt-auto flex flex-wrap items-center gap-3 pt-3">

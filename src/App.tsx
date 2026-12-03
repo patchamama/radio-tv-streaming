@@ -103,7 +103,7 @@ function Shell() {
           </div>
         </div>
       </header>
-      <main id="content" tabIndex={-1} className="mx-auto max-w-[110rem] p-4">
+      <main id="content" tabIndex={-1} className="mx-auto w-full max-w-[110rem] p-4">
         <h2 className="sr-only">{t(`nav.${page}` as MessageKey)}</h2>
         <View />
       </main>

@@ -7,6 +7,12 @@ export type Level = (typeof LEVELS)[number]
 export type Category = (typeof CATEGORIES)[number]
 export type SourceKind = 'radio' | 'tv' | 'news' | 'podcast' | 'youtube' | 'audiobook'
 
+/** Where a station publishes what it is broadcasting. */
+export interface NowPlaying {
+  type: 'ard' | 'orf' | 'wdr'
+  key: string
+}
+
 export interface Source {
   id: string
   name: string
@@ -16,6 +22,7 @@ export interface Source {
   url: string
   homepage: string
   logo?: string
+  nowPlaying?: NowPlaying
   levels?: Level[]
   cors?: boolean
   external?: boolean
@@ -44,6 +51,7 @@ export interface Track {
   video?: boolean
   link?: string
   logo?: string
+  nowPlaying?: NowPlaying
   /** Vault account used to play it (Spotify). */
   account?: string
   /** A favorite that is a web page, not something the player can play. */

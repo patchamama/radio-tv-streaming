@@ -8,6 +8,7 @@ import { FavoriteButton } from '../library/FavoriteButton'
 import { usePlayer } from '../player/store'
 import { ArticleLink } from './ArticleLink'
 import { FileList } from './FileList'
+import { Marquee } from './Marquee'
 import { PlayButton } from './PlayButton'
 import { SpotifyEpisodes } from './SpotifyEpisodes'
 import type { Result } from '../result'
@@ -41,7 +42,7 @@ export function ResultCard({ result: r }: { result: Result }) {
   return (
     <li className="card relative">
       {favorite.url && <FavoriteButton track={favorite} corner />}
-      <h3 className="min-h-8 pr-12 font-semibold">{r.title}</h3>
+      <h3 className="min-h-8 min-w-0 pr-12 font-semibold"><Marquee text={r.title} /></h3>
       <p className="text-sm opacity-70">{meta.join(' — ')}</p>
       {r.summary && <p className="mt-1 line-clamp-3 text-sm">{r.summary}</p>}
       {embed && r.videoId && (

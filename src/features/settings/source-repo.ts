@@ -9,13 +9,19 @@ const web = (v: unknown) => typeof v === 'string' && /^https?:\/\//i.test(v)
 const optionalWeb = (v: unknown) => v === undefined || v === '' || web(v)
 const among = (list: readonly string[], v: unknown) => typeof v === 'string' && list.includes(v)
 
+const isGuide = (v: unknown) => {
+  if (v === undefined) return true
+  const g = v as { type?: unknown; key?: unknown } | null
+  return !!g && among(['ard', 'orf', 'wdr'], g.type) && typeof g.key === 'string' && /^[a-z0-9-]+$/i.test(g.key)
+}
+
 function isSource(value: unknown): value is Source {
   const s = value as Record<string, unknown> | null
   return (
     !!s && typeof s === 'object' && !s.deleted &&
     typeof s.id === 'string' && typeof s.name === 'string' &&
     among(KINDS, s.kind) && among(EDITIONS, s.edition) && among(CATEGORIES, s.category) &&
-    web(s.url) && web(s.homepage) && optionalWeb(s.logo) &&
+    web(s.url) && web(s.homepage) && optionalWeb(s.logo) && isGuide(s.nowPlaying) &&
     (s.levels === undefined || (Array.isArray(s.levels) && s.levels.every((l) => among(LEVELS, l))))
   )
 }
