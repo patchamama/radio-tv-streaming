@@ -26,6 +26,7 @@ Static web app to listen/watch information in German (plus en-GB, en-US, es-ES, 
 - S22: "las opciones de velocidad, descargar, marcador, ... en un apartado desplegable por defecto oculto." (T14)
 - S23: "enves de abrir un icono de play minimalista sin muchos colores  para reproducir pero si la noticia tiene texto, poner icono de texto y que se abra en el navegador la noticia." (T15)
 - S24: "las banderas con los idiomas se muestran para seleccionarla si se pulsa en un apartado tipo wikipedia que se seleccione el idioma." (T15)
+- S25: "si alguien pone un gh con una dirección del usuario y un token, que se pueda crear en este un repo para guardar las fuentes deseadas y si se desea que se copien las fuentes por defectos definidas aquí." (T16)
 - S9: app version shown in the frontend banner and matching git tag `vX.Y.Z`; no `.claude/` in commits; no AI co-author.
 
 ## Tasks
@@ -37,6 +38,7 @@ Static web app to listen/watch information in German (plus en-GB, en-US, es-ES, 
 | T12 | v0.11.0 themes, resume last media | S19 | inline | done (tag v0.11.0) |
 | T13 | v0.12.0 icon/text menus, flags, magnifier, gear | S20,S21 | inline | done (tag v0.12.0) |
 | T14 | v0.13.0 foldable player options | S22 | inline | done (tag v0.13.0) |
+| T16 | v1.1.0 create data repository, copy default sources | S25 | inline | done (tag v1.1.0) |
 | T1 | v0.1.0 skeleton, i18n, banner, catalog, live radio, player | S1,S3,S9 | inline | done 31e3826 (RED/GREEN, v0.1.0) |
 | T2 | v0.2.0 aggregator, news, podcasts, filters | S1,S3,S4 | inline | done (tag v0.2.0) |
 | T3 | v0.3.0 live TV, YouTube views, unified search | S1,S8 | inline | done 469d73f (tag v0.3.0) |
@@ -58,3 +60,4 @@ Static web app to listen/watch information in German (plus en-GB, en-US, es-ES, 
 - L8: S14-S16 logged. Browser check 2026-12-04 (v0.8.0+ local build): radio, TV HLS, podcast, player-audio transcription (German text, GPU), search across providers, 390px no overflow, offline reload shows 30 news items.
 - L9: S17, S18 logged. Browser check of v0.9.0: complete-file transcription of 136 s audio in 12 s (model load included) while playing; axe found heading order and label mismatch, fixed in v0.10.0.
 - L10: S22-S24 logged. Final browser check (Chromium): with the production policy, live transcription, HLS TV, YouTube embed and QR work; axe reports no violations on radio, news, podcast, search, settings, audiobooks, library in light and dark. Not verified: Safari/iOS devices, Windows and Linux scripts, GitHub sync and Spotify/Podcast Index/YouTube with real credentials.
+- L11: S25 logged. Repository is created private. Default copies keep their id: the personal entry replaces or hides the default.

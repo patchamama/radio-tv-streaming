@@ -7,8 +7,12 @@ export interface GitHubAccount {
   token: string
 }
 
+export const DEFAULT_REPO = 'radio-tv-streaming-data'
+
 export function parseRepo(input: string): string {
-  const path = input.trim().replace(/^https:\/\/github\.com\//, '').replace(/(\.git)?\/?$/, '')
+  let path = input.trim().replace(/^https:\/\/github\.com\//, '').replace(/(\.git)?\/?$/, '')
+  // A bare user or organization gets the default data repository.
+  if (/^[\w-]+$/.test(path)) path += `/${DEFAULT_REPO}`
   if (!/^[\w-]+\/(?!\.\.?$)[\w.-]+$/.test(path)) throw new Error('Invalid GitHub repository')
   return path
 }

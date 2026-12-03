@@ -40,6 +40,7 @@ Listen to and watch information in German, British and American English, and Spa
 - Cards with a minimal play button for audio and video, and a text button that opens the article in the browser
 - Language selector with flags in a drop-down menu
 - Content Security Policy and validation of imported or synchronized data
+- Creates your private data repository on GitHub from Settings and optionally copies the default sources into it, so you can edit or remove them
 - Interface in Spanish, English and German
 - Source catalog filtered by edition, category and CEFR level
 
@@ -81,6 +82,7 @@ Every push to `main` runs the tests and publishes the site to GitHub Pages: http
 | Icon and text menus, flags, compact mobile player | 0.12.0 | Done |
 | Foldable player options | 0.13.0 | Done |
 | Article buttons, language menu, accessibility and security hardening | 1.0.0 | Done |
+| Data repository creation and personal copy of the default sources | 1.1.0 | Done |
 
 ## Pending
 
@@ -127,7 +129,7 @@ Every push to `main` runs the tests and publishes the site to GitHub Pages: http
 
 | Platform | What you provide | Notes |
 |---|---|---|
-| GitHub | Repository and fine-grained token | Contents read and write on one data repository; private recommended |
+| GitHub | User or repository, and a token | Fine-grained token with Contents read and write is enough to synchronize; a classic token with the `repo` scope can also create the private data repository |
 | Spotify | Client ID of your own app | Sign-in happens on Spotify (PKCE); the app never asks for your password. Development mode requires Premium |
 | Podcast Index | API key and secret | Free at podcastindex.org |
 | YouTube | Data API key | Enables global video search with view counts |

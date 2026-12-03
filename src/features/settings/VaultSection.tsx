@@ -2,6 +2,7 @@ import { useState, type FormEvent } from 'react'
 import { useT } from '../../shared/i18n/prefs'
 import { hasVault, PLATFORMS, useSecrets, type Account, type Platform } from '../../shared/secrets'
 import { authorizeUrl, redirectUri, spotifyToken } from '../../shared/spotify'
+import { RepoSetup } from './RepoSetup'
 import { parseRepo, syncLibrary } from './sync'
 
 const HIDDEN = ['token', 'secret', 'key']
@@ -50,8 +51,8 @@ export function VaultSection() {
   const add = (e: FormEvent) => {
     e.preventDefault()
     void attempt(async () => {
-      if (platform === 'github') parseRepo(fields.repo ?? '')
-      const account: Account = { id: crypto.randomUUID(), platform, label: label.trim() || platform, fields }
+      const stored = platform === 'github' ? { ...fields, repo: parseRepo(fields.repo ?? '') } : fields
+      const account: Account = { id: crypto.randomUUID(), platform, label: label.trim() || stored.repo || platform, fields: stored }
       await save([...accounts, account])
       setFields({})
       setLabel('')
@@ -66,6 +67,12 @@ export function VaultSection() {
             <span className="flex-1">{a.platform} — {a.label}</span>
             {a.platform === 'github' && (
               <button className="btn-primary" onClick={() => void attempt(() => syncLibrary({ repo: a.fields.repo, token: a.fields.token }), t('synced'))}>{t('syncNow')}</button>
+            )}
+            {a.platform === 'github' && (
+              <RepoSetup account={{ repo: a.fields.repo, token: a.fields.token }} run={(work) => {
+                setMessage('…')
+                work().then(setMessage, (error: Error) => setMessage(error.message))
+              }} />
             )}
             {a.platform === 'spotify' && (
               <button className="btn-primary" onClick={() => void authorizeUrl(a.fields.clientId, a.id, redirectUri()).then((url) => window.location.assign(url))}>

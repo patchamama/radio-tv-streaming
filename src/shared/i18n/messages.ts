@@ -2,6 +2,11 @@ export const LANGS = ['es', 'en', 'de'] as const
 export type Lang = (typeof LANGS)[number]
 
 const es = {
+  setupRepo: "Crear repositorio y sincronizar",
+  copyDefaults: "Copiar las fuentes por defecto",
+  repoCreated: "Repositorio privado creado y sincronizado.",
+  repoExists: "El repositorio ya existía: sincronizado.",
+  repoPublic: "Atención: el repositorio es público.",
   read: "Leer",
   options: "Opciones",
   display: "Menús y apartados",
@@ -70,7 +75,7 @@ const es = {
   connect: "Iniciar sesión en Spotify",
   connected: "Conectado",
   spotifyHelp: "Crea una app en developer.spotify.com (requiere Premium) y registra esta URL de redirección:",
-  githubHelp: "Usa un token fine-grained limitado a un único repositorio de datos (preferiblemente privado) con permiso Contents de lectura y escritura.",
+  githubHelp: "Escribe tu usuario o usuario/repositorio. Para sincronizar basta un token fine-grained con Contents de lectura y escritura; para crear el repositorio hace falta un token clásico con permiso repo.",
   customSources: "Mis fuentes",
   name: "Nombre",
   url: "URL del stream o feed",
@@ -124,6 +129,11 @@ const es = {
 export type MessageKey = keyof typeof es
 
 const en: typeof es = {
+  setupRepo: "Create repository and sync",
+  copyDefaults: "Copy the default sources",
+  repoCreated: "Private repository created and synchronized.",
+  repoExists: "The repository already existed: synchronized.",
+  repoPublic: "Warning: the repository is public.",
   read: "Read",
   options: "Options",
   display: "Menus and sections",
@@ -192,7 +202,7 @@ const en: typeof es = {
   connect: "Sign in to Spotify",
   connected: "Connected",
   spotifyHelp: "Create an app at developer.spotify.com (Premium required) and register this redirect URL:",
-  githubHelp: "Use a fine-grained token limited to one data repository (preferably private) with Contents read and write permission.",
+  githubHelp: "Enter your user or user/repository. Synchronizing needs a fine-grained token with Contents read and write; creating the repository needs a classic token with the repo scope.",
   customSources: "My sources",
   name: "Name",
   url: "Stream or feed URL",
@@ -244,6 +254,11 @@ const en: typeof es = {
 }
 
 const de: typeof es = {
+  setupRepo: "Repository anlegen und synchronisieren",
+  copyDefaults: "Standardquellen kopieren",
+  repoCreated: "Privates Repository angelegt und synchronisiert.",
+  repoExists: "Das Repository existierte bereits: synchronisiert.",
+  repoPublic: "Achtung: Das Repository ist öffentlich.",
   read: "Lesen",
   options: "Optionen",
   display: "Menüs und Bereiche",
@@ -312,7 +327,7 @@ const de: typeof es = {
   connect: "Bei Spotify anmelden",
   connected: "Verbunden",
   spotifyHelp: "Lege auf developer.spotify.com eine App an (Premium erforderlich) und registriere diese Weiterleitungs-URL:",
-  githubHelp: "Verwende ein Fine-grained-Token für genau ein Daten-Repository (möglichst privat) mit Lese- und Schreibrecht für Contents.",
+  githubHelp: "Gib deinen Benutzer oder Benutzer/Repository ein. Zum Synchronisieren genügt ein Fine-grained-Token mit Lese- und Schreibrecht für Contents; zum Anlegen des Repositorys ist ein klassisches Token mit dem Recht repo nötig.",
   customSources: "Eigene Quellen",
   name: "Name",
   url: "Stream- oder Feed-URL",
