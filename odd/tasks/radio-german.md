@@ -23,6 +23,7 @@ Static web app to listen/watch information in German (plus en-GB, en-US, es-ES, 
 - S19: "deseo que la página se vea moderna y bonita con diferentes configuraciones de colores y además en el localstorage debe de guardarse el útimo medio playeado si se interrumpe en algún momento y se vuelve a abrir." (T12)
 - S20: "poner modo texto y modo iconos los menues, categorías y apartados, para que se puedan ver cualquiera de los modos, definido en settings. En buscar, que sea una lupa. Idioma con banderas." (T13)
 - S21: "ajustes siempre con un icono en la parte superior derecha de settings." (T13); assumption: settings is reached through a gear icon at the top right.
+- S22: "las opciones de velocidad, descargar, marcador, ... en un apartado desplegable por defecto oculto." (T14)
 - S9: app version shown in the frontend banner and matching git tag `vX.Y.Z`; no `.claude/` in commits; no AI co-author.
 
 ## Tasks
@@ -33,6 +34,7 @@ Static web app to listen/watch information in German (plus en-GB, en-US, es-ES, 
 | T11 | v0.10.0 cards, desktop layout, QR | S17,S18 | inline | done (tag v0.10.0) |
 | T12 | v0.11.0 themes, resume last media | S19 | inline | done (tag v0.11.0) |
 | T13 | v0.12.0 icon/text menus, flags, magnifier, gear | S20,S21 | inline | done (tag v0.12.0) |
+| T14 | v0.13.0 foldable player options | S22 | inline | done (tag v0.13.0) |
 | T1 | v0.1.0 skeleton, i18n, banner, catalog, live radio, player | S1,S3,S9 | inline | done 31e3826 (RED/GREEN, v0.1.0) |
 | T2 | v0.2.0 aggregator, news, podcasts, filters | S1,S3,S4 | inline | done (tag v0.2.0) |
 | T3 | v0.3.0 live TV, YouTube views, unified search | S1,S8 | inline | done 469d73f (tag v0.3.0) |

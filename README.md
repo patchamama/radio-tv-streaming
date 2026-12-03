@@ -34,6 +34,7 @@ Listen to and watch information in German, British and American English, and Spa
 - Six color palettes with light, dark and system modes
 - The last played item and its position are restored when you come back
 - Menus, categories and sections as icons, text or both; flag buttons for the language; search and settings at the top right
+- Speed, download, bookmarks and transcription live in a player panel that stays folded until opened
 - Interface in Spanish, English and German
 - Source catalog filtered by edition, category and CEFR level
 
@@ -73,6 +74,7 @@ Every push to `main` runs the tests and publishes the site to GitHub Pages: http
 | Cards with play buttons, desktop layout, QR code | 0.10.0 | Done |
 | Color themes and resume of the last played item | 0.11.0 | Done |
 | Icon and text menus, flags, compact mobile player | 0.12.0 | Done |
+| Foldable player options | 0.13.0 | Done |
 | Accessibility and security hardening | 1.0.0 | Pending |
 
 ## Ideas for the future

@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { Icon } from '../components/Icon'
+import { Labeled } from '../components/Labeled'
 import { useT } from '../i18n/prefs'
 import { DownloadButton } from '../offline/DownloadButton'
 import { offlineUrl } from '../offline/downloads'
@@ -132,13 +133,25 @@ export function PlayerBar({ tools }: { tools?: (track: Track) => ReactNode }) {
           </label>
         )}
         <FavoriteButton track={track} />
-        {!track.live && <DownloadButton key={track.url} track={track} />}
-        <button className="btn" onClick={stop}>{t('close')}</button>
-        <button className="btn xl:hidden" aria-expanded={expanded} aria-label={t('moreTools')} title={t('moreTools')} onClick={() => setExpanded(!expanded)}>
-          <span className={`inline-block ${expanded ? 'rotate-180' : ''}`}><Icon name="more" /></span>
+        <button className="btn" aria-expanded={expanded} aria-controls="player-options" onClick={() => setExpanded(!expanded)}>
+          <Labeled icon={<span className={`inline-block ${expanded ? 'rotate-180' : ''}`}><Icon name="more" /></span>} text={t('options')} />
         </button>
-        {/* Hidden rather than unmounted, so a running transcription survives collapsing. */}
-        <div className={`w-full flex-col gap-3 xl:flex ${expanded ? 'flex' : 'hidden'}`}>
+        <button className="btn" onClick={stop}>{t('close')}</button>
+        {/* Hidden rather than unmounted, so a running transcription survives folding. */}
+        <div id="player-options" className={`w-full flex-wrap items-center gap-3 ${expanded ? 'flex' : 'hidden'}`}>
+          {!track.live && (
+            <label className="text-sm">
+              {t('speed')}{' '}
+              <select className="field" value={rate} onChange={(e) => setRate(Number(e.target.value))}>
+                {[0.75, 0.9, 1, 1.25, 1.5, 2].map((r) => (
+                  <option key={r} value={r}>{r}×</option>
+                ))}
+              </select>
+            </label>
+          )}
+          <FavoriteButton track={track} />
+          {!track.live && <DownloadButton key={track.url} track={track} />}
+          {!track.live && <DownloadButton key={track.url} track={track} />}
           {!track.live && <BookmarkForm key={track.id} track={track} />}
           {tools?.(track)}
         </div>
