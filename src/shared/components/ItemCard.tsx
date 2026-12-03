@@ -13,8 +13,9 @@ export function ItemCard({ item, sourceName, logo }: { item: FeedItem; sourceNam
   const play = usePlayer((s) => s.play)
   const [embed, setEmbed] = useState(false)
   const track = item.audioUrl
-    ? { id: item.id, title: item.title, subtitle: sourceName, url: item.audioUrl, live: false, link: item.link }
+    ? { id: item.id, title: item.title, subtitle: sourceName, url: item.audioUrl, live: false, link: item.link, logo }
     : null
+  const favorite = track ?? { id: item.id, title: item.title, subtitle: sourceName, url: item.link, live: false, page: true, logo }
   const meta = [
     item.date && new Date(item.date).toLocaleString(lang, { dateStyle: 'medium', timeStyle: 'short' }),
     item.views !== undefined && `${item.views.toLocaleString(lang)} ${t('views')}`,
@@ -25,7 +26,8 @@ export function ItemCard({ item, sourceName, logo }: { item: FeedItem; sourceNam
     setEmbed(true)
   }
   return (
-    <li className="card flex flex-col overflow-hidden">
+    <li className="card relative flex flex-col overflow-hidden">
+      {favorite.url && <FavoriteButton track={favorite} corner />}
       {embed ? (
         <iframe
           className="mb-2 aspect-video w-full rounded"
@@ -39,7 +41,7 @@ export function ItemCard({ item, sourceName, logo }: { item: FeedItem; sourceNam
             onError={(e) => (e.currentTarget.hidden = true)} />
         )
       )}
-      <p className="mb-1 flex items-center gap-2 text-xs font-semibold uppercase tracking-wide text-accent-text">
+      <p className="mb-1 flex min-h-8 items-center gap-2 pr-12 text-xs font-semibold uppercase tracking-wide text-accent-text">
         <Logo src={logo} name={sourceName} size={24} />
         {sourceName}
       </p>
@@ -49,7 +51,6 @@ export function ItemCard({ item, sourceName, logo }: { item: FeedItem; sourceNam
       <div className="mt-auto flex flex-wrap items-center gap-3 pt-3">
         {track && <PlayButton label={`${t('listen')} ${item.title}`} onClick={() => play(track)} />}
         {item.videoId && !embed && <PlayButton label={`${t('watch')} ${item.title}`} onClick={playVideo} />}
-        {track && <FavoriteButton track={track} />}
         {item.link && <ArticleLink href={item.link} title={item.title} />}
       </div>
     </li>

@@ -1,6 +1,7 @@
 import { render, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { App } from './App'
+import { useFilterPanel } from './shared/components/filter-panel'
 import { usePrefs } from './shared/i18n/prefs'
 
 const catalog = [
@@ -8,6 +9,8 @@ const catalog = [
 ]
 
 beforeEach(() => {
+  window.location.hash = ''
+  useFilterPanel.setState({ open: false })
   usePrefs.setState({ lang: 'es' })
   vi.stubGlobal('fetch', vi.fn(async () => new Response(JSON.stringify(catalog))))
   vi.spyOn(HTMLMediaElement.prototype, 'play').mockResolvedValue()
@@ -20,8 +23,10 @@ it('shows the app version in the banner', () => {
 
 it('switches the interface language', async () => {
   render(<App />)
-  expect(screen.queryByRole('menuitemradio')).not.toBeInTheDocument()
-  await userEvent.click(screen.getByRole('button', { name: /Idioma/ }))
+  expect(screen.getByRole('banner')).not.toHaveTextContent('Español')
+  expect(screen.queryByRole('button', { name: /Idioma/ })).not.toBeInTheDocument()
+  await userEvent.click(screen.getByRole('link', { name: 'Ajustes' }))
+  await userEvent.click(await screen.findByRole('button', { name: /Idioma/ }))
   expect(screen.getAllByRole('menuitemradio')).toHaveLength(3)
   await userEvent.click(screen.getByRole('menuitemradio', { name: 'Deutsch' }))
   expect(screen.getByRole('button', { name: /Sprache/ })).toHaveAttribute('aria-expanded', 'false')
@@ -53,6 +58,7 @@ it.each([
 })
 
 it('closes the language menu with Escape', async () => {
+  window.location.hash = '#settings'
   render(<App />)
   await userEvent.click(screen.getByRole('button', { name: /Idioma/ }))
   await userEvent.keyboard('{Escape}')
@@ -63,8 +69,31 @@ it('has a view that shows everything, with labelled "all" filters', async () => 
   window.location.hash = '#all'
   render(<App />)
   expect(screen.getByRole('link', { name: 'Todo' })).toHaveAttribute('aria-current', 'page')
+  await userEvent.click(screen.getByRole('button', { name: 'Filtros' }))
   expect(screen.getByRole('radio', { name: 'Todos los idiomas' })).toHaveAttribute('aria-checked', 'true')
   expect(screen.getByRole('radio', { name: 'Todas las categorías' })).toHaveAttribute('aria-checked', 'true')
   expect(screen.getByRole('radio', { name: 'Todos los tipos' })).toHaveAttribute('aria-checked', 'true')
+  window.location.hash = ''
+})
+
+it('hides the filters until the filter icon is pressed, and hides them again', async () => {
+  render(<App />)
+  const toggle = screen.getByRole('button', { name: 'Filtros' })
+  expect(toggle).toHaveAttribute('aria-expanded', 'false')
+  expect(screen.queryByRole('radiogroup', { name: /Categor/ })).not.toBeInTheDocument()
+  await userEvent.click(toggle)
+  expect(screen.getByRole('radiogroup', { name: /Categor/ })).toBeInTheDocument()
+  await userEvent.click(toggle)
+  expect(screen.queryByRole('radiogroup', { name: /Categor/ })).not.toBeInTheDocument()
+})
+
+it('closes settings when its icon is pressed again', async () => {
+  window.location.hash = '#tv'
+  render(<App />)
+  const gear = () => screen.getByRole('link', { name: 'Ajustes' })
+  await userEvent.click(gear())
+  await vi.waitFor(() => expect(gear()).toHaveAttribute('aria-current', 'page'))
+  await userEvent.click(gear())
+  await vi.waitFor(() => expect(screen.getByRole('link', { name: 'Televisión' })).toHaveAttribute('aria-current', 'page'))
   window.location.hash = ''
 })

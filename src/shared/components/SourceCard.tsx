@@ -1,5 +1,7 @@
 import type { ReactNode } from 'react'
+import { sourceTrack } from '../catalog/source-track'
 import { useT } from '../i18n/prefs'
+import { FavoriteButton } from '../library/FavoriteButton'
 import type { Source } from '../types'
 import { Icon } from './Icon'
 import { Logo } from './Logo'
@@ -7,8 +9,9 @@ import { Logo } from './Logo'
 export function SourceCard({ source, children }: { source: Source; children?: ReactNode }) {
   const t = useT()
   return (
-    <li className="card">
-      <div className="flex items-center gap-3">
+    <li className="card relative">
+      <FavoriteButton track={sourceTrack(source)} corner />
+      <div className="flex items-center gap-3 pr-12">
         <Logo src={source.logo} name={source.name} />
         <div className="min-w-0">
           <h3 className="font-semibold">{source.name}</h3>

@@ -27,6 +27,7 @@ export function ResultCard({ result: r }: { result: Result }) {
     },
   })
   const files = useQuery({ queryKey: ['archive', r.archiveId], enabled: open && !!r.archiveId, queryFn: () => archiveFiles(r.archiveId!) })
+  const favorite = r.track ?? { id: r.id, title: r.title, subtitle: r.subtitle, url: r.link ?? '', live: false, page: true }
   const meta = [
     r.subtitle,
     r.date && new Date(r.date).toLocaleDateString(lang, { dateStyle: 'medium' }),
@@ -36,8 +37,9 @@ export function ResultCard({ result: r }: { result: Result }) {
     r.subscribers !== undefined && `${r.subscribers.toLocaleString(lang)} ${t('subscribers')}`,
   ].filter(Boolean)
   return (
-    <li className="card">
-      <h3 className="font-semibold">{r.title}</h3>
+    <li className="card relative">
+      {favorite.url && <FavoriteButton track={favorite} corner />}
+      <h3 className="min-h-8 pr-12 font-semibold">{r.title}</h3>
       <p className="text-sm opacity-70">{meta.join(' — ')}</p>
       {r.summary && <p className="mt-1 line-clamp-3 text-sm">{r.summary}</p>}
       {embed && r.videoId && (
@@ -53,7 +55,6 @@ export function ResultCard({ result: r }: { result: Result }) {
         {(r.feedUrl || r.archiveId) && (
           <button className="btn" aria-expanded={open} onClick={() => setOpen(!open)}>{t('episodes')}</button>
         )}
-        {r.track && <FavoriteButton track={r.track} />}
         {r.link && <ArticleLink href={r.link} title={r.title} />}
       </div>
       {open && (

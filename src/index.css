@@ -44,6 +44,8 @@ body {
   .btn, .btn-primary, .field { min-height: 44px; }
   input.field, select.field { font-size: 16px; }
 }
+.fav-corner { @apply absolute right-2 top-2 z-10 flex h-10 w-10 cursor-pointer items-center justify-center rounded-full border border-slate-300 bg-white/90 text-lg text-slate-700 hover:border-accent aria-pressed:text-amber-600 dark:border-slate-700 dark:bg-slate-900/90 dark:text-slate-200 dark:aria-pressed:text-amber-400; }
+.card.with-corner { padding-right: 3.75rem; }
 .cards { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fill, minmax(min(100%, 19rem), 1fr)); }
 .icon-action { @apply flex h-11 w-11 shrink-0 cursor-pointer items-center justify-center rounded-full border border-slate-300 text-slate-700 transition-colors hover:border-accent hover:text-accent-text dark:border-slate-700 dark:text-slate-200; }
 .skip { @apply sr-only focus:not-sr-only focus:absolute focus:left-2 focus:top-2 focus:z-20 focus:rounded focus:bg-accent focus:p-2 focus:text-white; }

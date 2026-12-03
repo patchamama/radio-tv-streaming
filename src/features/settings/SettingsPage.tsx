@@ -1,5 +1,6 @@
 import { useState, type ReactNode } from 'react'
 import { Icon, type IconName } from '../../shared/components/Icon'
+import { LanguageMenu } from '../../shared/components/LanguageMenu'
 import { Labeled } from '../../shared/components/Labeled'
 import { cacheClear } from '../../shared/cache/db'
 import { usePrefs, useT } from '../../shared/i18n/prefs'
@@ -47,6 +48,7 @@ export function SettingsPage() {
   const [message, setMessage] = useState('')
   return (
     <>
+      <Block icon="web" title={t('language')}><LanguageMenu /></Block>
       <Block icon="palette" title={t('appearance')}><ThemeSection /></Block>
       <Block icon="phone" title={t('openOnPhone')}><ShareSection /></Block>
       <Block icon="phone" title={t('installApp')}><InstallSection /></Block>

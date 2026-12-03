@@ -43,4 +43,7 @@ export interface Track {
   live: boolean
   video?: boolean
   link?: string
+  logo?: string
+  /** A favorite that is a web page, not something the player can play. */
+  page?: boolean
 }

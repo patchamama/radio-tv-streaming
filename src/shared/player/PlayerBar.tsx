@@ -1,5 +1,6 @@
 import { useState, type ReactNode } from 'react'
 import { Icon } from '../components/Icon'
+import { Logo } from '../components/Logo'
 import { Labeled } from '../components/Labeled'
 import { useT } from '../i18n/prefs'
 import { BookmarkForm } from '../library/BookmarkForm'
@@ -21,7 +22,8 @@ export function PlayerBar({ tools }: { tools?: (track: Track) => ReactNode }) {
       className="safe-bottom fixed inset-x-0 bottom-0 z-10 max-h-[60vh] overflow-y-auto border-t border-slate-300 bg-white p-3 xl:left-auto xl:top-0 xl:max-h-none xl:w-[26rem] xl:border-l xl:border-t-0 dark:border-slate-700 dark:bg-slate-900"
     >
       <div className="mx-auto flex max-w-6xl flex-wrap items-center gap-3 xl:content-start">
-        <div className="min-w-0 basis-full sm:basis-0 sm:flex-1 xl:basis-full">
+        {track.logo && <Logo src={track.logo} name={track.title} />}
+        <div className="min-w-0 flex-1 sm:basis-0 xl:basis-0">
           <p className="truncate font-semibold">{track.title}</p>
           <p className="truncate text-sm opacity-70">{[track.live ? t('live') : track.subtitle, !autoplay && t('resume')].filter(Boolean).join(' — ')}</p>
         </div>

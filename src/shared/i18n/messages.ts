@@ -2,6 +2,7 @@ export const LANGS = ['es', 'en', 'de'] as const
 export type Lang = (typeof LANGS)[number]
 
 const es = {
+  filters: "Filtros",
   "nav.all": "Todo",
   allLanguages: "Todos los idiomas",
   allCategories: "Todas las categorías",
@@ -139,6 +140,7 @@ const es = {
 export type MessageKey = keyof typeof es
 
 const en: typeof es = {
+  filters: "Filters",
   "nav.all": "All",
   allLanguages: "All languages",
   allCategories: "All categories",
@@ -274,6 +276,7 @@ const en: typeof es = {
 }
 
 const de: typeof es = {
+  filters: "Filter",
   "nav.all": "Alle",
   allLanguages: "Alle Sprachen",
   allCategories: "Alle Kategorien",

@@ -13,7 +13,7 @@ import { usePrefs, useT } from './shared/i18n/prefs'
 import { OfflineNotice } from './shared/offline/OfflineNotice'
 import { Icon } from './shared/components/Icon'
 import { Labeled } from './shared/components/Labeled'
-import { LanguageMenu } from './shared/components/LanguageMenu'
+import { useFilterPanel } from './shared/components/filter-panel'
 import { PlayerBar } from './shared/player/PlayerBar'
 import { usePlayer } from './shared/player/store'
 import { applyTheme } from './shared/theme'
@@ -36,6 +36,9 @@ type Page = keyof typeof PAGES
 // Search and settings live as icons at the top right.
 const NAV = ['all', 'radio', 'tv', 'news', 'podcast', 'youtube', 'audiobooks', 'library'] as const
 
+const FILTERED: Page[] = ['all', 'radio', 'tv', 'news', 'podcast', 'youtube', 'audiobooks']
+const isPanel = (page: Page) => page === 'search' || page === 'settings'
+
 const fromHash = (): Page => {
   const page = window.location.hash.slice(1)
   return page in PAGES ? (page as Page) : 'radio'
@@ -46,6 +49,10 @@ function Shell() {
   const lang = usePrefs((s) => s.lang)
   const playing = usePlayer((s) => !!s.track)
   const [page, setPage] = useState(fromHash)
+  // The section to return to when search or settings are closed with their own icon.
+  const [previous, setPrevious] = useState<Page>(() => (isPanel(fromHash()) ? 'radio' : fromHash()))
+  if (!isPanel(page) && page !== previous) setPrevious(page)
+  const filters = useFilterPanel()
   useEffect(() => {
     const onHash = () => setPage(fromHash())
     window.addEventListener('hashchange', onHash)
@@ -79,11 +86,16 @@ function Shell() {
                 <Labeled icon={<Icon name={p} />} text={t(`nav.${p}`)} />
               </a>
             ))}
+            {FILTERED.includes(page) && (
+              <button type="button" className="tab cursor-pointer aria-expanded:bg-white/25" aria-expanded={filters.open} aria-controls="filters"
+                aria-label={t('filters')} title={t('filters')} onClick={filters.toggle}>
+                <Icon name="filter" />
+              </button>
+            )}
           </nav>
           <div className="ml-auto flex items-center gap-1.5">
-            <LanguageMenu />
             {(['search', 'settings'] as const).map((p) => (
-              <a key={p} href={`#${p}`} aria-current={p === page ? 'page' : undefined} aria-label={t(`nav.${p}`)} title={t(`nav.${p}`)} className="top-button">
+              <a key={p} href={`#${p === page ? previous : p}`} aria-current={p === page ? 'page' : undefined} aria-label={t(`nav.${p}`)} title={t(`nav.${p}`)} className="top-button">
                 <Icon name={p} size={22} />
               </a>
             ))}

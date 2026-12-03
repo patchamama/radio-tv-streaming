@@ -3,6 +3,7 @@ import { useState } from 'react'
 import { archiveSearch } from '../../shared/archive'
 import { filterSources } from '../../shared/catalog/filter'
 import { useCatalog } from '../../shared/catalog/useCatalog'
+import { FilterPanel } from '../../shared/components/FilterPanel'
 import { ResultCard } from '../../shared/components/ResultCard'
 import { SourceCard } from '../../shared/components/SourceCard'
 import { Status } from '../../shared/components/Status'
@@ -39,7 +40,7 @@ export function AudiobooksPage() {
   const sites = filterSources(catalog.data ?? [], { kinds: ['audiobook'], level }).filter((s) => sameLanguage(s.edition))
   return (
     <>
-      <div className="mb-4 flex flex-wrap gap-3">
+      <FilterPanel active={[edition, genre && t(`genre.${genre}` as 'genre.fiction'), level, text]}>
         <select className="field" aria-label={t('audioLanguage')} value={edition} onChange={(e) => setEdition(e.target.value as Edition)}>
           {LANGUAGES.map((l) => <option key={l.edition} value={l.edition}>{l.name}</option>)}
         </select>
@@ -52,7 +53,7 @@ export function AudiobooksPage() {
           {LEVELS.map((l) => <option key={l}>{l}</option>)}
         </select>
         <input className="field" type="search" aria-label={t('search')} placeholder={t('search')} value={text} onChange={(e) => setText(e.target.value)} />
-      </div>
+      </FilterPanel>
       {sites.length > 0 && (
         <ul className="cards mb-6">
           {sites.map((s) => <SourceCard key={s.id} source={s} />)}

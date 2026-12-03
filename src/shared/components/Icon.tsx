@@ -20,6 +20,7 @@ const PATHS = {
   plus: 'M12 5v14M5 12h14',
   data: 'M4 6c0-4 16-4 16 0s-16 4-16 0v12c0 4 16 4 16 0V6M4 12c0 4 16 4 16 0',
   text: 'M5 6V4h14v2M12 4v16M9 20h6',
+  filter: 'M3 5h18l-7 8v6l-4 2v-8z',
   article: 'M6 2h9l5 5v15H6zM14 2v6h6M9 12h8M9 16h8M9 8h2',
   web: 'M12 3a9 9 0 1 0 .01 0M3 12h18M12 3c6 5 6 13 0 18-6-5-6-13 0-18',
   more: 'M6 15l6-6 6 6',

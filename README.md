@@ -44,6 +44,8 @@ Listen to and watch information in German, British and American English, and Spa
 - Creates your private data repository on GitHub from Settings and optionally copies the default sources into it, so you can edit or remove them
 - Installable on phones as a progressive web app, with lock screen and headset controls
 - Channel logos on every card and a view that shows every source at once
+- Favorite button in the top right corner of every card, including articles, videos and sources
+- Filters folded behind a filter icon; search and settings close with the same icon that opens them
 - Interface in Spanish, English and German
 - Source catalog filtered by edition, category and CEFR level
 
@@ -88,6 +90,7 @@ Every push to `main` runs the tests and publishes the site to GitHub Pages: http
 | Data repository creation and personal copy of the default sources | 1.1.0 | Done |
 | Lock screen and headset controls, single set of player buttons | 1.1.1 | Done |
 | MIT license, installable app, channel logos, show-all view, transcription fallback | 1.2.0 | Done |
+| Favorites on every card, folded filters, language inside settings | 1.3.0 | Done |
 
 ## Pending
 

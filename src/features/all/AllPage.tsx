@@ -22,14 +22,14 @@ export function AllPage() {
   const list = filterSources(catalog.data ?? [], { ...filter, kinds: kind ? [kind] : undefined })
   return (
     <>
-      <div className="mb-3">
-        <Chips label={t('kind')} value={kind} onChange={(v) => setKind(v as SourceKind | '')}
-          options={[
-            { value: '', text: t('allTypes'), icon: <Icon name="all" size={18} />, always: true },
-            ...KINDS.map((k) => ({ value: k, text: t(`nav.${section(k)}`), icon: <Icon name={section(k)} size={18} /> })),
-          ]} />
-      </div>
-      <Filters value={filter} onChange={setFilter} />
+      <Filters value={filter} onChange={setFilter} activeBefore={kind ? t(`nav.${section(kind)}`) : undefined}
+        before={
+          <Chips label={t('kind')} value={kind} onChange={(v) => setKind(v as SourceKind | '')}
+            options={[
+              { value: '', text: t('allTypes'), icon: <Icon name="all" size={18} />, always: true },
+              ...KINDS.map((k) => ({ value: k, text: t(`nav.${section(k)}`), icon: <Icon name={section(k)} size={18} /> })),
+            ]} />
+        } />
       <Status loading={catalog.isLoading} error={catalog.isError} empty={list.length === 0} />
       <ul className="cards">
         {list.map((s) => (

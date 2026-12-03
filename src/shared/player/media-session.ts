@@ -23,7 +23,9 @@ export function bindMediaSession(track: Track, controls: MediaControls): () => v
       title: track.title,
       artist: track.subtitle ?? 'Radio TV Streaming',
       album: 'Radio TV Streaming',
-      artwork: [192, 512].map((n) => ({ src: `${base}icon-${n}.png`, sizes: `${n}x${n}`, type: 'image/png' })),
+      artwork: track.logo
+        ? [{ src: track.logo }]
+        : [192, 512].map((n) => ({ src: `${base}icon-${n}.png`, sizes: `${n}x${n}`, type: 'image/png' })),
     })
   }
   const seekable = !track.live

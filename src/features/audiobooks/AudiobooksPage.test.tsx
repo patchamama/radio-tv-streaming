@@ -1,8 +1,11 @@
+import { useFilterPanel } from '../../shared/components/filter-panel'
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
 import { render, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { usePrefs } from '../../shared/i18n/prefs'
 import { AudiobooksPage } from './AudiobooksPage'
+
+beforeEach(() => useFilterPanel.setState({ open: true }))
 
 it('lists audiobooks by language and genre, then their chapters', async () => {
   usePrefs.setState({ lang: 'en' })

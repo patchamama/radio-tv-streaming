@@ -1,4 +1,6 @@
 import { formatTime } from '../../shared/format'
+import { ArticleLink } from '../../shared/components/ArticleLink'
+import { Logo } from '../../shared/components/Logo'
 import { PlayButton } from '../../shared/components/PlayButton'
 import { useT } from '../../shared/i18n/prefs'
 import { FavoriteButton } from '../../shared/library/FavoriteButton'
@@ -18,11 +20,16 @@ export function LibraryPage() {
       {!favs.length && <p className="opacity-70">{t('empty')}</p>}
       <ul className="cards mb-6">
         {favs.map((f) => (
-          <li key={f.id} className="card flex flex-wrap items-center gap-3">
-            <PlayButton label={`${t('play')} ${f.track.title}`} onClick={() => play(f.track)} />
+          <li key={f.id} className="card with-corner relative flex flex-wrap items-center gap-3">
+            <FavoriteButton track={f.track} corner />
+            <Logo src={f.track.logo} name={f.track.title} />
             <span className="min-w-0 flex-1 truncate">{f.track.title}</span>
-            {!f.track.live && <DownloadButton track={f.track} />}
-            <FavoriteButton track={f.track} />
+            {f.track.page ? (
+              <ArticleLink href={f.track.url} title={f.track.title} />
+            ) : (
+              <PlayButton label={`${t('play')} ${f.track.title}`} onClick={() => play(f.track)} />
+            )}
+            {!f.track.live && !f.track.page && <DownloadButton track={f.track} />}
           </li>
         ))}
       </ul>

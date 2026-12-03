@@ -32,6 +32,7 @@ Static web app to listen/watch information in German (plus en-GB, en-US, es-ES, 
 - S28: "Me gustaría que se puedan agregar varias fuentes de gh con diferentes urls y tokens." (T20)
 - S29: "si los canales diferentes de las fuentes tienen un logo o favicon, que se ponga en los cards y claro, en el json. No veo la opcion de mostrar todo en la categorias" (T21; assumption: "show all" means labelled all filters that stay visible in icon mode plus a view listing every source)
 - S30: "aqui aparece dos veces el icono de favoritos" with pasted player text that also shows "Dieses Audio kann nicht direkt gelesen werden. Versuche das Mikrofon." (T17, T22)
+- S31: "si se pulsa en el botón de settings se muestran estas pero si se vuelve a pulsar,se ocultan. Por otro lado, pon los iconos o favicon de las radios y otras fuentes. En cada card el icono de favoritos debe de aparecer en la parte superior derecha, los iconos del idioma de la app van dentro de settings. Las categorías y sus filtros van ocultas hasta que se pulse en un icono después de los tipos de fuente, con un icono de filtro que permitiria que se muestren u oculten." (T23; assumption: non-playable items can also be favorites, as links)
 - S9: app version shown in the frontend banner and matching git tag `vX.Y.Z`; no `.claude/` in commits; no AI co-author.
 
 ## Tasks
@@ -50,6 +51,7 @@ Static web app to listen/watch information in German (plus en-GB, en-US, es-ES, 
 | T20 | v1.2.0 several GitHub repositories | S28 | inline | pending |
 | T21 | v1.2.0 channel logos, show-all view | S29 | inline | done (tag v1.2.0) |
 | T22 | v1.2.0 transcription falls back between direct and player audio | S30 | inline | done (tag v1.2.0) |
+| T23 | v1.3.0 settings toggle, favorite corner, language in settings, folded filters | S31 | inline | done (tag v1.3.0) |
 | T1 | v0.1.0 skeleton, i18n, banner, catalog, live radio, player | S1,S3,S9 | inline | done 31e3826 (RED/GREEN, v0.1.0) |
 | T2 | v0.2.0 aggregator, news, podcasts, filters | S1,S3,S4 | inline | done (tag v0.2.0) |
 | T3 | v0.3.0 live TV, YouTube views, unified search | S1,S8 | inline | done 469d73f (tag v0.3.0) |
@@ -74,3 +76,4 @@ Static web app to listen/watch information in German (plus en-GB, en-US, es-ES, 
 - L11: S25 logged. Repository is created private. Default copies keep their id: the personal entry replaces or hides the default.
 - L12 (2026-12-04): S26-S28 logged. Defect found while preparing them: speed, favorite and download controls were rendered twice and outside the folded panel; the previous test only checked the panel content.
 - L13: S29-S30 logged. 78 of 80 sources have a verified logo (none found for srf4, cambridge-readers). Duplicate favorite was fixed in 1.1.1.
+- L14: S31 logged. Logos were already delivered in 1.2.0; now also shown in player, library and lock screen. Folded filters still name the ones applied.

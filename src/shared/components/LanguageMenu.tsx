@@ -29,14 +29,15 @@ export function LanguageMenu() {
   }, [open])
 
   return (
-    <div ref={root} className="relative">
-      <button ref={toggle} type="button" className="top-button !w-auto gap-1.5 px-3" aria-haspopup="menu" aria-expanded={open}
+    <div ref={root} className="relative inline-block">
+      <button ref={toggle} type="button" className="btn flex items-center gap-2" aria-haspopup="menu" aria-expanded={open}
         aria-label={`${t('language')}: ${NAMES[lang]}`} title={t('language')} onClick={() => setOpen(!open)}>
         <Flag code={lang} />
+        <span>{NAMES[lang]}</span>
         <span aria-hidden="true" className="text-xs">▾</span>
       </button>
       {open && (
-        <ul role="menu" aria-label={t('language')} className="absolute right-0 z-30 mt-1 w-44 rounded-xl border border-slate-200 bg-white p-1 text-slate-900 shadow-xl dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100">
+        <ul role="menu" aria-label={t('language')} className="absolute left-0 z-30 mt-1 w-44 rounded-xl border border-slate-200 bg-white p-1 text-slate-900 shadow-xl dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100">
           {LANGS.map((l) => (
             <li key={l} role="none">
               <button type="button" role="menuitemradio" aria-checked={l === lang} lang={l} autoFocus={l === lang}
