@@ -1,0 +1,131 @@
+import { archiveSearch } from '../../shared/archive'
+import { fetchJson } from '../../shared/catalog/useCatalog'
+import { REGIONS } from '../../shared/editions'
+import { safeUrl } from '../../shared/feeds/parse'
+import { formatTime } from '../../shared/format'
+import type { Edition, Track } from '../../shared/types'
+
+export interface Result {
+  id: string
+  title: string
+  subtitle?: string
+  summary?: string
+  link?: string
+  date?: string
+  plays?: number
+  duration?: string
+  episodes?: number
+  track?: Track
+  feedUrl?: string
+  archiveId?: string
+  videoId?: string
+}
+
+type Search = (query: string, edition: Edition, key?: string) => Promise<Result[]>
+
+const iso = (value: string | number | undefined) => {
+  const d = new Date(value ?? NaN)
+  return Number.isNaN(d.getTime()) ? undefined : d.toISOString()
+}
+
+interface Show {
+  channel: string; topic: string; title: string; description?: string; timestamp: number
+  duration?: number; url_video: string; url_website?: string
+}
+
+const mediathek: Search = async (query) => {
+  const data = await fetchJson<{ result: { results: Show[] } }>('https://mediathekviewweb.de/api/query', {
+    method: 'POST',
+    // text/plain keeps the request "simple", so no CORS preflight is needed.
+    headers: { 'content-type': 'text/plain' },
+    body: JSON.stringify({
+      queries: [{ fields: ['title', 'topic'], query }],
+      sortBy: 'timestamp', sortOrder: 'desc', future: false, offset: 0, size: 30,
+    }),
+  })
+  return data.result.results.map((s) => ({
+    id: `mvw:${s.url_video}`,
+    title: s.title,
+    subtitle: `${s.channel} — ${s.topic}`,
+    summary: s.description,
+    link: safeUrl(s.url_website ?? ''),
+    date: iso(s.timestamp * 1000),
+    duration: s.duration ? formatTime(s.duration) : undefined,
+    track: { id: `mvw:${s.url_video}`, title: s.title, subtitle: s.channel, url: s.url_video.replace(/^http:/, 'https:'), live: false, video: true, link: safeUrl(s.url_website ?? '') },
+  }))
+}
+
+interface Podcast {
+  collectionId: number; collectionName: string; artistName: string; feedUrl?: string
+  releaseDate?: string; trackCount?: number; collectionViewUrl?: string; primaryGenreName?: string
+}
+
+const podcasts: Search = async (query, edition) => {
+  const params = new URLSearchParams({ media: 'podcast', term: query, country: REGIONS[edition].country === 'CU' ? 'US' : REGIONS[edition].country, limit: '30' })
+  const data = await fetchJson<{ results: Podcast[] }>(`https://itunes.apple.com/search?${params}`)
+  return data.results.map((p) => ({
+    id: `itunes:${p.collectionId}`,
+    title: p.collectionName,
+    subtitle: [p.artistName, p.primaryGenreName].filter(Boolean).join(' — '),
+    link: safeUrl(p.collectionViewUrl ?? ''),
+    date: iso(p.releaseDate),
+    episodes: p.trackCount,
+    feedUrl: safeUrl(p.feedUrl ?? '') || undefined,
+  }))
+}
+
+interface Station {
+  stationuuid: string; name: string; url_resolved: string; country: string; clickcount: number; homepage: string; tags?: string
+}
+
+const radio: Search = async (query, edition) => {
+  const params = new URLSearchParams({ name: query, countrycode: REGIONS[edition].country, limit: '30', order: 'clickcount', reverse: 'true', hidebroken: 'true' })
+  const data = await fetchJson<Station[]>(`https://de1.api.radio-browser.info/json/stations/search?${params}`)
+  return data.map((s) => ({
+    id: `rb:${s.stationuuid}`,
+    title: s.name.trim(),
+    subtitle: [s.country, s.tags?.split(',').slice(0, 4).join(', ')].filter(Boolean).join(' — '),
+    link: safeUrl(s.homepage),
+    plays: s.clickcount,
+    track: { id: `rb:${s.stationuuid}`, title: s.name.trim(), url: s.url_resolved, live: true },
+  }))
+}
+
+const archive: Search = async (query, edition) => {
+  const terms = query.replace(/[^\p{L}\p{N} ]/gu, ' ').trim()
+  const docs = await archiveSearch(`(${terms}) AND mediatype:(audio OR movies) AND language:(${REGIONS[edition].archive.join(' OR ')})`)
+  return docs.map((d) => ({
+    id: `ia:${d.identifier}`,
+    title: d.title,
+    subtitle: [d.creator].flat().filter(Boolean).join(', '),
+    link: `https://archive.org/details/${encodeURIComponent(d.identifier)}`,
+    date: iso(d.date),
+    plays: d.downloads,
+    archiveId: d.identifier,
+  }))
+}
+
+interface YtSearch { items: { id: { videoId: string } }[] }
+interface YtVideos { items: { id: string; snippet: { title: string; channelTitle: string; publishedAt: string; description: string }; statistics: { viewCount?: string } }[] }
+
+const youtube: Search = async (query, edition, key) => {
+  if (!key) return []
+  const api = 'https://www.googleapis.com/youtube/v3'
+  const { country } = REGIONS[edition]
+  const found = await fetchJson<YtSearch>(`${api}/search?${new URLSearchParams({ part: 'id', type: 'video', maxResults: '25', q: query, regionCode: country, relevanceLanguage: edition.slice(0, 2), key })}`)
+  if (!found.items.length) return []
+  const videos = await fetchJson<YtVideos>(`${api}/videos?${new URLSearchParams({ part: 'snippet,statistics', id: found.items.map((i) => i.id.videoId).join(','), key })}`)
+  return videos.items.map((v) => ({
+    id: `yt:${v.id}`,
+    title: v.snippet.title,
+    subtitle: v.snippet.channelTitle,
+    summary: v.snippet.description.slice(0, 300),
+    link: `https://www.youtube.com/watch?v=${v.id}`,
+    date: iso(v.snippet.publishedAt),
+    plays: Number(v.statistics.viewCount ?? 0),
+    videoId: v.id,
+  }))
+}
+
+export const providers = { mediathek, podcasts, radio, archive, youtube }
+export type ProviderId = keyof typeof providers

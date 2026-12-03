@@ -2,6 +2,18 @@ export const LANGS = ['es', 'en', 'de'] as const
 export type Lang = (typeof LANGS)[number]
 
 const es = {
+  "nav.search": "Buscar",
+  search: "Buscar",
+  searchHint: "Tema, programa, emisora…",
+  searchNote: "La mediateca cubre televisión pública de habla alemana. YouTube requiere una clave API en Ajustes. Las reproducciones solo se muestran cuando la fuente las publica.",
+  plays: "reproducciones",
+  episodes: "episodios",
+  "provider.local": "Mis fuentes",
+  "provider.mediathek": "Mediateca",
+  "provider.podcasts": "Podcasts",
+  "provider.radio": "Radios del mundo",
+  "provider.archive": "Archive.org",
+  "provider.youtube": "YouTube",
   language: 'Idioma', live: 'En vivo', player: 'Reproductor', playError: 'No se pudo reproducir esta fuente.',
   speed: 'Velocidad', close: 'Cerrar', listen: 'Escuchar', watch: 'Ver', site: 'Sitio web', open: 'Abrir',
   edition: 'Edición', category: 'Categoría', level: 'Nivel', all: 'Todos', filterText: 'Filtrar por nombre',
@@ -15,6 +27,18 @@ const es = {
 export type MessageKey = keyof typeof es
 
 const en: typeof es = {
+  "nav.search": "Search",
+  search: "Search",
+  searchHint: "Topic, show, station…",
+  searchNote: "The media library covers German-language public TV. YouTube needs an API key in Settings. Play counts appear only when the source publishes them.",
+  plays: "plays",
+  episodes: "episodes",
+  "provider.local": "My sources",
+  "provider.mediathek": "Media library",
+  "provider.podcasts": "Podcasts",
+  "provider.radio": "World radio",
+  "provider.archive": "Archive.org",
+  "provider.youtube": "YouTube",
   language: 'Language', live: 'Live', player: 'Player', playError: 'This source could not be played.',
   speed: 'Speed', close: 'Close', listen: 'Listen to', watch: 'Watch', site: 'Website', open: 'Open',
   edition: 'Edition', category: 'Category', level: 'Level', all: 'All', filterText: 'Filter by name',
@@ -26,6 +50,18 @@ const en: typeof es = {
 }
 
 const de: typeof es = {
+  "nav.search": "Suche",
+  search: "Suchen",
+  searchHint: "Thema, Sendung, Sender…",
+  searchNote: "Die Mediathek umfasst deutschsprachiges öffentlich-rechtliches Fernsehen. YouTube benötigt einen API-Schlüssel in den Einstellungen. Aufrufzahlen erscheinen nur, wenn die Quelle sie veröffentlicht.",
+  plays: "Aufrufe",
+  episodes: "Folgen",
+  "provider.local": "Meine Quellen",
+  "provider.mediathek": "Mediathek",
+  "provider.podcasts": "Podcasts",
+  "provider.radio": "Radios weltweit",
+  "provider.archive": "Archive.org",
+  "provider.youtube": "YouTube",
   language: 'Sprache', live: 'Live', player: 'Player', playError: 'Diese Quelle kann nicht abgespielt werden.',
   speed: 'Tempo', close: 'Schließen', listen: 'Anhören:', watch: 'Ansehen:', site: 'Webseite', open: 'Öffnen',
   edition: 'Ausgabe', category: 'Kategorie', level: 'Niveau', all: 'Alle', filterText: 'Nach Name filtern',
