@@ -44,6 +44,8 @@ export interface Track {
   video?: boolean
   link?: string
   logo?: string
+  /** Vault account used to play it (Spotify). */
+  account?: string
   /** A favorite that is a web page, not something the player can play. */
   page?: boolean
 }

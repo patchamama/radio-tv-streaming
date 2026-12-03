@@ -1,9 +1,9 @@
 import { useState, type FormEvent } from 'react'
+import { KINDS } from './source-repo'
 import { useT } from '../../shared/i18n/prefs'
 import { alive, useLibrary } from '../../shared/library/store'
 import { CATEGORIES, EDITIONS, LEVELS, type Category, type Edition, type Level, type SourceKind } from '../../shared/types'
 
-const KINDS: SourceKind[] = ['radio', 'tv', 'news', 'podcast', 'youtube', 'audiobook']
 const EMPTY = { name: '', url: '', kind: 'radio' as SourceKind, edition: 'de' as Edition, category: 'news' as Category, level: '' as Level | '', logo: '' }
 
 export function SourcesSection() {

@@ -14,6 +14,7 @@ import { OfflineNotice } from './shared/offline/OfflineNotice'
 import { Icon } from './shared/components/Icon'
 import { Labeled } from './shared/components/Labeled'
 import { useFilterPanel } from './shared/components/filter-panel'
+import { PAGE_CLASS } from './shared/player/layout'
 import { PlayerBar } from './shared/player/PlayerBar'
 import { usePlayer } from './shared/player/store'
 import { applyTheme } from './shared/theme'
@@ -62,7 +63,7 @@ function Shell() {
   useEffect(() => {
     document.documentElement.lang = lang
   }, [lang])
-  const { palette, mode } = usePrefs()
+  const { palette, mode, playerPosition } = usePrefs()
   useEffect(() => {
     applyTheme(palette, mode)
     const media = window.matchMedia?.('(prefers-color-scheme: dark)')
@@ -72,7 +73,7 @@ function Shell() {
   }, [palette, mode])
   const View = PAGES[page]
   return (
-    <div className={`min-h-screen ${playing ? 'pb-64 xl:pb-4 xl:pr-[26rem]' : 'pb-4'}`}>
+    <div className={`min-h-screen ${playing ? PAGE_CLASS[playerPosition] : 'pb-4'}`}>
       <a className="skip" href="#content" onClick={(e) => { e.preventDefault(); document.getElementById('content')?.focus() }}>{t('skip')}</a>
       <OfflineNotice />
       <header className="banner">

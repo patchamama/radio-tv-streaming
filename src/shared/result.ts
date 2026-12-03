@@ -17,4 +17,5 @@ export interface Result {
   archiveId?: string
   videoId?: string
   embedUrl?: string
+  spotifyShow?: { id: string; account: string; market: string }
 }

@@ -17,6 +17,8 @@ export async function authorizeUrl(clientId: string, accountId: string, redirect
   const challenge = base64Url(new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(pending.verifier))))
   return `https://accounts.spotify.com/authorize?${new URLSearchParams({
     client_id: clientId, response_type: 'code', redirect_uri: redirect, state: pending.state,
+    // The first three let the web player run (Premium); the last one starts an episode on it.
+    scope: 'streaming user-read-email user-read-private user-modify-playback-state',
     code_challenge_method: 'S256', code_challenge: challenge,
   })}`
 }

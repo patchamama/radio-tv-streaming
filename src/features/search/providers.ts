@@ -2,6 +2,7 @@ import { archiveSearch } from '../../shared/archive'
 import { cacheSearch } from '../../shared/cache/db'
 import type { Account } from '../../shared/secrets'
 import { spotifyToken } from '../../shared/spotify'
+import { episodeResult } from '../../shared/spotify-play'
 import { fetchJson } from '../../shared/catalog/useCatalog'
 import { REGIONS } from '../../shared/editions'
 import { safeUrl } from '../../shared/feeds/parse'
@@ -180,19 +181,18 @@ const spotify: Search = async (query, edition, account) => {
     `https://api.spotify.com/v1/search?${new URLSearchParams({ q: query, type: 'show,episode', limit: '10', market: country === 'CU' ? 'US' : country })}`,
     { headers: { authorization: `Bearer ${token}` } },
   )
-  return (['show', 'episode'] as const).flatMap((kind) =>
-    data[`${kind}s`].items.filter((e) => e !== null).map((e) => ({
-      id: `spotify:${e.id}`,
-      title: e.name,
-      subtitle: e.publisher,
-      summary: e.description?.slice(0, 300),
-      link: safeUrl(e.external_urls.spotify),
-      date: iso(e.release_date),
-      duration: e.duration_ms ? formatTime(e.duration_ms / 1000) : undefined,
-      episodes: e.total_episodes,
-      embedUrl: `https://open.spotify.com/embed/${kind}/${encodeURIComponent(e.id)}`,
-    })),
-  )
+  const market = country === 'CU' ? 'US' : country
+  const shows = data.shows.items.filter((e) => e !== null).map((e): Result => ({
+    id: `spotify:${e.id}`,
+    title: e.name,
+    subtitle: e.publisher,
+    summary: e.description?.slice(0, 300),
+    link: safeUrl(e.external_urls.spotify),
+    episodes: e.total_episodes,
+    embedUrl: `https://open.spotify.com/embed/show/${encodeURIComponent(e.id)}`,
+    spotifyShow: { id: e.id, account: account.id, market },
+  }))
+  return [...shows, ...data.episodes.items.filter((e) => e !== null).map((e) => episodeResult(e, account.id))]
 }
 
 const cache: Search = (query) => cacheSearch<Result & { date?: string }>(query)

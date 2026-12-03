@@ -46,6 +46,10 @@ Listen to and watch information in German, British and American English, and Spa
 - Channel logos on every card and a view that shows every source at once
 - Favorite button in the top right corner of every card, including articles, videos and sources
 - Filters folded behind a filter icon; search and settings close with the same icon that opens them
+- Several GitHub repositories, each with its own address and token: synchronize your data or only read the sources they publish
+- Spotify Premium podcasts: pick an episode from the search results or from a show and play it inside the app
+- Export and import sources and settings
+- Player on the right, left, top or bottom on tablets and desktops
 - Interface in Spanish, English and German
 - Source catalog filtered by edition, category and CEFR level
 
@@ -91,9 +95,11 @@ Every push to `main` runs the tests and publishes the site to GitHub Pages: http
 | Lock screen and headset controls, single set of player buttons | 1.1.1 | Done |
 | MIT license, installable app, channel logos, show-all view, transcription fallback | 1.2.0 | Done |
 | Favorites on every card, folded filters, language inside settings | 1.3.0 | Done |
+| Several repositories, Spotify Premium playback, backup, player position | 1.4.0 | Done |
 
 ## Pending
 
+- [ ] Play a Spotify episode with a real Premium account (the player is only tested against a simulated Spotify)
 - [ ] Test installation, offline use and transcription on real iPhone, iPad and Safari on macOS
 - [ ] Run `build.bat` on Windows and `build.sh` on Linux
 - [ ] Verify GitHub synchronization and Spotify, Podcast Index and YouTube search with real accounts
@@ -147,6 +153,14 @@ Audible and iVoox offer no public API that a web page can use, so the app links 
 ## Sources
 
 The catalog lives in `public/data/sources.json`. All streams and feeds belong to their respective publishers.
+
+## Source repositories
+
+A repository used only for reading publishes a `sources.json` file at its root: a list of objects with `id`, `name`, `kind`, `edition`, `category`, `url`, `homepage` and optionally `logo` and `levels`. The "Export sources" button in Settings produces a file in that format.
+
+## Spotify
+
+Playback needs a Premium account, your own Client ID from the Spotify developer dashboard with this page as redirect address, and a new sign-in if the account was connected before version 1.4.0. Spotify audio is protected, so it cannot be downloaded or transcribed.
 
 ## License
 

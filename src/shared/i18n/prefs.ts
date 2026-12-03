@@ -1,6 +1,7 @@
 import { create } from 'zustand'
 import { persist } from 'zustand/middleware'
 import type { ModelId } from '../models'
+import type { PlayerPosition } from '../player/layout'
 import type { Mode, Palette } from '../theme'
 import { LANGS, messages, type Lang, type MessageKey } from './messages'
 
@@ -13,6 +14,8 @@ interface Prefs {
   lang: Lang
   model: ModelId
   display: Display
+  playerPosition: PlayerPosition
+  setPlayerPosition: (playerPosition: PlayerPosition) => void
   setDisplay: (display: Display) => void
   palette: Palette
   mode: Mode
@@ -23,7 +26,7 @@ interface Prefs {
 
 export const usePrefs = create<Prefs>()(
   persist(
-    (set) => ({ lang: detected(), model: 'base', display: 'both', setDisplay: (display) => set({ display }), palette: 'ocean', mode: 'system', setTheme: (theme) => set(theme), setLang: (lang) => set({ lang }), setModel: (model) => set({ model }) }),
+    (set) => ({ lang: detected(), model: 'base', display: 'both', playerPosition: 'right', setPlayerPosition: (playerPosition) => set({ playerPosition }), setDisplay: (display) => set({ display }), palette: 'ocean', mode: 'system', setTheme: (theme) => set(theme), setLang: (lang) => set({ lang }), setModel: (model) => set({ model }) }),
     { name: 'rg-prefs' },
   ),
 )

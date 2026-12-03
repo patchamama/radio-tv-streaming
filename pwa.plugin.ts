@@ -53,13 +53,13 @@ export function pwa(version: string): Plugin {
 const POLICY = [
   "default-src 'self'",
   // The speech model runtime is WebAssembly, loaded by Transformers.js from jsDelivr.
-  "script-src 'self' 'wasm-unsafe-eval' blob: https://cdn.jsdelivr.net",
+  "script-src 'self' 'wasm-unsafe-eval' blob: https://cdn.jsdelivr.net https://sdk.scdn.co",
   "worker-src 'self' blob:",
   "style-src 'self' 'unsafe-inline'",
   "img-src 'self' https: data: blob:",
   "media-src 'self' https: blob: data:",
   "connect-src 'self' https: blob: data:",
-  'frame-src https://www.youtube-nocookie.com https://open.spotify.com',
+  'frame-src https://www.youtube-nocookie.com https://open.spotify.com https://sdk.scdn.co',
   "object-src 'none'",
   "base-uri 'self'",
   "form-action 'self'",

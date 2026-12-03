@@ -9,6 +9,7 @@ import { usePlayer } from '../player/store'
 import { ArticleLink } from './ArticleLink'
 import { FileList } from './FileList'
 import { PlayButton } from './PlayButton'
+import { SpotifyEpisodes } from './SpotifyEpisodes'
 import type { Result } from '../result'
 
 export function ResultCard({ result: r }: { result: Result }) {
@@ -17,6 +18,7 @@ export function ResultCard({ result: r }: { result: Result }) {
   const play = usePlayer((s) => s.play)
   const [open, setOpen] = useState(false)
   const [embed, setEmbed] = useState(false)
+  const [picking, setPicking] = useState(false)
   const episodes = useQuery({
     queryKey: ['feed', r.feedUrl],
     enabled: open && !!r.feedUrl,
@@ -49,14 +51,22 @@ export function ResultCard({ result: r }: { result: Result }) {
       {embed && r.embedUrl && <iframe className="mt-2 h-40 w-full rounded" title={r.title} allow="autoplay; encrypted-media" src={r.embedUrl} />}
       <div className="mt-2 flex flex-wrap items-center gap-3">
         {r.track && <PlayButton label={`${t('play')} ${r.title}`} onClick={() => play(r.track!)} />}
-        {(r.videoId || r.embedUrl) && !embed && (
+        {(r.videoId || (r.embedUrl && !r.track)) && !embed && (
           <PlayButton label={`${t('play')} ${r.title}`} onClick={() => { usePlayer.getState().stop(); setEmbed(true) }} />
         )}
         {(r.feedUrl || r.archiveId) && (
           <button className="btn" aria-expanded={open} onClick={() => setOpen(!open)}>{t('episodes')}</button>
         )}
+        {r.spotifyShow && (
+          <button type="button" className="btn" aria-expanded={picking} onClick={() => setPicking(!picking)}>{t('episodes')}</button>
+        )}
+        {r.track && r.embedUrl && !embed && (
+          // Without Premium, Spotify's own embedded player offers what the account allows.
+          <button type="button" className="btn" onClick={() => { usePlayer.getState().stop(); setEmbed(true) }}>{t('spotifyEmbed')}</button>
+        )}
         {r.link && <ArticleLink href={r.link} title={r.title} />}
       </div>
+      {picking && r.spotifyShow && <SpotifyEpisodes show={r.spotifyShow.id} account={r.spotifyShow.account} market={r.spotifyShow.market} title={r.title} />}
       {open && (
         <>
           {(episodes.isError || files.isError) && <p role="status" className="mt-2 text-sm">{t('loadError')}</p>}

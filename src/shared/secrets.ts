@@ -16,7 +16,8 @@ export interface Account {
   fields: Record<string, string>
 }
 
-const STORAGE = 'rg-vault'
+export const VAULT_STORAGE = 'rg-vault'
+const STORAGE = VAULT_STORAGE
 
 interface SecretsState {
   /** null while locked. Decrypted credentials live in memory only. */
