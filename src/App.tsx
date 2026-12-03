@@ -10,6 +10,9 @@ import { LivePage } from './features/live/LivePage'
 import { LANGS, type Lang, type MessageKey } from './shared/i18n/messages'
 import { usePrefs, useT } from './shared/i18n/prefs'
 import { OfflineNotice } from './shared/offline/OfflineNotice'
+import { Flag } from './shared/components/Flag'
+import { Icon } from './shared/components/Icon'
+import { Labeled } from './shared/components/Labeled'
 import { PlayerBar } from './shared/player/PlayerBar'
 import { usePlayer } from './shared/player/store'
 import { applyTheme } from './shared/theme'
@@ -27,6 +30,10 @@ const PAGES = {
   settings: () => <SettingsPage />,
 } as const
 type Page = keyof typeof PAGES
+
+// Search and settings live as icons at the top right.
+const NAV = ['radio', 'tv', 'news', 'podcast', 'youtube', 'audiobooks', 'library'] as const
+const LANGUAGE_NAMES: Record<Lang, string> = { es: 'Español', en: 'English', de: 'Deutsch' }
 
 const fromHash = (): Page => {
   const page = window.location.hash.slice(1)
@@ -66,20 +73,26 @@ function Shell() {
             Radio TV Streaming <span className="rounded-full bg-black/25 px-2 py-0.5 text-xs font-medium">v{__APP_VERSION__}</span>
           </h1>
           <nav className="order-last flex w-full flex-wrap gap-1 md:order-none md:w-auto md:flex-1">
-            {(Object.keys(PAGES) as Page[]).map((p) => (
+            {NAV.map((p) => (
               <a key={p} href={`#${p}`} aria-current={p === page ? 'page' : undefined} className="tab">
-                {t(`nav.${p}` as MessageKey)}
+                <Labeled icon={<Icon name={p} />} text={t(`nav.${p}`)} />
               </a>
             ))}
           </nav>
-          <label className="ml-auto text-sm">
-            {t('language')}{' '}
-            <select className="field" value={lang} onChange={(e) => setLang(e.target.value as Lang)}>
+          <div className="ml-auto flex items-center gap-1.5">
+            <div role="radiogroup" aria-label={t('language')} className="flex gap-1">
               {LANGS.map((l) => (
-                <option key={l} value={l}>{l.toUpperCase()}</option>
+                <button key={l} type="button" role="radio" aria-checked={l === lang} aria-label={LANGUAGE_NAMES[l]} title={LANGUAGE_NAMES[l]} className="top-button" onClick={() => setLang(l)}>
+                  <Flag code={l} />
+                </button>
               ))}
-            </select>
-          </label>
+            </div>
+            {(['search', 'settings'] as const).map((p) => (
+              <a key={p} href={`#${p}`} aria-current={p === page ? 'page' : undefined} aria-label={t(`nav.${p}`)} title={t(`nav.${p}`)} className="top-button">
+                <Icon name={p} size={22} />
+              </a>
+            ))}
+          </div>
         </div>
       </header>
       <main id="content" tabIndex={-1} className="mx-auto max-w-[110rem] p-4">

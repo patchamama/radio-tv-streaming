@@ -59,3 +59,5 @@ body {
 .swatch-grape { background: linear-gradient(135deg, #7e22ce, #4338ca); }
 .swatch-rose { background: linear-gradient(135deg, #be185d, #9333ea); }
 .swatch-graphite { background: linear-gradient(135deg, #334155, #0f172a); }
+.chip { @apply cursor-pointer rounded-full border border-slate-300 bg-white/80 px-3 py-1.5 text-sm transition-colors hover:border-accent aria-checked:border-accent aria-checked:bg-accent aria-checked:text-white dark:border-slate-700 dark:bg-slate-900/80; }
+.top-button { @apply flex h-11 w-11 cursor-pointer items-center justify-center rounded-full transition-colors hover:bg-white/20 aria-checked:bg-white/30 aria-checked:ring-2 aria-checked:ring-white aria-[current=page]:bg-white aria-[current=page]:text-slate-900; }

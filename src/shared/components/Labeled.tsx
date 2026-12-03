@@ -1,0 +1,13 @@
+import type { ReactNode } from 'react'
+import { usePrefs } from '../i18n/prefs'
+
+/** Menu and section labels honour the "text, icons or both" preference. The text always stays readable by assistive tools. */
+export function Labeled({ icon, text }: { icon: ReactNode; text: string }) {
+  const display = usePrefs((s) => s.display)
+  return (
+    <span className="inline-flex items-center gap-1.5" title={display === 'icons' ? text : undefined}>
+      {display !== 'text' && icon}
+      <span className={display === 'icons' ? 'sr-only' : undefined}>{text}</span>
+    </span>
+  )
+}

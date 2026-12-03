@@ -20,12 +20,30 @@ it('shows the app version in the banner', () => {
 
 it('switches the interface language', async () => {
   render(<App />)
-  await userEvent.selectOptions(screen.getByLabelText('Idioma'), 'de')
-  expect(screen.getByLabelText('Sprache')).toBeInTheDocument()
+  await userEvent.click(screen.getByRole('radio', { name: 'Deutsch' }))
+  expect(screen.getByRole('radiogroup', { name: 'Sprache' })).toBeInTheDocument()
 })
 
 it('lists live radio and plays the chosen station', async () => {
   render(<App />)
   await userEvent.click(await screen.findByRole('button', { name: /Escuchar Deutschlandfunk/ }))
   expect(screen.getByRole('region', { name: 'Reproductor' })).toHaveTextContent('Deutschlandfunk')
+})
+
+it('keeps settings behind a gear in the header and search behind a magnifier', () => {
+  render(<App />)
+  expect(screen.getByRole('link', { name: 'Ajustes' })).toHaveAttribute('href', '#settings')
+  expect(screen.getByRole('link', { name: 'Buscar' }).querySelector('svg')).toBeInTheDocument()
+})
+
+it.each([
+  ['icons', true, 1],
+  ['text', false, 0],
+  ['both', false, 1],
+] as const)('shows menus in %s mode', (display, hidden, icons) => {
+  usePrefs.setState({ display })
+  render(<App />)
+  const link = screen.getByRole('link', { name: 'Radio' })
+  expect(link.querySelector('.sr-only') !== null).toBe(hidden)
+  expect(link.querySelectorAll('svg')).toHaveLength(icons)
 })

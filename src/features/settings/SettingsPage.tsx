@@ -1,4 +1,6 @@
 import { useState, type ReactNode } from 'react'
+import { Icon, type IconName } from '../../shared/components/Icon'
+import { Labeled } from '../../shared/components/Labeled'
 import { cacheClear } from '../../shared/cache/db'
 import { usePrefs, useT } from '../../shared/i18n/prefs'
 import { merge, type Stamped } from '../../shared/library/merge'
@@ -11,10 +13,10 @@ import { VaultSection } from './VaultSection'
 
 const NAMES: (keyof LibraryData)[] = ['favorites', 'bookmarks', 'sources']
 
-function Block({ title, children }: { title: string; children: ReactNode }) {
+function Block({ title, icon, children }: { title: string; icon: IconName; children: ReactNode }) {
   return (
     <section className="mb-8">
-      <h3 className="mb-2 text-lg font-semibold">{title}</h3>
+      <h3 className="mb-2 text-lg font-semibold"><Labeled icon={<Icon name={icon} />} text={title} /></h3>
       {children}
     </section>
   )
@@ -44,18 +46,18 @@ export function SettingsPage() {
   const [message, setMessage] = useState('')
   return (
     <>
-      <Block title={t('appearance')}><ThemeSection /></Block>
-      <Block title={t('openOnPhone')}><ShareSection /></Block>
-      <Block title={t('accounts')}><VaultSection /></Block>
-      <Block title={t('customSources')}><SourcesSection /></Block>
-      <Block title={t('transcription')}>
+      <Block icon="palette" title={t('appearance')}><ThemeSection /></Block>
+      <Block icon="phone" title={t('openOnPhone')}><ShareSection /></Block>
+      <Block icon="key" title={t('accounts')}><VaultSection /></Block>
+      <Block icon="plus" title={t('customSources')}><SourcesSection /></Block>
+      <Block icon="text" title={t('transcription')}>
         <select className="field" aria-label={t('model')} value={model} onChange={(e) => setModel(e.target.value as ModelId)}>
           {Object.entries(MODELS).map(([id, m]) => (
             <option key={id} value={id}>{m.label} — {m.mb[0]} MB (CPU) / {m.mb[1]} MB (GPU)</option>
           ))}
         </select>
       </Block>
-      <Block title={t('data')}>
+      <Block icon="data" title={t('data')}>
         <div className="flex flex-wrap items-center gap-3">
           <button className="btn" onClick={exportLibrary}>{t('export')}</button>
           <label className="text-sm">

@@ -4,6 +4,7 @@ import { filterSources, normalize } from '../../shared/catalog/filter'
 import { useCatalog } from '../../shared/catalog/useCatalog'
 import { ItemCard } from '../../shared/components/ItemCard'
 import { PlayButton } from '../../shared/components/PlayButton'
+import { Icon } from '../../shared/components/Icon'
 import { SourceCard } from '../../shared/components/SourceCard'
 import { Status } from '../../shared/components/Status'
 import { useFeeds } from '../../shared/feeds/useFeeds'
@@ -52,7 +53,7 @@ export function SearchPage() {
             {EDITIONS.map((x) => <option key={x}>{x}</option>)}
           </select>
         </label>
-        <button className="btn-primary">{t('search')}</button>
+        <button className="btn-primary flex items-center" aria-label={t('search')} title={t('search')}><Icon name="search" /></button>
         <fieldset className="flex w-full flex-wrap gap-3 text-sm">
           {ALL.map((id) => (
             <label key={id}>

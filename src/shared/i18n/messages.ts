@@ -2,6 +2,11 @@ export const LANGS = ['es', 'en', 'de'] as const
 export type Lang = (typeof LANGS)[number]
 
 const es = {
+  display: "Menús y apartados",
+  "display.both": "Iconos y texto",
+  "display.text": "Solo texto",
+  "display.icons": "Solo iconos",
+  moreTools: "Más herramientas",
   resume: "pulsa play para continuar",
   appearance: "Apariencia",
   palette: "Colores",
@@ -118,6 +123,11 @@ const es = {
 export type MessageKey = keyof typeof es
 
 const en: typeof es = {
+  display: "Menus and sections",
+  "display.both": "Icons and text",
+  "display.text": "Text only",
+  "display.icons": "Icons only",
+  moreTools: "More tools",
   resume: "press play to continue",
   appearance: "Appearance",
   palette: "Colors",
@@ -232,6 +242,11 @@ const en: typeof es = {
 }
 
 const de: typeof es = {
+  display: "Menüs und Bereiche",
+  "display.both": "Symbole und Text",
+  "display.text": "Nur Text",
+  "display.icons": "Nur Symbole",
+  moreTools: "Weitere Werkzeuge",
   resume: "Play drücken zum Fortsetzen",
   appearance: "Darstellung",
   palette: "Farben",

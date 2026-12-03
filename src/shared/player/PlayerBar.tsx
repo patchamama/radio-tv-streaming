@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react'
+import { Icon } from '../components/Icon'
 import { useT } from '../i18n/prefs'
 import { DownloadButton } from '../offline/DownloadButton'
 import { offlineUrl } from '../offline/downloads'
@@ -14,6 +15,7 @@ export function PlayerBar({ tools }: { tools?: (track: Track) => ReactNode }) {
   const t = useT()
   const { track, rate, setRate, setTime, savePosition, stop, seekTo } = usePlayer()
   const ref = useRef<HTMLVideoElement>(null)
+  const [expanded, setExpanded] = useState(false)
   const [failed, setFailed] = useState<string | null>(null)
   // Sources are first requested with CORS so their audio can be transcribed; those that refuse are replayed without it.
   const [noCors, setNoCors] = useState<string | null>(null)
@@ -132,8 +134,14 @@ export function PlayerBar({ tools }: { tools?: (track: Track) => ReactNode }) {
         <FavoriteButton track={track} />
         {!track.live && <DownloadButton key={track.url} track={track} />}
         <button className="btn" onClick={stop}>{t('close')}</button>
-        {!track.live && <BookmarkForm key={track.id} track={track} />}
-        {tools?.(track)}
+        <button className="btn xl:hidden" aria-expanded={expanded} aria-label={t('moreTools')} title={t('moreTools')} onClick={() => setExpanded(!expanded)}>
+          <span className={`inline-block ${expanded ? 'rotate-180' : ''}`}><Icon name="more" /></span>
+        </button>
+        {/* Hidden rather than unmounted, so a running transcription survives collapsing. */}
+        <div className={`w-full flex-col gap-3 xl:flex ${expanded ? 'flex' : 'hidden'}`}>
+          {!track.live && <BookmarkForm key={track.id} track={track} />}
+          {tools?.(track)}
+        </div>
       </div>
     </section>
   )

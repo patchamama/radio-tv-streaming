@@ -33,6 +33,7 @@ Listen to and watch information in German, British and American English, and Spa
 - QR code in Settings to open the site on a phone
 - Six color palettes with light, dark and system modes
 - The last played item and its position are restored when you come back
+- Menus, categories and sections as icons, text or both; flag buttons for the language; search and settings at the top right
 - Interface in Spanish, English and German
 - Source catalog filtered by edition, category and CEFR level
 
@@ -71,6 +72,7 @@ Every push to `main` runs the tests and publishes the site to GitHub Pages: http
 | Live and complete-file transcription, audiobooks | 0.9.0 | Done |
 | Cards with play buttons, desktop layout, QR code | 0.10.0 | Done |
 | Color themes and resume of the last played item | 0.11.0 | Done |
+| Icon and text menus, flags, compact mobile player | 0.12.0 | Done |
 | Accessibility and security hardening | 1.0.0 | Pending |
 
 ## Ideas for the future
