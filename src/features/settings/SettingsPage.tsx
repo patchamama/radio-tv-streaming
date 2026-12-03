@@ -6,6 +6,7 @@ import { usePrefs, useT } from '../../shared/i18n/prefs'
 import { merge, type Stamped } from '../../shared/library/merge'
 import { useLibrary, type LibraryData } from '../../shared/library/store'
 import { MODELS, type ModelId } from '../../shared/models'
+import { InstallSection } from './InstallSection'
 import { ShareSection } from './ShareSection'
 import { SourcesSection } from './SourcesSection'
 import { ThemeSection } from './ThemeSection'
@@ -48,6 +49,7 @@ export function SettingsPage() {
     <>
       <Block icon="palette" title={t('appearance')}><ThemeSection /></Block>
       <Block icon="phone" title={t('openOnPhone')}><ShareSection /></Block>
+      <Block icon="phone" title={t('installApp')}><InstallSection /></Block>
       <Block icon="key" title={t('accounts')}><VaultSection /></Block>
       <Block icon="plus" title={t('customSources')}><SourcesSection /></Block>
       <Block icon="text" title={t('transcription')}>

@@ -1,0 +1,48 @@
+import { useState } from 'react'
+import { filterSources, type SourceFilter } from '../../shared/catalog/filter'
+import { useCatalog } from '../../shared/catalog/useCatalog'
+import { Chips } from '../../shared/components/Chips'
+import { Filters } from '../../shared/components/Filters'
+import { Icon } from '../../shared/components/Icon'
+import { LiveActions } from '../../shared/components/LiveActions'
+import { SourceCard } from '../../shared/components/SourceCard'
+import { Status } from '../../shared/components/Status'
+import { useT } from '../../shared/i18n/prefs'
+import type { SourceKind } from '../../shared/types'
+
+const KINDS: SourceKind[] = ['radio', 'tv', 'news', 'podcast', 'youtube', 'audiobook']
+const section = (kind: SourceKind) => (kind === 'audiobook' ? 'audiobooks' : kind)
+
+/** Every source of the catalog in one place. */
+export function AllPage() {
+  const t = useT()
+  const catalog = useCatalog()
+  const [kind, setKind] = useState<SourceKind | ''>('')
+  const [filter, setFilter] = useState<SourceFilter>({})
+  const list = filterSources(catalog.data ?? [], { ...filter, kinds: kind ? [kind] : undefined })
+  return (
+    <>
+      <div className="mb-3">
+        <Chips label={t('kind')} value={kind} onChange={(v) => setKind(v as SourceKind | '')}
+          options={[
+            { value: '', text: t('allTypes'), icon: <Icon name="all" size={18} />, always: true },
+            ...KINDS.map((k) => ({ value: k, text: t(`nav.${section(k)}`), icon: <Icon name={section(k)} size={18} /> })),
+          ]} />
+      </div>
+      <Filters value={filter} onChange={setFilter} />
+      <Status loading={catalog.isLoading} error={catalog.isError} empty={list.length === 0} />
+      <ul className="cards">
+        {list.map((s) => (
+          <SourceCard key={s.id} source={s}>
+            {(s.kind === 'radio' || s.kind === 'tv') && <LiveActions source={s} />}
+            {(s.kind === 'news' || s.kind === 'podcast' || s.kind === 'youtube') && (
+              <a className="icon-action" href={`#${s.kind}`} aria-label={`${t(`nav.${s.kind}`)}: ${s.name}`} title={t(`nav.${s.kind}`)}>
+                <Icon name={s.kind} />
+              </a>
+            )}
+          </SourceCard>
+        ))}
+      </ul>
+    </>
+  )
+}

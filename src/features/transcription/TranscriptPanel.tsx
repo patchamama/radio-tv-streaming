@@ -7,8 +7,9 @@ import { usePlayer } from '../../shared/player/store'
 import type { Track } from '../../shared/types'
 import { createEngine } from './engine'
 import { downloadAudio, transcribeAll } from './full'
-import { playerChunks, TapError } from './player-tap'
+import { playerChunks } from './player-tap'
 import { transcribe, type Chunk, type Line } from './session'
+import { withFallback } from './fallback'
 import { audioDuration, fileChunks, microphoneChunks, streamChunks } from './sources'
 
 const LANGUAGES = ['de', 'en', 'es']
@@ -78,16 +79,12 @@ export function TranscriptPanel({ track }: { track: Track }) {
           onLine: (line) => setLines((all) => [...all, line]),
         })
       if (input === 'microphone') return await run(microphoneChunks(position, abort.signal), position)
-      if (input === 'player' && playerElement.current) {
-        try {
-          // Live capture is already in step with playback, so nothing is skipped or held back.
-          return await run(playerChunks(playerElement.current, abort.signal), () => null)
-        } catch (error) {
-          if (!(error instanceof TapError) || abort.signal.aborted) throw error
-          setStatus(t('tapFallback'))
-        }
-      }
-      await run(streamChunks(track.url, position() ?? 0, abort.signal), position)
+      const element = playerElement.current
+      // Live capture is already in step with playback, so nothing is skipped or held back.
+      const fromPlayer = element ? () => run(playerChunks(element, abort.signal), () => null) : null
+      const direct = () => run(streamChunks(track.url, position() ?? 0, abort.signal), position)
+      const order = input === 'stream' ? [direct, fromPlayer] : [fromPlayer, direct]
+      await withFallback(order.filter((a) => a !== null), () => abort.signal.aborted, () => setStatus(t('tapFallback')))
     } catch (error) {
       if (!abort.signal.aborted) {
         console.warn('Transcription failed:', error)

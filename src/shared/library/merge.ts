@@ -10,9 +10,9 @@ const webAddress = (value: unknown) => value === undefined || (typeof value === 
 
 /** Remote and imported files are untrusted input. */
 function isValid(id: string, record: unknown): boolean {
-  const r = record as { id?: unknown; updatedAt?: unknown; url?: unknown; homepage?: unknown; track?: { url?: unknown; link?: unknown } } | null
+  const r = record as { id?: unknown; updatedAt?: unknown; url?: unknown; homepage?: unknown; logo?: unknown; track?: { url?: unknown; link?: unknown } } | null
   if (!r || typeof r !== 'object' || r.id !== id || typeof r.updatedAt !== 'number') return false
-  return [r.url, r.homepage, r.track?.url, r.track?.link || undefined].every(webAddress)
+  return [r.url, r.homepage, r.logo || undefined, r.track?.url, r.track?.link || undefined].every(webAddress)
 }
 
 /** Last write wins per record; deletions travel as tombstones. */

@@ -1,13 +1,22 @@
 {
+  "id": "./",
   "name": "Radio TV Streaming",
   "short_name": "Radio TV",
+  "description": "Radio, TV, podcasts, news, videos and audiobooks in German, English and Spanish.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
   "background_color": "#020617",
   "theme_color": "#1d4ed8",
+  "categories": ["news", "music", "education"],
   "icons": [
-    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png" },
-    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "Radio", "url": "./#radio" },
+    { "name": "Podcasts", "url": "./#podcast" },
+    { "name": "TV", "url": "./#tv" }
   ]
 }

@@ -1,5 +1,6 @@
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
 import { useEffect, useState } from 'react'
+import { AllPage } from './features/all/AllPage'
 import { FeedPage } from './features/news/FeedPage'
 import { SettingsPage } from './features/settings/SettingsPage'
 import { TranscriptPanel } from './features/transcription/TranscriptPanel'
@@ -19,6 +20,7 @@ import { applyTheme } from './shared/theme'
 import { handleSpotifyRedirect } from './shared/spotify'
 
 const PAGES = {
+  all: () => <AllPage />,
   radio: () => <LivePage kind="radio" />,
   tv: () => <LivePage key="tv" kind="tv" />,
   news: () => <FeedPage key="news" kind="news" />,
@@ -32,7 +34,7 @@ const PAGES = {
 type Page = keyof typeof PAGES
 
 // Search and settings live as icons at the top right.
-const NAV = ['radio', 'tv', 'news', 'podcast', 'youtube', 'audiobooks', 'library'] as const
+const NAV = ['all', 'radio', 'tv', 'news', 'podcast', 'youtube', 'audiobooks', 'library'] as const
 
 const fromHash = (): Page => {
   const page = window.location.hash.slice(1)

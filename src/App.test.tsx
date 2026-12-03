@@ -58,3 +58,13 @@ it('closes the language menu with Escape', async () => {
   await userEvent.keyboard('{Escape}')
   expect(screen.queryByRole('menuitemradio')).not.toBeInTheDocument()
 })
+
+it('has a view that shows everything, with labelled "all" filters', async () => {
+  window.location.hash = '#all'
+  render(<App />)
+  expect(screen.getByRole('link', { name: 'Todo' })).toHaveAttribute('aria-current', 'page')
+  expect(screen.getByRole('radio', { name: 'Todos los idiomas' })).toHaveAttribute('aria-checked', 'true')
+  expect(screen.getByRole('radio', { name: 'Todas las categorías' })).toHaveAttribute('aria-checked', 'true')
+  expect(screen.getByRole('radio', { name: 'Todos los tipos' })).toHaveAttribute('aria-checked', 'true')
+  window.location.hash = ''
+})

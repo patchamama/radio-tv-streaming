@@ -15,6 +15,7 @@ export interface Source {
   category: Category
   url: string
   homepage: string
+  logo?: string
   levels?: Level[]
   cors?: boolean
   external?: boolean

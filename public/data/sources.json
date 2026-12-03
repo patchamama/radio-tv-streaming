@@ -7,7 +7,8 @@
   "category": "news",
   "url": "https://st01.sslstream.dlf.de/dlf/01/128/mp3/stream.mp3",
   "homepage": "https://www.deutschlandfunk.de/",
-  "cors": true
+  "cors": true,
+  "logo": "https://www.deutschlandfunk.de/static/img/deutschlandfunk/icons/apple-touch-icon-180x180.png"
  },
  {
   "id": "dlf-kultur",
@@ -17,7 +18,8 @@
   "category": "culture",
   "url": "https://st02.sslstream.dlf.de/dlf/02/128/mp3/stream.mp3",
   "homepage": "https://www.deutschlandfunkkultur.de/",
-  "cors": true
+  "cors": true,
+  "logo": "https://www.deutschlandfunkkultur.de/static/img/deutschlandfunk_kultur/icons/apple-touch-icon-180x180.png"
  },
  {
   "id": "dlf-nova",
@@ -27,7 +29,8 @@
   "category": "youth",
   "url": "https://st03.sslstream.dlf.de/dlf/03/128/mp3/stream.mp3",
   "homepage": "https://www.deutschlandfunknova.de/",
-  "cors": true
+  "cors": true,
+  "logo": "https://www.deutschlandfunknova.de/apple-touch-icon.png"
  },
  {
   "id": "wdr5",
@@ -37,7 +40,8 @@
   "category": "news",
   "url": "https://wdr-wdr5-live.icecastssl.wdr.de/wdr/wdr5/live/mp3/128/stream.mp3",
   "homepage": "https://www1.wdr.de/radio/wdr5/index.html",
-  "cors": true
+  "cors": true,
+  "logo": "https://www1.wdr.de/resources-v5.183.1/img/favicon/apple-touch-icon.png"
  },
  {
   "id": "cosmo",
@@ -47,7 +51,8 @@
   "category": "culture",
   "url": "https://wdr-cosmo-coslive.icecastssl.wdr.de/wdr/cosmo/coslive/mp3/128/stream.mp3",
   "homepage": "https://www1.wdr.de/radio/cosmo/index.html",
-  "cors": true
+  "cors": true,
+  "logo": "https://www1.wdr.de/radio/cosmo/resources-v5.183.1/img/favicon/apple-touch-icon.png"
  },
  {
   "id": "br24",
@@ -57,7 +62,8 @@
   "category": "news",
   "url": "https://dispatcher.rndfnk.com/br/br24/live/mp3/mid",
   "homepage": "https://www.br.de/radio/br24/",
-  "cors": true
+  "cors": true,
+  "logo": "https://www.br.de/favicon.ico?version=2"
  },
  {
   "id": "ndr-info",
@@ -67,7 +73,8 @@
   "category": "news",
   "url": "https://icecast.ndr.de/ndr/ndrinfo/hamburg/mp3/128/stream.mp3",
   "homepage": "https://www.ndr.de/info/",
-  "cors": true
+  "cors": true,
+  "logo": "https://www.ndr.de/resources/assets/resources/images/favicon/favicon.ico"
  },
  {
   "id": "swr-aktuell",
@@ -77,7 +84,8 @@
   "category": "news",
   "url": "https://liveradio.swr.de/sw282p3/swraktuell/play.mp3",
   "homepage": "https://www.swr.de/swraktuell/radio/",
-  "cors": true
+  "cors": true,
+  "logo": "https://www.swr.de/assets/swr/swraktuell/apple-touch-icon.png"
  },
  {
   "id": "srf4",
@@ -97,7 +105,8 @@
   "category": "culture",
   "url": "https://orf-live.ors-shoutcast.at/oe1-q2a",
   "homepage": "https://oe1.orf.at/",
-  "cors": true
+  "cors": true,
+  "logo": "https://orf.at/favicon.ico"
  },
  {
   "id": "bbc-ws",
@@ -107,7 +116,8 @@
   "category": "news",
   "url": "https://stream.live.vc.bbcmedia.co.uk/bbc_world_service",
   "homepage": "https://www.bbc.co.uk/worldserviceradio",
-  "cors": true
+  "cors": true,
+  "logo": "https://static.files.bbci.co.uk/sounds/web/sounds-web/img/sounds-apple-touch-icon.ead169771d.png"
  },
  {
   "id": "npr",
@@ -117,7 +127,8 @@
   "category": "news",
   "url": "https://npr-ice.streamguys1.com/live.mp3",
   "homepage": "https://www.npr.org/",
-  "cors": true
+  "cors": true,
+  "logo": "https://www.npr.org/favicon.ico"
  },
  {
   "id": "rne1",
@@ -127,7 +138,8 @@
   "category": "news",
   "url": "https://dispatcher.rndfnk.com/crtve/rne1/main/mp3/high",
   "homepage": "https://www.rtve.es/radio/radio-nacional/",
-  "cors": true
+  "cors": true,
+  "logo": "https://www.rtve.es/favicon.ico"
  },
  {
   "id": "rne5",
@@ -137,7 +149,8 @@
   "category": "news",
   "url": "https://dispatcher.rndfnk.com/crtve/rne5/main/mp3/high",
   "homepage": "https://www.rtve.es/radio/radio5/",
-  "cors": true
+  "cors": true,
+  "logo": "https://www.rtve.es/favicon.ico"
  },
  {
   "id": "unam-fm",
@@ -147,7 +160,8 @@
   "category": "culture",
   "url": "https://tv.radiohosting.online:9484/stream",
   "homepage": "https://www.radio.unam.mx/",
-  "cors": true
+  "cors": true,
+  "logo": "https://www.radio.unam.mx/wp-content/uploads/2016/09/cropped-icono_RU-180x180.png"
  },
  {
   "id": "horizonte",
@@ -157,7 +171,8 @@
   "category": "news",
   "url": "https://s2.mexside.net/8014/stream",
   "homepage": "https://www.imer.mx/horizonte/",
-  "cors": true
+  "cors": true,
+  "logo": "https://www.imer.mx/horizonte/wp-content/uploads/sites/15/favicon_horizonte2022_32.png"
  },
  {
   "id": "tagesschau24",
@@ -167,7 +182,8 @@
   "category": "news",
   "url": "https://tagesschau.akamaized.net/hls/live/2020115/tagesschau/tagesschau_1/master.m3u8",
   "homepage": "https://www.tagesschau.de/",
-  "cors": true
+  "cors": true,
+  "logo": "https://www.tagesschau.de/resources/assets/image/favicon/apple-icon-152x152.png"
  },
  {
   "id": "phoenix-tv",
@@ -177,7 +193,8 @@
   "category": "documentary",
   "url": "https://zdf-hls-19.akamaized.net/hls/live/2016502/de/high/master.m3u8",
   "homepage": "https://www.phoenix.de/",
-  "cors": true
+  "cors": true,
+  "logo": "https://www.phoenix.de/apple-touch-icon-precomposed.png"
  },
  {
   "id": "arte-de",
@@ -187,7 +204,8 @@
   "category": "documentary",
   "url": "https://artesimulcast.akamaized.net/hls/live/2030993/artelive_de/index.m3u8",
   "homepage": "https://www.arte.tv/de/",
-  "cors": true
+  "cors": true,
+  "logo": "https://www.arte.tv/favicon.ico"
  },
  {
   "id": "dw-de",
@@ -197,7 +215,8 @@
   "category": "news",
   "url": "https://dwamdstream106.akamaized.net/hls/live/2017965/dwstream106/index.m3u8",
   "homepage": "https://www.dw.com/de/",
-  "cors": true
+  "cors": true,
+  "logo": "https://www.dw.com/images/icons/favicon-180x180.png"
  },
  {
   "id": "dw-en",
@@ -207,7 +226,8 @@
   "category": "news",
   "url": "https://dwamdstream102.akamaized.net/hls/live/2015525/dwstream102/index.m3u8",
   "homepage": "https://www.dw.com/en/top-stories/s-9097",
-  "cors": true
+  "cors": true,
+  "logo": "https://www.dw.com/images/icons/favicon-180x180.png"
  },
  {
   "id": "dw-es",
@@ -217,7 +237,8 @@
   "category": "news",
   "url": "https://dwamdstream104.akamaized.net/hls/live/2015530/dwstream104/index.m3u8",
   "homepage": "https://www.dw.com/es/",
-  "cors": true
+  "cors": true,
+  "logo": "https://www.dw.com/images/icons/favicon-180x180.png"
  },
  {
   "id": "rtve-24h",
@@ -227,7 +248,8 @@
   "category": "news",
   "url": "https://ztnr.rtve.es/ztnr/1694255.m3u8",
   "homepage": "https://www.rtve.es/play/videos/directo/canales-lineales/24h/",
-  "cors": true
+  "cors": true,
+  "logo": "https://www.rtve.es/favicon.ico"
  },
  {
   "id": "tagesschau-rss",
@@ -237,7 +259,8 @@
   "category": "news",
   "url": "https://www.tagesschau.de/index~rss2.xml",
   "homepage": "https://www.tagesschau.de/",
-  "cors": true
+  "cors": true,
+  "logo": "https://www.tagesschau.de/resources/assets/image/favicon/apple-icon-152x152.png"
  },
  {
   "id": "dlf-rss",
@@ -247,7 +270,8 @@
   "category": "news",
   "url": "https://www.deutschlandfunk.de/nachrichten-100.rss",
   "homepage": "https://www.deutschlandfunk.de/",
-  "cors": false
+  "cors": false,
+  "logo": "https://www.deutschlandfunk.de/static/img/deutschlandfunk/icons/apple-touch-icon-180x180.png"
  },
  {
   "id": "dw-de-rss",
@@ -257,7 +281,8 @@
   "category": "news",
   "url": "https://rss.dw.com/xml/rss-de-all",
   "homepage": "https://www.dw.com/de/",
-  "cors": true
+  "cors": true,
+  "logo": "https://www.dw.com/images/icons/favicon-180x180.png"
  },
  {
   "id": "bbc-rss",
@@ -267,7 +292,8 @@
   "category": "news",
   "url": "https://feeds.bbci.co.uk/news/rss.xml",
   "homepage": "https://www.bbc.co.uk/news",
-  "cors": false
+  "cors": false,
+  "logo": "https://static.files.bbci.co.uk/core/website/assets/static/icons/touch/news/touch-icon-384.728e3a03d3.png"
  },
  {
   "id": "dw-en-rss",
@@ -277,7 +303,8 @@
   "category": "news",
   "url": "https://rss.dw.com/rdf/rss-en-all",
   "homepage": "https://www.dw.com/en/top-stories/s-9097",
-  "cors": true
+  "cors": true,
+  "logo": "https://www.dw.com/images/icons/favicon-180x180.png"
  },
  {
   "id": "npr-rss",
@@ -287,7 +314,8 @@
   "category": "news",
   "url": "https://feeds.npr.org/1001/rss.xml",
   "homepage": "https://www.npr.org/",
-  "cors": false
+  "cors": false,
+  "logo": "https://www.npr.org/favicon.ico"
  },
  {
   "id": "pbs-rss",
@@ -297,7 +325,8 @@
   "category": "news",
   "url": "https://www.pbs.org/newshour/feeds/rss/headlines",
   "homepage": "https://www.pbs.org/newshour/",
-  "cors": false
+  "cors": false,
+  "logo": "https://d3i6fh83elv35t.cloudfront.net/static/assets/images/favicon/2024/apple-touch-icon.png"
  },
  {
   "id": "elpais-rss",
@@ -307,7 +336,8 @@
   "category": "news",
   "url": "https://feeds.elpais.com/mrss-s/pages/ep/site/elpais.com/portada",
   "homepage": "https://elpais.com/",
-  "cors": true
+  "cors": true,
+  "logo": "https://elpais.com/favicon.ico"
  },
  {
   "id": "rtve-rss",
@@ -317,7 +347,8 @@
   "category": "news",
   "url": "https://api2.rtve.es/rss/temas_noticias.xml",
   "homepage": "https://www.rtve.es/noticias/",
-  "cors": true
+  "cors": true,
+  "logo": "https://www.rtve.es/favicon.ico"
  },
  {
   "id": "jornada-rss",
@@ -327,7 +358,8 @@
   "category": "news",
   "url": "https://www.jornada.com.mx/rss/edicion.xml",
   "homepage": "https://www.jornada.com.mx/",
-  "cors": false
+  "cors": false,
+  "logo": "https://www.jornada.com.mx/favicon.ico"
  },
  {
   "id": "expansion-rss",
@@ -337,7 +369,8 @@
   "category": "news",
   "url": "https://expansion.mx/rss",
   "homepage": "https://expansion.mx/",
-  "cors": false
+  "cors": false,
+  "logo": "https://expansion.mx/apple-touch-icon.png"
  },
  {
   "id": "dw-lgn",
@@ -351,7 +384,8 @@
    "B2",
    "C1"
   ],
-  "cors": true
+  "cors": true,
+  "logo": "https://static.dw.com/image/64619170_7.jpg"
  },
  {
   "id": "dw-topthema",
@@ -364,7 +398,8 @@
   "levels": [
    "B1"
   ],
-  "cors": true
+  "cors": true,
+  "logo": "https://static.dw.com/image/64619300_7.jpg"
  },
  {
   "id": "ts-100",
@@ -374,7 +409,8 @@
   "category": "news",
   "url": "https://www.tagesschau.de/multimedia/sendung/tagesschau_in_100_sekunden/podcast-ts100-audio-100~podcast.xml",
   "homepage": "https://www.tagesschau.de/",
-  "cors": true
+  "cors": true,
+  "logo": "https://images.tagesschau.de/image/b6d58cc5-0802-467d-a65f-4d3a951b0618/AAABmQ5lnas/AAABnSStX0g/1x1-big/podcast-tagesschau-100-sekunden-100.jpg?overlay=4b852895-4b65-4038-87ff-8b7536238128&overlayModificationDate=AAABl3iUYys&width=3000"
  },
  {
   "id": "bbc-globalnews",
@@ -384,7 +420,8 @@
   "category": "news",
   "url": "https://podcasts.files.bbci.co.uk/p02nq0gn.rss",
   "homepage": "https://www.bbc.co.uk/programmes/p02nq0gn",
-  "cors": true
+  "cors": true,
+  "logo": "https://ichef.bbci.co.uk/images/ic/160x160/p0pc2n08.jpg"
  },
  {
   "id": "bbc-6min",
@@ -394,7 +431,8 @@
   "category": "learning",
   "url": "https://podcasts.files.bbci.co.uk/p02pc9tn.rss",
   "homepage": "https://www.bbc.co.uk/learningenglish/",
-  "cors": true
+  "cors": true,
+  "logo": "https://www.bbc.co.uk/favicon.ico"
  },
  {
   "id": "npr-upfirst",
@@ -404,7 +442,8 @@
   "category": "news",
   "url": "https://feeds.npr.org/510318/podcast.xml",
   "homepage": "https://www.npr.org/podcasts/510318/up-first",
-  "cors": false
+  "cors": false,
+  "logo": "https://npr.brightspotcdn.com/dims3/default/strip/false/crop/3000x3000+0+0/resize/1400/quality/66/format/jpg/?url=http%3A%2F%2Fnpr-brightspot.s3.amazonaws.com%2Fe0%2F7a%2Ffe9d16a44fbf9dd2d9932ffe799b%2F510318.png"
  },
  {
   "id": "voa-learning",
@@ -414,7 +453,8 @@
   "category": "learning",
   "url": "https://learningenglish.voanews.com/podcast/?count=20&zoneId=1689",
   "homepage": "https://learningenglish.voanews.com/",
-  "cors": false
+  "cors": false,
+  "logo": "https://gdb.voanews.com/0684e143-ca54-4c31-bbc7-c26e19b2fb70_w3000_h3000_q85.jpg"
  },
  {
   "id": "radioambulante",
@@ -424,7 +464,8 @@
   "category": "culture",
   "url": "https://feeds.npr.org/510315/podcast.xml",
   "homepage": "https://radioambulante.org/",
-  "cors": true
+  "cors": true,
+  "logo": "https://www.omnycontent.com/d/programs/e73c998e-6e60-432f-8610-ae210140c5b1/b3c9b6e7-72ba-45c4-aff9-b1e7012d213b/image.jpg?t=1771965809&size=Large"
  },
  {
   "id": "yt-tagesschau",
@@ -434,7 +475,8 @@
   "category": "news",
   "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UC5NOEUbkLheQcaaRldYW5GA",
   "homepage": "https://www.youtube.com/channel/UC5NOEUbkLheQcaaRldYW5GA",
-  "cors": false
+  "cors": false,
+  "logo": "https://yt3.googleusercontent.com/ps34BJ2ojUayQ5K7RWUmvZSAIBJChsOyj5s3Mm2aKPFYFzyeo5ekbVWtiGxNo3sUfSRZwJMW=s176-c-k-c0x00ffffff-no-rj"
  },
  {
   "id": "yt-zdfheute",
@@ -444,7 +486,8 @@
   "category": "news",
   "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCeqKIgPQfNInOswGRWt48kQ",
   "homepage": "https://www.youtube.com/channel/UCeqKIgPQfNInOswGRWt48kQ",
-  "cors": false
+  "cors": false,
+  "logo": "https://yt3.googleusercontent.com/ytc/AIdro_kdfkzxAw6EEII0JcY7HsYyZMwAGe1ycdDDrHwAxRky5Xg=s176-c-k-c0x00ffffff-no-rj"
  },
  {
   "id": "yt-phoenix",
@@ -454,7 +497,8 @@
   "category": "documentary",
   "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCwyiPnNlT8UABRmGmU0T9jg",
   "homepage": "https://www.youtube.com/channel/UCwyiPnNlT8UABRmGmU0T9jg",
-  "cors": false
+  "cors": false,
+  "logo": "https://yt3.googleusercontent.com/nwqNEXGoD4EalFX0_hwtkt7QRCnwhq_ZXYR9ULtlGSaeAoiBjK3N71bEwvJul18tfTllkDj_FA=s176-c-k-c0x00ffffff-no-rj"
  },
  {
   "id": "yt-dwde",
@@ -464,7 +508,8 @@
   "category": "news",
   "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCMIgOXM2JEQ2Pv2d0_PVfcg",
   "homepage": "https://www.youtube.com/channel/UCMIgOXM2JEQ2Pv2d0_PVfcg",
-  "cors": false
+  "cors": false,
+  "logo": "https://yt3.googleusercontent.com/xSfyRmiSygZffoQqSS7K1W0OgUyTcZ49AqLSAugOO5UbCUdIQiHLmeJogM7fYTv-1g48lU7Hyw=s176-c-k-c0x00ffffff-no-rj"
  },
  {
   "id": "yt-arte",
@@ -474,7 +519,8 @@
   "category": "documentary",
   "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCLLibJTCy3sXjHLVaDimnpQ",
   "homepage": "https://www.youtube.com/channel/UCLLibJTCy3sXjHLVaDimnpQ",
-  "cors": false
+  "cors": false,
+  "logo": "https://yt3.googleusercontent.com/7z7StiBmKsojbvZli6D7CwmIDjdiCg_pmmWalRmKSq-mW9r3Gl72xGDmNXyAu7ILILKKGLk=s176-c-k-c0x00ffffff-no-rj"
  },
  {
   "id": "yt-terrax",
@@ -484,7 +530,8 @@
   "category": "documentary",
   "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCpHHy2MtCnrGaE7mirEhRvg",
   "homepage": "https://www.youtube.com/channel/UCpHHy2MtCnrGaE7mirEhRvg",
-  "cors": false
+  "cors": false,
+  "logo": "https://yt3.googleusercontent.com/5vOONTJvCHm6cndKdMLxIOZ6Y3y_TCjAgkWcetqWG-1kFK4w3nc8sEPf2dsoV15eEcujSI_O-i4=s176-c-k-c0x00ffffff-no-rj"
  },
  {
   "id": "yt-bbcnews",
@@ -494,7 +541,8 @@
   "category": "news",
   "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UC16niRr50-MSBwiO3YDb3RA",
   "homepage": "https://www.youtube.com/channel/UC16niRr50-MSBwiO3YDb3RA",
-  "cors": false
+  "cors": false,
+  "logo": "https://yt3.googleusercontent.com/v4JamQ9B-PUiJHjmZQs9UwTaoLQW8vijJMMpV5QvA2wHQ6iwWM8Q1s6O4jgTl0dtDigVWAi7SA=s176-c-k-c0x00ffffff-no-rj"
  },
  {
   "id": "yt-skynews",
@@ -504,7 +552,8 @@
   "category": "news",
   "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCoMdktPbSTixAyNGwb-UYkQ",
   "homepage": "https://www.youtube.com/channel/UCoMdktPbSTixAyNGwb-UYkQ",
-  "cors": false
+  "cors": false,
+  "logo": "https://yt3.googleusercontent.com/dGnkztdrLtXRlzkdqReeL-NES2761xxmNVcJhGKqFpR0vQBoP9XaxnXF95FDpwrjyFr2iJvV8Es=s176-c-k-c0x00ffffff-no-rj"
  },
  {
   "id": "yt-pbs",
@@ -514,7 +563,8 @@
   "category": "news",
   "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UC6ZFN9Tx6xh-skXCuRHCDpQ",
   "homepage": "https://www.youtube.com/channel/UC6ZFN9Tx6xh-skXCuRHCDpQ",
-  "cors": false
+  "cors": false,
+  "logo": "https://yt3.googleusercontent.com/3qIMp79Z-ynhtXTYyNcdybHwvtILVk_jNMKTLbasP8F1UYCdtU-FFjTJPNGQCp5KZuNUQ62n9Gk=s176-c-k-c0x00ffffff-no-rj"
  },
  {
   "id": "yt-nprv",
@@ -524,7 +574,8 @@
   "category": "news",
   "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCJnS2EsPfv46u1JR8cnD0NA",
   "homepage": "https://www.youtube.com/channel/UCJnS2EsPfv46u1JR8cnD0NA",
-  "cors": false
+  "cors": false,
+  "logo": "https://yt3.googleusercontent.com/xV45Y5SgnQmqj4oZrsVcNw5EWkSbyRxP68RpEcrBDH7tXIldMnma47i631Vmw0REricCK0Egplc=s176-c-k-c0x00ffffff-no-rj"
  },
  {
   "id": "yt-rtve",
@@ -534,7 +585,8 @@
   "category": "news",
   "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UC7QZIf0dta-XPXsp9Hv4dTw",
   "homepage": "https://www.youtube.com/channel/UC7QZIf0dta-XPXsp9Hv4dTw",
-  "cors": false
+  "cors": false,
+  "logo": "https://yt3.googleusercontent.com/ytc/AIdro_kbUogYAMt4zNR7yq8JAh5DfwnDLaFhXqPOVzjXwWjJBm4=s176-c-k-c0x00ffffff-no-rj"
  },
  {
   "id": "yt-elpaisv",
@@ -544,7 +596,8 @@
   "category": "news",
   "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCnsvJeZO4RigQ898WdDNoBw",
   "homepage": "https://www.youtube.com/channel/UCnsvJeZO4RigQ898WdDNoBw",
-  "cors": false
+  "cors": false,
+  "logo": "https://yt3.googleusercontent.com/wynwJdl0zBp7qEsI5Ey4LlewgwcZsO4wFrNHySVuneuEfH25tO04MddSuIKmJ5rbZX4kILnO=s176-c-k-c0x00ffffff-no-rj"
  },
  {
   "id": "yt-nmas",
@@ -554,7 +607,8 @@
   "category": "news",
   "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCUsm-fannqOY02PNN67C0KA",
   "homepage": "https://www.youtube.com/channel/UCUsm-fannqOY02PNN67C0KA",
-  "cors": false
+  "cors": false,
+  "logo": "https://yt3.googleusercontent.com/LS9cwO8HbaSm2eut9R5cQaz9eARzkWkoimKs4RQm5x6CDH9tCfYhsTw4yj-uq5Rz4GU3ZZC8WQ=s176-c-k-c0x00ffffff-no-rj"
  },
  {
   "id": "radio-reloj",
@@ -564,7 +618,8 @@
   "category": "news",
   "url": "https://icecast.teveo.cu/b3jbfThq",
   "homepage": "https://www.radioreloj.cu/",
-  "cors": true
+  "cors": true,
+  "logo": "https://www.radioreloj.cu/favicon.ico"
  },
  {
   "id": "radio-progreso",
@@ -574,7 +629,8 @@
   "category": "news",
   "url": "https://icecast.teveo.cu/XjfW7qWN",
   "homepage": "https://www.radioprogreso.icrt.cu/",
-  "cors": true
+  "cors": true,
+  "logo": "https://www.radioprogreso.icrt.cu/wp-content/uploads/2021/04/logo-220x150.jpg"
  },
  {
   "id": "radio-rebelde",
@@ -584,7 +640,8 @@
   "category": "news",
   "url": "https://icecast.teveo.cu/kHKL7tWd",
   "homepage": "https://radiorebelde.cu/",
-  "cors": true
+  "cors": true,
+  "logo": "https://www.radiorebelde.cu/favicon.ico"
  },
  {
   "id": "progreso-rss",
@@ -594,7 +651,8 @@
   "category": "news",
   "url": "https://www.radioprogreso.icrt.cu/feed/",
   "homepage": "https://www.radioprogreso.icrt.cu/",
-  "cors": false
+  "cors": false,
+  "logo": "https://www.radioprogreso.icrt.cu/wp-content/uploads/2021/04/logo-220x150.jpg"
  },
  {
   "id": "cambridge-readers",
@@ -622,7 +680,8 @@
   "category": "learning",
   "url": "https://proxyfeed.svmaudio.com/feeds/easygerman/feed.xml",
   "homepage": "https://www.easygerman.fm",
-  "cors": true
+  "cors": true,
+  "logo": "https://static.libsyn.com/p/assets/4/b/c/6/4bc68a67265de8e127a2322813b393ee/Easy_German_Podcast_Cover__public.jpg"
  },
  {
   "id": "easy-german-dialogues",
@@ -632,7 +691,8 @@
   "category": "learning",
   "url": "https://anchor.fm/s/1023f5270/podcast/rss",
   "homepage": "https://www.easygerman.org",
-  "cors": true
+  "cors": true,
+  "logo": "https://d3t3ozftmdmh3i.cloudfront.net/staging/podcast_uploaded_nologo/43226716/43226716-1741629011273-91e601e5c197c.jpg"
  },
  {
   "id": "slow-german",
@@ -642,7 +702,8 @@
   "category": "learning",
   "url": "https://feed.slowgerman.com/feed/mp3",
   "homepage": "https://slowgerman.com",
-  "cors": true
+  "cors": true,
+  "logo": "https://images.podigee-cdn.net/0x,s5oiFGBGDn8eMjmn9P_ItD78_6jT3cn0kS7QjBqtZgiI=/https://main.podigee-cdn.net/uploads/u57460/4811b9e3-f88a-4051-a11c-a4b3186a0f41.jpg"
  },
  {
   "id": "coffee-break-german",
@@ -652,7 +713,8 @@
   "category": "learning",
   "url": "https://feeds.acast.com/public/shows/0c3c53a1-180f-435a-9453-cec3883b4ada",
   "homepage": "https://coffeebreaklanguages.com",
-  "cors": false
+  "cors": false,
+  "logo": "https://assets.pippa.io/shows/611ecbd006c05ea0a3f40e3a/show-cover.jpg"
  },
  {
   "id": "auf-deutsch-gesagt",
@@ -662,7 +724,8 @@
   "category": "learning",
   "url": "https://feeds.acast.com/public/shows/63cfc6d668877900110ea42a",
   "homepage": "https://shows.acast.com/63cfc6d668877900110ea42a",
-  "cors": false
+  "cors": false,
+  "logo": "https://assets.pippa.io/shows/63cfc6d668877900110ea42a/1746963570786-41001d37-a380-4b5a-8800-5011d2d00605.jpeg"
  },
  {
   "id": "deutsches-geplapper",
@@ -672,7 +735,8 @@
   "category": "learning",
   "url": "https://feeds.acast.com/public/shows/682333d875c05d72cf47f96a",
   "homepage": "https://shows.acast.com/682333d875c05d72cf47f96a",
-  "cors": false
+  "cors": false,
+  "logo": "https://assets.pippa.io/shows/682333d875c05d72cf47f96a/1768940882399-1d749350-8dae-462f-ae73-13d4d54c77f6.jpeg"
  },
  {
   "id": "luke-english",
@@ -682,7 +746,8 @@
   "category": "learning",
   "url": "https://feeds.acast.com/public/shows/62b0ada25c7ea10012f541cb",
   "homepage": "https://teacherluke.co.uk",
-  "cors": false
+  "cors": false,
+  "logo": "https://assets.pippa.io/shows/62b0ada25c7ea10012f541cb/1656325825132-9ac545276b5b3d1930cc21e5a7e1391b.jpeg"
  },
  {
   "id": "phrasal-verb-day",
@@ -692,7 +757,8 @@
   "category": "learning",
   "url": "https://rss.libsyn.com/shows/101314/destinations/535402.xml",
   "homepage": "https://teacherluke.co.uk",
-  "cors": true
+  "cors": true,
+  "logo": "https://static.libsyn.com/p/assets/d/d/c/8/ddc86c119c5afd45/001APVAD1400.jpg"
  },
  {
   "id": "all-ears-english",
@@ -702,7 +768,8 @@
   "category": "learning",
   "url": "https://feeds.megaphone.fm/allearsenglish",
   "homepage": "https://www.allearsenglish.com",
-  "cors": true
+  "cors": true,
+  "logo": "https://megaphone-images.spotifycdn.com/podcasts/88b85f10-a0c0-11ec-9e52-bfcf9441f742/image/All_Ears_English_New_Cover_with_Michelle_Under_500_KB.jpg?ixlib=rails-4.3.1&max-w=3000&max-h=3000&fit=crop&auto=format,compress"
  },
  {
   "id": "culips",
@@ -712,7 +779,8 @@
   "category": "learning",
   "url": "https://esl.culips.com/feed/podcast/",
   "homepage": "https://esl.culips.com",
-  "cors": true
+  "cors": true,
+  "logo": "https://esl.culips.com/wp-content/uploads/2023/09/culipsart2-1-1-1.jpg"
  },
  {
   "id": "espanol-con-juan",
@@ -722,7 +790,8 @@
   "category": "learning",
   "url": "https://espanolconjuan.blubrry.net/feed/podcast/",
   "homepage": "https://www.1001reasonstolearnspanish.com",
-  "cors": true
+  "cors": true,
+  "logo": "https://espanolconjuan.blubrry.net/wp-content/uploads/powerpress/itunes_profile_2.jpg"
  },
  {
   "id": "hoy-hablamos",
@@ -732,7 +801,8 @@
   "category": "learning",
   "url": "https://www.hoyhablamos.com/category/podcast/feed/",
   "homepage": "https://www.hoyhablamos.com",
-  "cors": false
+  "cors": false,
+  "logo": "https://www.hoyhablamos.com/wp-content/uploads/2017/02/hoy-hablamos-itunes-01.jpg"
  },
  {
   "id": "easy-spanish",
@@ -742,7 +812,8 @@
   "category": "learning",
   "url": "https://feeds.fireside.fm/easyspanish/rss",
   "homepage": "https://www.easyspanish.fm",
-  "cors": true
+  "cors": true,
+  "logo": "https://cdn.fireside.fm/file/fireside-images-2024/podcasts/images/4/40524848-bf9c-4d5e-b211-62c1a0a887c1/cover.jpg?v=1"
  },
  {
   "id": "no-hay-tos",
@@ -752,7 +823,8 @@
   "category": "learning",
   "url": "https://feeds.simplecast.com/UrwSRKXH",
   "homepage": "https://www.nohaytospodcast.com",
-  "cors": true
+  "cors": true,
+  "logo": "https://image.simplecastcdn.com/images/ecd28284-5663-4ca4-af11-5df4f6ea1aa5/c5bff8aa-2a5c-4183-8ded-705732c9a489/3000x3000/image.jpg?aid=rss_feed"
  },
  {
   "id": "dlf-der-tag",
@@ -762,7 +834,8 @@
   "category": "news",
   "url": "https://www.deutschlandfunk.de/podcast-104.xml",
   "homepage": "https://www.deutschlandfunk.de/",
-  "cors": false
+  "cors": false,
+  "logo": "https://bilder.deutschlandfunk.de/bd/9e/25/15/bd9e2515-dfc3-4239-afef-1e321d0aa088/podcast-der-tag-neu-100-1920x1920.jpg"
  },
  {
   "id": "hoy-el-pais",
@@ -772,7 +845,8 @@
   "category": "news",
   "url": "https://www.omnycontent.com/d/playlist/26708dff-8243-49e4-a5b6-adb700ec9cae/a7906eb0-d14b-4bc1-a048-ae30009a0e51/3ec1b1fa-5520-4b11-b8f2-ae30009a0e77/podcast.rss",
   "homepage": "https://elpais.com/podcasts/",
-  "cors": true
+  "cors": true,
+  "logo": "https://www.omnycontent.com/d/playlist/26708dff-8243-49e4-a5b6-adb700ec9cae/a7906eb0-d14b-4bc1-a048-ae30009a0e51/3ec1b1fa-5520-4b11-b8f2-ae30009a0e77/image.jpg?t=1764277043&size=Large"
  },
  {
   "id": "vorleser",
@@ -783,7 +857,8 @@
   "url": "https://www.vorleser.net/",
   "homepage": "https://www.vorleser.net/",
   "external": true,
-  "cors": false
+  "cors": false,
+  "logo": "https://www.vorleser.net/dist/default/media/favicons/apple-touch-icon.png"
  },
  {
   "id": "librivox",
@@ -794,7 +869,8 @@
   "url": "https://librivox.org/",
   "homepage": "https://librivox.org/",
   "external": true,
-  "cors": false
+  "cors": false,
+  "logo": "https://librivox.org/wp-content/themes/librivox/favicon.ico"
  },
  {
   "id": "loyalbooks",
@@ -805,7 +881,8 @@
   "url": "https://www.loyalbooks.com/language-menu",
   "homepage": "https://www.loyalbooks.com/language-menu",
   "external": true,
-  "cors": false
+  "cors": false,
+  "logo": "https://www.loyalbooks.com/favicon.ico"
  },
  {
   "id": "descarga-cultura",
@@ -816,6 +893,7 @@
   "url": "https://descargacultura.unam.mx/",
   "homepage": "https://descargacultura.unam.mx/",
   "external": true,
-  "cors": false
+  "cors": false,
+  "logo": "https://descargacultura.unam.mx/resources/img/favicon.ico"
  }
 ]

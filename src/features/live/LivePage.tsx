@@ -2,18 +2,13 @@ import { useState } from 'react'
 import { filterSources, type SourceFilter } from '../../shared/catalog/filter'
 import { useCatalog } from '../../shared/catalog/useCatalog'
 import { Filters } from '../../shared/components/Filters'
-import { PlayButton } from '../../shared/components/PlayButton'
+import { LiveActions } from '../../shared/components/LiveActions'
 import { SourceCard } from '../../shared/components/SourceCard'
 import { Status } from '../../shared/components/Status'
-import { useT } from '../../shared/i18n/prefs'
-import { FavoriteButton } from '../../shared/library/FavoriteButton'
-import { usePlayer } from '../../shared/player/store'
 import type { SourceKind } from '../../shared/types'
 
 export function LivePage({ kind }: { kind: Extract<SourceKind, 'radio' | 'tv'> }) {
-  const t = useT()
   const catalog = useCatalog()
-  const play = usePlayer((s) => s.play)
   const [filter, setFilter] = useState<SourceFilter>({})
   const list = filterSources(catalog.data ?? [], { ...filter, kinds: [kind] })
   return (
@@ -23,11 +18,7 @@ export function LivePage({ kind }: { kind: Extract<SourceKind, 'radio' | 'tv'> }
       <ul className="cards">
         {list.map((s) => (
           <SourceCard key={s.id} source={s}>
-            <PlayButton
-              label={`${t(kind === 'tv' ? 'watch' : 'listen')} ${s.name}`}
-              onClick={() => play({ id: s.id, title: s.name, url: s.url, live: true, video: kind === 'tv' })}
-            />
-            <FavoriteButton track={{ id: s.id, title: s.name, url: s.url, live: true, video: kind === 'tv' }} />
+            <LiveActions source={s} />
           </SourceCard>
         ))}
       </ul>

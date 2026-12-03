@@ -28,7 +28,6 @@ async function* read(res: Response) {
   }
 }
 
-/** Reads the audio over a second connection; needs a CORS-enabled MP3 or AAC source. */
 /** Splits an already downloaded file into windows that fit the model (30 s). */
 export async function* fileChunks(data: Uint8Array<ArrayBuffer>): AsyncGenerator<Chunk> {
   let yielded = false
@@ -56,12 +55,17 @@ export function audioDuration(data: Uint8Array): number {
   return parseFrames(data).frames.reduce((sum, f) => sum + f.duration, 0)
 }
 
+/** Reads the audio over a second connection; needs a CORS-enabled MP3 or AAC source. */
 export async function* streamChunks(url: string, from: number, signal: AbortSignal): AsyncGenerator<Chunk> {
   const res = (await globalThis.caches?.match(url)) ?? (await fetch(url, { signal }))
   if (!res.ok || !res.body) throw new Error(`HTTP ${res.status}`)
+  let found = false
   for await (const s of segments(read(res), SECONDS, from)) {
+    found = true
     yield { audio: await decode(s.bytes.buffer), start: s.start, end: s.end }
   }
+  // Playlists (HLS) and unknown containers hold no frames: report it instead of ending silently.
+  if (!found && !signal.aborted) throw new Error('No readable audio in this address')
 }
 
 /** Fallback for sources that cannot be read directly (HLS, no CORS): listen through the microphone. */

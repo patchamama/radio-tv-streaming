@@ -2,6 +2,16 @@ export const LANGS = ['es', 'en', 'de'] as const
 export type Lang = (typeof LANGS)[number]
 
 const es = {
+  "nav.all": "Todo",
+  allLanguages: "Todos los idiomas",
+  allCategories: "Todas las categorías",
+  allTypes: "Todos los tipos",
+  logoUrl: "URL del logo (opcional)",
+  installApp: "Instalar la app",
+  install: "Instalar",
+  installed: "La app ya está instalada.",
+  installAndroid: "Android y escritorio: usa el botón Instalar o el menú del navegador, opción \"Instalar app\".",
+  installIos: "iPhone y iPad: abre la página en Safari, pulsa Compartir y elige \"Añadir a pantalla de inicio\".",
   setupRepo: "Crear repositorio y sincronizar",
   copyDefaults: "Copiar las fuentes por defecto",
   repoCreated: "Repositorio privado creado y sincronizado.",
@@ -129,6 +139,16 @@ const es = {
 export type MessageKey = keyof typeof es
 
 const en: typeof es = {
+  "nav.all": "All",
+  allLanguages: "All languages",
+  allCategories: "All categories",
+  allTypes: "All types",
+  logoUrl: "Logo URL (optional)",
+  installApp: "Install the app",
+  install: "Install",
+  installed: "The app is already installed.",
+  installAndroid: "Android and desktop: use the Install button or the browser menu, \"Install app\".",
+  installIos: "iPhone and iPad: open the page in Safari, tap Share and choose \"Add to Home Screen\".",
   setupRepo: "Create repository and sync",
   copyDefaults: "Copy the default sources",
   repoCreated: "Private repository created and synchronized.",
@@ -254,6 +274,16 @@ const en: typeof es = {
 }
 
 const de: typeof es = {
+  "nav.all": "Alle",
+  allLanguages: "Alle Sprachen",
+  allCategories: "Alle Kategorien",
+  allTypes: "Alle Arten",
+  logoUrl: "Logo-URL (optional)",
+  installApp: "App installieren",
+  install: "Installieren",
+  installed: "Die App ist bereits installiert.",
+  installAndroid: "Android und Desktop: Schaltfläche Installieren oder im Browsermenü \"App installieren\".",
+  installIos: "iPhone und iPad: Seite in Safari öffnen, auf Teilen tippen und \"Zum Home-Bildschirm\" wählen.",
   setupRepo: "Repository anlegen und synchronisieren",
   copyDefaults: "Standardquellen kopieren",
   repoCreated: "Privates Repository angelegt und synchronisiert.",

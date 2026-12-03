@@ -20,14 +20,14 @@ export function FeedPage({ kind }: { kind: Extract<SourceKind, 'news' | 'podcast
   const feeds = useFeeds(sources)
   const text = normalize(filter.text?.trim() ?? '')
   const items = feeds.items.filter((i) => !text || normalize(`${i.title} ${i.summary}`).includes(text))
-  const names = new Map(sources.map((s) => [s.id, s.name]))
+  const byId = new Map(sources.map((s) => [s.id, s]))
   return (
     <>
       <Filters value={filter} onChange={(f) => { setFilter(f); setShown(PAGE) }} />
       <Status loading={catalog.isLoading || feeds.loading} error={catalog.isError} empty={!feeds.loading && items.length === 0} />
       <ul className="cards">
         {items.slice(0, shown).map((i) => (
-          <ItemCard key={i.id} item={i} sourceName={names.get(i.sourceId) ?? i.sourceId} />
+          <ItemCard key={i.id} item={i} sourceName={byId.get(i.sourceId)?.name ?? i.sourceId} logo={byId.get(i.sourceId)?.logo} />
         ))}
       </ul>
       {items.length > shown && <button className="btn mt-4" onClick={() => setShown(shown + PAGE)}>{t('more')}</button>}

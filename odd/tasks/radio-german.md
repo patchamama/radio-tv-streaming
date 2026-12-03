@@ -30,6 +30,8 @@ Static web app to listen/watch information in German (plus en-GB, en-US, es-ES, 
 - S26: "pon licencia mit y agrega esta funcionalidad:   Lock screen and headset controls (Media Session) , en el teléfono debe de ser un pwa." (T17, T18)
 - S27: "En el caso de spotify con premium que se puedan reproducir los podcasts de ahí que uno seleccione." (T19)
 - S28: "Me gustaría que se puedan agregar varias fuentes de gh con diferentes urls y tokens." (T20)
+- S29: "si los canales diferentes de las fuentes tienen un logo o favicon, que se ponga en los cards y claro, en el json. No veo la opcion de mostrar todo en la categorias" (T21; assumption: "show all" means labelled all filters that stay visible in icon mode plus a view listing every source)
+- S30: "aqui aparece dos veces el icono de favoritos" with pasted player text that also shows "Dieses Audio kann nicht direkt gelesen werden. Versuche das Mikrofon." (T17, T22)
 - S9: app version shown in the frontend banner and matching git tag `vX.Y.Z`; no `.claude/` in commits; no AI co-author.
 
 ## Tasks
@@ -43,9 +45,11 @@ Static web app to listen/watch information in German (plus en-GB, en-US, es-ES, 
 | T14 | v0.13.0 foldable player options | S22 | inline | done (tag v0.13.0) |
 | T16 | v1.1.0 create data repository, copy default sources | S25 | inline | done (tag v1.1.0) |
 | T17 | v1.1.1 fix duplicated player controls shipped in v0.13.0-v1.1.0 | S22 | inline | done (tag v1.1.1) |
-| T18 | v1.2.0 MIT license, Media Session, installable PWA | S26 | inline | pending |
+| T18 | v1.2.0 MIT license, Media Session, installable PWA | S26 | inline | done (tag v1.2.0) |
 | T19 | v1.2.0 Spotify Premium playback | S27 | inline | pending |
 | T20 | v1.2.0 several GitHub repositories | S28 | inline | pending |
+| T21 | v1.2.0 channel logos, show-all view | S29 | inline | done (tag v1.2.0) |
+| T22 | v1.2.0 transcription falls back between direct and player audio | S30 | inline | done (tag v1.2.0) |
 | T1 | v0.1.0 skeleton, i18n, banner, catalog, live radio, player | S1,S3,S9 | inline | done 31e3826 (RED/GREEN, v0.1.0) |
 | T2 | v0.2.0 aggregator, news, podcasts, filters | S1,S3,S4 | inline | done (tag v0.2.0) |
 | T3 | v0.3.0 live TV, YouTube views, unified search | S1,S8 | inline | done 469d73f (tag v0.3.0) |
@@ -69,3 +73,4 @@ Static web app to listen/watch information in German (plus en-GB, en-US, es-ES, 
 - L10: S22-S24 logged. Final browser check (Chromium): with the production policy, live transcription, HLS TV, YouTube embed and QR work; axe reports no violations on radio, news, podcast, search, settings, audiobooks, library in light and dark. Not verified: Safari/iOS devices, Windows and Linux scripts, GitHub sync and Spotify/Podcast Index/YouTube with real credentials.
 - L11: S25 logged. Repository is created private. Default copies keep their id: the personal entry replaces or hides the default.
 - L12 (2026-12-04): S26-S28 logged. Defect found while preparing them: speed, favorite and download controls were rendered twice and outside the folded panel; the previous test only checked the panel content.
+- L13: S29-S30 logged. 78 of 80 sources have a verified logo (none found for srf4, cambridge-readers). Duplicate favorite was fixed in 1.1.1.

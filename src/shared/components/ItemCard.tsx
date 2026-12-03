@@ -4,9 +4,10 @@ import { FavoriteButton } from '../library/FavoriteButton'
 import { usePlayer } from '../player/store'
 import type { FeedItem } from '../types'
 import { ArticleLink } from './ArticleLink'
+import { Logo } from './Logo'
 import { PlayButton } from './PlayButton'
 
-export function ItemCard({ item, sourceName }: { item: FeedItem; sourceName: string }) {
+export function ItemCard({ item, sourceName, logo }: { item: FeedItem; sourceName: string; logo?: string }) {
   const t = useT()
   const lang = usePrefs((s) => s.lang)
   const play = usePlayer((s) => s.play)
@@ -38,7 +39,10 @@ export function ItemCard({ item, sourceName }: { item: FeedItem; sourceName: str
             onError={(e) => (e.currentTarget.hidden = true)} />
         )
       )}
-      <p className="text-xs font-semibold uppercase tracking-wide text-accent-text">{sourceName}</p>
+      <p className="mb-1 flex items-center gap-2 text-xs font-semibold uppercase tracking-wide text-accent-text">
+        <Logo src={logo} name={sourceName} size={24} />
+        {sourceName}
+      </p>
       <h3 className="font-semibold">{item.title}</h3>
       <p className="text-sm opacity-70">{meta.join(' — ')}</p>
       {item.summary && <p className="mt-1 line-clamp-3 text-sm">{item.summary}</p>}

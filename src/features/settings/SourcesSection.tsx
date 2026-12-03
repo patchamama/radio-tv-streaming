@@ -4,7 +4,7 @@ import { alive, useLibrary } from '../../shared/library/store'
 import { CATEGORIES, EDITIONS, LEVELS, type Category, type Edition, type Level, type SourceKind } from '../../shared/types'
 
 const KINDS: SourceKind[] = ['radio', 'tv', 'news', 'podcast', 'youtube', 'audiobook']
-const EMPTY = { name: '', url: '', kind: 'radio' as SourceKind, edition: 'de' as Edition, category: 'news' as Category, level: '' as Level | '' }
+const EMPTY = { name: '', url: '', kind: 'radio' as SourceKind, edition: 'de' as Edition, category: 'news' as Category, level: '' as Level | '', logo: '' }
 
 export function SourcesSection() {
   const t = useT()
@@ -12,8 +12,8 @@ export function SourcesSection() {
   const [form, setForm] = useState(EMPTY)
   const submit = (e: FormEvent) => {
     e.preventDefault()
-    const { level, ...source } = form
-    addSource({ ...source, homepage: source.url, cors: true, external: source.kind === 'audiobook', levels: level ? [level] : undefined })
+    const { level, logo, ...source } = form
+    addSource({ ...source, homepage: source.url, logo: logo || new URL('/favicon.ico', source.url).href, cors: true, external: source.kind === 'audiobook', levels: level ? [level] : undefined })
     setForm(EMPTY)
   }
   const select = (key: 'kind' | 'edition' | 'category' | 'level', label: string, options: readonly string[]) => (
@@ -27,6 +27,7 @@ export function SourcesSection() {
       <form onSubmit={submit} className="mb-3 flex flex-wrap gap-3">
         <input className="field" required aria-label={t('name')} placeholder={t('name')} value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} />
         <input className="field min-w-64 flex-1" required type="url" pattern="https://.*" aria-label={t('url')} placeholder="https://" value={form.url} onChange={(e) => setForm({ ...form, url: e.target.value })} />
+        <input className="field" type="url" pattern="https://.*" aria-label={t('logoUrl')} placeholder={t('logoUrl')} value={form.logo} onChange={(e) => setForm({ ...form, logo: e.target.value })} />
         {select('kind', t('kind'), KINDS)}
         {select('edition', t('sourceEdition'), EDITIONS)}
         {select('category', t('sourceCategory'), CATEGORIES)}
