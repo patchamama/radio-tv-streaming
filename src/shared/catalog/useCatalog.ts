@@ -1,4 +1,5 @@
 import { useQuery } from '@tanstack/react-query'
+import { alive, useLibrary } from '../library/store'
 import type { Source } from '../types'
 
 export const dataUrl = (path: string) => `${import.meta.env.BASE_URL}data/${path}`
@@ -9,5 +10,8 @@ export async function fetchJson<T>(url: string, init?: RequestInit): Promise<T> 
   return (await res.json()) as T
 }
 
-export const useCatalog = () =>
-  useQuery({ queryKey: ['catalog'], queryFn: () => fetchJson<Source[]>(dataUrl('sources.json')) })
+export function useCatalog() {
+  const custom = useLibrary((s) => s.sources)
+  const query = useQuery({ queryKey: ['catalog'], queryFn: () => fetchJson<Source[]>(dataUrl('sources.json')) })
+  return { ...query, data: query.data && [...alive(custom), ...query.data] }
+}

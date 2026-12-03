@@ -1,13 +1,51 @@
 import { create } from 'zustand'
+import { decrypt, encrypt, type Sealed } from './vault/crypto'
 
-export interface Secrets {
-  repo: string
-  token: string
-  youtubeKey?: string
+export const PLATFORMS = {
+  github: ['repo', 'token'],
+  youtube: ['key'],
+  podcastindex: ['key', 'secret'],
+  spotify: ['clientId'],
+} as const
+export type Platform = keyof typeof PLATFORMS
+
+export interface Account {
+  id: string
+  platform: Platform
+  label: string
+  fields: Record<string, string>
 }
 
-/** Decrypted credentials live in memory only. */
-export const useSecrets = create<{ secrets: Secrets | null; setSecrets: (s: Secrets | null) => void }>()((set) => ({
-  secrets: null,
-  setSecrets: (secrets) => set({ secrets }),
+const STORAGE = 'rg-vault'
+
+interface SecretsState {
+  /** null while locked. Decrypted credentials live in memory only. */
+  accounts: Account[] | null
+  password: string
+  unlock: (password: string) => Promise<void>
+  save: (accounts: Account[]) => Promise<void>
+  lock: () => void
+  forget: () => void
+}
+
+export const hasVault = () => localStorage.getItem(STORAGE) !== null
+
+export const useSecrets = create<SecretsState>()((set, get) => ({
+  accounts: null,
+  password: '',
+  unlock: async (password) => {
+    const stored = localStorage.getItem(STORAGE)
+    const accounts = stored ? await decrypt<Account[]>(JSON.parse(stored) as Sealed, password) : []
+    set({ accounts, password })
+    if (!stored) await get().save([])
+  },
+  save: async (accounts) => {
+    localStorage.setItem(STORAGE, JSON.stringify(await encrypt(accounts, get().password)))
+    set({ accounts })
+  },
+  lock: () => set({ accounts: null, password: '' }),
+  forget: () => {
+    localStorage.removeItem(STORAGE)
+    set({ accounts: null, password: '' })
+  },
 }))

@@ -1,4 +1,6 @@
 import { useQueries } from '@tanstack/react-query'
+import { useEffect } from 'react'
+import { cachePut } from '../cache/db'
 import { dataUrl, fetchJson } from '../catalog/useCatalog'
 import type { FeedItem, Source } from '../types'
 import { byDate, parseFeed } from './parse'
@@ -32,8 +34,19 @@ export function useFeeds(sources: Source[]) {
       },
     })),
   })
+  const fetched = direct.flatMap((q) => q.data ?? [])
+  const stamp = [...aggregates, ...direct].map((q) => q.dataUpdatedAt).join()
+  useEffect(() => {
+    const items = [...aggregated, ...fetched].map((i) => ({
+      id: i.id, title: i.title, summary: i.summary, date: i.date, link: i.link, plays: i.views, videoId: i.videoId,
+      track: i.audioUrl ? { id: i.id, title: i.title, url: i.audioUrl, live: false } : undefined,
+    }))
+    void cachePut(items).catch(() => {})
+    // Re-run only when query data changes.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [stamp])
   return {
-    items: [...aggregated, ...direct.flatMap((q) => q.data ?? [])].sort(byDate),
+    items: [...aggregated, ...fetched].sort(byDate),
     loading: !settled || direct.some((q) => q.isLoading),
   }
 }

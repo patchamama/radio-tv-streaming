@@ -10,27 +10,33 @@ import { useT } from '../../shared/i18n/prefs'
 import { usePlayer } from '../../shared/player/store'
 import { useSecrets } from '../../shared/secrets'
 import { EDITIONS, type Edition, type Source } from '../../shared/types'
-import { providers, type ProviderId } from './providers'
+import { cachePut } from '../../shared/cache/db'
+import { ALL, PRIVATE, searchJobs } from './jobs'
+import { providers, type ProviderId, type Result } from './providers'
 import { ResultCard } from './ResultCard'
-
-const IDS = Object.keys(providers) as ProviderId[]
 
 export function SearchPage() {
   const t = useT()
-  const key = useSecrets((s) => s.secrets?.youtubeKey)
+  const accounts = useSecrets((s) => s.accounts)
   const [text, setText] = useState('')
   const [edition, setEdition] = useState<Edition>('de')
-  const [selected, setSelected] = useState<ProviderId[]>(IDS)
+  const [selected, setSelected] = useState<ProviderId[]>(ALL)
   const [query, setQuery] = useState('')
-  const active = selected.filter((id) => id !== 'youtube' || key)
+  const jobs = searchJobs(accounts ?? []).filter((j) => selected.includes(j.provider))
   const results = useQueries({
-    queries: active.map((id) => ({
-      // The API key stays out of the query key on purpose.
-      queryKey: ['search', id, query, edition],
-      queryFn: () => providers[id](query, edition, key),
+    queries: jobs.map(({ provider, account }) => ({
+      // Only the account id goes into the query key, never its credentials.
+      queryKey: ['search', provider, account?.id ?? '', query, edition],
+      queryFn: async () => {
+        const found = await providers[provider](query, edition, account)
+        if (provider !== 'cache') await cachePut(found).catch(() => {})
+        return found
+      },
       enabled: !!query,
+      gcTime: provider === 'cache' ? 0 : undefined,
     })),
   })
+  const usable = (id: ProviderId) => !(PRIVATE as string[]).includes(id) || !!accounts?.some((a) => a.platform === id)
   const submit = (e: FormEvent) => {
     e.preventDefault()
     setQuery(text.trim())
@@ -47,9 +53,9 @@ export function SearchPage() {
         </label>
         <button className="btn-primary">{t('search')}</button>
         <fieldset className="flex w-full flex-wrap gap-3 text-sm">
-          {IDS.map((id) => (
+          {ALL.map((id) => (
             <label key={id}>
-              <input type="checkbox" checked={selected.includes(id)} disabled={id === 'youtube' && !key}
+              <input type="checkbox" checked={selected.includes(id) && usable(id)} disabled={!usable(id)}
                 onChange={(e) => setSelected(e.target.checked ? [...selected, id] : selected.filter((x) => x !== id))} />{' '}
               {t(`provider.${id}`)}
             </label>
@@ -61,21 +67,30 @@ export function SearchPage() {
             {t('searchElsewhere')}{' '}
             <a className="link" target="_blank" rel="noreferrer" href={`https://www.ivoox.com/${encodeURIComponent(text.trim().replace(/\s+/g, '-'))}_sw_1_1.html`}>iVoox</a>
             {' · '}
+            <a className="link" target="_blank" rel="noreferrer" href={`https://www.audible.de/search?keywords=${encodeURIComponent(text.trim())}`}>Audible</a>
+            {' · '}
             <a className="link" target="_blank" rel="noreferrer" href={`https://open.spotify.com/search/${encodeURIComponent(text.trim())}/podcastAndEpisodes`}>Spotify</a>
           </p>
         )}
       </form>
       {query && <LocalResults query={query} edition={edition} />}
-      {query && active.map((id, i) => (
-        <section key={id} className="mb-6">
-          <h2 className="mb-2 text-lg font-semibold">{t(`provider.${id}`)}</h2>
-          <Status loading={results[i].isLoading} error={results[i].isError} empty={results[i].data?.length === 0} />
-          <ul className="grid gap-3 md:grid-cols-2">
-            {results[i].data?.map((r) => <ResultCard key={r.id} result={r} />)}
-          </ul>
-        </section>
+      {query && jobs.map(({ provider, account }, i) => (
+        <Section key={`${provider}:${account?.id ?? ''}`} title={[t(`provider.${provider}`), account?.label].filter(Boolean).join(' — ')}
+          loading={results[i].isLoading} error={results[i].isError} results={results[i].data} />
       ))}
     </>
+  )
+}
+
+function Section({ title, loading, error, results }: { title: string; loading: boolean; error: boolean; results?: Result[] }) {
+  return (
+    <section className="mb-6">
+      <h2 className="mb-2 text-lg font-semibold">{title}</h2>
+      <Status loading={loading} error={error} empty={results?.length === 0} />
+      <ul className="grid gap-3 md:grid-cols-2">
+        {results?.map((r) => <ResultCard key={r.id} result={r} />)}
+      </ul>
+    </section>
   )
 }
 

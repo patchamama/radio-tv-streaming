@@ -14,17 +14,18 @@ Static web app to listen/watch information in German (plus en-GB, en-US, es-ES, 
 - S10: "agregar fuente de radio reloj y radio progreso si encuentras en es-CU (cuba). Los canales o audios de inglés americano y británico están en el cambridge english reader" (T1, T7)
 - S11: "agrega los canales de podcasts easy-german y otros para aprender idiomas que encuentres y si es posible hacer posible busquedas e integrar reproduccion de plataformas como spotify con acceso a su api si se brinda usuario y contraseña, ivoox y otras de podcasts que tengan integración o api gratuida y que permitan hacer búsquedas, integra estas funcionaliddes." (T9, T5)
 - S12: "vete haciendo commit + push origin main a un repo en gh de nombre radio-tv-streaming actualizando un README moderno sin emojies ni poniendo como colaborador a claude ni en los commits y además que tenga los tags de las tecnologías usadas. En settings se puede poner el token y agregar elementos en cada canal por idioma y sección/categoría más elegir el llm para las transcripciones."
+- S13: "también si se brinda usuario y contraseña con varias cuentas en audible y este permita integración con api o alguna forma y su integración en la app, pues también que se haga, así como, que si se agregan varios datos de acceso a diferentes plataformas con usuario y contraseña, al hacerse búsqueda debe de hacerse la búsqueda con las diferentes credenciales y también se puede hacer un caché o base de datos en el browser con esos contenidos." (T5)
 - S9: app version shown in the frontend banner and matching git tag `vX.Y.Z`; no `.claude/` in commits; no AI co-author.
 
 ## Tasks
 | ID | Task | Specs | Route | Status / evidence |
 |----|------|-------|-------|-------------------|
-| T9 | v0.4.0 learning podcasts, fyyd, gpodder; Spotify and Podcast Index land with settings (T5); iVoox link only | S11 | inline | pending |
+| T9 | v0.4.0 learning podcasts, fyyd, gpodder; Spotify and Podcast Index land with settings (T5); iVoox link only | S11 | inline | done 36f7d45 (v0.4.0) + Spotify/Podcast Index in v0.6.0 |
 | T1 | v0.1.0 skeleton, i18n, banner, catalog, live radio, player | S1,S3,S9 | inline | done 31e3826 (RED/GREEN, v0.1.0) |
 | T2 | v0.2.0 aggregator, news, podcasts, filters | S1,S3,S4 | inline | done (tag v0.2.0) |
 | T3 | v0.3.0 live TV, YouTube views, unified search | S1,S8 | inline | done 469d73f (tag v0.3.0) |
-| T4 | v0.4.0 favorites, bookmarks with notes | S7 | inline | pending |
-| T5 | v0.5.0 encrypted vault, GitHub sync | S2 | inline | pending |
+| T4 | v0.4.0 favorites, bookmarks with notes | S7 | inline | done 9db1c7a (v0.5.0) |
+| T5 | v0.6.0 settings, multi-account vault, GitHub sync, Spotify, Podcast Index, IndexedDB cache | S2,S11,S12,S13 | inline | done (tag v0.6.0) |
 | T6 | v0.6.0 local transcription | S6 | inline | pending |
 | T7 | v0.7.0 audiobooks | S5 | inline | pending |
 | T8 | v1.0.0 PWA, accessibility, security, deploy workflow | S1,S9 | inline | pending |
@@ -36,3 +37,4 @@ Static web app to listen/watch information in German (plus en-GB, en-US, es-ES, 
 - L4: all catalog URLs validated with curl; Cambridge audio is copyrighted: link only, no redistribution.
 - L5: "el repo cambialo a publico"; "no preguntes y no pares hasta el final."
 - L6: S11 request logged. Spotify has no username/password API: OAuth PKCE with a Client ID instead. iVoox has no public API found: link out and RSS. Version numbers after 0.3.0 shift by one.
+- L7: S13 logged. Audible has no public/CORS API and password login is not possible or safe from a web page: link to its search only. Credentials are API keys/OAuth, several accounts per platform.

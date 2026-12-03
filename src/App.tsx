@@ -1,12 +1,14 @@
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
 import { useEffect, useState } from 'react'
 import { FeedPage } from './features/news/FeedPage'
+import { SettingsPage } from './features/settings/SettingsPage'
 import { SearchPage } from './features/search/SearchPage'
 import { LibraryPage } from './features/library/LibraryPage'
 import { LivePage } from './features/live/LivePage'
 import { LANGS, type Lang, type MessageKey } from './shared/i18n/messages'
 import { usePrefs, useT } from './shared/i18n/prefs'
 import { PlayerBar } from './shared/player/PlayerBar'
+import { handleSpotifyRedirect } from './shared/spotify'
 
 const PAGES = {
   radio: () => <LivePage kind="radio" />,
@@ -16,6 +18,7 @@ const PAGES = {
   youtube: () => <FeedPage key="youtube" kind="youtube" />,
   search: () => <SearchPage />,
   library: () => <LibraryPage />,
+  settings: () => <SettingsPage />,
 } as const
 type Page = keyof typeof PAGES
 
@@ -31,6 +34,7 @@ function Shell() {
   useEffect(() => {
     const onHash = () => setPage(fromHash())
     window.addEventListener('hashchange', onHash)
+    void handleSpotifyRedirect()
     return () => window.removeEventListener('hashchange', onHash)
   }, [])
   useEffect(() => {

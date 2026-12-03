@@ -1,4 +1,7 @@
 import { archiveSearch } from '../../shared/archive'
+import { cacheSearch } from '../../shared/cache/db'
+import type { Account } from '../../shared/secrets'
+import { spotifyToken } from '../../shared/spotify'
 import { fetchJson } from '../../shared/catalog/useCatalog'
 import { REGIONS } from '../../shared/editions'
 import { safeUrl } from '../../shared/feeds/parse'
@@ -20,9 +23,10 @@ export interface Result {
   feedUrl?: string
   archiveId?: string
   videoId?: string
+  embedUrl?: string
 }
 
-type Search = (query: string, edition: Edition, key?: string) => Promise<Result[]>
+type Search = (query: string, edition: Edition, account?: Account) => Promise<Result[]>
 
 const iso = (value: string | number | undefined) => {
   const d = new Date(value ?? NaN)
@@ -109,7 +113,8 @@ const archive: Search = async (query, edition) => {
 interface YtSearch { items: { id: { videoId: string } }[] }
 interface YtVideos { items: { id: string; snippet: { title: string; channelTitle: string; publishedAt: string; description: string }; statistics: { viewCount?: string } }[] }
 
-const youtube: Search = async (query, edition, key) => {
+const youtube: Search = async (query, edition, account) => {
+  const key = account?.fields.key
   if (!key) return []
   const api = 'https://www.googleapis.com/youtube/v3'
   const { country } = REGIONS[edition]
@@ -157,5 +162,54 @@ const gpodder: Search = async (query) => {
   }))
 }
 
-export const providers = { mediathek, podcasts, fyyd, gpodder, radio, archive, youtube }
+interface IndexFeed { id: number; title: string; url: string; link?: string; author?: string; episodeCount?: number; newestItemPubdate?: number }
+
+const podcastindex: Search = async (query, _edition, account) => {
+  const { key, secret } = account?.fields ?? {}
+  if (!key || !secret) return []
+  const time = String(Math.floor(Date.now() / 1000))
+  const digest = await crypto.subtle.digest('SHA-1', new TextEncoder().encode(key + secret + time))
+  const authorization = [...new Uint8Array(digest)].map((b) => b.toString(16).padStart(2, '0')).join('')
+  const data = await fetchJson<{ feeds: IndexFeed[] }>(`https://api.podcastindex.org/api/1.0/search/byterm?${new URLSearchParams({ q: query, max: '30' })}`, {
+    headers: { 'x-auth-key': key, 'x-auth-date': time, authorization },
+  })
+  return data.feeds.map((p) => ({
+    id: `pi:${p.id}`,
+    title: p.title,
+    subtitle: p.author,
+    link: safeUrl(p.link ?? ''),
+    date: p.newestItemPubdate ? iso(p.newestItemPubdate * 1000) : undefined,
+    episodes: p.episodeCount,
+    feedUrl: safeUrl(p.url) || undefined,
+  }))
+}
+
+interface SpotifyEntry { id: string; name: string; description?: string; publisher?: string; release_date?: string; duration_ms?: number; total_episodes?: number; external_urls: { spotify: string } }
+
+const spotify: Search = async (query, edition, account) => {
+  const token = account && spotifyToken(account.id)
+  if (!token) throw new Error('Spotify sign-in required')
+  const { country } = REGIONS[edition]
+  const data = await fetchJson<Record<'shows' | 'episodes', { items: (SpotifyEntry | null)[] }>>(
+    `https://api.spotify.com/v1/search?${new URLSearchParams({ q: query, type: 'show,episode', limit: '10', market: country === 'CU' ? 'US' : country })}`,
+    { headers: { authorization: `Bearer ${token}` } },
+  )
+  return (['show', 'episode'] as const).flatMap((kind) =>
+    data[`${kind}s`].items.filter((e) => e !== null).map((e) => ({
+      id: `spotify:${e.id}`,
+      title: e.name,
+      subtitle: e.publisher,
+      summary: e.description?.slice(0, 300),
+      link: safeUrl(e.external_urls.spotify),
+      date: iso(e.release_date),
+      duration: e.duration_ms ? formatTime(e.duration_ms / 1000) : undefined,
+      episodes: e.total_episodes,
+      embedUrl: `https://open.spotify.com/embed/${kind}/${encodeURIComponent(e.id)}`,
+    })),
+  )
+}
+
+const cache: Search = (query) => cacheSearch<Result & { date?: string }>(query)
+
+export const providers = { cache, mediathek, podcasts, fyyd, gpodder, radio, archive, youtube, podcastindex, spotify }
 export type ProviderId = keyof typeof providers
