@@ -2,6 +2,7 @@ import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
 import { useEffect, useState } from 'react'
 import { FeedPage } from './features/news/FeedPage'
 import { SearchPage } from './features/search/SearchPage'
+import { LibraryPage } from './features/library/LibraryPage'
 import { LivePage } from './features/live/LivePage'
 import { LANGS, type Lang, type MessageKey } from './shared/i18n/messages'
 import { usePrefs, useT } from './shared/i18n/prefs'
@@ -14,6 +15,7 @@ const PAGES = {
   podcast: () => <FeedPage key="podcast" kind="podcast" />,
   youtube: () => <FeedPage key="youtube" kind="youtube" />,
   search: () => <SearchPage />,
+  library: () => <LibraryPage />,
 } as const
 type Page = keyof typeof PAGES
 

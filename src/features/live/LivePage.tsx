@@ -5,6 +5,7 @@ import { Filters } from '../../shared/components/Filters'
 import { SourceCard } from '../../shared/components/SourceCard'
 import { Status } from '../../shared/components/Status'
 import { useT } from '../../shared/i18n/prefs'
+import { FavoriteButton } from '../../shared/library/FavoriteButton'
 import { usePlayer } from '../../shared/player/store'
 import type { SourceKind } from '../../shared/types'
 
@@ -28,6 +29,7 @@ export function LivePage({ kind }: { kind: Extract<SourceKind, 'radio' | 'tv'> }
             >
               ▶ {t('live')}
             </button>
+            <FavoriteButton track={{ id: s.id, title: s.name, url: s.url, live: true, video: kind === 'tv' }} />
           </SourceCard>
         ))}
       </ul>

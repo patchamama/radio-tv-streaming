@@ -2,6 +2,13 @@ export const LANGS = ['es', 'en', 'de'] as const
 export type Lang = (typeof LANGS)[number]
 
 const es = {
+  favorite: "Favorito",
+  favorites: "Favoritos",
+  bookmarks: "Marcas",
+  note: "Nota",
+  mark: "Marcar",
+  delete: "Eliminar",
+  "nav.library": "Biblioteca",
   "provider.fyyd": "fyyd (podcasts)",
   "provider.gpodder": "gPodder (podcasts)",
   subscribers: "suscriptores",
@@ -31,6 +38,13 @@ const es = {
 export type MessageKey = keyof typeof es
 
 const en: typeof es = {
+  favorite: "Favorite",
+  favorites: "Favorites",
+  bookmarks: "Bookmarks",
+  note: "Note",
+  mark: "Mark",
+  delete: "Delete",
+  "nav.library": "Library",
   "provider.fyyd": "fyyd (podcasts)",
   "provider.gpodder": "gPodder (podcasts)",
   subscribers: "subscribers",
@@ -58,6 +72,13 @@ const en: typeof es = {
 }
 
 const de: typeof es = {
+  favorite: "Favorit",
+  favorites: "Favoriten",
+  bookmarks: "Lesezeichen",
+  note: "Notiz",
+  mark: "Markieren",
+  delete: "Löschen",
+  "nav.library": "Bibliothek",
   "provider.fyyd": "fyyd (Podcasts)",
   "provider.gpodder": "gPodder (Podcasts)",
   subscribers: "Abonnenten",

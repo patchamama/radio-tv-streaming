@@ -1,14 +1,15 @@
 import { useQuery } from '@tanstack/react-query'
-import { useState, type ReactNode } from 'react'
+import { useState } from 'react'
 import { archiveFiles } from '../../shared/archive'
 import { ItemCard } from '../../shared/components/ItemCard'
 import { parseFeed } from '../../shared/feeds/parse'
 import { usePrefs, useT } from '../../shared/i18n/prefs'
+import { FavoriteButton } from '../../shared/library/FavoriteButton'
 import { usePlayer } from '../../shared/player/store'
 import { FileList } from '../../shared/components/FileList'
 import type { Result } from './providers'
 
-export function ResultCard({ result: r, actions }: { result: Result; actions?: ReactNode }) {
+export function ResultCard({ result: r }: { result: Result }) {
   const t = useT()
   const lang = usePrefs((s) => s.lang)
   const play = usePlayer((s) => s.play)
@@ -47,7 +48,7 @@ export function ResultCard({ result: r, actions }: { result: Result; actions?: R
         {(r.feedUrl || r.archiveId) && (
           <button className="btn" aria-expanded={open} onClick={() => setOpen(!open)}>{t('episodes')}</button>
         )}
-        {actions}
+        {r.track && <FavoriteButton track={r.track} />}
         {r.link && <a className="link text-sm" href={r.link} target="_blank" rel="noreferrer">{t('open')}</a>}
       </div>
       {open && (

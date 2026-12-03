@@ -1,5 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { useT } from '../i18n/prefs'
+import { BookmarkForm } from '../library/BookmarkForm'
+import { FavoriteButton } from '../library/FavoriteButton'
 import { usePlayer } from './store'
 
 const isHls = (url: string) => url.split('?')[0].endsWith('.m3u8')
@@ -84,7 +86,9 @@ export function PlayerBar() {
             </select>
           </label>
         )}
+        <FavoriteButton track={track} />
         <button className="btn" onClick={stop}>{t('close')}</button>
+        {!track.live && <BookmarkForm key={track.id} track={track} />}
       </div>
     </section>
   )

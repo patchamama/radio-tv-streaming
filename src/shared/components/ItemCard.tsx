@@ -1,13 +1,17 @@
-import { useState, type ReactNode } from 'react'
+import { useState } from 'react'
 import { useT, usePrefs } from '../i18n/prefs'
+import { FavoriteButton } from '../library/FavoriteButton'
 import { usePlayer } from '../player/store'
 import type { FeedItem } from '../types'
 
-export function ItemCard({ item, sourceName, actions }: { item: FeedItem; sourceName: string; actions?: ReactNode }) {
+export function ItemCard({ item, sourceName }: { item: FeedItem; sourceName: string }) {
   const t = useT()
   const lang = usePrefs((s) => s.lang)
   const play = usePlayer((s) => s.play)
   const [embed, setEmbed] = useState(false)
+  const track = item.audioUrl
+    ? { id: item.id, title: item.title, subtitle: sourceName, url: item.audioUrl, live: false, link: item.link }
+    : null
   const meta = [
     sourceName,
     item.date && new Date(item.date).toLocaleString(lang, { dateStyle: 'medium', timeStyle: 'short' }),
@@ -28,11 +32,11 @@ export function ItemCard({ item, sourceName, actions }: { item: FeedItem; source
         />
       )}
       <div className="mt-2 flex flex-wrap items-center gap-3">
-        {item.audioUrl && (
+        {track && (
           <button
             className="btn-primary"
             aria-label={`${t('listen')} ${item.title}`}
-            onClick={() => play({ id: item.id, title: item.title, subtitle: sourceName, url: item.audioUrl!, live: false, link: item.link })}
+            onClick={() => play(track)}
           >
             ▶ {t('play')}
           </button>
@@ -42,7 +46,7 @@ export function ItemCard({ item, sourceName, actions }: { item: FeedItem; source
             ▶ {t('play')}
           </button>
         )}
-        {actions}
+        {track && <FavoriteButton track={track} />}
         {item.link && <a className="link text-sm" href={item.link} target="_blank" rel="noreferrer">{t('open')}</a>}
       </div>
     </li>

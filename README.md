@@ -18,6 +18,7 @@ Listen to and watch information in German, British and American English, and Spa
 - Unified search across the German media libraries, podcasts, world radio, archive.org and optionally YouTube
 - Language-learning podcasts (Easy German, Slow German, Coffee Break, Easy Spanish, All Ears English and more)
 - Podcast search through Apple Podcasts, fyyd and gPodder
+- Favorites and timestamped bookmarks with notes, resume where you left off
 - Interface in Spanish, English and German
 - Source catalog filtered by edition, category and CEFR level
 

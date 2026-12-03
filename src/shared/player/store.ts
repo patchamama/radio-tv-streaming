@@ -23,7 +23,8 @@ export const usePlayer = create<PlayerState>()(
       rate: 1,
       seekTo: null,
       time: 0,
-      play: (track, at) => set({ track, seekTo: at ?? null, time: 0 }),
+      play: (track, at) =>
+        set((s) => ({ track: s.track?.url === track.url ? s.track : track, seekTo: at ?? null, time: at ?? 0 })),
       stop: () => set({ track: null }),
       setRate: (rate) => set({ rate }),
       setTime: (time) => set({ time }),

@@ -59,7 +59,7 @@ export function SearchPage() {
         {text.trim() && (
           <p className="w-full text-sm">
             {t('searchElsewhere')}{' '}
-            <a className="link" target="_blank" rel="noreferrer" href={`https://www.ivoox.com/${encodeURIComponent(text.trim().replace(/\s+/g, '-'))}_sb.html`}>iVoox</a>
+            <a className="link" target="_blank" rel="noreferrer" href={`https://www.ivoox.com/${encodeURIComponent(text.trim().replace(/\s+/g, '-'))}_sw_1_1.html`}>iVoox</a>
             {' · '}
             <a className="link" target="_blank" rel="noreferrer" href={`https://open.spotify.com/search/${encodeURIComponent(text.trim())}/podcastAndEpisodes`}>Spotify</a>
           </p>
