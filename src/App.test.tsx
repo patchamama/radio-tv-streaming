@@ -20,8 +20,12 @@ it('shows the app version in the banner', () => {
 
 it('switches the interface language', async () => {
   render(<App />)
-  await userEvent.click(screen.getByRole('radio', { name: 'Deutsch' }))
-  expect(screen.getByRole('radiogroup', { name: 'Sprache' })).toBeInTheDocument()
+  expect(screen.queryByRole('menuitemradio')).not.toBeInTheDocument()
+  await userEvent.click(screen.getByRole('button', { name: /Idioma/ }))
+  expect(screen.getAllByRole('menuitemradio')).toHaveLength(3)
+  await userEvent.click(screen.getByRole('menuitemradio', { name: 'Deutsch' }))
+  expect(screen.getByRole('button', { name: /Sprache/ })).toHaveAttribute('aria-expanded', 'false')
+  expect(screen.queryByRole('menuitemradio')).not.toBeInTheDocument()
 })
 
 it('lists live radio and plays the chosen station', async () => {
@@ -46,4 +50,11 @@ it.each([
   const link = screen.getByRole('link', { name: 'Radio' })
   expect(link.querySelector('.sr-only') !== null).toBe(hidden)
   expect(link.querySelectorAll('svg')).toHaveLength(icons)
+})
+
+it('closes the language menu with Escape', async () => {
+  render(<App />)
+  await userEvent.click(screen.getByRole('button', { name: /Idioma/ }))
+  await userEvent.keyboard('{Escape}')
+  expect(screen.queryByRole('menuitemradio')).not.toBeInTheDocument()
 })

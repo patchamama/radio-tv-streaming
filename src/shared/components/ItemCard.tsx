@@ -3,6 +3,7 @@ import { useT, usePrefs } from '../i18n/prefs'
 import { FavoriteButton } from '../library/FavoriteButton'
 import { usePlayer } from '../player/store'
 import type { FeedItem } from '../types'
+import { ArticleLink } from './ArticleLink'
 import { PlayButton } from './PlayButton'
 
 export function ItemCard({ item, sourceName }: { item: FeedItem; sourceName: string }) {
@@ -45,7 +46,7 @@ export function ItemCard({ item, sourceName }: { item: FeedItem; sourceName: str
         {track && <PlayButton label={`${t('listen')} ${item.title}`} onClick={() => play(track)} />}
         {item.videoId && !embed && <PlayButton label={`${t('watch')} ${item.title}`} onClick={playVideo} />}
         {track && <FavoriteButton track={track} />}
-        {item.link && <a className="link text-sm" href={item.link} target="_blank" rel="noreferrer">{t('open')}</a>}
+        {item.link && <ArticleLink href={item.link} title={item.title} />}
       </div>
     </li>
   )

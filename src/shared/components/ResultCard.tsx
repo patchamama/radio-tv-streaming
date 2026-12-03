@@ -6,6 +6,7 @@ import { parseFeed } from '../feeds/parse'
 import { usePrefs, useT } from '../i18n/prefs'
 import { FavoriteButton } from '../library/FavoriteButton'
 import { usePlayer } from '../player/store'
+import { ArticleLink } from './ArticleLink'
 import { FileList } from './FileList'
 import { PlayButton } from './PlayButton'
 import type { Result } from '../result'
@@ -53,7 +54,7 @@ export function ResultCard({ result: r }: { result: Result }) {
           <button className="btn" aria-expanded={open} onClick={() => setOpen(!open)}>{t('episodes')}</button>
         )}
         {r.track && <FavoriteButton track={r.track} />}
-        {r.link && <a className="link text-sm" href={r.link} target="_blank" rel="noreferrer">{t('open')}</a>}
+        {r.link && <ArticleLink href={r.link} title={r.title} />}
       </div>
       {open && (
         <>

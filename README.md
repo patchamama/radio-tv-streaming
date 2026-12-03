@@ -2,6 +2,8 @@
 
 Listen to and watch information in German, British and American English, and Spanish (Spain, Mexico, Cuba).
 
+**Open it:** https://patchamama.github.io/radio-tv-streaming/
+
 ![React](https://img.shields.io/badge/React-19-61DAFB?logo=react&logoColor=black)
 ![TypeScript](https://img.shields.io/badge/TypeScript-6-3178C6?logo=typescript&logoColor=white)
 ![Vite](https://img.shields.io/badge/Vite-8-646CFF?logo=vite&logoColor=white)
@@ -35,6 +37,9 @@ Listen to and watch information in German, British and American English, and Spa
 - The last played item and its position are restored when you come back
 - Menus, categories and sections as icons, text or both; flag buttons for the language; search and settings at the top right
 - Speed, download, bookmarks and transcription live in a player panel that stays folded until opened
+- Cards with a minimal play button for audio and video, and a text button that opens the article in the browser
+- Language selector with flags in a drop-down menu
+- Content Security Policy and validation of imported or synchronized data
 - Interface in Spanish, English and German
 - Source catalog filtered by edition, category and CEFR level
 
@@ -75,7 +80,13 @@ Every push to `main` runs the tests and publishes the site to GitHub Pages: http
 | Color themes and resume of the last played item | 0.11.0 | Done |
 | Icon and text menus, flags, compact mobile player | 0.12.0 | Done |
 | Foldable player options | 0.13.0 | Done |
-| Accessibility and security hardening | 1.0.0 | Pending |
+| Article buttons, language menu, accessibility and security hardening | 1.0.0 | Done |
+
+## Pending
+
+- [ ] Test installation, offline use and transcription on real iPhone, iPad and Safari on macOS
+- [ ] Run `build.bat` on Windows and `build.sh` on Linux
+- [ ] Verify GitHub synchronization and Spotify, Podcast Index and YouTube search with real accounts
 
 ## Ideas for the future
 

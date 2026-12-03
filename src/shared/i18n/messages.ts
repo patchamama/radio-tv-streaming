@@ -2,6 +2,7 @@ export const LANGS = ['es', 'en', 'de'] as const
 export type Lang = (typeof LANGS)[number]
 
 const es = {
+  read: "Leer",
   options: "Opciones",
   display: "Menús y apartados",
   "display.both": "Iconos y texto",
@@ -123,6 +124,7 @@ const es = {
 export type MessageKey = keyof typeof es
 
 const en: typeof es = {
+  read: "Read",
   options: "Options",
   display: "Menus and sections",
   "display.both": "Icons and text",
@@ -242,6 +244,7 @@ const en: typeof es = {
 }
 
 const de: typeof es = {
+  read: "Lesen",
   options: "Optionen",
   display: "Menüs und Bereiche",
   "display.both": "Symbole und Text",

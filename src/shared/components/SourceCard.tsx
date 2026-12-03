@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react'
 import { useT } from '../i18n/prefs'
 import type { Source } from '../types'
+import { Icon } from './Icon'
 
 export function SourceCard({ source, children }: { source: Source; children?: ReactNode }) {
   const t = useT()
@@ -12,7 +13,9 @@ export function SourceCard({ source, children }: { source: Source; children?: Re
       </p>
       <div className="mt-2 flex flex-wrap items-center gap-3">
         {children}
-        <a className="link text-sm" href={source.homepage} target="_blank" rel="noreferrer">{t('site')}</a>
+        <a className="icon-action" href={source.homepage} target="_blank" rel="noreferrer" aria-label={`${t('site')}: ${source.name}`} title={t('site')}>
+          <Icon name="web" />
+        </a>
       </div>
     </li>
   )

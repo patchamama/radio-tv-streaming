@@ -7,12 +7,12 @@ import { SearchPage } from './features/search/SearchPage'
 import { AudiobooksPage } from './features/audiobooks/AudiobooksPage'
 import { LibraryPage } from './features/library/LibraryPage'
 import { LivePage } from './features/live/LivePage'
-import { LANGS, type Lang, type MessageKey } from './shared/i18n/messages'
+import type { MessageKey } from './shared/i18n/messages'
 import { usePrefs, useT } from './shared/i18n/prefs'
 import { OfflineNotice } from './shared/offline/OfflineNotice'
-import { Flag } from './shared/components/Flag'
 import { Icon } from './shared/components/Icon'
 import { Labeled } from './shared/components/Labeled'
+import { LanguageMenu } from './shared/components/LanguageMenu'
 import { PlayerBar } from './shared/player/PlayerBar'
 import { usePlayer } from './shared/player/store'
 import { applyTheme } from './shared/theme'
@@ -33,7 +33,6 @@ type Page = keyof typeof PAGES
 
 // Search and settings live as icons at the top right.
 const NAV = ['radio', 'tv', 'news', 'podcast', 'youtube', 'audiobooks', 'library'] as const
-const LANGUAGE_NAMES: Record<Lang, string> = { es: 'Español', en: 'English', de: 'Deutsch' }
 
 const fromHash = (): Page => {
   const page = window.location.hash.slice(1)
@@ -42,7 +41,7 @@ const fromHash = (): Page => {
 
 function Shell() {
   const t = useT()
-  const { lang, setLang } = usePrefs()
+  const lang = usePrefs((s) => s.lang)
   const playing = usePlayer((s) => !!s.track)
   const [page, setPage] = useState(fromHash)
   useEffect(() => {
@@ -80,13 +79,7 @@ function Shell() {
             ))}
           </nav>
           <div className="ml-auto flex items-center gap-1.5">
-            <div role="radiogroup" aria-label={t('language')} className="flex gap-1">
-              {LANGS.map((l) => (
-                <button key={l} type="button" role="radio" aria-checked={l === lang} aria-label={LANGUAGE_NAMES[l]} title={LANGUAGE_NAMES[l]} className="top-button" onClick={() => setLang(l)}>
-                  <Flag code={l} />
-                </button>
-              ))}
-            </div>
+            <LanguageMenu />
             {(['search', 'settings'] as const).map((p) => (
               <a key={p} href={`#${p}`} aria-current={p === page ? 'page' : undefined} aria-label={t(`nav.${p}`)} title={t(`nav.${p}`)} className="top-button">
                 <Icon name={p} size={22} />

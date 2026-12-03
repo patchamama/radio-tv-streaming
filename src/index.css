@@ -45,7 +45,7 @@ body {
   input.field, select.field { font-size: 16px; }
 }
 .cards { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fill, minmax(min(100%, 19rem), 1fr)); }
-.play { @apply flex h-12 w-12 shrink-0 cursor-pointer items-center justify-center rounded-full bg-accent text-white shadow-md transition hover:scale-105 hover:brightness-110; }
+.icon-action { @apply flex h-11 w-11 shrink-0 cursor-pointer items-center justify-center rounded-full border border-slate-300 text-slate-700 transition-colors hover:border-accent hover:text-accent-text dark:border-slate-700 dark:text-slate-200; }
 .skip { @apply sr-only focus:not-sr-only focus:absolute focus:left-2 focus:top-2 focus:z-20 focus:rounded focus:bg-accent focus:p-2 focus:text-white; }
 :focus-visible { outline: 3px solid #f59e0b; outline-offset: 2px; }
 .safe-bottom { padding-bottom: calc(0.75rem + env(safe-area-inset-bottom)); }

@@ -29,3 +29,18 @@ describe('merge', () => {
     expect(merge(a, b)).toEqual({ x: b.x, y: a.y, z: b.z })
   })
 })
+
+describe('merge with untrusted data', () => {
+  it('drops malformed records and unsafe addresses from synced or imported files', () => {
+    const remote = {
+      ok: { id: 'ok', updatedAt: 1, track: { url: 'https://x.test/a' } },
+      broken: null,
+      noStamp: { id: 'noStamp' },
+      mismatch: { id: 'other', updatedAt: 1 },
+      script: { id: 'script', updatedAt: 1, track: { url: 'javascript:alert(1)' } },
+      source: { id: 'source', updatedAt: 1, url: 'file:///etc/passwd' },
+    }
+    expect(Object.keys(merge({}, remote as never))).toEqual(['ok'])
+    expect(merge({}, 'nonsense' as never)).toEqual({})
+  })
+})

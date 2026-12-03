@@ -49,3 +49,25 @@ export function pwa(version: string): Plugin {
     },
   }
 }
+
+const POLICY = [
+  "default-src 'self'",
+  // The speech model runtime is WebAssembly, loaded by Transformers.js from jsDelivr.
+  "script-src 'self' 'wasm-unsafe-eval' blob: https://cdn.jsdelivr.net",
+  "worker-src 'self' blob:",
+  "style-src 'self' 'unsafe-inline'",
+  "img-src 'self' https: data: blob:",
+  "media-src 'self' https: blob: data:",
+  "connect-src 'self' https: blob: data:",
+  'frame-src https://www.youtube-nocookie.com https://open.spotify.com',
+  "object-src 'none'",
+  "base-uri 'self'",
+  "form-action 'self'",
+].join('; ')
+
+/** Production only: the development server needs inline scripts. */
+export const securityPolicy = (): Plugin => ({
+  name: 'content-security-policy',
+  apply: 'build',
+  transformIndexHtml: () => [{ tag: 'meta', attrs: { 'http-equiv': 'Content-Security-Policy', content: POLICY }, injectTo: 'head-prepend' }],
+})
