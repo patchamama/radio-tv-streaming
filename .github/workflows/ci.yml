@@ -27,6 +27,7 @@ jobs:
       - run: npm ci
       - run: npm run lint
       - run: npm test
+      - run: sh -n start.sh build.sh scripts/ensure-node.sh
       - if: startsWith(github.ref, 'refs/tags/')
         run: npm run check-version
       - run: npm run aggregate

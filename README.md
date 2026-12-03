@@ -23,15 +23,29 @@ Listen to and watch information in German, British and American English, and Spa
 - Credentials encrypted with a master password (PBKDF2 and AES-GCM)
 - Optional synchronization of favorites, bookmarks and custom sources to a GitHub repository
 - Favorites and timestamped bookmarks with notes, resume where you left off
+- Responsive layout for phones, installable as an app, works offline (shell, catalog, last feeds and downloaded episodes)
 - Interface in Spanish, English and German
 - Source catalog filtered by edition, category and CEFR level
 
 ## Getting started
 
+| System | Build and open | Open the latest build |
+|---|---|---|
+| macOS, Linux | `./build.sh` | `./start.sh` |
+| Windows | `build.bat` | `start.bat` |
+
+The scripts install Node.js when it is missing (Homebrew, apt, dnf, pacman or winget; some ask for administrator rights).
+
+For development:
+
 ```bash
 npm install
 npm run dev
 ```
+
+## Deployment
+
+Every push to `main` runs the tests and publishes the site to GitHub Pages: https://patchamama.github.io/radio-tv-streaming/
 
 ## Scripts
 

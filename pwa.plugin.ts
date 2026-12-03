@@ -1,0 +1,51 @@
+import { existsSync, readdirSync } from 'node:fs'
+import type { Plugin } from 'vite'
+import { strategy } from './src/shared/offline/strategy'
+
+const worker = (cache: string, files: string[]) => `
+const CACHE = ${JSON.stringify(cache)}
+const FILES = ${JSON.stringify(files)}
+const strategy = ${strategy.toString()}
+
+self.addEventListener('install', (event) => {
+  event.waitUntil(caches.open(CACHE).then((c) => c.addAll(FILES)).then(() => self.skipWaiting()))
+})
+self.addEventListener('activate', (event) => {
+  event.waitUntil(caches.keys()
+    .then((keys) => Promise.all(keys.filter((k) => k.startsWith('rg-shell-') && k !== CACHE).map((k) => caches.delete(k))))
+    .then(() => self.clients.claim()))
+})
+self.addEventListener('fetch', (event) => {
+  const { request } = event
+  const mode = request.method === 'GET' ? strategy(request.url, self.registration.scope) : 'bypass'
+  if (mode === 'bypass') return
+  event.respondWith((async () => {
+    const cache = await caches.open(CACHE)
+    const cached = await cache.match(request, { ignoreSearch: true, ignoreVary: true })
+    if (mode === 'cache-first' && cached) return cached
+    try {
+      const response = await fetch(request)
+      if (response.ok) await cache.put(request, response.clone())
+      return response
+    } catch (error) {
+      if (cached) return cached
+      throw error
+    }
+  })())
+})
+`
+
+/** Emits a service worker that precaches the app shell and the catalog data. */
+export function pwa(version: string): Plugin {
+  return {
+    name: 'offline-service-worker',
+    apply: 'build',
+    generateBundle(_options, bundle) {
+      const assets = Object.keys(bundle).filter((f) => !f.endsWith('.map') && !f.endsWith('.wasm'))
+      const feeds = existsSync('public/data/feeds') ? readdirSync('public/data/feeds').map((f) => `data/feeds/${f}`) : []
+      const files = ['./', 'index.html', 'manifest.webmanifest', 'icon-192.png', 'data/sources.json', ...feeds, ...assets]
+      const cache = `rg-shell-${version}-${Date.now()}`
+      this.emitFile({ type: 'asset', fileName: 'sw.js', source: worker(cache, [...new Set(files)]) })
+    },
+  }
+}

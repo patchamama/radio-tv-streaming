@@ -1,0 +1,25 @@
+const CACHE = 'rg-downloads'
+
+const store = () => (typeof caches === 'undefined' ? null : caches.open(CACHE))
+
+export async function download(url: string): Promise<void> {
+  const cache = await store()
+  if (!cache) throw new Error('Offline storage is not available')
+  const res = await fetch(url)
+  if (!res.ok) throw new Error(`HTTP ${res.status}`)
+  await cache.put(url, res)
+  await navigator.storage?.persist?.()
+}
+
+export async function isDownloaded(url: string): Promise<boolean> {
+  return !!(await (await store())?.match(url))
+}
+
+export async function offlineUrl(url: string): Promise<string | null> {
+  const res = await (await store())?.match(url)
+  return res ? URL.createObjectURL(await res.blob()) : null
+}
+
+export async function removeDownload(url: string): Promise<void> {
+  await (await store())?.delete(url)
+}

@@ -7,6 +7,7 @@ import { LibraryPage } from './features/library/LibraryPage'
 import { LivePage } from './features/live/LivePage'
 import { LANGS, type Lang, type MessageKey } from './shared/i18n/messages'
 import { usePrefs, useT } from './shared/i18n/prefs'
+import { OfflineNotice } from './shared/offline/OfflineNotice'
 import { PlayerBar } from './shared/player/PlayerBar'
 import { handleSpotifyRedirect } from './shared/spotify'
 
@@ -42,20 +43,21 @@ function Shell() {
   }, [lang])
   const View = PAGES[page]
   return (
-    <div className="min-h-screen pb-48">
+    <div className="min-h-screen pb-64">
+      <OfflineNotice />
       <header className="border-b border-slate-300 dark:border-slate-700">
         <div className="mx-auto flex max-w-6xl flex-wrap items-center gap-4 p-4">
           <h1 className="text-xl font-bold">
             Radio German <span className="text-sm font-normal opacity-60">v{__APP_VERSION__}</span>
           </h1>
-          <nav className="flex flex-1 flex-wrap gap-2">
+          <nav className="order-last flex w-full gap-1 overflow-x-auto md:order-none md:w-auto md:flex-1 md:flex-wrap">
             {(Object.keys(PAGES) as Page[]).map((p) => (
               <a key={p} href={`#${p}`} aria-current={p === page ? 'page' : undefined} className="tab">
                 {t(`nav.${p}` as MessageKey)}
               </a>
             ))}
           </nav>
-          <label className="text-sm">
+          <label className="ml-auto text-sm">
             {t('language')}{' '}
             <select className="field" value={lang} onChange={(e) => setLang(e.target.value as Lang)}>
               {LANGS.map((l) => (
@@ -74,7 +76,7 @@ function Shell() {
 }
 
 export function App() {
-  const [client] = useState(() => new QueryClient({ defaultOptions: { queries: { staleTime: 300_000, retry: 1 } } }))
+  const [client] = useState(() => new QueryClient({ defaultOptions: { queries: { staleTime: 300_000, retry: 1, networkMode: 'offlineFirst' } } }))
   return (
     <QueryClientProvider client={client}>
       <Shell />

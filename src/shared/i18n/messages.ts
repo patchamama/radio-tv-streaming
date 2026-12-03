@@ -2,6 +2,11 @@ export const LANGS = ['es', 'en', 'de'] as const
 export type Lang = (typeof LANGS)[number]
 
 const es = {
+  offline: "Sin conexión: se muestran los datos guardados.",
+  download: "Descargar",
+  downloading: "Descargando…",
+  removeDownload: "Quitar descarga",
+  downloadFailed: "No se puede descargar",
   "nav.settings": "Ajustes",
   accounts: "Cuentas y credenciales (cifradas)",
   masterPassword: "Clave maestra",
@@ -71,6 +76,11 @@ const es = {
 export type MessageKey = keyof typeof es
 
 const en: typeof es = {
+  offline: "Offline: showing saved data.",
+  download: "Download",
+  downloading: "Downloading…",
+  removeDownload: "Remove download",
+  downloadFailed: "Download not possible",
   "nav.settings": "Settings",
   accounts: "Accounts and credentials (encrypted)",
   masterPassword: "Master password",
@@ -138,6 +148,11 @@ const en: typeof es = {
 }
 
 const de: typeof es = {
+  offline: "Offline: gespeicherte Daten werden angezeigt.",
+  download: "Herunterladen",
+  downloading: "Wird geladen…",
+  removeDownload: "Download entfernen",
+  downloadFailed: "Download nicht möglich",
   "nav.settings": "Einstellungen",
   accounts: "Konten und Zugangsdaten (verschlüsselt)",
   masterPassword: "Master-Passwort",

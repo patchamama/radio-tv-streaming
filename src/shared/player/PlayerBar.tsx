@@ -1,5 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { useT } from '../i18n/prefs'
+import { DownloadButton } from '../offline/DownloadButton'
+import { offlineUrl } from '../offline/downloads'
 import { BookmarkForm } from '../library/BookmarkForm'
 import { FavoriteButton } from '../library/FavoriteButton'
 import { usePlayer } from './store'
@@ -27,9 +29,16 @@ export function PlayerBar() {
         destroy = () => hls.destroy()
         start()
       })
-    } else {
+    } else if (track.live) {
       el.src = track.url
       start()
+    } else {
+      void offlineUrl(track.url).catch(() => null).then((local) => {
+        if (cancelled) return
+        el.src = local ?? track.url
+        if (local) destroy = () => URL.revokeObjectURL(local)
+        start()
+      })
     }
     return () => {
       cancelled = true
@@ -49,10 +58,10 @@ export function PlayerBar() {
   return (
     <section
       aria-label={t('player')}
-      className="fixed inset-x-0 bottom-0 z-10 border-t border-slate-300 bg-white p-3 dark:border-slate-700 dark:bg-slate-900"
+      className="safe-bottom fixed inset-x-0 bottom-0 z-10 max-h-[60vh] overflow-y-auto border-t border-slate-300 bg-white p-3 dark:border-slate-700 dark:bg-slate-900"
     >
       <div className="mx-auto flex max-w-6xl flex-wrap items-center gap-3">
-        <div className="min-w-0 flex-1">
+        <div className="min-w-0 basis-full sm:basis-0 sm:flex-1">
           <p className="truncate font-semibold">{track.title}</p>
           <p className="truncate text-sm opacity-70">{track.live ? t('live') : track.subtitle}</p>
           {failed === track.url && <p role="alert" className="text-sm text-red-600">{t('playError')}</p>}
@@ -87,6 +96,7 @@ export function PlayerBar() {
           </label>
         )}
         <FavoriteButton track={track} />
+        {!track.live && <DownloadButton key={track.url} track={track} />}
         <button className="btn" onClick={stop}>{t('close')}</button>
         {!track.live && <BookmarkForm key={track.id} track={track} />}
       </div>
