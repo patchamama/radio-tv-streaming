@@ -1,16 +1,21 @@
-import { useState } from 'react'
-import { filterSources, type SourceFilter } from '../../shared/catalog/filter'
+import { filterSources } from '../../shared/catalog/filter'
+import { sourceTrack } from '../../shared/catalog/source-track'
+import { useSourceFilter } from '../../shared/catalog/useSourceFilter'
 import { useCatalog } from '../../shared/catalog/useCatalog'
 import { Filters } from '../../shared/components/Filters'
 import { LiveActions } from '../../shared/components/LiveActions'
 import { SourceCard } from '../../shared/components/SourceCard'
 import { Status } from '../../shared/components/Status'
+import { usePlayer } from '../../shared/player/store'
+import { useRandomPick } from '../../shared/random'
 import type { SourceKind } from '../../shared/types'
 
 export function LivePage({ kind }: { kind: Extract<SourceKind, 'radio' | 'tv'> }) {
   const catalog = useCatalog()
-  const [filter, setFilter] = useState<SourceFilter>({})
+  const [filter, setFilter] = useSourceFilter()
+  const play = usePlayer((s) => s.play)
   const list = filterSources(catalog.data ?? [], { ...filter, kinds: [kind] })
+  useRandomPick(list, (source) => play(sourceTrack(source)))
   return (
     <>
       <Filters value={filter} onChange={setFilter} />

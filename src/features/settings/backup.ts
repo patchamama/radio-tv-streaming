@@ -7,6 +7,7 @@ import { MODELS } from '../../shared/models'
 import { POSITIONS } from '../../shared/player/layout'
 import { VAULT_STORAGE } from '../../shared/secrets'
 import { MODES, PALETTES } from '../../shared/theme'
+import { EDITIONS } from '../../shared/types'
 import { parseSources } from './source-repo'
 
 const LIBRARY: (keyof LibraryData)[] = ['favorites', 'bookmarks', 'sources']
@@ -18,6 +19,7 @@ const ALLOWED = {
   palette: Object.keys(PALETTES),
   mode: MODES,
   playerPosition: POSITIONS,
+  edition: ['', ...EDITIONS],
 } as const
 type Setting = keyof typeof ALLOWED
 

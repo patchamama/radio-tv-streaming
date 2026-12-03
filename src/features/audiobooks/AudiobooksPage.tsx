@@ -8,7 +8,7 @@ import { ResultCard } from '../../shared/components/ResultCard'
 import { SourceCard } from '../../shared/components/SourceCard'
 import { Status } from '../../shared/components/Status'
 import { REGIONS } from '../../shared/editions'
-import { useT } from '../../shared/i18n/prefs'
+import { usePrefs, useT } from '../../shared/i18n/prefs'
 import { LEVELS, type Edition, type Level } from '../../shared/types'
 
 const LANGUAGES: { edition: Edition; name: string }[] = [
@@ -21,7 +21,10 @@ const GENRES = ['fiction', 'children', 'poetry', 'history', 'philosophy', 'myste
 export function AudiobooksPage() {
   const t = useT()
   const catalog = useCatalog()
-  const [edition, setEdition] = useState<Edition>('de')
+  const [edition, setEdition] = useState<Edition>(() => {
+    const preferred = usePrefs.getState().edition.slice(0, 2)
+    return LANGUAGES.find((l) => l.edition.startsWith(preferred) && preferred)?.edition ?? 'de'
+  })
   const [genre, setGenre] = useState('')
   const [level, setLevel] = useState<Level | ''>('')
   const [text, setText] = useState('')

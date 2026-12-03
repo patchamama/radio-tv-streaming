@@ -53,6 +53,9 @@ Listen to and watch information in German, British and American English, and Spa
 - On air titles for stations that publish them to browsers (ARD channels through the ARD programme guide, WDR 5, ORF Ö1), with a live indicator
 - Long titles slide when they do not fit, pause on hover and stay still with reduced motion
 - Latest entry of each news, podcast and video source, showing only the time when it is from today
+- Random channel button that chooses within the source language and the filters in force
+- Source language selector in the header; interface language in Settings
+- On phones, sections show icons only by default; sections and filter chips stay on one line that slides sideways, with arrows pointing to hidden options
 - Interface in Spanish, English and German
 - Source catalog filtered by edition, category and CEFR level
 
@@ -100,6 +103,7 @@ Every push to `main` runs the tests and publishes the site to GitHub Pages: http
 | Favorites on every card, folded filters, language inside settings | 1.3.0 | Done |
 | Several repositories, Spotify Premium playback, backup, player position | 1.4.0 | Done |
 | On air titles, moving titles, latest entry time | 1.5.0 | Done |
+| Random channel, source language selector, one-line sections, icons on phones | 1.6.0 | Done |
 
 ## Pending
 

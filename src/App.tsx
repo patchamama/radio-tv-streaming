@@ -13,6 +13,9 @@ import { usePrefs, useT } from './shared/i18n/prefs'
 import { OfflineNotice } from './shared/offline/OfflineNotice'
 import { Icon } from './shared/components/Icon'
 import { Labeled } from './shared/components/Labeled'
+import { EditionMenu } from './shared/components/EditionMenu'
+import { useRandom } from './shared/random'
+import { ScrollRow } from './shared/components/ScrollRow'
 import { useFilterPanel } from './shared/components/filter-panel'
 import { PAGE_CLASS } from './shared/player/layout'
 import { PlayerBar } from './shared/player/PlayerBar'
@@ -54,6 +57,7 @@ function Shell() {
   const [previous, setPrevious] = useState<Page>(() => (isPanel(fromHash()) ? 'radio' : fromHash()))
   if (!isPanel(page) && page !== previous) setPrevious(page)
   const filters = useFilterPanel()
+  const pickRandom = useRandom((s) => s.pick)
   useEffect(() => {
     const onHash = () => setPage(fromHash())
     window.addEventListener('hashchange', onHash)
@@ -74,29 +78,71 @@ function Shell() {
   const View = PAGES[page]
   return (
     <div className={`min-h-screen ${playing ? PAGE_CLASS[playerPosition] : 'pb-4'}`}>
-      <a className="skip" href="#content" onClick={(e) => { e.preventDefault(); document.getElementById('content')?.focus() }}>{t('skip')}</a>
+      <a
+        className="skip"
+        href="#content"
+        onClick={(e) => {
+          e.preventDefault()
+          document.getElementById('content')?.focus()
+        }}
+      >
+        {t('skip')}
+      </a>
       <OfflineNotice />
       <header className="banner">
         <div className="mx-auto flex max-w-[110rem] flex-wrap items-center gap-4 p-4">
           <h1 className="text-xl font-extrabold tracking-tight">
-            Radio TV Streaming <span className="rounded-full bg-black/25 px-2 py-0.5 text-xs font-medium">v{__APP_VERSION__}</span>
+            Radio TV Streaming{' '}
+            <span className="rounded-full bg-black/25 px-2 py-0.5 text-xs font-medium">
+              v{__APP_VERSION__}
+            </span>
           </h1>
-          <nav className="order-last flex w-full flex-wrap gap-1 md:order-none md:w-auto md:flex-1">
-            {NAV.map((p) => (
-              <a key={p} href={`#${p}`} aria-current={p === page ? 'page' : undefined} className="tab">
-                <Labeled icon={<Icon name={p} />} text={t(`nav.${p}`)} />
-              </a>
-            ))}
+          <div className="order-last flex w-full min-w-0 items-center gap-1 md:order-none md:w-auto md:flex-1">
+            <ScrollRow current={page} className="flex-1">
+              <nav className="flex w-max gap-1">
+                {NAV.map((p) => (
+                  <a key={p} href={`#${p}`} aria-current={p === page ? 'page' : undefined} className="tab">
+                    <Labeled icon={<Icon name={p} />} text={t(`nav.${p}`)} />
+                  </a>
+                ))}
+              </nav>
+            </ScrollRow>
+            {pickRandom && (
+              <button
+                type="button"
+                className="tab cursor-pointer"
+                aria-label={t('random')}
+                title={t('random')}
+                onClick={pickRandom}
+              >
+                <Icon name="random" />
+              </button>
+            )}
             {FILTERED.includes(page) && (
-              <button type="button" className="tab cursor-pointer aria-expanded:bg-white/25" aria-expanded={filters.open} aria-controls="filters"
-                aria-label={t('filters')} title={t('filters')} onClick={filters.toggle}>
+              <button
+                type="button"
+                className="tab cursor-pointer aria-expanded:bg-white/25"
+                aria-expanded={filters.open}
+                aria-controls="filters"
+                aria-label={t('filters')}
+                title={t('filters')}
+                onClick={filters.toggle}
+              >
                 <Icon name="filter" />
               </button>
             )}
-          </nav>
+          </div>
           <div className="ml-auto flex items-center gap-1.5">
+            <EditionMenu />
             {(['search', 'settings'] as const).map((p) => (
-              <a key={p} href={`#${p === page ? previous : p}`} aria-current={p === page ? 'page' : undefined} aria-label={t(`nav.${p}`)} title={t(`nav.${p}`)} className="top-button">
+              <a
+                key={p}
+                href={`#${p === page ? previous : p}`}
+                aria-current={p === page ? 'page' : undefined}
+                aria-label={t(`nav.${p}`)}
+                title={t(`nav.${p}`)}
+                className="top-button"
+              >
                 <Icon name={p} size={22} />
               </a>
             ))}
@@ -113,7 +159,12 @@ function Shell() {
 }
 
 export function App() {
-  const [client] = useState(() => new QueryClient({ defaultOptions: { queries: { staleTime: 300_000, retry: 1, networkMode: 'offlineFirst' } } }))
+  const [client] = useState(
+    () =>
+      new QueryClient({
+        defaultOptions: { queries: { staleTime: 300_000, retry: 1, networkMode: 'offlineFirst' } },
+      }),
+  )
   return (
     <QueryClientProvider client={client}>
       <Shell />

@@ -1,29 +1,36 @@
 import { useState } from 'react'
-import { filterSources, normalize, type SourceFilter } from '../../shared/catalog/filter'
+import { filterSources, normalize } from '../../shared/catalog/filter'
+import { useSourceFilter } from '../../shared/catalog/useSourceFilter'
 import { useCatalog } from '../../shared/catalog/useCatalog'
 import { Filters } from '../../shared/components/Filters'
 import { ItemCard } from '../../shared/components/ItemCard'
+import { OnlyChip } from '../../shared/components/OnlyChip'
 import { Status } from '../../shared/components/Status'
 import { useFeeds } from '../../shared/feeds/useFeeds'
 import { useT } from '../../shared/i18n/prefs'
-import type { SourceKind } from '../../shared/types'
+import { useRandomPick } from '../../shared/random'
+import type { Source, SourceKind } from '../../shared/types'
 
 const PAGE = 30
 
 export function FeedPage({ kind }: { kind: Extract<SourceKind, 'news' | 'podcast' | 'youtube'> }) {
   const t = useT()
   const catalog = useCatalog()
-  const [filter, setFilter] = useState<SourceFilter>({ edition: 'de' })
+  const [filter, setFilter] = useSourceFilter()
+  const [only, setOnly] = useState<Source | null>(null)
   const [shown, setShown] = useState(PAGE)
   // The text box searches item titles and summaries, not source names.
   const sources = filterSources(catalog.data ?? [], { ...filter, text: '', kinds: [kind] })
-  const feeds = useFeeds(sources)
+  const shownSources = only ? sources.filter((s) => s.id === only.id) : sources
+  const feeds = useFeeds(shownSources)
+  useRandomPick(sources, (source) => { setOnly(source); setShown(PAGE) })
   const text = normalize(filter.text?.trim() ?? '')
   const items = feeds.items.filter((i) => !text || normalize(`${i.title} ${i.summary}`).includes(text))
   const byId = new Map(sources.map((s) => [s.id, s]))
   return (
     <>
-      <Filters value={filter} onChange={(f) => { setFilter(f); setShown(PAGE) }} />
+      <Filters value={filter} onChange={(f) => { setFilter(f); setOnly(null); setShown(PAGE) }} />
+      {only && <OnlyChip name={only.name} onClear={() => setOnly(null)} />}
       <Status loading={catalog.isLoading || feeds.loading} error={catalog.isError} empty={!feeds.loading && items.length === 0} />
       <ul className="cards">
         {items.slice(0, shown).map((i) => (

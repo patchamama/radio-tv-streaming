@@ -8,7 +8,7 @@ import { Icon } from '../../shared/components/Icon'
 import { SourceCard } from '../../shared/components/SourceCard'
 import { Status } from '../../shared/components/Status'
 import { useFeeds } from '../../shared/feeds/useFeeds'
-import { useT } from '../../shared/i18n/prefs'
+import { usePrefs, useT } from '../../shared/i18n/prefs'
 import { usePlayer } from '../../shared/player/store'
 import { useSecrets } from '../../shared/secrets'
 import { EDITIONS, type Edition, type Source } from '../../shared/types'
@@ -21,7 +21,7 @@ export function SearchPage() {
   const t = useT()
   const accounts = useSecrets((s) => s.accounts)
   const [text, setText] = useState('')
-  const [edition, setEdition] = useState<Edition>('de')
+  const [edition, setEdition] = useState<Edition>(() => usePrefs.getState().edition || 'de')
   const [selected, setSelected] = useState<ProviderId[]>(ALL)
   const [query, setQuery] = useState('')
   const jobs = searchJobs(accounts ?? []).filter((j) => selected.includes(j.provider))

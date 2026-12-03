@@ -1,15 +1,20 @@
 import { useState } from 'react'
-import { filterSources, type SourceFilter } from '../../shared/catalog/filter'
+import { filterSources } from '../../shared/catalog/filter'
+import { sourceTrack } from '../../shared/catalog/source-track'
+import { useSourceFilter } from '../../shared/catalog/useSourceFilter'
 import { useCatalog } from '../../shared/catalog/useCatalog'
 import { Chips } from '../../shared/components/Chips'
 import { Filters } from '../../shared/components/Filters'
 import { Icon } from '../../shared/components/Icon'
 import { LiveActions } from '../../shared/components/LiveActions'
+import { OnlyChip } from '../../shared/components/OnlyChip'
 import { SourceCard } from '../../shared/components/SourceCard'
 import { Status } from '../../shared/components/Status'
 import { useFeeds } from '../../shared/feeds/useFeeds'
 import { useT } from '../../shared/i18n/prefs'
-import type { FeedItem, SourceKind } from '../../shared/types'
+import { usePlayer } from '../../shared/player/store'
+import { useRandomPick } from '../../shared/random'
+import type { FeedItem, Source, SourceKind } from '../../shared/types'
 
 const KINDS: SourceKind[] = ['radio', 'tv', 'news', 'podcast', 'youtube', 'audiobook']
 const section = (kind: SourceKind) => (kind === 'audiobook' ? 'audiobooks' : kind)
@@ -19,22 +24,30 @@ export function AllPage() {
   const t = useT()
   const catalog = useCatalog()
   const [kind, setKind] = useState<SourceKind | ''>('')
-  const [filter, setFilter] = useState<SourceFilter>({})
-  const list = filterSources(catalog.data ?? [], { ...filter, kinds: kind ? [kind] : undefined })
+  const [filter, setFilter] = useSourceFilter()
+  const [only, setOnly] = useState<Source | null>(null)
+  const play = usePlayer((s) => s.play)
+  const matching = filterSources(catalog.data ?? [], { ...filter, kinds: kind ? [kind] : undefined })
+  const list = only ? matching.filter((s) => s.id === only.id) : matching
+  useRandomPick(matching, (source) => {
+    setOnly(source)
+    if (source.kind === 'radio' || source.kind === 'tv') play(sourceTrack(source))
+  })
   const feeds = useFeeds(list.filter((s) => s.kind === 'news' || s.kind === 'podcast' || s.kind === 'youtube'))
   // Items arrive newest first.
   const latest = new Map<string, FeedItem>()
   for (const item of feeds.items) if (!latest.has(item.sourceId)) latest.set(item.sourceId, item)
   return (
     <>
-      <Filters value={filter} onChange={setFilter} activeBefore={kind ? t(`nav.${section(kind)}`) : undefined}
+      <Filters value={filter} onChange={(f) => { setFilter(f); setOnly(null) }} activeBefore={kind ? t(`nav.${section(kind)}`) : undefined}
         before={
-          <Chips label={t('kind')} value={kind} onChange={(v) => setKind(v as SourceKind | '')}
+          <Chips label={t('kind')} value={kind} onChange={(v) => { setKind(v as SourceKind | ''); setOnly(null) }}
             options={[
               { value: '', text: t('allTypes'), icon: <Icon name="all" size={18} />, always: true },
               ...KINDS.map((k) => ({ value: k, text: t(`nav.${section(k)}`), icon: <Icon name={section(k)} size={18} /> })),
             ]} />
         } />
+      {only && <OnlyChip name={only.name} onClear={() => setOnly(null)} />}
       <Status loading={catalog.isLoading} error={catalog.isError} empty={list.length === 0} />
       <ul className="cards">
         {list.map((s) => (

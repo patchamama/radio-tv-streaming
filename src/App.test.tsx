@@ -11,6 +11,7 @@ const catalog = [
 beforeEach(() => {
   window.location.hash = ''
   useFilterPanel.setState({ open: false })
+  usePrefs.setState({ edition: 'de' })
   usePrefs.setState({ lang: 'es' })
   vi.stubGlobal('fetch', vi.fn(async () => new Response(JSON.stringify(catalog))))
   vi.spyOn(HTMLMediaElement.prototype, 'play').mockResolvedValue()
@@ -24,12 +25,12 @@ it('shows the app version in the banner', () => {
 it('switches the interface language', async () => {
   render(<App />)
   expect(screen.getByRole('banner')).not.toHaveTextContent('Español')
-  expect(screen.queryByRole('button', { name: /Idioma/ })).not.toBeInTheDocument()
+  expect(screen.queryByRole('button', { name: /^Idioma:/ })).not.toBeInTheDocument()
   await userEvent.click(screen.getByRole('link', { name: 'Ajustes' }))
-  await userEvent.click(await screen.findByRole('button', { name: /Idioma/ }))
+  await userEvent.click(await screen.findByRole('button', { name: /^Idioma:/ }))
   expect(screen.getAllByRole('menuitemradio')).toHaveLength(3)
   await userEvent.click(screen.getByRole('menuitemradio', { name: 'Deutsch' }))
-  expect(screen.getByRole('button', { name: /Sprache/ })).toHaveAttribute('aria-expanded', 'false')
+  expect(screen.getByRole('button', { name: /^Sprache:/ })).toHaveAttribute('aria-expanded', 'false')
   expect(screen.queryByRole('menuitemradio')).not.toBeInTheDocument()
 })
 
@@ -60,7 +61,7 @@ it.each([
 it('closes the language menu with Escape', async () => {
   window.location.hash = '#settings'
   render(<App />)
-  await userEvent.click(screen.getByRole('button', { name: /Idioma/ }))
+  await userEvent.click(screen.getByRole('button', { name: /^Idioma:/ }))
   await userEvent.keyboard('{Escape}')
   expect(screen.queryByRole('menuitemradio')).not.toBeInTheDocument()
 })
@@ -70,7 +71,7 @@ it('has a view that shows everything, with labelled "all" filters', async () => 
   render(<App />)
   expect(screen.getByRole('link', { name: 'Todo' })).toHaveAttribute('aria-current', 'page')
   await userEvent.click(screen.getByRole('button', { name: 'Filtros' }))
-  expect(screen.getByRole('radio', { name: 'Todos los idiomas' })).toHaveAttribute('aria-checked', 'true')
+  expect(screen.getByRole('radio', { name: 'de' })).toHaveAttribute('aria-checked', 'true')
   expect(screen.getByRole('radio', { name: 'Todas las categorías' })).toHaveAttribute('aria-checked', 'true')
   expect(screen.getByRole('radio', { name: 'Todos los tipos' })).toHaveAttribute('aria-checked', 'true')
   window.location.hash = ''
@@ -96,4 +97,20 @@ it('closes settings when its icon is pressed again', async () => {
   await userEvent.click(gear())
   await vi.waitFor(() => expect(screen.getByRole('link', { name: 'Televisión' })).toHaveAttribute('aria-current', 'page'))
   window.location.hash = ''
+})
+
+it('chooses the language of the sources in the header', async () => {
+  render(<App />)
+  expect(await screen.findByRole('button', { name: /Escuchar Deutschlandfunk/ })).toBeInTheDocument()
+  await userEvent.click(screen.getByRole('button', { name: /Idioma de las fuentes: de/ }))
+  await userEvent.click(screen.getByRole('menuitemradio', { name: 'en-GB' }))
+  expect(screen.queryByRole('button', { name: /Escuchar Deutschlandfunk/ })).not.toBeInTheDocument()
+  expect(screen.getByRole('button', { name: /Idioma de las fuentes: en-GB/ })).toBeInTheDocument()
+})
+
+it('plays a random channel of the selected language', async () => {
+  render(<App />)
+  await screen.findByRole('button', { name: /Escuchar Deutschlandfunk/ })
+  await userEvent.click(screen.getByRole('button', { name: 'Canal al azar' }))
+  expect(screen.getByRole('region', { name: 'Reproductor' })).toHaveTextContent('Deutschlandfunk')
 })

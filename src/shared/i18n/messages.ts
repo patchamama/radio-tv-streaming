@@ -2,6 +2,12 @@ export const LANGS = ['es', 'en', 'de'] as const
 export type Lang = (typeof LANGS)[number]
 
 const es = {
+  "more.left": "Más opciones a la izquierda",
+  "more.right": "Más opciones a la derecha",
+  "display.auto": "Automático (solo iconos en el móvil)",
+  sourceLanguage: "Idioma de las fuentes",
+  random: "Canal al azar",
+  showAll: "Mostrar todos",
   latest: "Última",
   playerPlace: "Posición del reproductor",
   playerPlaceNote: "Se aplica en tablet y escritorio; en el móvil siempre queda abajo.",
@@ -166,6 +172,12 @@ const es = {
 export type MessageKey = keyof typeof es
 
 const en: typeof es = {
+  "more.left": "More options to the left",
+  "more.right": "More options to the right",
+  "display.auto": "Automatic (icons only on phones)",
+  sourceLanguage: "Source language",
+  random: "Random channel",
+  showAll: "Show all",
   latest: "Latest",
   playerPlace: "Player position",
   playerPlaceNote: "Applies on tablets and desktops; on phones it stays at the bottom.",
@@ -328,6 +340,12 @@ const en: typeof es = {
 }
 
 const de: typeof es = {
+  "more.left": "Weitere Optionen links",
+  "more.right": "Weitere Optionen rechts",
+  "display.auto": "Automatisch (auf dem Handy nur Symbole)",
+  sourceLanguage: "Sprache der Quellen",
+  random: "Zufälliger Sender",
+  showAll: "Alle anzeigen",
   latest: "Neueste",
   playerPlace: "Position des Players",
   playerPlaceNote: "Gilt für Tablet und Desktop; auf dem Handy bleibt er unten.",

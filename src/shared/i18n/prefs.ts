@@ -3,11 +3,13 @@ import { persist } from 'zustand/middleware'
 import type { ModelId } from '../models'
 import type { PlayerPosition } from '../player/layout'
 import type { Mode, Palette } from '../theme'
+import type { Edition } from '../types'
 import { LANGS, messages, type Lang, type MessageKey } from './messages'
 
 const detected = (): Lang => LANGS.find((l) => navigator.language.startsWith(l)) ?? 'es'
 
-export const DISPLAYS = ['both', 'text', 'icons'] as const
+/** `auto` shows only icons on phones and icons with text on larger screens. */
+export const DISPLAYS = ['auto', 'both', 'text', 'icons'] as const
 export type Display = (typeof DISPLAYS)[number]
 
 interface Prefs {
@@ -15,6 +17,8 @@ interface Prefs {
   model: ModelId
   display: Display
   playerPosition: PlayerPosition
+  /** Language of the sources shown; empty for all of them. */
+  edition: Edition | ''
   setPlayerPosition: (playerPosition: PlayerPosition) => void
   setDisplay: (display: Display) => void
   palette: Palette
@@ -26,8 +30,16 @@ interface Prefs {
 
 export const usePrefs = create<Prefs>()(
   persist(
-    (set) => ({ lang: detected(), model: 'base', display: 'both', playerPosition: 'right', setPlayerPosition: (playerPosition) => set({ playerPosition }), setDisplay: (display) => set({ display }), palette: 'ocean', mode: 'system', setTheme: (theme) => set(theme), setLang: (lang) => set({ lang }), setModel: (model) => set({ model }) }),
-    { name: 'rg-prefs' },
+    (set) => ({ lang: detected(), model: 'base', display: 'auto', playerPosition: 'right', edition: 'de', setPlayerPosition: (playerPosition) => set({ playerPosition }), setDisplay: (display) => set({ display }), palette: 'ocean', mode: 'system', setTheme: (theme) => set(theme), setLang: (lang) => set({ lang }), setModel: (model) => set({ model }) }),
+    {
+      name: 'rg-prefs',
+      version: 1,
+      // 'both' used to be the default: it becomes automatic.
+      migrate: (stored) => {
+        const prefs = stored as Prefs
+        return prefs.display === 'both' ? { ...prefs, display: 'auto' as const } : prefs
+      },
+    },
   ),
 )
 
