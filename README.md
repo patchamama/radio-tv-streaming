@@ -104,6 +104,7 @@ Every push to `main` runs the tests and publishes the site to GitHub Pages: http
 | Several repositories, Spotify Premium playback, backup, player position | 1.4.0 | Done |
 | On air titles, moving titles, latest entry time | 1.5.0 | Done |
 | Random channel, source language selector, one-line sections, icons on phones | 1.6.0 | Done |
+| Whole menu, source language, search and settings on one sliding line | 1.7.0 | Done |
 
 ## Pending
 

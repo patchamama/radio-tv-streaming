@@ -40,6 +40,7 @@ Static web app to listen/watch information in German (plus en-GB, en-US, es-ES, 
 - S36: "poner icono de random para mostrar canal radomize cambiando randomize del idioma seleccionado y si hay un filtro o tipo de canal, de este filtro. Los idiomas de la app deben de aparecer en settings, y donde aparece ahora el listbox a elegir un idioma de la app, ahí debe de aparecer los idiomas de las fuentes." (T26)
 - S37: "en modo teléfono o mobile por defecto que se muestren solo los iconos de las fuentes sin texto, pero se puede cambiar en los settings" (T26)
 - S38: "la parte de las fuentes debe de mostrarse en una sola linea que se puede mover a los lados con icono que muestra que hay más iconos o opciones" (T26)
+- S39: "pon todo en el menú movible en una sola linea, también el idioma a seleccionar, el buscador y settings" (T27)
 - S9: app version shown in the frontend banner and matching git tag `vX.Y.Z`; no `.claude/` in commits; no AI co-author.
 
 ## Tasks
@@ -62,6 +63,7 @@ Static web app to listen/watch information in German (plus en-GB, en-US, es-ES, 
 | T24 | v1.4.0 backup of sources and settings, player position | S32 | inline | done (tag v1.4.0) |
 | T25 | v1.5.0 on air titles, moving titles, last entry time | S33-S35 | inline | done (tag v1.5.0) |
 | T26 | v1.6.0 random channel, source language in header, icons on phones, one-line rows | S36-S38 | inline | done (tag v1.6.0) |
+| T27 | v1.7.0 single sliding menu line | S39 | inline | done (tag v1.7.0) |
 | T1 | v0.1.0 skeleton, i18n, banner, catalog, live radio, player | S1,S3,S9 | inline | done 31e3826 (RED/GREEN, v0.1.0) |
 | T2 | v0.2.0 aggregator, news, podcasts, filters | S1,S3,S4 | inline | done (tag v0.2.0) |
 | T3 | v0.3.0 live TV, YouTube views, unified search | S1,S8 | inline | done 469d73f (tag v0.3.0) |
@@ -90,3 +92,4 @@ Static web app to listen/watch information in German (plus en-GB, en-US, es-ES, 
 - L15: S32-S33 logged. v1.4.0 touches credentials (vault export is ciphertext only, opt-in) and Content Security Policy (sdk.scdn.co).
 - L16: S34-S36 logged. Radio metadata inside streams needs a request header that most servers do not allow from browsers; supported guides: ARD programme API, WDR radio text, ORF API. 1.5.0 also fixes the narrow content area of the top player position shipped in 1.4.0.
 - L17: S37-S38 logged. A stored 'icons and text' preference (the former default) becomes automatic. Chromium at 390px: no horizontal overflow on any page; axe without violations on radio, podcast, settings, all.
+- L18: S39 logged. The app title keeps its own line on phones.

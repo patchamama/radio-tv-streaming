@@ -97,56 +97,56 @@ function Shell() {
               v{__APP_VERSION__}
             </span>
           </h1>
-          <div className="order-last flex w-full min-w-0 items-center gap-1 md:order-none md:w-auto md:flex-1">
-            <ScrollRow current={page} className="flex-1">
-              <nav className="flex w-max gap-1">
+          <ScrollRow current={page} className="w-full md:w-auto md:flex-1">
+            <div className="flex w-max min-w-full items-center gap-1">
+              <nav className="flex gap-1">
                 {NAV.map((p) => (
                   <a key={p} href={`#${p}`} aria-current={p === page ? 'page' : undefined} className="tab">
                     <Labeled icon={<Icon name={p} />} text={t(`nav.${p}`)} />
                   </a>
                 ))}
               </nav>
-            </ScrollRow>
-            {pickRandom && (
-              <button
-                type="button"
-                className="tab cursor-pointer"
-                aria-label={t('random')}
-                title={t('random')}
-                onClick={pickRandom}
-              >
-                <Icon name="random" />
-              </button>
-            )}
-            {FILTERED.includes(page) && (
-              <button
-                type="button"
-                className="tab cursor-pointer aria-expanded:bg-white/25"
-                aria-expanded={filters.open}
-                aria-controls="filters"
-                aria-label={t('filters')}
-                title={t('filters')}
-                onClick={filters.toggle}
-              >
-                <Icon name="filter" />
-              </button>
-            )}
-          </div>
-          <div className="ml-auto flex items-center gap-1.5">
-            <EditionMenu />
-            {(['search', 'settings'] as const).map((p) => (
-              <a
-                key={p}
-                href={`#${p === page ? previous : p}`}
-                aria-current={p === page ? 'page' : undefined}
-                aria-label={t(`nav.${p}`)}
-                title={t(`nav.${p}`)}
-                className="top-button"
-              >
-                <Icon name={p} size={22} />
-              </a>
-            ))}
-          </div>
+              {pickRandom && (
+                <button
+                  type="button"
+                  className="tab cursor-pointer"
+                  aria-label={t('random')}
+                  title={t('random')}
+                  onClick={pickRandom}
+                >
+                  <Icon name="random" />
+                </button>
+              )}
+              {FILTERED.includes(page) && (
+                <button
+                  type="button"
+                  className="tab cursor-pointer aria-expanded:bg-white/25"
+                  aria-expanded={filters.open}
+                  aria-controls="filters"
+                  aria-label={t('filters')}
+                  title={t('filters')}
+                  onClick={filters.toggle}
+                >
+                  <Icon name="filter" />
+                </button>
+              )}
+              <div className="ml-auto flex items-center gap-1">
+                <EditionMenu />
+                {(['search', 'settings'] as const).map((p) => (
+                  <a
+                    key={p}
+                    href={`#${p === page ? previous : p}`}
+                    aria-current={p === page ? 'page' : undefined}
+                    aria-label={t(`nav.${p}`)}
+                    title={t(`nav.${p}`)}
+                    className="top-button shrink-0"
+                  >
+                    <Icon name={p} size={22} />
+                  </a>
+                ))}
+              </div>
+            </div>
+          </ScrollRow>
         </div>
       </header>
       <main id="content" tabIndex={-1} className="mx-auto w-full max-w-[110rem] p-4">

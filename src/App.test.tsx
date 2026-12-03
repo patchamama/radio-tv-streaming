@@ -114,3 +114,11 @@ it('plays a random channel of the selected language', async () => {
   await userEvent.click(screen.getByRole('button', { name: 'Canal al azar' }))
   expect(screen.getByRole('region', { name: 'Reproductor' })).toHaveTextContent('Deutschlandfunk')
 })
+
+it('keeps sections, language, search and settings on the same sliding line', () => {
+  render(<App />)
+  const line = screen.getByRole('navigation').closest('.scroll-track')!
+  expect(line).toContainElement(screen.getByRole('button', { name: /Idioma de las fuentes/ }))
+  expect(line).toContainElement(screen.getByRole('link', { name: 'Buscar' }))
+  expect(line).toContainElement(screen.getByRole('link', { name: 'Ajustes' }))
+})
