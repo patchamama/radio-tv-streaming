@@ -1,20 +1,61 @@
 @import 'tailwindcss';
 
-body { overflow-wrap: anywhere; @apply bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100; }
-.field { @apply rounded border border-slate-300 bg-white px-2 py-1 dark:border-slate-700 dark:bg-slate-900; }
-.btn { @apply cursor-pointer rounded border border-slate-300 px-3 py-1 text-sm hover:bg-slate-200 dark:border-slate-700 dark:hover:bg-slate-800; }
-.btn-primary { @apply cursor-pointer rounded bg-blue-700 px-3 py-1 text-sm font-medium text-white hover:bg-blue-800; }
-.card { @apply rounded-lg border border-slate-200 bg-white p-3 dark:border-slate-800 dark:bg-slate-900; }
-.link { @apply text-blue-700 underline dark:text-blue-400; }
-.tab { @apply shrink-0 rounded px-3 py-2 aria-[current=page]:bg-blue-700 aria-[current=page]:text-white; }
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme inline {
+  --color-accent: var(--accent);
+  --color-accent-2: var(--accent-2);
+  --color-accent-text: var(--accent-text);
+}
+
+/* Each palette: button color (white text passes AA), gradient partner and link color per mode. */
+:root, :root[data-palette='ocean'] { --accent: #1d4ed8; --accent-2: #0e7490; --accent-text: #1e40af; }
+:root[data-palette='forest'] { --accent: #15803d; --accent-2: #0f766e; --accent-text: #166534; }
+:root[data-palette='sunset'] { --accent: #c2410c; --accent-2: #be123c; --accent-text: #9a3412; }
+:root[data-palette='grape'] { --accent: #7e22ce; --accent-2: #4338ca; --accent-text: #6b21a8; }
+:root[data-palette='rose'] { --accent: #be185d; --accent-2: #9333ea; --accent-text: #9d174d; }
+:root[data-palette='graphite'] { --accent: #334155; --accent-2: #0f172a; --accent-text: #334155; }
+:root.dark, :root.dark[data-palette='ocean'] { --accent-text: #93c5fd; }
+:root.dark[data-palette='forest'] { --accent-text: #86efac; }
+:root.dark[data-palette='sunset'] { --accent-text: #fdba74; }
+:root.dark[data-palette='grape'] { --accent-text: #d8b4fe; }
+:root.dark[data-palette='rose'] { --accent-text: #f9a8d4; }
+:root.dark[data-palette='graphite'] { --accent-text: #cbd5e1; }
+
+body {
+  overflow-wrap: anywhere;
+  @apply bg-slate-100 text-slate-900 antialiased dark:bg-slate-950 dark:text-slate-100;
+  background-image: radial-gradient(60rem 30rem at 100% -10rem, color-mix(in srgb, var(--accent) 16%, transparent), transparent),
+    radial-gradient(50rem 30rem at -10% 0, color-mix(in srgb, var(--accent-2) 14%, transparent), transparent);
+  background-attachment: fixed;
+}
+.field { @apply rounded-lg border border-slate-300 bg-white px-3 py-1.5 dark:border-slate-700 dark:bg-slate-900; }
+.btn { @apply cursor-pointer rounded-lg border border-slate-300 bg-white/60 px-3 py-1.5 text-sm transition-colors hover:border-accent dark:border-slate-700 dark:bg-slate-900/60; }
+.btn[aria-pressed='true'] { @apply border-accent text-accent-text; }
+.btn-primary { @apply cursor-pointer rounded-lg bg-accent px-4 py-1.5 text-sm font-medium text-white shadow-sm transition hover:brightness-110; }
+.card { @apply rounded-2xl border border-slate-200/80 bg-white/90 p-4 shadow-sm backdrop-blur transition duration-200 hover:-translate-y-0.5 hover:shadow-lg dark:border-slate-800 dark:bg-slate-900/80; }
+.link { @apply text-accent-text underline underline-offset-2; }
+.tab { @apply shrink-0 rounded-full px-4 py-2 text-sm font-medium text-white/90 transition-colors hover:bg-white/15 aria-[current=page]:bg-white aria-[current=page]:text-slate-900; }
+.banner { background-image: linear-gradient(120deg, var(--accent), var(--accent-2)); @apply text-white shadow-md; }
+.banner .field { @apply border-white/40 bg-white text-slate-900; }
 
 /* Touch devices: larger targets, and 16px inputs so iOS does not zoom on focus. */
 @media (pointer: coarse) {
   .btn, .btn-primary, .field { min-height: 44px; }
   input.field, select.field { font-size: 16px; }
 }
-.cards { display: grid; gap: 0.75rem; grid-template-columns: repeat(auto-fill, minmax(min(100%, 19rem), 1fr)); }
-.play { @apply flex h-11 w-11 shrink-0 cursor-pointer items-center justify-center rounded-full bg-blue-700 text-white hover:bg-blue-800; }
-.skip { @apply sr-only focus:not-sr-only focus:absolute focus:left-2 focus:top-2 focus:z-20 focus:rounded focus:bg-blue-700 focus:p-2 focus:text-white; }
+.cards { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fill, minmax(min(100%, 19rem), 1fr)); }
+.play { @apply flex h-12 w-12 shrink-0 cursor-pointer items-center justify-center rounded-full bg-accent text-white shadow-md transition hover:scale-105 hover:brightness-110; }
+.skip { @apply sr-only focus:not-sr-only focus:absolute focus:left-2 focus:top-2 focus:z-20 focus:rounded focus:bg-accent focus:p-2 focus:text-white; }
 :focus-visible { outline: 3px solid #f59e0b; outline-offset: 2px; }
 .safe-bottom { padding-bottom: calc(0.75rem + env(safe-area-inset-bottom)); }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition: none !important; scroll-behavior: auto !important; }
+}
+.swatch { @apply inline-block h-4 w-4 rounded-full ring-1 ring-white/60; }
+.swatch-ocean { background: linear-gradient(135deg, #1d4ed8, #0e7490); }
+.swatch-forest { background: linear-gradient(135deg, #15803d, #0f766e); }
+.swatch-sunset { background: linear-gradient(135deg, #c2410c, #be123c); }
+.swatch-grape { background: linear-gradient(135deg, #7e22ce, #4338ca); }
+.swatch-rose { background: linear-gradient(135deg, #be185d, #9333ea); }
+.swatch-graphite { background: linear-gradient(135deg, #334155, #0f172a); }

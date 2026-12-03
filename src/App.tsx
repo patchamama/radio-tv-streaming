@@ -12,6 +12,7 @@ import { usePrefs, useT } from './shared/i18n/prefs'
 import { OfflineNotice } from './shared/offline/OfflineNotice'
 import { PlayerBar } from './shared/player/PlayerBar'
 import { usePlayer } from './shared/player/store'
+import { applyTheme } from './shared/theme'
 import { handleSpotifyRedirect } from './shared/spotify'
 
 const PAGES = {
@@ -46,15 +47,23 @@ function Shell() {
   useEffect(() => {
     document.documentElement.lang = lang
   }, [lang])
+  const { palette, mode } = usePrefs()
+  useEffect(() => {
+    applyTheme(palette, mode)
+    const media = window.matchMedia?.('(prefers-color-scheme: dark)')
+    const update = () => applyTheme(palette, mode)
+    media?.addEventListener('change', update)
+    return () => media?.removeEventListener('change', update)
+  }, [palette, mode])
   const View = PAGES[page]
   return (
     <div className={`min-h-screen ${playing ? 'pb-64 xl:pb-4 xl:pr-[26rem]' : 'pb-4'}`}>
       <a className="skip" href="#content" onClick={(e) => { e.preventDefault(); document.getElementById('content')?.focus() }}>{t('skip')}</a>
       <OfflineNotice />
-      <header className="border-b border-slate-300 dark:border-slate-700">
+      <header className="banner">
         <div className="mx-auto flex max-w-[110rem] flex-wrap items-center gap-4 p-4">
-          <h1 className="text-xl font-bold">
-            Radio TV Streaming <span className="text-sm font-normal opacity-60">v{__APP_VERSION__}</span>
+          <h1 className="text-xl font-extrabold tracking-tight">
+            Radio TV Streaming <span className="rounded-full bg-black/25 px-2 py-0.5 text-xs font-medium">v{__APP_VERSION__}</span>
           </h1>
           <nav className="order-last flex w-full flex-wrap gap-1 md:order-none md:w-auto md:flex-1">
             {(Object.keys(PAGES) as Page[]).map((p) => (

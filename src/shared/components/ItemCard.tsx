@@ -37,7 +37,7 @@ export function ItemCard({ item, sourceName }: { item: FeedItem; sourceName: str
             onError={(e) => (e.currentTarget.hidden = true)} />
         )
       )}
-      <p className="text-xs font-semibold uppercase tracking-wide text-blue-800 dark:text-blue-300">{sourceName}</p>
+      <p className="text-xs font-semibold uppercase tracking-wide text-accent-text">{sourceName}</p>
       <h3 className="font-semibold">{item.title}</h3>
       <p className="text-sm opacity-70">{meta.join(' — ')}</p>
       {item.summary && <p className="mt-1 line-clamp-3 text-sm">{item.summary}</p>}

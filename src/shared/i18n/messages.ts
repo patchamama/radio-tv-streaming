@@ -2,6 +2,19 @@ export const LANGS = ['es', 'en', 'de'] as const
 export type Lang = (typeof LANGS)[number]
 
 const es = {
+  resume: "pulsa play para continuar",
+  appearance: "Apariencia",
+  palette: "Colores",
+  mode: "Modo",
+  "mode.system": "Sistema",
+  "mode.light": "Claro",
+  "mode.dark": "Oscuro",
+  "palette.ocean": "Océano",
+  "palette.forest": "Bosque",
+  "palette.sunset": "Atardecer",
+  "palette.grape": "Uva",
+  "palette.rose": "Rosa",
+  "palette.graphite": "Grafito",
   openOnPhone: "Abrir en el móvil",
   qrCode: "Código QR",
   scanHint: "Escanea el código con la cámara del móvil para abrir la página.",
@@ -105,6 +118,19 @@ const es = {
 export type MessageKey = keyof typeof es
 
 const en: typeof es = {
+  resume: "press play to continue",
+  appearance: "Appearance",
+  palette: "Colors",
+  mode: "Mode",
+  "mode.system": "System",
+  "mode.light": "Light",
+  "mode.dark": "Dark",
+  "palette.ocean": "Ocean",
+  "palette.forest": "Forest",
+  "palette.sunset": "Sunset",
+  "palette.grape": "Grape",
+  "palette.rose": "Rose",
+  "palette.graphite": "Graphite",
   openOnPhone: "Open on your phone",
   qrCode: "QR code",
   scanHint: "Scan the code with your phone camera to open the page.",
@@ -206,6 +232,19 @@ const en: typeof es = {
 }
 
 const de: typeof es = {
+  resume: "Play drücken zum Fortsetzen",
+  appearance: "Darstellung",
+  palette: "Farben",
+  mode: "Modus",
+  "mode.system": "System",
+  "mode.light": "Hell",
+  "mode.dark": "Dunkel",
+  "palette.ocean": "Ozean",
+  "palette.forest": "Wald",
+  "palette.sunset": "Abendrot",
+  "palette.grape": "Traube",
+  "palette.rose": "Rose",
+  "palette.graphite": "Graphit",
   openOnPhone: "Auf dem Handy öffnen",
   qrCode: "QR-Code",
   scanHint: "Scanne den Code mit der Handykamera, um die Seite zu öffnen.",

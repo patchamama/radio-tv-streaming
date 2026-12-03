@@ -31,6 +31,8 @@ Listen to and watch information in German, British and American English, and Spa
 - News and episode cards with source, picture, summary, date and a play button where audio or video exists
 - Wide screens use the full width, with the player docked as a side panel
 - QR code in Settings to open the site on a phone
+- Six color palettes with light, dark and system modes
+- The last played item and its position are restored when you come back
 - Interface in Spanish, English and German
 - Source catalog filtered by edition, category and CEFR level
 
@@ -68,6 +70,7 @@ Every push to `main` runs the tests and publishes the site to GitHub Pages: http
 | Local transcription with selectable Whisper models | 0.8.0 | Done |
 | Live and complete-file transcription, audiobooks | 0.9.0 | Done |
 | Cards with play buttons, desktop layout, QR code | 0.10.0 | Done |
+| Color themes and resume of the last played item | 0.11.0 | Done |
 | Accessibility and security hardening | 1.0.0 | Pending |
 
 ## Ideas for the future

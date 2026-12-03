@@ -20,6 +20,7 @@ Static web app to listen/watch information in German (plus en-GB, en-US, es-ES, 
 - S16: "vete haciendo deploy tras cada push y crear un start.bat y start.sh ... build.bat y .sh"; "el build debe de instalar los requerimientos necesarios en el so, y la página debe de estar pensada para que se vea bien en dispositivos móbiles y además que funcione offline"; "vete poniendo en el readme las fases cubiertas y lo pendiente más un todo" (T10)
 - S17: "si existe un pequeño resumen y nombre de noticias, también mostralo en cards y poner icono de play en cada card que se desee playear, en caso o modo desktop que se use el espacio en pantalla disponible de forma inteligente." (T11)
 - S18: "poner en settings qr code para escanear página y abrirla directamente desde cualquier móvil." (T11)
+- S19: "deseo que la página se vea moderna y bonita con diferentes configuraciones de colores y además en el localstorage debe de guardarse el útimo medio playeado si se interrumpe en algún momento y se vuelve a abrir." (T12)
 - S9: app version shown in the frontend banner and matching git tag `vX.Y.Z`; no `.claude/` in commits; no AI co-author.
 
 ## Tasks
@@ -28,6 +29,7 @@ Static web app to listen/watch information in German (plus en-GB, en-US, es-ES, 
 | T9 | v0.4.0 learning podcasts, fyyd, gpodder; Spotify and Podcast Index land with settings (T5); iVoox link only | S11 | inline | done 36f7d45 (v0.4.0) + Spotify/Podcast Index in v0.6.0 |
 | T10 | v0.7.0 offline, mobile, scripts, deploy, README roadmap | S16 | inline | done 743926a |
 | T11 | v0.10.0 cards, desktop layout, QR | S17,S18 | inline | done (tag v0.10.0) |
+| T12 | v0.11.0 themes, resume last media | S19 | inline | done (tag v0.11.0) |
 | T1 | v0.1.0 skeleton, i18n, banner, catalog, live radio, player | S1,S3,S9 | inline | done 31e3826 (RED/GREEN, v0.1.0) |
 | T2 | v0.2.0 aggregator, news, podcasts, filters | S1,S3,S4 | inline | done (tag v0.2.0) |
 | T3 | v0.3.0 live TV, YouTube views, unified search | S1,S8 | inline | done 469d73f (tag v0.3.0) |

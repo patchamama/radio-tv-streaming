@@ -6,6 +6,7 @@ import { useLibrary, type LibraryData } from '../../shared/library/store'
 import { MODELS, type ModelId } from '../../shared/models'
 import { ShareSection } from './ShareSection'
 import { SourcesSection } from './SourcesSection'
+import { ThemeSection } from './ThemeSection'
 import { VaultSection } from './VaultSection'
 
 const NAMES: (keyof LibraryData)[] = ['favorites', 'bookmarks', 'sources']
@@ -43,6 +44,7 @@ export function SettingsPage() {
   const [message, setMessage] = useState('')
   return (
     <>
+      <Block title={t('appearance')}><ThemeSection /></Block>
       <Block title={t('openOnPhone')}><ShareSection /></Block>
       <Block title={t('accounts')}><VaultSection /></Block>
       <Block title={t('customSources')}><SourcesSection /></Block>

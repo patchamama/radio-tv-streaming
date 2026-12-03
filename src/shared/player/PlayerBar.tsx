@@ -28,7 +28,9 @@ export function PlayerBar({ tools }: { tools?: (track: Track) => ReactNode }) {
     else el.removeAttribute('crossorigin')
     el.dataset.cors = withCors ? 'yes' : 'no'
     playerElement.current = el
-    const start = () => void el.play()?.catch(() => {})
+    const start = () => {
+      if (usePlayer.getState().autoplay) void el.play()?.catch(() => {})
+    }
     if (isHls(track.url) && !el.canPlayType('application/vnd.apple.mpegurl')) {
       void import('hls.js').then(({ default: Hls }) => {
         if (cancelled) return
@@ -55,6 +57,25 @@ export function PlayerBar({ tools }: { tools?: (track: Track) => ReactNode }) {
     }
   }, [track, noCors])
 
+  // Pressing play on a restored track, or choosing it again, starts the loaded element.
+  const autoplay = usePlayer((s) => s.autoplay)
+  useEffect(() => {
+    if (autoplay && ref.current?.paused && ref.current.readyState > 0) void ref.current.play()?.catch(() => {})
+  }, [autoplay, seekTo])
+
+  useEffect(() => {
+    const persist = () => {
+      const { track: current } = usePlayer.getState()
+      if (current && ref.current && ref.current.currentTime > 0) savePosition(current, Math.floor(ref.current.currentTime))
+    }
+    window.addEventListener('pagehide', persist)
+    document.addEventListener('visibilitychange', persist)
+    return () => {
+      window.removeEventListener('pagehide', persist)
+      document.removeEventListener('visibilitychange', persist)
+    }
+  }, [savePosition])
+
   useEffect(() => {
     if (ref.current) ref.current.playbackRate = track?.live ? 1 : rate
   }, [rate, track])
@@ -72,7 +93,7 @@ export function PlayerBar({ tools }: { tools?: (track: Track) => ReactNode }) {
       <div className="mx-auto flex max-w-6xl flex-wrap items-center gap-3 xl:content-start">
         <div className="min-w-0 basis-full sm:basis-0 sm:flex-1 xl:basis-full">
           <p className="truncate font-semibold">{track.title}</p>
-          <p className="truncate text-sm opacity-70">{track.live ? t('live') : track.subtitle}</p>
+          <p className="truncate text-sm opacity-70">{[track.live ? t('live') : track.subtitle, !autoplay && t('resume')].filter(Boolean).join(' — ')}</p>
           {failed === track.url && <p role="alert" className="text-sm text-red-600">{t('playError')}</p>}
         </div>
         <video
@@ -86,6 +107,10 @@ export function PlayerBar({ tools }: { tools?: (track: Track) => ReactNode }) {
             if (!track.live && resume) e.currentTarget.currentTime = resume
             e.currentTarget.playbackRate = track.live ? 1 : rate
           }}
+          onPause={(e) => {
+            if (e.currentTarget.currentTime > 0) savePosition(track, Math.floor(e.currentTarget.currentTime))
+          }}
+          onEnded={() => savePosition(track, 0)}
           onTimeUpdate={(e) => {
             const now = Math.floor(e.currentTarget.currentTime)
             if (now !== usePlayer.getState().time) {
