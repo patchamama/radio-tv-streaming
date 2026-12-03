@@ -2,6 +2,7 @@ import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
 import { useEffect, useState } from 'react'
 import { FeedPage } from './features/news/FeedPage'
 import { SettingsPage } from './features/settings/SettingsPage'
+import { TranscriptPanel } from './features/transcription/TranscriptPanel'
 import { SearchPage } from './features/search/SearchPage'
 import { LibraryPage } from './features/library/LibraryPage'
 import { LivePage } from './features/live/LivePage'
@@ -70,7 +71,7 @@ function Shell() {
       <main className="mx-auto max-w-6xl p-4">
         <View />
       </main>
-      <PlayerBar />
+      <PlayerBar tools={(track) => <TranscriptPanel key={track.url} track={track} />} />
     </div>
   )
 }

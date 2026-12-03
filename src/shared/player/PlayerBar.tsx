@@ -1,14 +1,15 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { useT } from '../i18n/prefs'
 import { DownloadButton } from '../offline/DownloadButton'
 import { offlineUrl } from '../offline/downloads'
 import { BookmarkForm } from '../library/BookmarkForm'
 import { FavoriteButton } from '../library/FavoriteButton'
+import type { Track } from '../types'
 import { usePlayer } from './store'
 
 const isHls = (url: string) => url.split('?')[0].endsWith('.m3u8')
 
-export function PlayerBar() {
+export function PlayerBar({ tools }: { tools?: (track: Track) => ReactNode }) {
   const t = useT()
   const { track, rate, setRate, setTime, savePosition, stop, seekTo } = usePlayer()
   const ref = useRef<HTMLVideoElement>(null)
@@ -99,6 +100,7 @@ export function PlayerBar() {
         {!track.live && <DownloadButton key={track.url} track={track} />}
         <button className="btn" onClick={stop}>{t('close')}</button>
         {!track.live && <BookmarkForm key={track.id} track={track} />}
+        {tools?.(track)}
       </div>
     </section>
   )

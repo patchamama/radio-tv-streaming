@@ -2,6 +2,15 @@ export const LANGS = ['es', 'en', 'de'] as const
 export type Lang = (typeof LANGS)[number]
 
 const es = {
+  transcribe: "Transcribir",
+  stopTranscript: "Detener transcripción",
+  audioLanguage: "Idioma del audio",
+  audioInput: "Entrada de audio",
+  inputStream: "Directo del audio",
+  inputMic: "Micrófono",
+  loadingModel: "Cargando modelo…",
+  transcribeError: "No se puede leer este audio directamente. Prueba con el micrófono.",
+  micError: "No se pudo usar el micrófono o el modelo.",
   offline: "Sin conexión: se muestran los datos guardados.",
   download: "Descargar",
   downloading: "Descargando…",
@@ -76,6 +85,15 @@ const es = {
 export type MessageKey = keyof typeof es
 
 const en: typeof es = {
+  transcribe: "Transcribe",
+  stopTranscript: "Stop transcription",
+  audioLanguage: "Audio language",
+  audioInput: "Audio input",
+  inputStream: "Directly from the audio",
+  inputMic: "Microphone",
+  loadingModel: "Loading model…",
+  transcribeError: "This audio cannot be read directly. Try the microphone.",
+  micError: "The microphone or the model could not be used.",
   offline: "Offline: showing saved data.",
   download: "Download",
   downloading: "Downloading…",
@@ -148,6 +166,15 @@ const en: typeof es = {
 }
 
 const de: typeof es = {
+  transcribe: "Transkribieren",
+  stopTranscript: "Transkription stoppen",
+  audioLanguage: "Sprache des Audios",
+  audioInput: "Audioquelle",
+  inputStream: "Direkt aus dem Audio",
+  inputMic: "Mikrofon",
+  loadingModel: "Modell wird geladen…",
+  transcribeError: "Dieses Audio kann nicht direkt gelesen werden. Versuche das Mikrofon.",
+  micError: "Mikrofon oder Modell nicht nutzbar.",
   offline: "Offline: gespeicherte Daten werden angezeigt.",
   download: "Herunterladen",
   downloading: "Wird geladen…",

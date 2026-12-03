@@ -24,6 +24,7 @@ Listen to and watch information in German, British and American English, and Spa
 - Optional synchronization of favorites, bookmarks and custom sources to a GitHub repository
 - Favorites and timestamped bookmarks with notes, resume where you left off
 - Responsive layout for phones, installable as an app, works offline (shell, catalog, last feeds and downloaded episodes)
+- Live transcription in the browser with a selectable Whisper model, on the GPU through WebGPU when available; audio never leaves the device
 - Interface in Spanish, English and German
 - Source catalog filtered by edition, category and CEFR level
 
@@ -58,7 +59,7 @@ Every push to `main` runs the tests and publishes the site to GitHub Pages: http
 | Favorites and timestamped bookmarks with notes | 0.5.0 | Done |
 | Settings, encrypted accounts, GitHub sync, Spotify, Podcast Index, local cache | 0.6.0 | Done |
 | Offline mode, mobile layout, downloads, build and start scripts | 0.7.0 | Done |
-| Local transcription with selectable Whisper models | 0.8.0 | Pending |
+| Local transcription with selectable Whisper models | 0.8.0 | Done |
 | Audiobooks by language | 0.9.0 | Pending |
 | Accessibility and security hardening | 1.0.0 | Pending |
 
@@ -77,6 +78,8 @@ Every push to `main` runs the tests and publishes the site to GitHub Pages: http
 
 ## Known limitations
 
+- Direct transcription needs an MP3 or AAC source with CORS; for TV (HLS) and other sources use the microphone input.
+- The model is downloaded from Hugging Face on first use and cached for offline use afterwards.
 - Play counts appear only where the source publishes them (YouTube, archive.org, radio-browser).
 - Feeds you add yourself work only if their server allows CORS.
 - Live streams need a connection; offline mode covers saved data and downloaded episodes.

@@ -9,6 +9,7 @@ const pkg = JSON.parse(readFileSync(new URL('./package.json', import.meta.url), 
 
 export default defineConfig({
   base: './',
+  worker: { format: 'es' },
   plugins: [react(), tailwindcss(), pwa(pkg.version)],
   define: { __APP_VERSION__: JSON.stringify(pkg.version) },
   test: { environment: 'jsdom', globals: true, setupFiles: './src/test-setup.ts' },
