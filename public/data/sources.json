@@ -613,5 +613,165 @@
   ],
   "external": true,
   "cors": false
+ },
+ {
+  "id": "easy-german",
+  "name": "Easy German",
+  "kind": "podcast",
+  "edition": "de",
+  "category": "learning",
+  "url": "https://proxyfeed.svmaudio.com/feeds/easygerman/feed.xml",
+  "homepage": "https://www.easygerman.fm",
+  "cors": true
+ },
+ {
+  "id": "easy-german-dialogues",
+  "name": "Easy German Dialogues",
+  "kind": "podcast",
+  "edition": "de",
+  "category": "learning",
+  "url": "https://anchor.fm/s/1023f5270/podcast/rss",
+  "homepage": "https://www.easygerman.org",
+  "cors": true
+ },
+ {
+  "id": "slow-german",
+  "name": "Slow German (Annik Rubens)",
+  "kind": "podcast",
+  "edition": "de",
+  "category": "learning",
+  "url": "https://feed.slowgerman.com/feed/mp3",
+  "homepage": "https://slowgerman.com",
+  "cors": true
+ },
+ {
+  "id": "coffee-break-german",
+  "name": "Coffee Break German",
+  "kind": "podcast",
+  "edition": "de",
+  "category": "learning",
+  "url": "https://feeds.acast.com/public/shows/0c3c53a1-180f-435a-9453-cec3883b4ada",
+  "homepage": "https://coffeebreaklanguages.com",
+  "cors": false
+ },
+ {
+  "id": "auf-deutsch-gesagt",
+  "name": "Auf Deutsch gesagt!",
+  "kind": "podcast",
+  "edition": "de",
+  "category": "learning",
+  "url": "https://feeds.acast.com/public/shows/63cfc6d668877900110ea42a",
+  "homepage": "https://shows.acast.com/63cfc6d668877900110ea42a",
+  "cors": false
+ },
+ {
+  "id": "deutsches-geplapper",
+  "name": "Deutsches Geplapper",
+  "kind": "podcast",
+  "edition": "de",
+  "category": "learning",
+  "url": "https://feeds.acast.com/public/shows/682333d875c05d72cf47f96a",
+  "homepage": "https://shows.acast.com/682333d875c05d72cf47f96a",
+  "cors": false
+ },
+ {
+  "id": "luke-english",
+  "name": "Luke's English Podcast",
+  "kind": "podcast",
+  "edition": "en-GB",
+  "category": "learning",
+  "url": "https://feeds.acast.com/public/shows/62b0ada25c7ea10012f541cb",
+  "homepage": "https://teacherluke.co.uk",
+  "cors": false
+ },
+ {
+  "id": "phrasal-verb-day",
+  "name": "A Phrasal Verb a Day",
+  "kind": "podcast",
+  "edition": "en-GB",
+  "category": "learning",
+  "url": "https://rss.libsyn.com/shows/101314/destinations/535402.xml",
+  "homepage": "https://teacherluke.co.uk",
+  "cors": true
+ },
+ {
+  "id": "all-ears-english",
+  "name": "All Ears English",
+  "kind": "podcast",
+  "edition": "en-US",
+  "category": "learning",
+  "url": "https://feeds.megaphone.fm/allearsenglish",
+  "homepage": "https://www.allearsenglish.com",
+  "cors": true
+ },
+ {
+  "id": "culips",
+  "name": "Culips Everyday English",
+  "kind": "podcast",
+  "edition": "en-US",
+  "category": "learning",
+  "url": "https://esl.culips.com/feed/podcast/",
+  "homepage": "https://esl.culips.com",
+  "cors": true
+ },
+ {
+  "id": "espanol-con-juan",
+  "name": "Español con Juan",
+  "kind": "podcast",
+  "edition": "es-ES",
+  "category": "learning",
+  "url": "https://espanolconjuan.blubrry.net/feed/podcast/",
+  "homepage": "https://www.1001reasonstolearnspanish.com",
+  "cors": true
+ },
+ {
+  "id": "hoy-hablamos",
+  "name": "Hoy Hablamos",
+  "kind": "podcast",
+  "edition": "es-ES",
+  "category": "learning",
+  "url": "https://www.hoyhablamos.com/category/podcast/feed/",
+  "homepage": "https://www.hoyhablamos.com",
+  "cors": false
+ },
+ {
+  "id": "easy-spanish",
+  "name": "Easy Spanish",
+  "kind": "podcast",
+  "edition": "es-MX",
+  "category": "learning",
+  "url": "https://feeds.fireside.fm/easyspanish/rss",
+  "homepage": "https://www.easyspanish.fm",
+  "cors": true
+ },
+ {
+  "id": "no-hay-tos",
+  "name": "No Hay Tos",
+  "kind": "podcast",
+  "edition": "es-MX",
+  "category": "learning",
+  "url": "https://feeds.simplecast.com/UrwSRKXH",
+  "homepage": "https://www.nohaytospodcast.com",
+  "cors": true
+ },
+ {
+  "id": "dlf-der-tag",
+  "name": "Der Tag (Deutschlandfunk)",
+  "kind": "podcast",
+  "edition": "de",
+  "category": "news",
+  "url": "https://www.deutschlandfunk.de/podcast-104.xml",
+  "homepage": "https://www.deutschlandfunk.de/",
+  "cors": false
+ },
+ {
+  "id": "hoy-el-pais",
+  "name": "Hoy en EL PAÍS",
+  "kind": "podcast",
+  "edition": "es-ES",
+  "category": "news",
+  "url": "https://www.omnycontent.com/d/playlist/26708dff-8243-49e4-a5b6-adb700ec9cae/a7906eb0-d14b-4bc1-a048-ae30009a0e51/3ec1b1fa-5520-4b11-b8f2-ae30009a0e77/podcast.rss",
+  "homepage": "https://elpais.com/podcasts/",
+  "cors": true
  }
 ]

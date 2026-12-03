@@ -29,4 +29,12 @@ describe('search providers', () => {
     reply({ response: { docs: [{ identifier: 'abc', title: 'Doc', downloads: 9, mediatype: 'audio', date: '2020-01-01T00:00:00Z' }] } })
     expect((await providers.archive('doc', 'de'))[0]).toMatchObject({ plays: 9, archiveId: 'abc', link: 'https://archive.org/details/abc' })
   })
+  it('maps fyyd podcasts with their feed', async () => {
+    reply({ data: [{ id: 3, title: 'Easy German', xmlURL: 'https://x.test/rss', htmlURL: 'https://x.test', episode_count: 5, lastpub: '2025-12-01T00:00:00Z' }] })
+    expect((await providers.fyyd('easy', 'de'))[0]).toMatchObject({ title: 'Easy German', feedUrl: 'https://x.test/rss', episodes: 5 })
+  })
+  it('maps gpodder podcasts with subscribers', async () => {
+    reply([{ url: 'https://x.test/rss', title: 'Slow German', subscribers: 40, website: 'https://x.test' }])
+    expect((await providers.gpodder('slow', 'de'))[0]).toMatchObject({ title: 'Slow German', subscribers: 40 })
+  })
 })

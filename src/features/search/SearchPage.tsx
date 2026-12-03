@@ -56,6 +56,14 @@ export function SearchPage() {
           ))}
         </fieldset>
         <p className="w-full text-xs opacity-70">{t('searchNote')}</p>
+        {text.trim() && (
+          <p className="w-full text-sm">
+            {t('searchElsewhere')}{' '}
+            <a className="link" target="_blank" rel="noreferrer" href={`https://www.ivoox.com/${encodeURIComponent(text.trim().replace(/\s+/g, '-'))}_sb.html`}>iVoox</a>
+            {' · '}
+            <a className="link" target="_blank" rel="noreferrer" href={`https://open.spotify.com/search/${encodeURIComponent(text.trim())}/podcastAndEpisodes`}>Spotify</a>
+          </p>
+        )}
       </form>
       {query && <LocalResults query={query} edition={edition} />}
       {query && active.map((id, i) => (

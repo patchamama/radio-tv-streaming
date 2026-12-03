@@ -30,6 +30,7 @@ export function ResultCard({ result: r, actions }: { result: Result; actions?: R
     r.plays !== undefined && `${r.plays.toLocaleString(lang)} ${t('plays')}`,
     r.duration,
     r.episodes !== undefined && `${r.episodes} ${t('episodes')}`,
+    r.subscribers !== undefined && `${r.subscribers.toLocaleString(lang)} ${t('subscribers')}`,
   ].filter(Boolean)
   return (
     <li className="card">

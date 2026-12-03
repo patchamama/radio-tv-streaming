@@ -12,14 +12,17 @@ Static web app to listen/watch information in German (plus en-GB, en-US, es-ES, 
 - S7: "opción de guardar podcasts o audios que le gusten a uno para favoritos para volver a escucharlos y también que se puedan marcar posiciones en estos con notas si se desea."
 - S8: "streamings en vivo de diferentes categaorias como noticias, documental, ... y me gustaría que exista un buscador potente también para poder hacer búsquedas en la mediatek de canales de diferentes idiomas y paises sobre diferentes temas y poder recibir información y de ser posible que se muestren siempre fechas, cantidad de reproducciones, e información importante."
 - S10: "agregar fuente de radio reloj y radio progreso si encuentras en es-CU (cuba). Los canales o audios de inglés americano y británico están en el cambridge english reader" (T1, T7)
+- S11: "agrega los canales de podcasts easy-german y otros para aprender idiomas que encuentres y si es posible hacer posible busquedas e integrar reproduccion de plataformas como spotify con acceso a su api si se brinda usuario y contraseña, ivoox y otras de podcasts que tengan integración o api gratuida y que permitan hacer búsquedas, integra estas funcionaliddes." (T9, T5)
+- S12: "vete haciendo commit + push origin main a un repo en gh de nombre radio-tv-streaming actualizando un README moderno sin emojies ni poniendo como colaborador a claude ni en los commits y además que tenga los tags de las tecnologías usadas. En settings se puede poner el token y agregar elementos en cada canal por idioma y sección/categoría más elegir el llm para las transcripciones."
 - S9: app version shown in the frontend banner and matching git tag `vX.Y.Z`; no `.claude/` in commits; no AI co-author.
 
 ## Tasks
 | ID | Task | Specs | Route | Status / evidence |
 |----|------|-------|-------|-------------------|
-| T1 | v0.1.0 skeleton, i18n, banner, catalog, live radio, player | S1,S3,S9 | inline | in progress |
-| T2 | v0.2.0 aggregator, news, podcasts, filters | S1,S3,S4 | inline | pending |
-| T3 | v0.3.0 live TV, YouTube views, unified search | S1,S8 | inline | pending |
+| T9 | v0.4.0 learning podcasts, fyyd, gpodder; Spotify and Podcast Index land with settings (T5); iVoox link only | S11 | inline | pending |
+| T1 | v0.1.0 skeleton, i18n, banner, catalog, live radio, player | S1,S3,S9 | inline | done 31e3826 (RED/GREEN, v0.1.0) |
+| T2 | v0.2.0 aggregator, news, podcasts, filters | S1,S3,S4 | inline | done (tag v0.2.0) |
+| T3 | v0.3.0 live TV, YouTube views, unified search | S1,S8 | inline | done 469d73f (tag v0.3.0) |
 | T4 | v0.4.0 favorites, bookmarks with notes | S7 | inline | pending |
 | T5 | v0.5.0 encrypted vault, GitHub sync | S2 | inline | pending |
 | T6 | v0.6.0 local transcription | S6 | inline | pending |
@@ -31,3 +34,5 @@ Static web app to listen/watch information in German (plus en-GB, en-US, es-ES, 
 - L2 (2026-12-03): plan approved (static site + GitHub Actions aggregator; versions 0.1.0–1.0.0).
 - L3 (2026-12-03): "agregar fuente de radio reloj y radio progreso si encuentras en es-CU (cuba). Los canales o audios de inglés americano y británico están en el cambridge english reader"
 - L4: all catalog URLs validated with curl; Cambridge audio is copyrighted: link only, no redistribution.
+- L5: "el repo cambialo a publico"; "no preguntes y no pares hasta el final."
+- L6: S11 request logged. Spotify has no username/password API: OAuth PKCE with a Client ID instead. iVoox has no public API found: link out and RSS. Version numbers after 0.3.0 shift by one.

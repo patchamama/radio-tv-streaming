@@ -16,6 +16,8 @@ Listen to and watch information in German, British and American English, and Spa
 - Live TV, news, podcasts and channel videos with dates, durations and view counts when published
 - Feed aggregation through GitHub Actions for sources without CORS
 - Unified search across the German media libraries, podcasts, world radio, archive.org and optionally YouTube
+- Language-learning podcasts (Easy German, Slow German, Coffee Break, Easy Spanish, All Ears English and more)
+- Podcast search through Apple Podcasts, fyyd and gPodder
 - Interface in Spanish, English and German
 - Source catalog filtered by edition, category and CEFR level
 

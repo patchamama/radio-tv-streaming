@@ -2,6 +2,10 @@ export const LANGS = ['es', 'en', 'de'] as const
 export type Lang = (typeof LANGS)[number]
 
 const es = {
+  "provider.fyyd": "fyyd (podcasts)",
+  "provider.gpodder": "gPodder (podcasts)",
+  subscribers: "suscriptores",
+  searchElsewhere: "Buscar también en:",
   "nav.search": "Buscar",
   search: "Buscar",
   searchHint: "Tema, programa, emisora…",
@@ -27,6 +31,10 @@ const es = {
 export type MessageKey = keyof typeof es
 
 const en: typeof es = {
+  "provider.fyyd": "fyyd (podcasts)",
+  "provider.gpodder": "gPodder (podcasts)",
+  subscribers: "subscribers",
+  searchElsewhere: "Also search on:",
   "nav.search": "Search",
   search: "Search",
   searchHint: "Topic, show, station…",
@@ -50,6 +58,10 @@ const en: typeof es = {
 }
 
 const de: typeof es = {
+  "provider.fyyd": "fyyd (Podcasts)",
+  "provider.gpodder": "gPodder (Podcasts)",
+  subscribers: "Abonnenten",
+  searchElsewhere: "Auch suchen bei:",
   "nav.search": "Suche",
   search: "Suchen",
   searchHint: "Thema, Sendung, Sender…",

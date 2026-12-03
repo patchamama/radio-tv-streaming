@@ -15,6 +15,7 @@ export interface Result {
   plays?: number
   duration?: string
   episodes?: number
+  subscribers?: number
   track?: Track
   feedUrl?: string
   archiveId?: string
@@ -127,5 +128,34 @@ const youtube: Search = async (query, edition, key) => {
   }))
 }
 
-export const providers = { mediathek, podcasts, radio, archive, youtube }
+interface Fyyd { id: number; title: string; xmlURL: string; htmlURL?: string; episode_count?: number; lastpub?: string; author?: string }
+
+const fyyd: Search = async (query) => {
+  const data = await fetchJson<{ data: Fyyd[] }>(`https://api.fyyd.de/0.2/search/podcast?${new URLSearchParams({ title: query, count: '30' })}`)
+  return data.data.map((p) => ({
+    id: `fyyd:${p.id}`,
+    title: p.title,
+    subtitle: p.author,
+    link: safeUrl(p.htmlURL ?? ''),
+    date: iso(p.lastpub),
+    episodes: p.episode_count,
+    feedUrl: safeUrl(p.xmlURL) || undefined,
+  }))
+}
+
+interface Gpodder { url: string; title: string; author?: string; website?: string; subscribers?: number }
+
+const gpodder: Search = async (query) => {
+  const data = await fetchJson<Gpodder[]>(`https://gpodder.net/search.json?${new URLSearchParams({ q: query })}`)
+  return data.slice(0, 30).map((p) => ({
+    id: `gpodder:${p.url}`,
+    title: p.title,
+    subtitle: p.author,
+    link: safeUrl(p.website ?? ''),
+    subscribers: p.subscribers,
+    feedUrl: safeUrl(p.url) || undefined,
+  }))
+}
+
+export const providers = { mediathek, podcasts, fyyd, gpodder, radio, archive, youtube }
 export type ProviderId = keyof typeof providers
