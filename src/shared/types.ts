@@ -1,0 +1,44 @@
+export const EDITIONS = ['de', 'en-GB', 'en-US', 'es-ES', 'es-MX', 'es-CU'] as const
+export const LEVELS = ['A1', 'A2', 'B1', 'B2', 'C1', 'C2'] as const
+export const CATEGORIES = ['news', 'culture', 'documentary', 'youth', 'learning'] as const
+
+export type Edition = (typeof EDITIONS)[number]
+export type Level = (typeof LEVELS)[number]
+export type Category = (typeof CATEGORIES)[number]
+export type SourceKind = 'radio' | 'tv' | 'news' | 'podcast' | 'youtube' | 'audiobook'
+
+export interface Source {
+  id: string
+  name: string
+  kind: SourceKind
+  edition: Edition
+  category: Category
+  url: string
+  homepage: string
+  levels?: Level[]
+  cors?: boolean
+  external?: boolean
+}
+
+export interface FeedItem {
+  id: string
+  sourceId: string
+  title: string
+  link: string
+  summary: string
+  date?: string
+  audioUrl?: string
+  videoId?: string
+  views?: number
+  duration?: string
+}
+
+export interface Track {
+  id: string
+  title: string
+  subtitle?: string
+  url: string
+  live: boolean
+  video?: boolean
+  link?: string
+}

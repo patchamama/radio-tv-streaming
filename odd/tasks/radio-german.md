@@ -1,0 +1,33 @@
+# radio-german
+
+Static web app to listen/watch information in German (plus en-GB, en-US, es-ES, es-MX). Branch: `feat/radio-german`. Delivery: `ask-on-risk`. Test runner: `npm test` (Vitest).
+
+## Specs
+- S1: "una web que me permita elegir de información en alemán solamente con diferentes fuentes como radio (https://www.deutschlandfunk.de/, https://www.dw.com/en/top-stories/s-9097, cosmos, https://www1.wdr.de/radio/wdr5/index.html,... ), televisión, podcasts que me permita elegir que deseo escuchar en cualquier momento de streamings o noticias ya guardadas o videos de los principales canales, emisoras de radio y podcasts en alemán por lo que sería necesario hacer una búsqueda de esto en internet y poner las fuentes"
+- S2: "puede funcionar complemetamente con un frontend que guarda en gh directamente en un json como si fuera un backend las fuentes diferentes, así como los favoritos y claro el frontend si se especificar la url de gh y el token, podrá guardar con una clave maestra de encriptamiento las credenciales y acceder a estas encriptadas en el localstorage siempre que se desee."
+- S3: "El sitio debe de estar en castellano, inglés y alemán y debe de recojer noticias también de los principales canales de igual forma en inglés británico por un lado, por otro en inglés americano y por otro en castellano de españa y castellano de méxico"
+- S4: "si existen podcasts o informaciones definidos por nivel (a1, a2, ... c2) que también se pongan esas categorías, por lo que se deben de crear diferentes fuentes en dependencia del idioma"
+- S5: "se invistiguen fuentes de audiolibros como los audiolibros en inglés creo que están por categorías en la cambridge library creo y así si existe que se ponga en los diferentes idiomas si esa fuente existe."
+- S6: "debe de poder instalarse en el frontend un llm que sirva tipo whisper, sin ser muy pesado (a elegir entre varios) y si se usa un mac, iphone, ... que se pueda usar la gpu para si se desea que mientras se escucha el audio elegido que se vaya poniendo una transcripcion simultánea si se elige y desea."
+- S7: "opción de guardar podcasts o audios que le gusten a uno para favoritos para volver a escucharlos y también que se puedan marcar posiciones en estos con notas si se desea."
+- S8: "streamings en vivo de diferentes categaorias como noticias, documental, ... y me gustaría que exista un buscador potente también para poder hacer búsquedas en la mediatek de canales de diferentes idiomas y paises sobre diferentes temas y poder recibir información y de ser posible que se muestren siempre fechas, cantidad de reproducciones, e información importante."
+- S10: "agregar fuente de radio reloj y radio progreso si encuentras en es-CU (cuba). Los canales o audios de inglés americano y británico están en el cambridge english reader" (T1, T7)
+- S9: app version shown in the frontend banner and matching git tag `vX.Y.Z`; no `.claude/` in commits; no AI co-author.
+
+## Tasks
+| ID | Task | Specs | Route | Status / evidence |
+|----|------|-------|-------|-------------------|
+| T1 | v0.1.0 skeleton, i18n, banner, catalog, live radio, player | S1,S3,S9 | inline | in progress |
+| T2 | v0.2.0 aggregator, news, podcasts, filters | S1,S3,S4 | inline | pending |
+| T3 | v0.3.0 live TV, YouTube views, unified search | S1,S8 | inline | pending |
+| T4 | v0.4.0 favorites, bookmarks with notes | S7 | inline | pending |
+| T5 | v0.5.0 encrypted vault, GitHub sync | S2 | inline | pending |
+| T6 | v0.6.0 local transcription | S6 | inline | pending |
+| T7 | v0.7.0 audiobooks | S5 | inline | pending |
+| T8 | v1.0.0 PWA, accessibility, security, deploy workflow | S1,S9 | inline | pending |
+
+## Log
+- L1 (2026-12-03): "me gustaría que me generes una web que me permita elegir de información en alemán solamente con diferentes fuentes como radio (https://www.deutschlandfunk.de/, https://www.dw.com/en/top-stories/s-9097, cosmos, https://www1.wdr.de/radio/wdr5/index.html,... ), televisión, podcasts que me permita elegir que deseo escuchar en cualquier momento de streamings o noticias ya guardadas o videos de los principales canales, emisoras de radio y podcasts en alemán por lo que sería necesario hacer una búsqueda de esto en internet y poner las fuentes, así la web que puede funcionar complemetamente con un frontend que guarda en gh directamente en un json como si fuera un backend las fuentes diferentes, así como los favoritos y claro el frontend si se especificar la url de gh y el token, podrá guardar con una clave maestra de encriptamiento las credenciales y acceder a estas encriptadas en el localstorage siempre que se desee. El sitio debe de estar en castellano, inglés y alemán y debe de recojer noticias también de los principales canales de igual forma en inglés británico por un lado, por otro en inglés americano y por otro en castellano de españa y castellano de méxico, si existen podcasts o informaciones definidos por nivel (a1, a2, ... c2) que también se pongan esas categorías, por lo que se deben de crear diferentes fuentes en dependencia del idioma y además que se invistiguen fuentes de audiolibros como los audiolibros en inglés creo que están por categorías en la cambridge library creo y así si existe que se ponga en los diferentes idiomas si esa fuente existe. También debe de poder instalarse en el frontend un llm que sirva tipo whisper, sin ser muy pesado (a elegir entre varios) y si se usa un mac, iphone, ... que se pueda usar la gpu para si se desea que mientras se escucha el audio elegido que se vaya poniendo una transcripcion simultánea si se elige y desea. También opción de guardar podcasts o audios que le gusten a uno para favoritos para volver a escucharlos y también que se puedan marcar posiciones en estos con notas si se desea. La idea es de forma simple poder escuchar información y noticias en cualquier momento, también pueden ser streamings en vivo de diferentes categaorias como noticias, documental, ... y me gustaría que exista un buscador potente también para poder hacer búsquedas en la mediatek de canales de diferentes idiomas y paises sobre diferentes temas y poder recibir información y de ser posible que se muestren siempre fechas, cantidad de reproducciones, e información importante."
+- L2 (2026-12-03): plan approved (static site + GitHub Actions aggregator; versions 0.1.0–1.0.0).
+- L3 (2026-12-03): "agregar fuente de radio reloj y radio progreso si encuentras en es-CU (cuba). Los canales o audios de inglés americano y británico están en el cambridge english reader"
+- L4: all catalog URLs validated with curl; Cambridge audio is copyrighted: link only, no redistribution.

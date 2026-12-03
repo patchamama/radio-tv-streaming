@@ -1,0 +1,617 @@
+[
+ {
+  "id": "dlf",
+  "name": "Deutschlandfunk",
+  "kind": "radio",
+  "edition": "de",
+  "category": "news",
+  "url": "https://st01.sslstream.dlf.de/dlf/01/128/mp3/stream.mp3",
+  "homepage": "https://www.deutschlandfunk.de/",
+  "cors": true
+ },
+ {
+  "id": "dlf-kultur",
+  "name": "Deutschlandfunk Kultur",
+  "kind": "radio",
+  "edition": "de",
+  "category": "culture",
+  "url": "https://st02.sslstream.dlf.de/dlf/02/128/mp3/stream.mp3",
+  "homepage": "https://www.deutschlandfunkkultur.de/",
+  "cors": true
+ },
+ {
+  "id": "dlf-nova",
+  "name": "Deutschlandfunk Nova",
+  "kind": "radio",
+  "edition": "de",
+  "category": "youth",
+  "url": "https://st03.sslstream.dlf.de/dlf/03/128/mp3/stream.mp3",
+  "homepage": "https://www.deutschlandfunknova.de/",
+  "cors": true
+ },
+ {
+  "id": "wdr5",
+  "name": "WDR 5",
+  "kind": "radio",
+  "edition": "de",
+  "category": "news",
+  "url": "https://wdr-wdr5-live.icecastssl.wdr.de/wdr/wdr5/live/mp3/128/stream.mp3",
+  "homepage": "https://www1.wdr.de/radio/wdr5/index.html",
+  "cors": true
+ },
+ {
+  "id": "cosmo",
+  "name": "WDR COSMO",
+  "kind": "radio",
+  "edition": "de",
+  "category": "culture",
+  "url": "https://wdr-cosmo-coslive.icecastssl.wdr.de/wdr/cosmo/coslive/mp3/128/stream.mp3",
+  "homepage": "https://www1.wdr.de/radio/cosmo/index.html",
+  "cors": true
+ },
+ {
+  "id": "br24",
+  "name": "BR24",
+  "kind": "radio",
+  "edition": "de",
+  "category": "news",
+  "url": "https://dispatcher.rndfnk.com/br/br24/live/mp3/mid",
+  "homepage": "https://www.br.de/radio/br24/",
+  "cors": true
+ },
+ {
+  "id": "ndr-info",
+  "name": "NDR Info",
+  "kind": "radio",
+  "edition": "de",
+  "category": "news",
+  "url": "https://icecast.ndr.de/ndr/ndrinfo/hamburg/mp3/128/stream.mp3",
+  "homepage": "https://www.ndr.de/info/",
+  "cors": true
+ },
+ {
+  "id": "swr-aktuell",
+  "name": "SWR Aktuell",
+  "kind": "radio",
+  "edition": "de",
+  "category": "news",
+  "url": "https://liveradio.swr.de/sw282p3/swraktuell/play.mp3",
+  "homepage": "https://www.swr.de/swraktuell/radio/",
+  "cors": true
+ },
+ {
+  "id": "srf4",
+  "name": "Radio SRF 4 News",
+  "kind": "radio",
+  "edition": "de",
+  "category": "news",
+  "url": "https://stream.srg-ssr.ch/m/drs4news/mp3_128",
+  "homepage": "https://www.srf.ch/audio/radio-srf-4-news",
+  "cors": true
+ },
+ {
+  "id": "oe1",
+  "name": "ORF Ö1",
+  "kind": "radio",
+  "edition": "de",
+  "category": "culture",
+  "url": "https://orf-live.ors-shoutcast.at/oe1-q2a",
+  "homepage": "https://oe1.orf.at/",
+  "cors": true
+ },
+ {
+  "id": "bbc-ws",
+  "name": "BBC World Service",
+  "kind": "radio",
+  "edition": "en-GB",
+  "category": "news",
+  "url": "https://stream.live.vc.bbcmedia.co.uk/bbc_world_service",
+  "homepage": "https://www.bbc.co.uk/worldserviceradio",
+  "cors": true
+ },
+ {
+  "id": "npr",
+  "name": "NPR Program Stream",
+  "kind": "radio",
+  "edition": "en-US",
+  "category": "news",
+  "url": "https://npr-ice.streamguys1.com/live.mp3",
+  "homepage": "https://www.npr.org/",
+  "cors": true
+ },
+ {
+  "id": "rne1",
+  "name": "RNE Radio Nacional",
+  "kind": "radio",
+  "edition": "es-ES",
+  "category": "news",
+  "url": "https://dispatcher.rndfnk.com/crtve/rne1/main/mp3/high",
+  "homepage": "https://www.rtve.es/radio/radio-nacional/",
+  "cors": true
+ },
+ {
+  "id": "rne5",
+  "name": "RNE Radio 5",
+  "kind": "radio",
+  "edition": "es-ES",
+  "category": "news",
+  "url": "https://dispatcher.rndfnk.com/crtve/rne5/main/mp3/high",
+  "homepage": "https://www.rtve.es/radio/radio5/",
+  "cors": true
+ },
+ {
+  "id": "unam-fm",
+  "name": "Radio UNAM FM",
+  "kind": "radio",
+  "edition": "es-MX",
+  "category": "culture",
+  "url": "https://tv.radiohosting.online:9484/stream",
+  "homepage": "https://www.radio.unam.mx/",
+  "cors": true
+ },
+ {
+  "id": "horizonte",
+  "name": "IMER Horizonte 107.9",
+  "kind": "radio",
+  "edition": "es-MX",
+  "category": "news",
+  "url": "https://s2.mexside.net/8014/stream",
+  "homepage": "https://www.imer.mx/horizonte/",
+  "cors": true
+ },
+ {
+  "id": "tagesschau24",
+  "name": "tagesschau24",
+  "kind": "tv",
+  "edition": "de",
+  "category": "news",
+  "url": "https://tagesschau.akamaized.net/hls/live/2020115/tagesschau/tagesschau_1/master.m3u8",
+  "homepage": "https://www.tagesschau.de/",
+  "cors": true
+ },
+ {
+  "id": "phoenix-tv",
+  "name": "phoenix",
+  "kind": "tv",
+  "edition": "de",
+  "category": "documentary",
+  "url": "https://zdf-hls-19.akamaized.net/hls/live/2016502/de/high/master.m3u8",
+  "homepage": "https://www.phoenix.de/",
+  "cors": true
+ },
+ {
+  "id": "arte-de",
+  "name": "ARTE (de)",
+  "kind": "tv",
+  "edition": "de",
+  "category": "documentary",
+  "url": "https://artesimulcast.akamaized.net/hls/live/2030993/artelive_de/index.m3u8",
+  "homepage": "https://www.arte.tv/de/",
+  "cors": true
+ },
+ {
+  "id": "dw-de",
+  "name": "DW Deutsch TV",
+  "kind": "tv",
+  "edition": "de",
+  "category": "news",
+  "url": "https://dwamdstream106.akamaized.net/hls/live/2017965/dwstream106/index.m3u8",
+  "homepage": "https://www.dw.com/de/",
+  "cors": true
+ },
+ {
+  "id": "dw-en",
+  "name": "DW English TV",
+  "kind": "tv",
+  "edition": "en-GB",
+  "category": "news",
+  "url": "https://dwamdstream102.akamaized.net/hls/live/2015525/dwstream102/index.m3u8",
+  "homepage": "https://www.dw.com/en/top-stories/s-9097",
+  "cors": true
+ },
+ {
+  "id": "dw-es",
+  "name": "DW Español TV",
+  "kind": "tv",
+  "edition": "es-ES",
+  "category": "news",
+  "url": "https://dwamdstream104.akamaized.net/hls/live/2015530/dwstream104/index.m3u8",
+  "homepage": "https://www.dw.com/es/",
+  "cors": true
+ },
+ {
+  "id": "rtve-24h",
+  "name": "RTVE 24h",
+  "kind": "tv",
+  "edition": "es-ES",
+  "category": "news",
+  "url": "https://ztnr.rtve.es/ztnr/1694255.m3u8",
+  "homepage": "https://www.rtve.es/play/videos/directo/canales-lineales/24h/",
+  "cors": true
+ },
+ {
+  "id": "tagesschau-rss",
+  "name": "tagesschau",
+  "kind": "news",
+  "edition": "de",
+  "category": "news",
+  "url": "https://www.tagesschau.de/index~rss2.xml",
+  "homepage": "https://www.tagesschau.de/",
+  "cors": true
+ },
+ {
+  "id": "dlf-rss",
+  "name": "Deutschlandfunk Nachrichten",
+  "kind": "news",
+  "edition": "de",
+  "category": "news",
+  "url": "https://www.deutschlandfunk.de/nachrichten-100.rss",
+  "homepage": "https://www.deutschlandfunk.de/",
+  "cors": false
+ },
+ {
+  "id": "dw-de-rss",
+  "name": "DW Deutsch",
+  "kind": "news",
+  "edition": "de",
+  "category": "news",
+  "url": "https://rss.dw.com/xml/rss-de-all",
+  "homepage": "https://www.dw.com/de/",
+  "cors": true
+ },
+ {
+  "id": "bbc-rss",
+  "name": "BBC News",
+  "kind": "news",
+  "edition": "en-GB",
+  "category": "news",
+  "url": "https://feeds.bbci.co.uk/news/rss.xml",
+  "homepage": "https://www.bbc.co.uk/news",
+  "cors": false
+ },
+ {
+  "id": "dw-en-rss",
+  "name": "DW English",
+  "kind": "news",
+  "edition": "en-GB",
+  "category": "news",
+  "url": "https://rss.dw.com/rdf/rss-en-all",
+  "homepage": "https://www.dw.com/en/top-stories/s-9097",
+  "cors": true
+ },
+ {
+  "id": "npr-rss",
+  "name": "NPR News",
+  "kind": "news",
+  "edition": "en-US",
+  "category": "news",
+  "url": "https://feeds.npr.org/1001/rss.xml",
+  "homepage": "https://www.npr.org/",
+  "cors": false
+ },
+ {
+  "id": "pbs-rss",
+  "name": "PBS NewsHour",
+  "kind": "news",
+  "edition": "en-US",
+  "category": "news",
+  "url": "https://www.pbs.org/newshour/feeds/rss/headlines",
+  "homepage": "https://www.pbs.org/newshour/",
+  "cors": false
+ },
+ {
+  "id": "elpais-rss",
+  "name": "El País",
+  "kind": "news",
+  "edition": "es-ES",
+  "category": "news",
+  "url": "https://feeds.elpais.com/mrss-s/pages/ep/site/elpais.com/portada",
+  "homepage": "https://elpais.com/",
+  "cors": true
+ },
+ {
+  "id": "rtve-rss",
+  "name": "RTVE Noticias",
+  "kind": "news",
+  "edition": "es-ES",
+  "category": "news",
+  "url": "https://api2.rtve.es/rss/temas_noticias.xml",
+  "homepage": "https://www.rtve.es/noticias/",
+  "cors": true
+ },
+ {
+  "id": "jornada-rss",
+  "name": "La Jornada",
+  "kind": "news",
+  "edition": "es-MX",
+  "category": "news",
+  "url": "https://www.jornada.com.mx/rss/edicion.xml",
+  "homepage": "https://www.jornada.com.mx/",
+  "cors": false
+ },
+ {
+  "id": "expansion-rss",
+  "name": "Expansión México",
+  "kind": "news",
+  "edition": "es-MX",
+  "category": "news",
+  "url": "https://expansion.mx/rss",
+  "homepage": "https://expansion.mx/",
+  "cors": false
+ },
+ {
+  "id": "dw-lgn",
+  "name": "DW Langsam gesprochene Nachrichten",
+  "kind": "podcast",
+  "edition": "de",
+  "category": "learning",
+  "url": "https://rss.dw.com/xml/DKpodcast_lgn_de",
+  "homepage": "https://learngerman.dw.com/",
+  "levels": [
+   "B2",
+   "C1"
+  ],
+  "cors": true
+ },
+ {
+  "id": "dw-topthema",
+  "name": "DW Top-Thema mit Vokabeln",
+  "kind": "podcast",
+  "edition": "de",
+  "category": "learning",
+  "url": "https://rss.dw.com/xml/DKpodcast_topthemamitvokabeln_de",
+  "homepage": "https://learngerman.dw.com/",
+  "levels": [
+   "B1"
+  ],
+  "cors": true
+ },
+ {
+  "id": "ts-100",
+  "name": "tagesschau in 100 Sekunden",
+  "kind": "podcast",
+  "edition": "de",
+  "category": "news",
+  "url": "https://www.tagesschau.de/multimedia/sendung/tagesschau_in_100_sekunden/podcast-ts100-audio-100~podcast.xml",
+  "homepage": "https://www.tagesschau.de/",
+  "cors": true
+ },
+ {
+  "id": "bbc-globalnews",
+  "name": "BBC Global News Podcast",
+  "kind": "podcast",
+  "edition": "en-GB",
+  "category": "news",
+  "url": "https://podcasts.files.bbci.co.uk/p02nq0gn.rss",
+  "homepage": "https://www.bbc.co.uk/programmes/p02nq0gn",
+  "cors": true
+ },
+ {
+  "id": "bbc-6min",
+  "name": "BBC 6 Minute English",
+  "kind": "podcast",
+  "edition": "en-GB",
+  "category": "learning",
+  "url": "https://podcasts.files.bbci.co.uk/p02pc9tn.rss",
+  "homepage": "https://www.bbc.co.uk/learningenglish/",
+  "cors": true
+ },
+ {
+  "id": "npr-upfirst",
+  "name": "NPR Up First",
+  "kind": "podcast",
+  "edition": "en-US",
+  "category": "news",
+  "url": "https://feeds.npr.org/510318/podcast.xml",
+  "homepage": "https://www.npr.org/podcasts/510318/up-first",
+  "cors": false
+ },
+ {
+  "id": "voa-learning",
+  "name": "VOA Learning English",
+  "kind": "podcast",
+  "edition": "en-US",
+  "category": "learning",
+  "url": "https://learningenglish.voanews.com/podcast/?count=20&zoneId=1689",
+  "homepage": "https://learningenglish.voanews.com/",
+  "cors": false
+ },
+ {
+  "id": "radioambulante",
+  "name": "Radio Ambulante",
+  "kind": "podcast",
+  "edition": "es-MX",
+  "category": "culture",
+  "url": "https://feeds.npr.org/510315/podcast.xml",
+  "homepage": "https://radioambulante.org/",
+  "cors": true
+ },
+ {
+  "id": "yt-tagesschau",
+  "name": "tagesschau",
+  "kind": "youtube",
+  "edition": "de",
+  "category": "news",
+  "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UC5NOEUbkLheQcaaRldYW5GA",
+  "homepage": "https://www.youtube.com/channel/UC5NOEUbkLheQcaaRldYW5GA",
+  "cors": false
+ },
+ {
+  "id": "yt-zdfheute",
+  "name": "ZDFheute",
+  "kind": "youtube",
+  "edition": "de",
+  "category": "news",
+  "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCeqKIgPQfNInOswGRWt48kQ",
+  "homepage": "https://www.youtube.com/channel/UCeqKIgPQfNInOswGRWt48kQ",
+  "cors": false
+ },
+ {
+  "id": "yt-phoenix",
+  "name": "phoenix",
+  "kind": "youtube",
+  "edition": "de",
+  "category": "documentary",
+  "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCwyiPnNlT8UABRmGmU0T9jg",
+  "homepage": "https://www.youtube.com/channel/UCwyiPnNlT8UABRmGmU0T9jg",
+  "cors": false
+ },
+ {
+  "id": "yt-dwde",
+  "name": "DW Deutsch",
+  "kind": "youtube",
+  "edition": "de",
+  "category": "news",
+  "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCMIgOXM2JEQ2Pv2d0_PVfcg",
+  "homepage": "https://www.youtube.com/channel/UCMIgOXM2JEQ2Pv2d0_PVfcg",
+  "cors": false
+ },
+ {
+  "id": "yt-arte",
+  "name": "ARTEde",
+  "kind": "youtube",
+  "edition": "de",
+  "category": "documentary",
+  "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCLLibJTCy3sXjHLVaDimnpQ",
+  "homepage": "https://www.youtube.com/channel/UCLLibJTCy3sXjHLVaDimnpQ",
+  "cors": false
+ },
+ {
+  "id": "yt-terrax",
+  "name": "Terra X plore",
+  "kind": "youtube",
+  "edition": "de",
+  "category": "documentary",
+  "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCpHHy2MtCnrGaE7mirEhRvg",
+  "homepage": "https://www.youtube.com/channel/UCpHHy2MtCnrGaE7mirEhRvg",
+  "cors": false
+ },
+ {
+  "id": "yt-bbcnews",
+  "name": "BBC News",
+  "kind": "youtube",
+  "edition": "en-GB",
+  "category": "news",
+  "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UC16niRr50-MSBwiO3YDb3RA",
+  "homepage": "https://www.youtube.com/channel/UC16niRr50-MSBwiO3YDb3RA",
+  "cors": false
+ },
+ {
+  "id": "yt-skynews",
+  "name": "Sky News",
+  "kind": "youtube",
+  "edition": "en-GB",
+  "category": "news",
+  "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCoMdktPbSTixAyNGwb-UYkQ",
+  "homepage": "https://www.youtube.com/channel/UCoMdktPbSTixAyNGwb-UYkQ",
+  "cors": false
+ },
+ {
+  "id": "yt-pbs",
+  "name": "PBS NewsHour",
+  "kind": "youtube",
+  "edition": "en-US",
+  "category": "news",
+  "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UC6ZFN9Tx6xh-skXCuRHCDpQ",
+  "homepage": "https://www.youtube.com/channel/UC6ZFN9Tx6xh-skXCuRHCDpQ",
+  "cors": false
+ },
+ {
+  "id": "yt-nprv",
+  "name": "NPR (video)",
+  "kind": "youtube",
+  "edition": "en-US",
+  "category": "news",
+  "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCJnS2EsPfv46u1JR8cnD0NA",
+  "homepage": "https://www.youtube.com/channel/UCJnS2EsPfv46u1JR8cnD0NA",
+  "cors": false
+ },
+ {
+  "id": "yt-rtve",
+  "name": "RTVE Noticias",
+  "kind": "youtube",
+  "edition": "es-ES",
+  "category": "news",
+  "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UC7QZIf0dta-XPXsp9Hv4dTw",
+  "homepage": "https://www.youtube.com/channel/UC7QZIf0dta-XPXsp9Hv4dTw",
+  "cors": false
+ },
+ {
+  "id": "yt-elpaisv",
+  "name": "EL PAÍS (video)",
+  "kind": "youtube",
+  "edition": "es-ES",
+  "category": "news",
+  "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCnsvJeZO4RigQ898WdDNoBw",
+  "homepage": "https://www.youtube.com/channel/UCnsvJeZO4RigQ898WdDNoBw",
+  "cors": false
+ },
+ {
+  "id": "yt-nmas",
+  "name": "NMás",
+  "kind": "youtube",
+  "edition": "es-MX",
+  "category": "news",
+  "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCUsm-fannqOY02PNN67C0KA",
+  "homepage": "https://www.youtube.com/channel/UCUsm-fannqOY02PNN67C0KA",
+  "cors": false
+ },
+ {
+  "id": "radio-reloj",
+  "name": "Radio Reloj",
+  "kind": "radio",
+  "edition": "es-CU",
+  "category": "news",
+  "url": "https://icecast.teveo.cu/b3jbfThq",
+  "homepage": "https://www.radioreloj.cu/",
+  "cors": true
+ },
+ {
+  "id": "radio-progreso",
+  "name": "Radio Progreso",
+  "kind": "radio",
+  "edition": "es-CU",
+  "category": "news",
+  "url": "https://icecast.teveo.cu/XjfW7qWN",
+  "homepage": "https://www.radioprogreso.icrt.cu/",
+  "cors": true
+ },
+ {
+  "id": "radio-rebelde",
+  "name": "Radio Rebelde",
+  "kind": "radio",
+  "edition": "es-CU",
+  "category": "news",
+  "url": "https://icecast.teveo.cu/kHKL7tWd",
+  "homepage": "https://radiorebelde.cu/",
+  "cors": true
+ },
+ {
+  "id": "progreso-rss",
+  "name": "Radio Progreso (noticias)",
+  "kind": "news",
+  "edition": "es-CU",
+  "category": "news",
+  "url": "https://www.radioprogreso.icrt.cu/feed/",
+  "homepage": "https://www.radioprogreso.icrt.cu/",
+  "cors": false
+ },
+ {
+  "id": "cambridge-readers",
+  "name": "Cambridge English Readers (audio)",
+  "kind": "audiobook",
+  "edition": "en-GB",
+  "category": "learning",
+  "url": "https://www.cambridge.es/en/catalogue/readers/collections/cambridge-english-readers",
+  "homepage": "https://www.cambridge.es/en/catalogue/readers/collections/cambridge-english-readers",
+  "levels": [
+   "A1",
+   "A2",
+   "B1",
+   "B2",
+   "C1"
+  ],
+  "external": true,
+  "cors": false
+ }
+]
