@@ -25,7 +25,7 @@ export function FeedPage({ kind }: { kind: Extract<SourceKind, 'news' | 'podcast
     <>
       <Filters value={filter} onChange={(f) => { setFilter(f); setShown(PAGE) }} />
       <Status loading={catalog.isLoading || feeds.loading} error={catalog.isError} empty={!feeds.loading && items.length === 0} />
-      <ul className="grid gap-3 md:grid-cols-2">
+      <ul className="cards">
         {items.slice(0, shown).map((i) => (
           <ItemCard key={i.id} item={i} sourceName={names.get(i.sourceId) ?? i.sourceId} />
         ))}

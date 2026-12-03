@@ -3,6 +3,7 @@ import { useT, usePrefs } from '../i18n/prefs'
 import { FavoriteButton } from '../library/FavoriteButton'
 import { usePlayer } from '../player/store'
 import type { FeedItem } from '../types'
+import { PlayButton } from './PlayButton'
 
 export function ItemCard({ item, sourceName }: { item: FeedItem; sourceName: string }) {
   const t = useT()
@@ -13,39 +14,36 @@ export function ItemCard({ item, sourceName }: { item: FeedItem; sourceName: str
     ? { id: item.id, title: item.title, subtitle: sourceName, url: item.audioUrl, live: false, link: item.link }
     : null
   const meta = [
-    sourceName,
     item.date && new Date(item.date).toLocaleString(lang, { dateStyle: 'medium', timeStyle: 'short' }),
     item.views !== undefined && `${item.views.toLocaleString(lang)} ${t('views')}`,
     item.duration,
   ].filter(Boolean)
+  const playVideo = () => {
+    usePlayer.getState().stop()
+    setEmbed(true)
+  }
   return (
-    <li className="card">
-      <h3 className="font-semibold">{item.title}</h3>
-      <p className="text-sm opacity-70">{meta.join(' — ')}</p>
-      {item.summary && <p className="mt-1 line-clamp-3 text-sm">{item.summary}</p>}
-      {embed && (
+    <li className="card flex flex-col overflow-hidden">
+      {embed ? (
         <iframe
-          className="mt-2 aspect-video w-full rounded"
+          className="mb-2 aspect-video w-full rounded"
           src={`https://www.youtube-nocookie.com/embed/${item.videoId}?autoplay=1`}
           title={item.title}
           allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
         />
+      ) : (
+        item.image && (
+          <img src={item.image} alt="" loading="lazy" referrerPolicy="no-referrer" className="mb-2 aspect-video w-full rounded object-cover"
+            onError={(e) => (e.currentTarget.hidden = true)} />
+        )
       )}
-      <div className="mt-2 flex flex-wrap items-center gap-3">
-        {track && (
-          <button
-            className="btn-primary"
-            aria-label={`${t('listen')} ${item.title}`}
-            onClick={() => play(track)}
-          >
-            ▶ {t('play')}
-          </button>
-        )}
-        {item.videoId && !embed && (
-          <button className="btn-primary" aria-label={`${t('watch')} ${item.title}`} onClick={() => { usePlayer.getState().stop(); setEmbed(true) }}>
-            ▶ {t('play')}
-          </button>
-        )}
+      <p className="text-xs font-semibold uppercase tracking-wide text-blue-800 dark:text-blue-300">{sourceName}</p>
+      <h3 className="font-semibold">{item.title}</h3>
+      <p className="text-sm opacity-70">{meta.join(' — ')}</p>
+      {item.summary && <p className="mt-1 line-clamp-3 text-sm">{item.summary}</p>}
+      <div className="mt-auto flex flex-wrap items-center gap-3 pt-3">
+        {track && <PlayButton label={`${t('listen')} ${item.title}`} onClick={() => play(track)} />}
+        {item.videoId && !embed && <PlayButton label={`${t('watch')} ${item.title}`} onClick={playVideo} />}
         {track && <FavoriteButton track={track} />}
         {item.link && <a className="link text-sm" href={item.link} target="_blank" rel="noreferrer">{t('open')}</a>}
       </div>

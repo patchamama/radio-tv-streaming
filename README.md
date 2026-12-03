@@ -28,6 +28,9 @@ Listen to and watch information in German, British and American English, and Spa
   - Simultaneous: captures the sound the player is producing, live or on demand
   - Complete file: downloads the audio and transcribes it with a progress bar while playback continues
 - Audiobooks from LibriVox by language and genre, plus links to other audiobook sites and graded readers
+- News and episode cards with source, picture, summary, date and a play button where audio or video exists
+- Wide screens use the full width, with the player docked as a side panel
+- QR code in Settings to open the site on a phone
 - Interface in Spanish, English and German
 - Source catalog filtered by edition, category and CEFR level
 
@@ -64,12 +67,14 @@ Every push to `main` runs the tests and publishes the site to GitHub Pages: http
 | Offline mode, mobile layout, downloads, build and start scripts | 0.7.0 | Done |
 | Local transcription with selectable Whisper models | 0.8.0 | Done |
 | Live and complete-file transcription, audiobooks | 0.9.0 | Done |
+| Cards with play buttons, desktop layout, QR code | 0.10.0 | Done |
 | Accessibility and security hardening | 1.0.0 | Pending |
 
 ## Ideas for the future
 
 - [ ] Import and export of subscriptions as OPML
 - [ ] Play queue, continue listening and sleep timer
+- [ ] Read news aloud with the device voices
 - [ ] Lock screen and headset controls (Media Session)
 - [ ] Translation of transcripts and click-to-look-up vocabulary
 - [ ] Export of bookmarks and notes to Anki or Markdown

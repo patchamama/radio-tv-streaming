@@ -7,6 +7,7 @@ import { usePrefs, useT } from '../i18n/prefs'
 import { FavoriteButton } from '../library/FavoriteButton'
 import { usePlayer } from '../player/store'
 import { FileList } from './FileList'
+import { PlayButton } from './PlayButton'
 import type { Result } from '../result'
 
 export function ResultCard({ result: r }: { result: Result }) {
@@ -35,7 +36,7 @@ export function ResultCard({ result: r }: { result: Result }) {
   ].filter(Boolean)
   return (
     <li className="card">
-      <h4 className="font-semibold">{r.title}</h4>
+      <h3 className="font-semibold">{r.title}</h3>
       <p className="text-sm opacity-70">{meta.join(' — ')}</p>
       {r.summary && <p className="mt-1 line-clamp-3 text-sm">{r.summary}</p>}
       {embed && r.videoId && (
@@ -44,9 +45,9 @@ export function ResultCard({ result: r }: { result: Result }) {
       )}
       {embed && r.embedUrl && <iframe className="mt-2 h-40 w-full rounded" title={r.title} allow="autoplay; encrypted-media" src={r.embedUrl} />}
       <div className="mt-2 flex flex-wrap items-center gap-3">
-        {r.track && <button className="btn-primary" aria-label={`${t('play')} ${r.title}`} onClick={() => play(r.track!)}>▶ {t('play')}</button>}
+        {r.track && <PlayButton label={`${t('play')} ${r.title}`} onClick={() => play(r.track!)} />}
         {(r.videoId || r.embedUrl) && !embed && (
-          <button className="btn-primary" onClick={() => { usePlayer.getState().stop(); setEmbed(true) }}>▶ {t('play')}</button>
+          <PlayButton label={`${t('play')} ${r.title}`} onClick={() => { usePlayer.getState().stop(); setEmbed(true) }} />
         )}
         {(r.feedUrl || r.archiveId) && (
           <button className="btn" aria-expanded={open} onClick={() => setOpen(!open)}>{t('episodes')}</button>

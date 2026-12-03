@@ -1,4 +1,5 @@
 import { formatTime } from '../../shared/format'
+import { PlayButton } from '../../shared/components/PlayButton'
 import { useT } from '../../shared/i18n/prefs'
 import { FavoriteButton } from '../../shared/library/FavoriteButton'
 import { alive, useLibrary } from '../../shared/library/store'
@@ -15,10 +16,10 @@ export function LibraryPage() {
     <>
       <h2 className="mb-2 text-lg font-semibold">{t('favorites')}</h2>
       {!favs.length && <p className="opacity-70">{t('empty')}</p>}
-      <ul className="mb-6 grid gap-3 md:grid-cols-2">
+      <ul className="cards mb-6">
         {favs.map((f) => (
           <li key={f.id} className="card flex flex-wrap items-center gap-3">
-            <button className="btn-primary" aria-label={`${t('play')} ${f.track.title}`} onClick={() => play(f.track)}>▶</button>
+            <PlayButton label={`${t('play')} ${f.track.title}`} onClick={() => play(f.track)} />
             <span className="min-w-0 flex-1 truncate">{f.track.title}</span>
             {!f.track.live && <DownloadButton track={f.track} />}
             <FavoriteButton track={f.track} />
@@ -27,7 +28,7 @@ export function LibraryPage() {
       </ul>
       <h2 className="mb-2 text-lg font-semibold">{t('bookmarks')}</h2>
       {!marks.length && <p className="opacity-70">{t('empty')}</p>}
-      <ul className="grid gap-3 md:grid-cols-2">
+      <ul className="cards">
         {marks.map((b) => (
           <li key={b.id} className="card">
             <p className="truncate font-semibold">{b.track.title}</p>

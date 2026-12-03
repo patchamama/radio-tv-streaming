@@ -136,7 +136,7 @@ export function TranscriptPanel({ track }: { track: Track }) {
         </div>
       )}
       {lines.length > 0 && (
-        <ol ref={list} aria-live="polite" className="mt-2 max-h-40 space-y-1 overflow-y-auto text-sm">
+        <ol ref={list} aria-live="polite" className="mt-2 max-h-40 space-y-1 overflow-y-auto text-sm xl:max-h-[45vh]">
           {lines.map((l) => (
             <li key={`${l.start}-${l.text}`} className="flex gap-2">
               {track.live ? <span className="shrink-0 whitespace-nowrap opacity-70">{formatTime(l.start)}</span> : (

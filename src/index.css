@@ -13,4 +13,8 @@ body { overflow-wrap: anywhere; @apply bg-slate-50 text-slate-900 dark:bg-slate-
   .btn, .btn-primary, .field { min-height: 44px; }
   input.field, select.field { font-size: 16px; }
 }
+.cards { display: grid; gap: 0.75rem; grid-template-columns: repeat(auto-fill, minmax(min(100%, 19rem), 1fr)); }
+.play { @apply flex h-11 w-11 shrink-0 cursor-pointer items-center justify-center rounded-full bg-blue-700 text-white hover:bg-blue-800; }
+.skip { @apply sr-only focus:not-sr-only focus:absolute focus:left-2 focus:top-2 focus:z-20 focus:rounded focus:bg-blue-700 focus:p-2 focus:text-white; }
+:focus-visible { outline: 3px solid #f59e0b; outline-offset: 2px; }
 .safe-bottom { padding-bottom: calc(0.75rem + env(safe-area-inset-bottom)); }

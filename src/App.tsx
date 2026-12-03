@@ -11,6 +11,7 @@ import { LANGS, type Lang, type MessageKey } from './shared/i18n/messages'
 import { usePrefs, useT } from './shared/i18n/prefs'
 import { OfflineNotice } from './shared/offline/OfflineNotice'
 import { PlayerBar } from './shared/player/PlayerBar'
+import { usePlayer } from './shared/player/store'
 import { handleSpotifyRedirect } from './shared/spotify'
 
 const PAGES = {
@@ -34,6 +35,7 @@ const fromHash = (): Page => {
 function Shell() {
   const t = useT()
   const { lang, setLang } = usePrefs()
+  const playing = usePlayer((s) => !!s.track)
   const [page, setPage] = useState(fromHash)
   useEffect(() => {
     const onHash = () => setPage(fromHash())
@@ -46,10 +48,11 @@ function Shell() {
   }, [lang])
   const View = PAGES[page]
   return (
-    <div className="min-h-screen pb-64">
+    <div className={`min-h-screen ${playing ? 'pb-64 xl:pb-4 xl:pr-[26rem]' : 'pb-4'}`}>
+      <a className="skip" href="#content" onClick={(e) => { e.preventDefault(); document.getElementById('content')?.focus() }}>{t('skip')}</a>
       <OfflineNotice />
       <header className="border-b border-slate-300 dark:border-slate-700">
-        <div className="mx-auto flex max-w-6xl flex-wrap items-center gap-4 p-4">
+        <div className="mx-auto flex max-w-[110rem] flex-wrap items-center gap-4 p-4">
           <h1 className="text-xl font-bold">
             Radio TV Streaming <span className="text-sm font-normal opacity-60">v{__APP_VERSION__}</span>
           </h1>
@@ -70,7 +73,8 @@ function Shell() {
           </label>
         </div>
       </header>
-      <main className="mx-auto max-w-6xl p-4">
+      <main id="content" tabIndex={-1} className="mx-auto max-w-[110rem] p-4">
+        <h2 className="sr-only">{t(`nav.${page}` as MessageKey)}</h2>
         <View />
       </main>
       <PlayerBar tools={(track) => <TranscriptPanel key={track.url} track={track} />} />

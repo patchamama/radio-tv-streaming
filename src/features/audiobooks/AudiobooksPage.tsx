@@ -54,7 +54,7 @@ export function AudiobooksPage() {
         <input className="field" type="search" aria-label={t('search')} placeholder={t('search')} value={text} onChange={(e) => setText(e.target.value)} />
       </div>
       {sites.length > 0 && (
-        <ul className="mb-6 grid gap-3 md:grid-cols-2">
+        <ul className="cards mb-6">
           {sites.map((s) => <SourceCard key={s.id} source={s} />)}
         </ul>
       )}
@@ -62,7 +62,7 @@ export function AudiobooksPage() {
         <>
           <h2 className="mb-2 text-lg font-semibold">LibriVox</h2>
           <Status loading={books.isLoading} error={books.isError} empty={books.data?.length === 0} />
-          <ul className="grid gap-3 md:grid-cols-2">
+          <ul className="cards">
             {books.data?.map((d) => (
               <ResultCard key={d.identifier} result={{
                 id: `ia:${d.identifier}`, title: d.title, subtitle: [d.creator].flat().filter(Boolean).join(', '),

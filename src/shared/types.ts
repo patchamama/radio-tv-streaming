@@ -28,6 +28,7 @@ export interface FeedItem {
   summary: string
   date?: string
   audioUrl?: string
+  image?: string
   videoId?: string
   views?: number
   duration?: string

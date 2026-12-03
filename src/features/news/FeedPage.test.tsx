@@ -17,5 +17,7 @@ it('shows items with source, date and view count', async () => {
     </QueryClientProvider>,
   )
   expect(await screen.findByText('Heute')).toBeInTheDocument()
-  expect(screen.getByText(/tagesschau — Dec 1, 2025.*1,063 views/)).toBeInTheDocument()
+  expect(screen.getByText('tagesschau')).toBeInTheDocument()
+  expect(screen.getByText(/Dec 1, 2025.*1,063 views/)).toBeInTheDocument()
+  expect(screen.getByRole('button', { name: 'Watch Heute' })).toBeInTheDocument()
 })

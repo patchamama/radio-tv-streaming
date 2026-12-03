@@ -18,6 +18,8 @@ Static web app to listen/watch information in German (plus en-GB, en-US, es-ES, 
 - S14: "en el caso de la transcripción, me gustaría que se intente hacer la transcripción simultánea usando el audio que se genere en vivo directamente." (T6)
 - S15: "si se puede descargar localmente en el frontend el audio y hacer rápidamente la transcripción y mostrarla cuando esté lista más mostrar barra de progreso mientras se hace y no parar la reproducción del audio mientras se hace el proceso, pero también brindar opción de transcripción simultánea." (T6)
 - S16: "vete haciendo deploy tras cada push y crear un start.bat y start.sh ... build.bat y .sh"; "el build debe de instalar los requerimientos necesarios en el so, y la página debe de estar pensada para que se vea bien en dispositivos móbiles y además que funcione offline"; "vete poniendo en el readme las fases cubiertas y lo pendiente más un todo" (T10)
+- S17: "si existe un pequeño resumen y nombre de noticias, también mostralo en cards y poner icono de play en cada card que se desee playear, en caso o modo desktop que se use el espacio en pantalla disponible de forma inteligente." (T11)
+- S18: "poner en settings qr code para escanear página y abrirla directamente desde cualquier móvil." (T11)
 - S9: app version shown in the frontend banner and matching git tag `vX.Y.Z`; no `.claude/` in commits; no AI co-author.
 
 ## Tasks
@@ -25,6 +27,7 @@ Static web app to listen/watch information in German (plus en-GB, en-US, es-ES, 
 |----|------|-------|-------|-------------------|
 | T9 | v0.4.0 learning podcasts, fyyd, gpodder; Spotify and Podcast Index land with settings (T5); iVoox link only | S11 | inline | done 36f7d45 (v0.4.0) + Spotify/Podcast Index in v0.6.0 |
 | T10 | v0.7.0 offline, mobile, scripts, deploy, README roadmap | S16 | inline | done 743926a |
+| T11 | v0.10.0 cards, desktop layout, QR | S17,S18 | inline | done (tag v0.10.0) |
 | T1 | v0.1.0 skeleton, i18n, banner, catalog, live radio, player | S1,S3,S9 | inline | done 31e3826 (RED/GREEN, v0.1.0) |
 | T2 | v0.2.0 aggregator, news, podcasts, filters | S1,S3,S4 | inline | done (tag v0.2.0) |
 | T3 | v0.3.0 live TV, YouTube views, unified search | S1,S8 | inline | done 469d73f (tag v0.3.0) |
@@ -43,3 +46,4 @@ Static web app to listen/watch information in German (plus en-GB, en-US, es-ES, 
 - L6: S11 request logged. Spotify has no username/password API: OAuth PKCE with a Client ID instead. iVoox has no public API found: link out and RSS. Version numbers after 0.3.0 shift by one.
 - L7: S13 logged. Audible has no public/CORS API and password login is not possible or safe from a web page: link to its search only. Credentials are API keys/OAuth, several accounts per platform.
 - L8: S14-S16 logged. Browser check 2026-12-04 (v0.8.0+ local build): radio, TV HLS, podcast, player-audio transcription (German text, GPU), search across providers, 390px no overflow, offline reload shows 30 news items.
+- L9: S17, S18 logged. Browser check of v0.9.0: complete-file transcription of 136 s audio in 12 s (model load included) while playing; axe found heading order and label mismatch, fixed in v0.10.0.

@@ -3,6 +3,7 @@ import { useState, type FormEvent } from 'react'
 import { filterSources, normalize } from '../../shared/catalog/filter'
 import { useCatalog } from '../../shared/catalog/useCatalog'
 import { ItemCard } from '../../shared/components/ItemCard'
+import { PlayButton } from '../../shared/components/PlayButton'
 import { SourceCard } from '../../shared/components/SourceCard'
 import { Status } from '../../shared/components/Status'
 import { useFeeds } from '../../shared/feeds/useFeeds'
@@ -87,7 +88,7 @@ function Section({ title, loading, error, results }: { title: string; loading: b
     <section className="mb-6">
       <h2 className="mb-2 text-lg font-semibold">{title}</h2>
       <Status loading={loading} error={error} empty={results?.length === 0} />
-      <ul className="grid gap-3 md:grid-cols-2">
+      <ul className="cards">
         {results?.map((r) => <ResultCard key={r.id} result={r} />)}
       </ul>
     </section>
@@ -108,10 +109,10 @@ function LocalResults({ query, edition }: { query: string; edition: Edition }) {
   return (
     <section className="mb-6">
       <h2 className="mb-2 text-lg font-semibold">{t('provider.local')}</h2>
-      <ul className="grid gap-3 md:grid-cols-2">
+      <ul className="cards">
         {sources.map((s) => (
           <SourceCard key={s.id} source={s}>
-            {live(s) && <button className="btn-primary" onClick={() => play({ id: s.id, title: s.name, url: s.url, live: true, video: s.kind === 'tv' })}>▶ {t('live')}</button>}
+            {live(s) && <PlayButton label={`${t('play')} ${s.name}`} onClick={() => play({ id: s.id, title: s.name, url: s.url, live: true, video: s.kind === 'tv' })} />}
           </SourceCard>
         ))}
         {items.map((i) => <ItemCard key={i.id} item={i} sourceName={inEdition.find((s) => s.id === i.sourceId)?.name ?? i.sourceId} />)}

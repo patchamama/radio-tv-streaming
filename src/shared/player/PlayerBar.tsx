@@ -67,10 +67,10 @@ export function PlayerBar({ tools }: { tools?: (track: Track) => ReactNode }) {
   return (
     <section
       aria-label={t('player')}
-      className="safe-bottom fixed inset-x-0 bottom-0 z-10 max-h-[60vh] overflow-y-auto border-t border-slate-300 bg-white p-3 dark:border-slate-700 dark:bg-slate-900"
+      className="safe-bottom fixed inset-x-0 bottom-0 z-10 max-h-[60vh] overflow-y-auto border-t border-slate-300 bg-white p-3 xl:left-auto xl:top-0 xl:max-h-none xl:w-[26rem] xl:border-l xl:border-t-0 dark:border-slate-700 dark:bg-slate-900"
     >
-      <div className="mx-auto flex max-w-6xl flex-wrap items-center gap-3">
-        <div className="min-w-0 basis-full sm:basis-0 sm:flex-1">
+      <div className="mx-auto flex max-w-6xl flex-wrap items-center gap-3 xl:content-start">
+        <div className="min-w-0 basis-full sm:basis-0 sm:flex-1 xl:basis-full">
           <p className="truncate font-semibold">{track.title}</p>
           <p className="truncate text-sm opacity-70">{track.live ? t('live') : track.subtitle}</p>
           {failed === track.url && <p role="alert" className="text-sm text-red-600">{t('playError')}</p>}
@@ -79,7 +79,7 @@ export function PlayerBar({ tools }: { tools?: (track: Track) => ReactNode }) {
           ref={ref}
           controls
           playsInline
-          className={track.video ? 'aspect-video w-full max-w-sm rounded bg-black' : 'h-12 w-full max-w-md'}
+          className={track.video ? 'aspect-video w-full max-w-sm rounded bg-black xl:max-w-none' : 'h-12 w-full max-w-md'}
           onError={() => (noCors === track.url ? setFailed(track.url) : setNoCors(track.url))}
           onLoadedMetadata={(e) => {
             const resume = usePlayer.getState().seekTo ?? usePlayer.getState().positions[track.id]

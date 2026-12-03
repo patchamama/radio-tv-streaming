@@ -2,6 +2,11 @@ export const LANGS = ['es', 'en', 'de'] as const
 export type Lang = (typeof LANGS)[number]
 
 const es = {
+  openOnPhone: "Abrir en el móvil",
+  qrCode: "Código QR",
+  scanHint: "Escanea el código con la cámara del móvil para abrir la página.",
+  copy: "Copiar enlace",
+  skip: "Saltar al contenido",
   transcriptMode: "Modo de transcripción",
   modeLive: "Simultánea",
   modeFull: "Archivo completo",
@@ -100,6 +105,11 @@ const es = {
 export type MessageKey = keyof typeof es
 
 const en: typeof es = {
+  openOnPhone: "Open on your phone",
+  qrCode: "QR code",
+  scanHint: "Scan the code with your phone camera to open the page.",
+  copy: "Copy link",
+  skip: "Skip to content",
   transcriptMode: "Transcription mode",
   modeLive: "Simultaneous",
   modeFull: "Complete file",
@@ -196,6 +206,11 @@ const en: typeof es = {
 }
 
 const de: typeof es = {
+  openOnPhone: "Auf dem Handy öffnen",
+  qrCode: "QR-Code",
+  scanHint: "Scanne den Code mit der Handykamera, um die Seite zu öffnen.",
+  copy: "Link kopieren",
+  skip: "Zum Inhalt springen",
   transcriptMode: "Transkriptionsmodus",
   modeLive: "Simultan",
   modeFull: "Ganze Datei",

@@ -33,4 +33,10 @@ describe('parseFeed', () => {
   it('returns no items for unrelated documents', () => {
     expect(parseFeed('<html></html>', 'z')).toEqual([])
   })
+  it('keeps a secure thumbnail when the feed offers one', () => {
+    const xml = `<rss><channel><item><title>a</title><itunes:image href="https://x.test/i.jpg"/></item>
+<item><title>b</title><description><![CDATA[<img src="https://x.test/d.png"> t]]></description></item>
+<item><title>c</title><media:thumbnail url="http://x.test/insecure.jpg"/></item></channel></rss>`
+    expect(parseFeed(xml, 's').map((i) => i.image)).toEqual(['https://x.test/i.jpg', 'https://x.test/d.png', undefined])
+  })
 })

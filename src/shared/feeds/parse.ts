@@ -41,6 +41,19 @@ const isoDate = (v: Node) => {
   return Number.isNaN(time) ? undefined : new Date(time).toISOString()
 }
 
+function imageOf(item: Node, media: Node): string | undefined {
+  const enclosure = [item.enclosure].flat().find((e) => /^image\//.test(e?.['@type'] ?? ''))
+  const candidates = [
+    item['itunes:image']?.['@href'],
+    [media?.['media:thumbnail'] ?? item['media:thumbnail']].flat()[0]?.['@url'],
+    [item['media:content']].flat().find((m) => /image/.test(`${m?.['@medium']} ${m?.['@type']}`))?.['@url'],
+    enclosure?.['@url'],
+    /<img[^>]+src=["']([^"']+)/i.exec(decode(raw(item['content:encoded'] ?? item.description)))?.[1],
+  ]
+  // Only secure images: anything else would be blocked on the published page.
+  return candidates.map((c) => decode(raw(c)).trim()).find((c) => c.startsWith('https://'))
+}
+
 function toItem(item: Node, sourceId: string): FeedItem {
   const media = item['media:group']
   const enclosure = [item.enclosure].flat().find((e) => /^audio\//.test(e?.['@type'] ?? '') || /\.(mp3|m4a|aac|ogg)(\?|$)/i.test(e?.['@url'] ?? ''))
@@ -53,6 +66,7 @@ function toItem(item: Node, sourceId: string): FeedItem {
     title,
     link,
     summary: text(item.description ?? item.summary ?? media?.['media:description']).slice(0, 400),
+    image: imageOf(item, media),
     date: isoDate(item.pubDate ?? item['dc:date'] ?? item.published ?? item.updated),
     audioUrl: enclosure ? url(enclosure['@url']) || undefined : undefined,
     videoId: /^[\w-]{1,20}$/.test(raw(item['yt:videoId'])) ? raw(item['yt:videoId']) : undefined,

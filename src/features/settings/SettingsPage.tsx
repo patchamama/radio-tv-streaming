@@ -4,6 +4,7 @@ import { usePrefs, useT } from '../../shared/i18n/prefs'
 import { merge, type Stamped } from '../../shared/library/merge'
 import { useLibrary, type LibraryData } from '../../shared/library/store'
 import { MODELS, type ModelId } from '../../shared/models'
+import { ShareSection } from './ShareSection'
 import { SourcesSection } from './SourcesSection'
 import { VaultSection } from './VaultSection'
 
@@ -12,7 +13,7 @@ const NAMES: (keyof LibraryData)[] = ['favorites', 'bookmarks', 'sources']
 function Block({ title, children }: { title: string; children: ReactNode }) {
   return (
     <section className="mb-8">
-      <h2 className="mb-2 text-lg font-semibold">{title}</h2>
+      <h3 className="mb-2 text-lg font-semibold">{title}</h3>
       {children}
     </section>
   )
@@ -42,6 +43,7 @@ export function SettingsPage() {
   const [message, setMessage] = useState('')
   return (
     <>
+      <Block title={t('openOnPhone')}><ShareSection /></Block>
       <Block title={t('accounts')}><VaultSection /></Block>
       <Block title={t('customSources')}><SourcesSection /></Block>
       <Block title={t('transcription')}>
