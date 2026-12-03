@@ -1,0 +1,8 @@
+node_modules/
+dist/
+.claude/
+.atl/
+.codegraph/
+coverage/
+public/data/feeds/
+.DS_Store
