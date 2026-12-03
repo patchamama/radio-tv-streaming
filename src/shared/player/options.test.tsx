@@ -4,18 +4,35 @@ import { usePrefs } from '../i18n/prefs'
 import { PlayerBar } from './PlayerBar'
 import { usePlayer } from './store'
 
-it('keeps speed, download, bookmarks and tools folded until asked for', async () => {
+beforeEach(() => {
   usePrefs.setState({ lang: 'en' })
   vi.spyOn(HTMLMediaElement.prototype, 'play').mockResolvedValue()
   usePlayer.getState().play({ id: 'ep', title: 'Episode', url: 'https://x.test/e.mp3', live: false })
+})
+
+it('keeps speed, download, bookmarks and tools folded until asked for', async () => {
   render(<PlayerBar tools={() => <p>extra tool</p>} />)
   const toggle = screen.getByRole('button', { name: 'Options' })
   const panel = document.getElementById(toggle.getAttribute('aria-controls')!)!
   expect(toggle).toHaveAttribute('aria-expanded', 'false')
   expect(panel).toHaveClass('hidden')
-  expect(panel).toHaveTextContent('Speed')
   expect(panel).toHaveTextContent('extra tool')
   expect(panel).toContainElement(screen.getByLabelText('Note'))
+  expect(panel).toContainElement(screen.getByLabelText(/Speed/))
+  expect(panel).toContainElement(screen.getByRole('button', { name: 'Download: Episode' }))
   await userEvent.click(toggle)
   expect(panel).not.toHaveClass('hidden')
+})
+
+it('renders every control exactly once', () => {
+  render(<PlayerBar />)
+  expect(screen.getAllByLabelText(/Speed/)).toHaveLength(1)
+  expect(screen.getAllByRole('button', { name: 'Download: Episode' })).toHaveLength(1)
+  expect(screen.getAllByRole('button', { name: 'Favorite: Episode' })).toHaveLength(1)
+})
+
+it('uses an audio element for sound, which keeps playing on a locked phone', () => {
+  const { container } = render(<PlayerBar />)
+  expect(container.querySelector('audio')).toBeInTheDocument()
+  expect(container.querySelector('video')).not.toBeInTheDocument()
 })

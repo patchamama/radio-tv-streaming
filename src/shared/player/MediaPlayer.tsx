@@ -1,0 +1,133 @@
+import { useEffect, useRef, useState } from 'react'
+import { useT } from '../i18n/prefs'
+import { offlineUrl } from '../offline/downloads'
+import type { Track } from '../types'
+import { playerElement } from './element'
+import { bindMediaSession, setPlaying, updatePosition } from './media-session'
+import { usePlayer } from './store'
+
+const isHls = (url: string) => url.split('?')[0].endsWith('.m3u8')
+
+/** The native player. Sound uses an audio element: phones pause video elements when the screen locks. */
+export function MediaPlayer({ track }: { track: Track }) {
+  const t = useT()
+  const { rate, setTime, savePosition, stop, seekTo, autoplay } = usePlayer()
+  const ref = useRef<HTMLVideoElement>(null)
+  const [failed, setFailed] = useState<string | null>(null)
+  // Sources are first requested with CORS so their audio can be transcribed; those that refuse are replayed without it.
+  const [noCors, setNoCors] = useState<string | null>(null)
+
+  useEffect(() => {
+    const el = ref.current
+    if (!el) return
+    let destroy: (() => void) | undefined
+    let cancelled = false
+    const withCors = noCors !== track.url
+    if (withCors) el.crossOrigin = 'anonymous'
+    else el.removeAttribute('crossorigin')
+    el.dataset.cors = withCors ? 'yes' : 'no'
+    playerElement.current = el
+    const start = () => {
+      if (usePlayer.getState().autoplay) void el.play()?.catch(() => {})
+    }
+    if (isHls(track.url) && !el.canPlayType('application/vnd.apple.mpegurl')) {
+      void import('hls.js').then(({ default: Hls }) => {
+        if (cancelled) return
+        const hls = new Hls()
+        hls.loadSource(track.url)
+        hls.attachMedia(el)
+        destroy = () => hls.destroy()
+        start()
+      })
+    } else if (track.live) {
+      el.src = track.url
+      start()
+    } else {
+      void offlineUrl(track.url).catch(() => null).then((local) => {
+        if (cancelled) return
+        el.src = local ?? track.url
+        if (local) destroy = () => URL.revokeObjectURL(local)
+        start()
+      })
+    }
+    return () => {
+      cancelled = true
+      destroy?.()
+    }
+  }, [track, noCors])
+
+  useEffect(
+    () =>
+      bindMediaSession(track, {
+        play: () => void ref.current?.play()?.catch(() => {}),
+        pause: () => ref.current?.pause(),
+        stop,
+        seekBy: (seconds) => {
+          if (ref.current) ref.current.currentTime = Math.max(0, ref.current.currentTime + seconds)
+        },
+        seekTo: (seconds) => {
+          if (ref.current) ref.current.currentTime = seconds
+        },
+      }),
+    [track, stop],
+  )
+
+  // Pressing play on a restored track, or choosing it again, starts the loaded element.
+  useEffect(() => {
+    if (autoplay && ref.current?.paused && ref.current.readyState > 0) void ref.current.play()?.catch(() => {})
+  }, [autoplay, seekTo])
+
+  useEffect(() => {
+    const persist = () => {
+      if (ref.current && ref.current.currentTime > 0) savePosition(track, Math.floor(ref.current.currentTime))
+    }
+    window.addEventListener('pagehide', persist)
+    document.addEventListener('visibilitychange', persist)
+    return () => {
+      window.removeEventListener('pagehide', persist)
+      document.removeEventListener('visibilitychange', persist)
+    }
+  }, [track, savePosition])
+
+  useEffect(() => {
+    if (ref.current) ref.current.playbackRate = track.live ? 1 : rate
+  }, [rate, track])
+
+  useEffect(() => {
+    if (seekTo !== null && ref.current && ref.current.readyState > 0) ref.current.currentTime = seekTo
+  }, [seekTo])
+
+  const Element = track.video ? 'video' : 'audio'
+  return (
+    <>
+      <Element
+        ref={ref}
+        controls
+        playsInline
+        className={track.video ? 'aspect-video w-full max-w-sm rounded bg-black xl:max-w-none' : 'h-12 w-full max-w-md'}
+        onError={() => (noCors === track.url ? setFailed(track.url) : setNoCors(track.url))}
+        onLoadedMetadata={(e) => {
+          const resume = usePlayer.getState().seekTo ?? usePlayer.getState().positions[track.id]
+          if (!track.live && resume) e.currentTarget.currentTime = resume
+          e.currentTarget.playbackRate = track.live ? 1 : rate
+        }}
+        onPlay={() => setPlaying(true)}
+        onPause={(e) => {
+          setPlaying(false)
+          if (e.currentTarget.currentTime > 0) savePosition(track, Math.floor(e.currentTarget.currentTime))
+        }}
+        onEnded={() => savePosition(track, 0)}
+        onTimeUpdate={(e) => {
+          const el = e.currentTarget
+          const now = Math.floor(el.currentTime)
+          if (now !== usePlayer.getState().time) {
+            setTime(now)
+            if (!track.live) updatePosition(el.currentTime, el.duration, el.playbackRate)
+            if (now % 5 === 0 && now > 0) savePosition(track, now)
+          }
+        }}
+      />
+      {failed === track.url && <p role="alert" className="w-full text-sm text-red-600">{t('playError')}</p>}
+    </>
+  )
+}

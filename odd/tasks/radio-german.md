@@ -27,6 +27,9 @@ Static web app to listen/watch information in German (plus en-GB, en-US, es-ES, 
 - S23: "enves de abrir un icono de play minimalista sin muchos colores  para reproducir pero si la noticia tiene texto, poner icono de texto y que se abra en el navegador la noticia." (T15)
 - S24: "las banderas con los idiomas se muestran para seleccionarla si se pulsa en un apartado tipo wikipedia que se seleccione el idioma." (T15)
 - S25: "si alguien pone un gh con una dirección del usuario y un token, que se pueda crear en este un repo para guardar las fuentes deseadas y si se desea que se copien las fuentes por defectos definidas aquí." (T16)
+- S26: "pon licencia mit y agrega esta funcionalidad:   Lock screen and headset controls (Media Session) , en el teléfono debe de ser un pwa." (T17, T18)
+- S27: "En el caso de spotify con premium que se puedan reproducir los podcasts de ahí que uno seleccione." (T19)
+- S28: "Me gustaría que se puedan agregar varias fuentes de gh con diferentes urls y tokens." (T20)
 - S9: app version shown in the frontend banner and matching git tag `vX.Y.Z`; no `.claude/` in commits; no AI co-author.
 
 ## Tasks
@@ -39,6 +42,10 @@ Static web app to listen/watch information in German (plus en-GB, en-US, es-ES, 
 | T13 | v0.12.0 icon/text menus, flags, magnifier, gear | S20,S21 | inline | done (tag v0.12.0) |
 | T14 | v0.13.0 foldable player options | S22 | inline | done (tag v0.13.0) |
 | T16 | v1.1.0 create data repository, copy default sources | S25 | inline | done (tag v1.1.0) |
+| T17 | v1.1.1 fix duplicated player controls shipped in v0.13.0-v1.1.0 | S22 | inline | done (tag v1.1.1) |
+| T18 | v1.2.0 MIT license, Media Session, installable PWA | S26 | inline | pending |
+| T19 | v1.2.0 Spotify Premium playback | S27 | inline | pending |
+| T20 | v1.2.0 several GitHub repositories | S28 | inline | pending |
 | T1 | v0.1.0 skeleton, i18n, banner, catalog, live radio, player | S1,S3,S9 | inline | done 31e3826 (RED/GREEN, v0.1.0) |
 | T2 | v0.2.0 aggregator, news, podcasts, filters | S1,S3,S4 | inline | done (tag v0.2.0) |
 | T3 | v0.3.0 live TV, YouTube views, unified search | S1,S8 | inline | done 469d73f (tag v0.3.0) |
@@ -61,3 +68,4 @@ Static web app to listen/watch information in German (plus en-GB, en-US, es-ES, 
 - L9: S17, S18 logged. Browser check of v0.9.0: complete-file transcription of 136 s audio in 12 s (model load included) while playing; axe found heading order and label mismatch, fixed in v0.10.0.
 - L10: S22-S24 logged. Final browser check (Chromium): with the production policy, live transcription, HLS TV, YouTube embed and QR work; axe reports no violations on radio, news, podcast, search, settings, audiobooks, library in light and dark. Not verified: Safari/iOS devices, Windows and Linux scripts, GitHub sync and Spotify/Podcast Index/YouTube with real credentials.
 - L11: S25 logged. Repository is created private. Default copies keep their id: the personal entry replaces or hides the default.
+- L12 (2026-12-04): S26-S28 logged. Defect found while preparing them: speed, favorite and download controls were rendered twice and outside the folded panel; the previous test only checked the panel content.
