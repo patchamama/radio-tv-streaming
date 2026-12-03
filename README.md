@@ -47,6 +47,41 @@ npm run dev
 
 Every push to `main` runs the tests and publishes the site to GitHub Pages: https://patchamama.github.io/radio-tv-streaming/
 
+## Roadmap
+
+| Phase | Version | Status |
+|---|---|---|
+| App shell, three interface languages, live radio | 0.1.0 | Done |
+| Feed aggregator, news, podcasts, TV, channel videos | 0.2.0 | Done |
+| Unified search (media libraries, podcasts, radio, archive) | 0.3.0 | Done |
+| Language-learning podcasts and more directories | 0.4.0 | Done |
+| Favorites and timestamped bookmarks with notes | 0.5.0 | Done |
+| Settings, encrypted accounts, GitHub sync, Spotify, Podcast Index, local cache | 0.6.0 | Done |
+| Offline mode, mobile layout, downloads, build and start scripts | 0.7.0 | Done |
+| Local transcription with selectable Whisper models | 0.8.0 | Pending |
+| Audiobooks by language | 0.9.0 | Pending |
+| Accessibility and security hardening | 1.0.0 | Pending |
+
+## Ideas for the future
+
+- [ ] Import and export of subscriptions as OPML
+- [ ] Play queue, continue listening and sleep timer
+- [ ] Lock screen and headset controls (Media Session)
+- [ ] Translation of transcripts and click-to-look-up vocabulary
+- [ ] Export of bookmarks and notes to Anki or Markdown
+- [ ] Program guide for radio and TV
+- [ ] Notifications for new episodes of favorite shows
+- [ ] More editions and languages (Austria and Switzerland, Argentina, Colombia, French)
+- [ ] Scheduled health check that hides broken streams
+- [ ] Transcription of HLS streams without using the microphone
+
+## Known limitations
+
+- Play counts appear only where the source publishes them (YouTube, archive.org, radio-browser).
+- Feeds you add yourself work only if their server allows CORS.
+- Live streams need a connection; offline mode covers saved data and downloaded episodes.
+- Some TV streams are restricted by region.
+
 ## Scripts
 
 | Command | Purpose |
