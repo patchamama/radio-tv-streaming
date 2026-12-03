@@ -1,4 +1,4 @@
-import { segments } from './frames'
+import { parseFrames, segments } from './frames'
 import type { Chunk } from './session'
 
 const RATE = 16_000
@@ -29,6 +29,33 @@ async function* read(res: Response) {
 }
 
 /** Reads the audio over a second connection; needs a CORS-enabled MP3 or AAC source. */
+/** Splits an already downloaded file into windows that fit the model (30 s). */
+export async function* fileChunks(data: Uint8Array<ArrayBuffer>): AsyncGenerator<Chunk> {
+  let yielded = false
+  try {
+    async function* whole() {
+      yield data
+    }
+    for await (const s of segments(whole(), 29, 0)) {
+      yielded = true
+      yield { audio: await decode(s.bytes.buffer), start: s.start, end: s.end }
+    }
+  } catch (error) {
+    // Containers such as M4A cannot be split by frames: decode them in one piece if they are small enough.
+    if (yielded || data.length > 60_000_000) throw error
+    const audio = await decode(data.slice().buffer)
+    for (let at = 0; at < audio.length; at += 29 * RATE) {
+      const part = audio.subarray(at, at + 29 * RATE).slice()
+      yield { audio: part, start: at / RATE, end: (at + part.length) / RATE }
+    }
+  }
+}
+
+/** Duration of a downloaded MP3 or AAC file; 0 when it cannot be read from the frames. */
+export function audioDuration(data: Uint8Array): number {
+  return parseFrames(data).frames.reduce((sum, f) => sum + f.duration, 0)
+}
+
 export async function* streamChunks(url: string, from: number, signal: AbortSignal): AsyncGenerator<Chunk> {
   const res = (await globalThis.caches?.match(url)) ?? (await fetch(url, { signal }))
   if (!res.ok || !res.body) throw new Error(`HTTP ${res.status}`)

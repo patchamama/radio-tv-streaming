@@ -773,5 +773,49 @@
   "url": "https://www.omnycontent.com/d/playlist/26708dff-8243-49e4-a5b6-adb700ec9cae/a7906eb0-d14b-4bc1-a048-ae30009a0e51/3ec1b1fa-5520-4b11-b8f2-ae30009a0e77/podcast.rss",
   "homepage": "https://elpais.com/podcasts/",
   "cors": true
+ },
+ {
+  "id": "vorleser",
+  "name": "vorleser.net (Hörbücher)",
+  "kind": "audiobook",
+  "edition": "de",
+  "category": "culture",
+  "url": "https://www.vorleser.net/",
+  "homepage": "https://www.vorleser.net/",
+  "external": true,
+  "cors": false
+ },
+ {
+  "id": "librivox",
+  "name": "LibriVox",
+  "kind": "audiobook",
+  "edition": "en-US",
+  "category": "culture",
+  "url": "https://librivox.org/",
+  "homepage": "https://librivox.org/",
+  "external": true,
+  "cors": false
+ },
+ {
+  "id": "loyalbooks",
+  "name": "Loyal Books (by language)",
+  "kind": "audiobook",
+  "edition": "en-US",
+  "category": "culture",
+  "url": "https://www.loyalbooks.com/language-menu",
+  "homepage": "https://www.loyalbooks.com/language-menu",
+  "external": true,
+  "cors": false
+ },
+ {
+  "id": "descarga-cultura",
+  "name": "Descarga Cultura UNAM",
+  "kind": "audiobook",
+  "edition": "es-MX",
+  "category": "culture",
+  "url": "https://descargacultura.unam.mx/",
+  "homepage": "https://descargacultura.unam.mx/",
+  "external": true,
+  "cors": false
  }
 ]

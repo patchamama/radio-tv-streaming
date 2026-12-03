@@ -24,7 +24,10 @@ Listen to and watch information in German, British and American English, and Spa
 - Optional synchronization of favorites, bookmarks and custom sources to a GitHub repository
 - Favorites and timestamped bookmarks with notes, resume where you left off
 - Responsive layout for phones, installable as an app, works offline (shell, catalog, last feeds and downloaded episodes)
-- Live transcription in the browser with a selectable Whisper model, on the GPU through WebGPU when available; audio never leaves the device
+- Transcription in the browser with a selectable Whisper model, on the GPU through WebGPU when available; audio never leaves the device
+  - Simultaneous: captures the sound the player is producing, live or on demand
+  - Complete file: downloads the audio and transcribes it with a progress bar while playback continues
+- Audiobooks from LibriVox by language and genre, plus links to other audiobook sites and graded readers
 - Interface in Spanish, English and German
 - Source catalog filtered by edition, category and CEFR level
 
@@ -60,7 +63,7 @@ Every push to `main` runs the tests and publishes the site to GitHub Pages: http
 | Settings, encrypted accounts, GitHub sync, Spotify, Podcast Index, local cache | 0.6.0 | Done |
 | Offline mode, mobile layout, downloads, build and start scripts | 0.7.0 | Done |
 | Local transcription with selectable Whisper models | 0.8.0 | Done |
-| Audiobooks by language | 0.9.0 | Pending |
+| Live and complete-file transcription, audiobooks | 0.9.0 | Done |
 | Accessibility and security hardening | 1.0.0 | Pending |
 
 ## Ideas for the future
@@ -78,7 +81,8 @@ Every push to `main` runs the tests and publishes the site to GitHub Pages: http
 
 ## Known limitations
 
-- Direct transcription needs an MP3 or AAC source with CORS; for TV (HLS) and other sources use the microphone input.
+- Capturing the player or reading a file needs a source that allows CORS; otherwise use the microphone input.
+- Safari and iOS capture player audio differently from Chrome and still need testing on real devices.
 - The model is downloaded from Hugging Face on first use and cached for offline use afterwards.
 - Play counts appear only where the source publishes them (YouTube, archive.org, radio-browser).
 - Feeds you add yourself work only if their server allows CORS.

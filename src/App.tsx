@@ -4,6 +4,7 @@ import { FeedPage } from './features/news/FeedPage'
 import { SettingsPage } from './features/settings/SettingsPage'
 import { TranscriptPanel } from './features/transcription/TranscriptPanel'
 import { SearchPage } from './features/search/SearchPage'
+import { AudiobooksPage } from './features/audiobooks/AudiobooksPage'
 import { LibraryPage } from './features/library/LibraryPage'
 import { LivePage } from './features/live/LivePage'
 import { LANGS, type Lang, type MessageKey } from './shared/i18n/messages'
@@ -18,6 +19,7 @@ const PAGES = {
   news: () => <FeedPage key="news" kind="news" />,
   podcast: () => <FeedPage key="podcast" kind="podcast" />,
   youtube: () => <FeedPage key="youtube" kind="youtube" />,
+  audiobooks: () => <AudiobooksPage />,
   search: () => <SearchPage />,
   library: () => <LibraryPage />,
   settings: () => <SettingsPage />,
@@ -49,9 +51,9 @@ function Shell() {
       <header className="border-b border-slate-300 dark:border-slate-700">
         <div className="mx-auto flex max-w-6xl flex-wrap items-center gap-4 p-4">
           <h1 className="text-xl font-bold">
-            Radio German <span className="text-sm font-normal opacity-60">v{__APP_VERSION__}</span>
+            Radio TV Streaming <span className="text-sm font-normal opacity-60">v{__APP_VERSION__}</span>
           </h1>
-          <nav className="order-last flex w-full gap-1 overflow-x-auto md:order-none md:w-auto md:flex-1 md:flex-wrap">
+          <nav className="order-last flex w-full flex-wrap gap-1 md:order-none md:w-auto md:flex-1">
             {(Object.keys(PAGES) as Page[]).map((p) => (
               <a key={p} href={`#${p}`} aria-current={p === page ? 'page' : undefined} className="tab">
                 {t(`nav.${p}` as MessageKey)}

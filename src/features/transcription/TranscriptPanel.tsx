@@ -2,11 +2,14 @@ import { useEffect, useRef, useState } from 'react'
 import { formatTime } from '../../shared/format'
 import { usePrefs, useT } from '../../shared/i18n/prefs'
 import { MODELS } from '../../shared/models'
+import { playerElement } from '../../shared/player/element'
 import { usePlayer } from '../../shared/player/store'
 import type { Track } from '../../shared/types'
 import { createEngine } from './engine'
-import { transcribe, type Line } from './session'
-import { microphoneChunks, streamChunks } from './sources'
+import { downloadAudio, transcribeAll } from './full'
+import { playerChunks, TapError } from './player-tap'
+import { transcribe, type Chunk, type Line } from './session'
+import { audioDuration, fileChunks, microphoneChunks, streamChunks } from './sources'
 
 const LANGUAGES = ['de', 'en', 'es']
 
@@ -14,7 +17,9 @@ export function TranscriptPanel({ track }: { track: Track }) {
   const t = useT()
   const model = usePrefs((s) => s.model)
   const [language, setLanguage] = useState('de')
-  const [input, setInput] = useState<'stream' | 'microphone'>('stream')
+  const [input, setInput] = useState<'player' | 'stream' | 'microphone'>('player')
+  const [mode, setMode] = useState<'live' | 'full'>('live')
+  const [progress, setProgress] = useState<number | null>(null)
   const [running, setRunning] = useState(false)
   const [status, setStatus] = useState('')
   const [lines, setLines] = useState<Line[]>([])
@@ -34,6 +39,7 @@ export function TranscriptPanel({ track }: { track: Track }) {
       engine.close()
       setRunning(false)
       setStatus('')
+      setProgress(null)
     }
     const position = () => (track.live ? null : usePlayer.getState().time)
     setRunning(true)
@@ -43,18 +49,52 @@ export function TranscriptPanel({ track }: { track: Track }) {
       const device = await engine.load(MODELS[model].repo, (p) => setStatus(`${t('loadingModel')} ${p}%`))
       if (abort.signal.aborted) return
       setStatus(`${MODELS[model].label} — ${device === 'webgpu' ? 'GPU' : 'CPU'}`)
-      const chunks = input === 'stream' ? streamChunks(track.url, position() ?? 0, abort.signal) : microphoneChunks(position, abort.signal)
-      await transcribe(chunks, {
-        recognize: (audio) => engine.recognize(audio, language),
-        position,
-        signal: abort.signal,
-        onLine: (line) => setLines((all) => [...all, line]),
-      })
-    } catch {
-      if (!abort.signal.aborted) {
+      if (mode === 'full' && !track.live) {
+        // Playback keeps going: the file is fetched separately and the model runs in its own worker.
+        setStatus(t('downloading'))
+        setProgress(0)
+        const data = await downloadAudio(track.url, abort.signal, setProgress)
+        setStatus(`${t('transcribing')} — ${device === 'webgpu' ? 'GPU' : 'CPU'}`)
+        setProgress(0)
+        const result = await transcribeAll(fileChunks(data), {
+          duration: audioDuration(data),
+          recognize: (audio) => engine.recognizeTimed(audio, language),
+          signal: abort.signal,
+          onProgress: setProgress,
+        })
+        if (abort.signal.aborted) return
+        setLines(result)
         engine.close()
         setRunning(false)
-        setStatus(t(input === 'stream' ? 'transcribeError' : 'micError'))
+        setProgress(null)
+        setStatus(t('transcriptReady'))
+        return
+      }
+      const run = (chunks: AsyncIterable<Chunk>, at: () => number | null) =>
+        transcribe(chunks, {
+          recognize: (audio) => engine.recognize(audio, language),
+          position: at,
+          signal: abort.signal,
+          onLine: (line) => setLines((all) => [...all, line]),
+        })
+      if (input === 'microphone') return await run(microphoneChunks(position, abort.signal), position)
+      if (input === 'player' && playerElement.current) {
+        try {
+          // Live capture is already in step with playback, so nothing is skipped or held back.
+          return await run(playerChunks(playerElement.current, abort.signal), () => null)
+        } catch (error) {
+          if (!(error instanceof TapError) || abort.signal.aborted) throw error
+          setStatus(t('tapFallback'))
+        }
+      }
+      await run(streamChunks(track.url, position() ?? 0, abort.signal), position)
+    } catch (error) {
+      if (!abort.signal.aborted) {
+        console.warn('Transcription failed:', error)
+        setProgress(null)
+        engine.close()
+        setRunning(false)
+        setStatus(t(input === 'microphone' ? 'micError' : 'transcribeError'))
       }
     }
   }
@@ -75,19 +115,32 @@ export function TranscriptPanel({ track }: { track: Track }) {
         <select className="field" aria-label={t('audioLanguage')} value={language} disabled={running} onChange={(e) => setLanguage(e.target.value)}>
           {LANGUAGES.map((l) => <option key={l}>{l}</option>)}
         </select>
-        <select className="field" aria-label={t('audioInput')} value={input} disabled={running} onChange={(e) => setInput(e.target.value as typeof input)}>
+        {!track.live && (
+          <select className="field" aria-label={t('transcriptMode')} value={mode} disabled={running} onChange={(e) => setMode(e.target.value as typeof mode)}>
+            <option value="live">{t('modeLive')}</option>
+            <option value="full">{t('modeFull')}</option>
+          </select>
+        )}
+        {(track.live || mode === 'live') && (<select className="field" aria-label={t('audioInput')} value={input} disabled={running} onChange={(e) => setInput(e.target.value as typeof input)}>
+          <option value="player">{t('inputPlayer')}</option>
           <option value="stream">{t('inputStream')}</option>
           <option value="microphone">{t('inputMic')}</option>
-        </select>
+        </select>)}
         {lines.length > 0 && <button className="btn" onClick={save}>{t('export')}</button>}
         <p role="status" className="text-sm opacity-70">{status}</p>
       </div>
+      {progress !== null && (
+        <div className="mt-2 flex items-center gap-2 text-sm">
+          <progress className="h-2 flex-1" max={1} value={progress} aria-label={status} />
+          <span>{Math.round(progress * 100)}%</span>
+        </div>
+      )}
       {lines.length > 0 && (
         <ol ref={list} aria-live="polite" className="mt-2 max-h-40 space-y-1 overflow-y-auto text-sm">
           {lines.map((l) => (
-            <li key={l.start} className="flex gap-2">
-              {track.live ? <span className="opacity-70">{formatTime(l.start)}</span> : (
-                <button className="link" onClick={() => usePlayer.getState().play(track, Math.floor(l.start))}>{formatTime(l.start)}</button>
+            <li key={`${l.start}-${l.text}`} className="flex gap-2">
+              {track.live ? <span className="shrink-0 whitespace-nowrap opacity-70">{formatTime(l.start)}</span> : (
+                <button className="link shrink-0 self-start whitespace-nowrap" onClick={() => usePlayer.getState().play(track, Math.floor(l.start))}>{formatTime(l.start)}</button>
               )}
               <span lang={language}>{l.text}</span>
             </li>

@@ -6,3 +6,4 @@ dist/
 coverage/
 public/data/feeds/
 .DS_Store
+.playwright-mcp/

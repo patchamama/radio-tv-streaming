@@ -2,7 +2,7 @@ import { pipeline, type AutomaticSpeechRecognitionPipeline } from '@huggingface/
 
 export type Request =
   | { type: 'load'; id: number; repo: string; gpu: boolean }
-  | { type: 'run'; id: number; audio: Float32Array; language: string }
+  | { type: 'run'; id: number; audio: Float32Array; language: string; timestamps?: boolean }
 
 export type Reply =
   | { type: 'progress'; id: number; percent: number }
@@ -36,8 +36,12 @@ self.onmessage = async ({ data }: MessageEvent<Request>) => {
       post({ type: 'done', id: data.id, value: await load(data.id, data.repo, data.gpu) })
       return
     }
-    const output = await recognizer!(data.audio, { language: data.language, task: 'transcribe' })
-    post({ type: 'done', id: data.id, value: [output].flat()[0].text })
+    const output = await recognizer!(data.audio, { language: data.language, task: 'transcribe', return_timestamps: !!data.timestamps })
+    const result = [output].flat()[0]
+    if (!data.timestamps) return post({ type: 'done', id: data.id, value: result.text })
+    const seconds = data.audio.length / 16_000
+    const lines = (result.chunks ?? [{ timestamp: [0, seconds], text: result.text }]).map(({ timestamp: [start, end], text }) => ({ start, end: end ?? seconds, text }))
+    post({ type: 'done', id: data.id, value: JSON.stringify(lines) })
   } catch (error) {
     post({ type: 'error', id: data.id, message: error instanceof Error ? error.message : String(error) })
   }

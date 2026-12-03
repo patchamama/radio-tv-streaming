@@ -1,3 +1,4 @@
+import type { Line } from './session'
 import type { Reply, Request } from './worker'
 
 async function hasGpu() {
@@ -34,6 +35,9 @@ export function createEngine() {
       return send((id) => ({ type: 'load', id, repo, gpu }))
     },
     recognize: (audio: Float32Array<ArrayBufferLike>, language: string) => send((id) => ({ type: 'run', id, audio: audio as Float32Array, language })),
+    async recognizeTimed(audio: Float32Array<ArrayBufferLike>, language: string): Promise<Line[]> {
+      return JSON.parse(await send((id) => ({ type: 'run', id, audio: audio as Float32Array, language, timestamps: true }))) as Line[]
+    },
     close() {
       worker.terminate()
       for (const entry of waiting.values()) entry.reject(new Error('closed'))

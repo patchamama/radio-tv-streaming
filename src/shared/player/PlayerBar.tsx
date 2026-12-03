@@ -5,6 +5,7 @@ import { offlineUrl } from '../offline/downloads'
 import { BookmarkForm } from '../library/BookmarkForm'
 import { FavoriteButton } from '../library/FavoriteButton'
 import type { Track } from '../types'
+import { playerElement } from './element'
 import { usePlayer } from './store'
 
 const isHls = (url: string) => url.split('?')[0].endsWith('.m3u8')
@@ -14,12 +15,19 @@ export function PlayerBar({ tools }: { tools?: (track: Track) => ReactNode }) {
   const { track, rate, setRate, setTime, savePosition, stop, seekTo } = usePlayer()
   const ref = useRef<HTMLVideoElement>(null)
   const [failed, setFailed] = useState<string | null>(null)
+  // Sources are first requested with CORS so their audio can be transcribed; those that refuse are replayed without it.
+  const [noCors, setNoCors] = useState<string | null>(null)
 
   useEffect(() => {
     const el = ref.current
     if (!el || !track) return
     let destroy: (() => void) | undefined
     let cancelled = false
+    const withCors = noCors !== track.url
+    if (withCors) el.crossOrigin = 'anonymous'
+    else el.removeAttribute('crossorigin')
+    el.dataset.cors = withCors ? 'yes' : 'no'
+    playerElement.current = el
     const start = () => void el.play()?.catch(() => {})
     if (isHls(track.url) && !el.canPlayType('application/vnd.apple.mpegurl')) {
       void import('hls.js').then(({ default: Hls }) => {
@@ -45,7 +53,7 @@ export function PlayerBar({ tools }: { tools?: (track: Track) => ReactNode }) {
       cancelled = true
       destroy?.()
     }
-  }, [track])
+  }, [track, noCors])
 
   useEffect(() => {
     if (ref.current) ref.current.playbackRate = track?.live ? 1 : rate
@@ -72,7 +80,7 @@ export function PlayerBar({ tools }: { tools?: (track: Track) => ReactNode }) {
           controls
           playsInline
           className={track.video ? 'aspect-video w-full max-w-sm rounded bg-black' : 'h-12 w-full max-w-md'}
-          onError={() => setFailed(track.url)}
+          onError={() => (noCors === track.url ? setFailed(track.url) : setNoCors(track.url))}
           onLoadedMetadata={(e) => {
             const resume = usePlayer.getState().seekTo ?? usePlayer.getState().positions[track.id]
             if (!track.live && resume) e.currentTarget.currentTime = resume

@@ -13,7 +13,7 @@ import { EDITIONS, type Edition, type Source } from '../../shared/types'
 import { cachePut } from '../../shared/cache/db'
 import { ALL, PRIVATE, searchJobs } from './jobs'
 import { providers, type ProviderId, type Result } from './providers'
-import { ResultCard } from './ResultCard'
+import { ResultCard } from '../../shared/components/ResultCard'
 
 export function SearchPage() {
   const t = useT()

@@ -6,25 +6,11 @@ import { fetchJson } from '../../shared/catalog/useCatalog'
 import { REGIONS } from '../../shared/editions'
 import { safeUrl } from '../../shared/feeds/parse'
 import { formatTime } from '../../shared/format'
-import type { Edition, Track } from '../../shared/types'
+import type { Result } from '../../shared/result'
+import type { Edition } from '../../shared/types'
 
-export interface Result {
-  id: string
-  title: string
-  subtitle?: string
-  summary?: string
-  link?: string
-  date?: string
-  plays?: number
-  duration?: string
-  episodes?: number
-  subscribers?: number
-  track?: Track
-  feedUrl?: string
-  archiveId?: string
-  videoId?: string
-  embedUrl?: string
-}
+
+export type { Result }
 
 type Search = (query: string, edition: Edition, account?: Account) => Promise<Result[]>
 

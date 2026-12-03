@@ -1,13 +1,13 @@
 import { useQuery } from '@tanstack/react-query'
 import { useState } from 'react'
-import { archiveFiles } from '../../shared/archive'
-import { ItemCard } from '../../shared/components/ItemCard'
-import { parseFeed } from '../../shared/feeds/parse'
-import { usePrefs, useT } from '../../shared/i18n/prefs'
-import { FavoriteButton } from '../../shared/library/FavoriteButton'
-import { usePlayer } from '../../shared/player/store'
-import { FileList } from '../../shared/components/FileList'
-import type { Result } from './providers'
+import { archiveFiles } from '../archive'
+import { ItemCard } from './ItemCard'
+import { parseFeed } from '../feeds/parse'
+import { usePrefs, useT } from '../i18n/prefs'
+import { FavoriteButton } from '../library/FavoriteButton'
+import { usePlayer } from '../player/store'
+import { FileList } from './FileList'
+import type { Result } from '../result'
 
 export function ResultCard({ result: r }: { result: Result }) {
   const t = useT()
