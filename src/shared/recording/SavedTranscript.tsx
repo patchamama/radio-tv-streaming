@@ -5,6 +5,7 @@ import { usePlayer } from '../player/store'
 import { fitInPlayer } from '../speech/fit'
 import { currentLine } from '../speech/reveal'
 import type { Line } from '../speech/session'
+import { RecordingTimer } from './RecordingTimer'
 import { recordingTrack, useRecordings, type Recording } from './store'
 
 const NONE: Line[] = []
@@ -54,7 +55,8 @@ export function SavedTranscript({ id }: { id: string }) {
           <input type="checkbox" checked={follow} onChange={(e) => usePrefs.setState({ followTranscript: e.target.checked })} />
           {t('followLast')}
         </label>
-        <p role="status" className="text-sm opacity-70">{t(recordingState(recording))} — {formatTime(recording.seconds)}</p>
+        {recording.capture === 'on' && <RecordingTimer recording={recording} />}
+        <p role="status" className="text-sm opacity-70">{t(recordingState(recording))}{recording.capture !== 'on' && ` — ${formatTime(recording.seconds)}`}</p>
         {recording.text === 'on' && model && <p className="text-sm opacity-70">{t(model.download ? 'downloadingModel' : 'loadingModel')} {model.percent}%</p>}
       </div>
       {lines.length > 0 && (

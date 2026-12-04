@@ -2,6 +2,7 @@ export const LANGS = ['es', 'en', 'de'] as const
 export type Lang = (typeof LANGS)[number]
 
 const es = {
+  recordingTime: "Tiempo grabado",
   nightMode: "Modo noche",
   startNight: "Activar modo noche",
   endNight: "Salir del modo noche",
@@ -331,6 +332,7 @@ const es = {
 export type MessageKey = keyof typeof es
 
 const en: typeof es = {
+  recordingTime: "Time recorded",
   nightMode: "Night mode",
   startNight: "Start night mode",
   endNight: "End night mode",
@@ -658,6 +660,7 @@ const en: typeof es = {
 }
 
 const de: typeof es = {
+  recordingTime: "Aufnahmezeit",
   nightMode: "Nachtmodus",
   startNight: "Nachtmodus starten",
   endNight: "Nachtmodus beenden",

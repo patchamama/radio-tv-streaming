@@ -5,6 +5,7 @@ import { usePlayer } from '../player/store'
 import type { Track } from '../types'
 import { canRecord } from './capture'
 import { spokenLanguage } from './language'
+import { RecordingTimer } from './RecordingTimer'
 import { isPlayable, recordingTrack, useRecordings } from './store'
 
 /** Saving what a card plays together with its text, and playing what was saved. */
@@ -24,7 +25,7 @@ export function RecordActions({ track }: { track: Track }) {
     useRecordings.getState().start(track, language)
   }
   const text = t(failed ? 'saveFailed' : going ? 'saveAnother' : 'saveText')
-  const stopText = going && `${t('stopSaving')}: ${track.title} (${formatTime(going.seconds)})`
+  const stopText = going && `${t('stopSaving')}: ${track.title}`
   return (
     <>
       {ready && (
@@ -38,6 +39,7 @@ export function RecordActions({ track }: { track: Track }) {
           <Icon name="stopSave" />
         </button>
       )}
+      {going && <RecordingTimer key={going.id} recording={going} />}
       <button type="button" className={`icon-action${failed ? ' is-failed' : ''}`} aria-label={`${text}: ${track.title}`} title={text} onClick={() => void begin()}>
         <Icon name={failed ? 'failed' : 'record'} />
       </button>

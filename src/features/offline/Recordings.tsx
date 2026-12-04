@@ -7,6 +7,7 @@ import { PlayButton } from '../../shared/components/PlayButton'
 import { formatTime, formatWhen } from '../../shared/format'
 import { usePrefs, useT } from '../../shared/i18n/prefs'
 import { usePlayer } from '../../shared/player/store'
+import { RecordingTimer } from '../../shared/recording/RecordingTimer'
 import { recordingState, SavedTranscript } from '../../shared/recording/SavedTranscript'
 import { isPlayable, recordingTrack, useRecordings, type Recording } from '../../shared/recording/store'
 
@@ -41,7 +42,8 @@ function RecordingCard({ recording: r }: { recording: Recording }) {
         <Logo src={track.logo} name={track.title} />
         <div className="min-w-0 flex-1">
           <h4 className="font-semibold"><Marquee text={track.title} /></h4>
-          <p className="truncate text-sm opacity-70">{formatWhen(new Date(r.at).toISOString(), lang)} — {formatTime(r.seconds)}</p>
+          <p className="truncate text-sm opacity-70">{formatWhen(new Date(r.at).toISOString(), lang)}{r.capture !== 'on' && ` — ${formatTime(r.seconds)}`}</p>
+          {r.capture === 'on' && <RecordingTimer recording={r} />}
           <p className="text-sm">{t(recordingState(r))}{!ready && ` — ${t('playableLater')}`}</p>
           {r.text === 'on' && model && <p className="text-sm">{t(model.download ? 'downloadingModel' : 'loadingModel')} {model.percent}%</p>}
         </div>

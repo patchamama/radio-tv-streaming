@@ -5,6 +5,7 @@ import { MODELS } from '../../shared/models'
 import { playerElement } from '../../shared/player/element'
 import { usePlayer } from '../../shared/player/store'
 import { canRecord } from '../../shared/recording/capture'
+import { RecordingTimer } from '../../shared/recording/RecordingTimer'
 import { useRecordings } from '../../shared/recording/store'
 import type { Track } from '../../shared/types'
 import { createEngine, modelKept } from '../../shared/speech/engine'
@@ -195,7 +196,11 @@ export function TranscriptPanel({ track }: { track: Track }) {
         {back.where && <button className="btn-primary" onClick={back.live}>{t('backToLive')}</button>}
         <p role="status" className="text-sm opacity-70">{back.lost ? t('notKept') : status}</p>
       </div>
-      {kept && <p role="status" className="mt-1 text-sm">{t('savingBackground')} — {formatTime(kept.seconds)}</p>}
+      {kept && (
+        <p className="mt-1 flex flex-wrap items-center gap-2 text-sm">
+          <span role="status">{t('savingBackground')}</span> <RecordingTimer recording={kept} />
+        </p>
+      )}
       {progress !== null && (
         <div className="mt-2 flex items-center gap-2 text-sm">
           <progress className="h-2 flex-1" max={1} value={progress} aria-label={status} />

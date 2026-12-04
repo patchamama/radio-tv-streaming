@@ -227,3 +227,8 @@ section:has(#player-options.flex .transcript) .ticker { display: none; }
 .ticker-window-note { display: flex; align-items: center; gap: 0.5rem; padding: 0.6rem 0.6rem 0.6rem 0.9rem; }
 .ticker-window-note a { font-weight: 600; text-decoration: underline; }
 .dark .ticker-note, .dark .ticker-window-note { background: #1e293b; color: #f1f5f9; }
+
+.recording-timer { display: inline-flex; align-items: center; gap: 0.4rem; align-self: center; border-radius: 9999px; background: #dc2626; color: #fff; padding: 0.2rem 0.7rem; font-size: 0.9rem; font-weight: 700; font-variant-numeric: tabular-nums; }
+.recording-timer::before { content: ''; width: 0.55rem; height: 0.55rem; border-radius: 9999px; background: #fff; animation: recording-blink 1.2s ease-in-out infinite; }
+@keyframes recording-blink { 50% { opacity: 0.25; } }
+@media (prefers-reduced-motion: reduce) { .recording-timer::before { animation: none; } }
