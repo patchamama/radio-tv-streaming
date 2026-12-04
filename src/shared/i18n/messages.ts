@@ -2,6 +2,9 @@ export const LANGS = ['es', 'en', 'de'] as const
 export type Lang = (typeof LANGS)[number]
 
 const es = {
+  addToSources: "Añadir a mis fuentes",
+  unknownSource: "Esta fuente no está en tu app:",
+  sourceAdded: "Añadida. Verla en tus fuentes",
   share: "Compartir",
   linkCopied: "Enlace copiado",
   sharedWithYou: "Compartido contigo",
@@ -280,6 +283,9 @@ const es = {
 export type MessageKey = keyof typeof es
 
 const en: typeof es = {
+  addToSources: "Add to my sources",
+  unknownSource: "This source is not in your app:",
+  sourceAdded: "Added. See it in your sources",
   share: "Share",
   linkCopied: "Link copied",
   sharedWithYou: "Shared with you",
@@ -556,6 +562,9 @@ const en: typeof es = {
 }
 
 const de: typeof es = {
+  addToSources: "Zu meinen Quellen hinzufügen",
+  unknownSource: "Diese Quelle ist nicht in deiner App:",
+  sourceAdded: "Hinzugefügt. In deinen Quellen ansehen",
   share: "Teilen",
   linkCopied: "Link kopiert",
   sharedWithYou: "Mit dir geteilt",

@@ -18,6 +18,7 @@ import { useGestures } from './shared/gestures/store'
 import { useGestureEvents } from './shared/gestures/useGestureEvents'
 import { SharedPage } from './features/shared/SharedPage'
 import { parseShared } from './shared/share/link'
+import { knownSources } from './shared/share/origin'
 import { OfflinePage } from './features/offline/OfflinePage'
 import { useOnline } from './shared/offline/online'
 import { HistoryPage } from './features/history/HistoryPage'
@@ -97,6 +98,9 @@ function Shell() {
   const edition = usePrefs((s) => s.edition)
   const catalog = useCatalog().data
   useFollowTrack(catalog)
+  useEffect(() => {
+    knownSources.current = catalog ?? []
+  })
   const sounding = usePlayer((s) => sectionOf(s.track, catalog ?? [], s.origin))
   const kinds = available(catalog ?? [], { edition }).kinds
   // A section without channels in this language is left out, unless it is the one open.

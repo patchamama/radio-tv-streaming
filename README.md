@@ -55,7 +55,7 @@ The Android and iPhone packages open the published web app. The desktop apps bun
 - What is played is kept automatically (the last 10, up to 300 MB each); pinned copies stay until removed
 - Every podcast episode opens its channel with up to 500 episodes
 - Programmable gestures in the settings: swipe left, swipe right and double tap or double click can change section, play the next or previous channel, episode or story, pause, jump or pick at random (by default swipes change section and a double tap plays the next entry of the channel being heard)
-- Cards can be shared with the apps of the phone (or copied): the link opens the published app on that content
+- Cards can be shared with the apps of the phone (or copied): the link opens the published app on that content, and offers to add its source when the app does not have it
 - The menu marks, with a line and a play sign, the section whose content is in the player
 - Locked screen and headset buttons move to the next or previous episode of the channel, or station while listening live
 - Radio alarm in the settings: opens a station every day at the chosen time while the app stays open
@@ -183,6 +183,7 @@ Every push to `main` runs the tests and publishes the site to GitHub Pages: http
 | Menu entry marked where something is playing | 2.16.0 | Done |
 | Share cards through the share sheet with a link that opens the content | 2.17.0 | Done |
 | Play or pause on the minimized player and floating video | 2.18.0 | Done |
+| Add to personal sources what a shared link brings and the app does not have | 2.19.0 | Done |
 
 ## Pending
 

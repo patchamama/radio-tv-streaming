@@ -2,13 +2,16 @@ import { useState } from 'react'
 import { Icon } from '../components/Icon'
 import { useT } from '../i18n/prefs'
 import { shareUrl, type Shared } from './link'
+import { knownSources, withSource } from './origin'
 
 /** Sends the link through the share sheet of the device; without one, copies it. */
 export function ShareButton({ item }: { item: Shared }) {
   const t = useT()
   const [done, setDone] = useState<'' | 'copied' | 'failed'>('')
-  const url = shareUrl(item)
+  const [url, setUrl] = useState('')
   const send = async () => {
+    const url = shareUrl(withSource(item, knownSources.current))
+    setUrl(url)
     try {
       if (navigator.share) return await navigator.share({ title: item.title, text: item.title, url })
       await navigator.clipboard.writeText(url)

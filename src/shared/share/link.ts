@@ -1,5 +1,5 @@
 import { isSpotifyUri } from '../spotify-play'
-import type { Track } from '../types'
+import { CATEGORIES, EDITIONS, type Category, type Edition, type SourceKind, type Track } from '../types'
 
 /** The published app: a shared link must open for whoever receives it. */
 export const APP_URL = 'https://patchamama.github.io/radio-tv-streaming/'
@@ -20,11 +20,18 @@ export interface Shared {
   page?: string
   channel?: string
   id?: string
+  /** The source it comes from, for whoever does not have it. */
+  source?: string
+  kind?: SourceKind
+  feed?: string
+  edition?: Edition
+  category?: Category
   logo?: string
 }
 
-const TEXT = ['title', 'from', 'channel', 'id'] as const
-const SECURE = ['url', 'logo'] as const
+const TEXT = ['title', 'from', 'channel', 'id', 'source'] as const
+const SECURE = ['url', 'logo', 'feed'] as const
+const KINDS: readonly string[] = ['radio', 'tv', 'news', 'podcast', 'youtube', 'audiobook']
 const EMBEDS = ['https://www.arte.tv/embeds/', 'https://secure-embed.rtve.es/drmn/embed/']
 
 export function shareUrl(item: Shared): string {
@@ -60,6 +67,10 @@ export function parseShared(search: string): Shared | null {
   if (/^[\w-]{11}$/.test(yt)) item.yt = yt
   const embed = query.get('embed') ?? ''
   if (EMBEDS.some((start) => embed.startsWith(start))) item.embed = embed
+  const [kind, edition, category] = ['kind', 'edition', 'category'].map((key) => query.get(key) ?? '')
+  if (KINDS.includes(kind)) item.kind = kind as SourceKind
+  if ((EDITIONS as readonly string[]).includes(edition)) item.edition = edition as Edition
+  if ((CATEGORIES as readonly string[]).includes(category)) item.category = category as Category
   if (query.get('live') === '1') item.live = true
   if (query.get('video') === '1') item.video = true
   return item.title && (item.url || item.yt || item.embed || item.page) ? (item as Shared) : null

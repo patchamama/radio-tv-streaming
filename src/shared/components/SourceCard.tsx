@@ -44,7 +44,7 @@ export function SourceCard({ source, latest, children }: { source: Source; lates
         <a className="icon-action" href={source.homepage} target="_blank" rel="noreferrer" aria-label={`${t('site')}: ${source.name}`} title={t('site')}>
           <Icon name="web" />
         </a>
-        <ShareButton item={live ? sharedTrack(sourceTrack(source)) : { title: source.name, logo: source.logo, page: source.homepage, channel: source.kind === 'podcast' ? source.id : undefined }} />
+        <ShareButton item={live ? sharedTrack(sourceTrack(source)) : { title: source.name, logo: source.logo, page: source.homepage, channel: source.id }} />
       </div>
     </li>
   )

@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { AddSharedSource } from './AddSharedSource'
 import { useCatalog } from '../../shared/catalog/useCatalog'
 import { ArticleLink } from '../../shared/components/ArticleLink'
 import { ChannelLink } from '../../shared/components/ChannelLink'
@@ -23,17 +24,20 @@ export function SharedPage() {
       <h2 className="mb-3 text-lg font-semibold">{t('sharedWithYou')}</h2>
       {!item && <p role="status">{t('brokenLink')}</p>}
       {item && (
-        <ul className="cards">
-          {item.yt ? (
-            <ItemCard
-              sourceName={item.from ?? 'YouTube'}
-              logo={item.logo}
-              item={{ id: `yt:${item.yt}`, sourceId: item.channel ?? '', title: item.title, summary: '', videoId: item.yt, link: `https://www.youtube.com/watch?v=${item.yt}`, image: `https://i.ytimg.com/vi/${item.yt}/hqdefault.jpg` }}
-            />
-          ) : (
-            <SharedCard item={item} />
-          )}
-        </ul>
+        <>
+          <ul className="cards">
+            {item.yt ? (
+              <ItemCard
+                sourceName={item.from ?? 'YouTube'}
+                logo={item.logo}
+                item={{ id: `yt:${item.yt}`, sourceId: item.channel ?? '', title: item.title, summary: '', videoId: item.yt, link: `https://www.youtube.com/watch?v=${item.yt}`, image: `https://i.ytimg.com/vi/${item.yt}/hqdefault.jpg` }}
+              />
+            ) : (
+              <SharedCard item={item} />
+            )}
+          </ul>
+          <AddSharedSource item={item} />
+        </>
       )}
     </>
   )
