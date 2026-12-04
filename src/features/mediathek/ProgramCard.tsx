@@ -45,7 +45,7 @@ export function ProgramCard({ program, source }: { program: Program; source: Sou
       <p className="text-sm opacity-70">{[formatWhen(program.date, lang), program.duration].filter(Boolean).join(' — ')}</p>
       {description && <p className="mt-1 line-clamp-4 text-sm" title={description}>{description}</p>}
       <div className="mt-auto flex flex-wrap items-center gap-3 pt-3">
-        {track && <PlayButton label={`${t('watch')} ${program.title}`} onClick={() => usePlayer.getState().play(track)} />}
+        {track && <PlayButton label={`${t('watch')} ${program.title}`} name={program.title} url={track.url} onClick={() => usePlayer.getState().play(track)} />}
         {embed && !open && <PlayButton label={`${t('watch')} ${program.title}`} onClick={openEmbed} />}
         {track && <DownloadButton track={track} />}
         <ArticleLink href={program.link} title={program.title} />

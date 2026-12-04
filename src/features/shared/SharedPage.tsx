@@ -65,7 +65,7 @@ function SharedCard({ item }: { item: Shared }) {
         </div>
       </div>
       <div className="mt-2 flex flex-wrap items-center gap-3">
-        {track && <PlayButton label={`${t('play')} ${item.title}`} onClick={() => usePlayer.getState().play(track)} />}
+        {track && <PlayButton label={`${t('play')} ${item.title}`} name={item.title} url={track.url} onClick={() => usePlayer.getState().play(track)} />}
         {!track && item.embed && !open && <PlayButton label={`${t('play')} ${item.title}`} onClick={() => { usePlayer.getState().stop(); setOpen(true) }} />}
         {item.page && <ArticleLink href={item.page} title={item.title} />}
         {listed?.kind === 'podcast' && <ChannelLink id={listed.id} name={listed.name} />}

@@ -64,7 +64,7 @@ function SavedCard({ saved }: { saved: Saved }) {
         </div>
       </div>
       <div className="mt-2 flex flex-wrap items-center gap-3">
-        <PlayButton label={`${t('play')} ${track.title}`} onClick={() => usePlayer.getState().play(track)} />
+        <PlayButton label={`${t('play')} ${track.title}`} name={track.title} url={track.url} onClick={() => usePlayer.getState().play(track)} />
         <DownloadButton track={track} />
         {!isPinned(saved) && (
           <button type="button" className="icon-action" aria-label={`${t('deleteCopy')}: ${track.title}`} title={t('deleteCopy')} onClick={() => void useSaved.getState().drop(track.url)}>

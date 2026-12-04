@@ -1,5 +1,6 @@
 import { Icon } from '../components/Icon'
 import { usePrefs, useT } from '../i18n/prefs'
+import { PlayerPlace } from './PlayerPlace'
 
 /** Maximizes, restores or minimizes the player, from its top right corner. */
 export function PanelSize() {
@@ -11,7 +12,8 @@ export function PanelSize() {
     ['max', 'expand', t('playerMax')],
   ] as const
   return (
-    <div className="flex justify-end gap-1">
+    <div className="flex flex-wrap justify-end gap-1">
+      {panel === 'normal' && <PlayerPlace />}
       {choices.map(([value, icon, label]) =>
         value === panel ? null : (
           <button key={value} type="button" className="size-button" aria-label={label} title={label} onClick={() => usePrefs.setState({ playerPanel: value })}>

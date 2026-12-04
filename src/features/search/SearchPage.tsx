@@ -113,7 +113,7 @@ function LocalResults({ query, edition }: { query: string; edition: Edition }) {
       <ul className="cards">
         {sources.map((s) => (
           <SourceCard key={s.id} source={s}>
-            {live(s) && <PlayButton label={`${t('play')} ${s.name}`} onClick={() => play({ id: s.id, title: s.name, url: s.url, live: true, video: s.kind === 'tv' })} />}
+            {live(s) && <PlayButton label={`${t('play')} ${s.name}`} name={s.name} url={s.url} onClick={() => play({ id: s.id, title: s.name, url: s.url, live: true, video: s.kind === 'tv' })} />}
           </SourceCard>
         ))}
         {items.map((i) => <ItemCard key={i.id} channel={inEdition.find((s) => s.id === i.sourceId)?.kind === 'podcast' ? 'open' : undefined} item={i} sourceName={inEdition.find((s) => s.id === i.sourceId)?.name ?? i.sourceId} />)}

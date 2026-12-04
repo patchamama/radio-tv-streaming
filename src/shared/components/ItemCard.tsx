@@ -76,7 +76,7 @@ export function ItemCard({ item, sourceName, logo, channel }: Props) {
       <p className="text-sm opacity-70">{meta.join(' — ')}</p>
       {item.summary && <p className="mt-1 line-clamp-3 text-sm">{item.summary}</p>}
       <div className="mt-auto flex flex-wrap items-center gap-3 pt-3">
-        {track && <PlayButton label={`${t('listen')} ${item.title}`} onClick={() => play(track)} />}
+        {track && <PlayButton label={`${t('listen')} ${item.title}`} name={item.title} url={track.url} onClick={() => play(track)} />}
         {item.videoId && !embed && <PlayButton label={`${t('watch')} ${item.title}`} onClick={playVideo} />}
         {track && <DownloadButton track={track} />}
         {channel === 'open' && <ChannelLink id={item.sourceId} name={sourceName} />}

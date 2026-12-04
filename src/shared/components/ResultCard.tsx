@@ -62,7 +62,7 @@ export function ResultCard({ result: r }: { result: Result }) {
       )}
       {embed && r.embedUrl && <iframe className="mt-2 h-40 w-full rounded" title={r.title} allow="autoplay; encrypted-media" src={r.embedUrl} />}
       <div className="mt-2 flex flex-wrap items-center gap-3">
-        {r.track && <PlayButton label={`${t('play')} ${r.title}`} onClick={() => play(r.track!)} />}
+        {r.track && <PlayButton label={`${t('play')} ${r.title}`} name={r.title} url={r.track.url} onClick={() => play(r.track!)} />}
         {(r.videoId || (r.embedUrl && !r.track)) && !embed && (
           <PlayButton label={`${t('play')} ${r.title}`} onClick={() => {
             usePlayer.getState().stop()

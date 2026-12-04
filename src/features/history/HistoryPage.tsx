@@ -80,7 +80,7 @@ function SeenCard({ entry }: { entry: Seen }) {
       </div>
       <div className="mt-2 flex flex-wrap items-center gap-3">
         {inPage && !open && <PlayButton label={`${t('play')} ${track.title}`} onClick={() => { usePlayer.getState().stop(); setFrom(position ? { time: position } : null); setOpen(true) }} />}
-        {!inPage && !track.page && <PlayButton label={`${t('play')} ${track.title}`} onClick={() => usePlayer.getState().play(track, position || undefined)} />}
+        {!inPage && !track.page && <PlayButton label={`${t('play')} ${track.title}`} name={track.title} url={track.url} onClick={() => usePlayer.getState().play(track, position || undefined)} />}
         {!inPage && <DownloadButton track={track} />}
         {track.channel && <ChannelLink id={track.channel} name={track.subtitle ?? track.title} />}
         {link && <ArticleLink href={link} title={track.title} />}

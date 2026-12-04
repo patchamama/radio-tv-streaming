@@ -32,7 +32,7 @@ export function LibraryPage() {
             {f.track.page ? (
               <ArticleLink href={f.track.url} title={f.track.title} />
             ) : (
-              <PlayButton label={`${t('play')} ${f.track.title}`} onClick={() => play(f.track)} />
+              <PlayButton label={`${t('play')} ${f.track.title}`} name={f.track.title} url={f.track.url} onClick={() => play(f.track)} />
             )}
             {!f.track.live && !f.track.page && <DownloadButton track={f.track} />}
             <ShareButton item={sharedTrack(f.track)} />
