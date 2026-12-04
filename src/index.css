@@ -135,8 +135,21 @@ section:has(.size-large) { z-index: 60; }
   .resize-top { left: 0; right: 0; bottom: -3px; height: 6px; cursor: row-resize; }
   /* In a flat player the video takes the height of the panel, not the width of the page. */
   .panel-flat.panel-sized { height: var(--player-h); max-height: 85vh; }
-  .panel-flat .panel-media .sizeable.size-normal { width: auto; max-width: 100%; }
-  .panel-flat .panel-media .size-normal video { width: auto; max-width: 100%; height: clamp(6rem, calc(var(--player-h, 15rem) - 8rem), 70vh); }
+  /* Above or below the page, a video takes the whole height on the left; its texts and controls go to the right. */
+  .panel-flat.panel-video { height: var(--player-h, 45vh); max-height: 85vh; --video-w: min(calc((var(--player-h, 45vh) - 1rem) * 16 / 9), 70vw, calc(100vw - 17rem)); }
+  .panel-flat.panel-video .panel-body:has(.sizeable.size-normal) { padding-left: calc(var(--video-w) + 1.25rem); }
+  .panel-flat.panel-video .panel-body > * { max-width: none; }
+  .panel-flat.panel-video .panel-row { align-content: flex-start; }
+  /* In a narrow column the title keeps its own room and the buttons go below it. */
+  .panel-flat.panel-video .panel-row > div.panel-keep { flex: 1 1 10rem; }
+  .panel-flat.panel-video .panel-media .sizeable.size-normal { position: absolute; top: 0.5rem; bottom: 0.5rem; left: 0.5rem; display: flex; width: var(--video-w); max-width: none; flex-direction: column; }
+  .panel-flat.panel-video .panel-media .size-normal > .size-body { display: flex; min-height: 0; flex: 1 1 0; }
+  .panel-flat.panel-video .panel-media .size-normal video { width: 100%; height: 100%; max-width: none; aspect-ratio: auto; object-fit: contain; }
+  /* Beside the page, the video comes first and takes the whole width. */
+  .panel-side.panel-video .panel-media .sizeable.size-normal { order: -1; width: 100%; max-width: none; }
+  .panel-video .panel-media .sizeable.size-normal { position: relative; }
+  .panel-video .panel-media .size-normal > .size-tools { position: absolute; top: 0.25rem; right: 0.25rem; z-index: 1; margin: 0; }
+  .panel-video .panel-media .size-normal > .size-tools .size-button { @apply border-white/60 bg-black/55 text-white hover:text-white; }
 }
 
 /* Without internet: a message that stays, and the offline icon calls for attention. */

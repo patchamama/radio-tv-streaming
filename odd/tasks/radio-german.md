@@ -95,6 +95,7 @@ Static web app to listen/watch information in German (plus en-GB, en-US, es-ES, 
 - S91: "Si alguien abre en el tel una fuente externa que no existe de la app que se ponga un botón de añadir que permita agregarla a las fuentes internas personales de la app" (T72)
 - S92: "En modo desktop y tablet junto con el player poner opción que permite cambiar posición del mismo en la web app. En el card que se está seleccionado pues se está reproduciendo, poner play con círculos dando vuelta si está en play y si está parado, normal y que funcione este botón para esas acciones" (T73)
 - S93: "También agregar opción de mostrar directamente en el card seleccionado el player y no como un player aparte y poner eso en el settings" (T74)
+- S94: "Arregla que si el reproductor muestra top o right, que el visor en vídeo se vea completamente en el área con el height maximizado ocupando todo el espacio posible a la izquierda disponible y pon los textos y controles de este a la derecha, revisa y prueba esta opción para que se vea bien pues ahora aparece muy pequeño el visor en vídeos pero en audios puede quedarse como está" (T75)
 - S9: app version shown in the frontend banner and matching git tag `vX.Y.Z`; no `.claude/` in commits; no AI co-author.
 
 ## Tasks
@@ -166,6 +167,7 @@ Static web app to listen/watch information in German (plus en-GB, en-US, es-ES, 
 | T72 | v2.19.0 add the source of a shared link to the personal ones | S91 | inline | done (tag v2.19.0) |
 | T73 | v2.20.0 player position on the player; playing card button plays and pauses | S92 | inline | done (tag v2.20.0) |
 | T74 | v2.21.0 optional player inside the playing card | S93 | inline | done (tag v2.21.0) |
+| T75 | v2.22.0 large video viewer in the player panel | S94 | inline | done (tag v2.22.0) |
 | T1 | v0.1.0 skeleton, i18n, banner, catalog, live radio, player | S1,S3,S9 | inline | done 31e3826 (RED/GREEN, v0.1.0) |
 | T2 | v0.2.0 aggregator, news, podcasts, filters | S1,S3,S4 | inline | done (tag v0.2.0) |
 | T3 | v0.3.0 live TV, YouTube views, unified search | S1,S8 | inline | done 469d73f (tag v0.3.0) |
@@ -231,3 +233,4 @@ Static web app to listen/watch information in German (plus en-GB, en-US, es-ES, 
 - L52: S91 logged. Links now describe their source (kind, feed, name, language, category). Feed addresses with a password or key are left out. Video channels are not offered: a browser cannot read them. Nothing is added without pressing the button.
 - L53: S92 logged. Position buttons shown from tablet width, in the normal size of the player. The icon stays a play triangle, as asked; its name says Pause while sounding. Videos embedded inside a card keep their own bar.
 - L54: S93 logged. Off by default. The player is laid over room kept by the card, never moved in the page, so nothing restarts. Without the card on screen (another page, filtered out) it appears apart as before; maximized and minimized work as before.
+- L55: S94 logged. Baseline at 1280x800: top 199x112, right 391x220. Assumption: video left with texts right applies to the flat panels (top and bottom); a side panel is narrow, so there the video goes first at full width and the panel starts wider. Sizes chosen by the person win. Audio unchanged.

@@ -32,14 +32,16 @@ export function PlayerBar({ tools, below }: { tools?: (track: Track) => ReactNod
   const position = usePrefs((s) => s.playerPosition)
   const panel = usePrefs((s) => s.playerPanel)
   const sizes = usePrefs((s) => s.playerSizes)
-  // The panel and the room the page leaves for it read the same two variables.
+  const video = !!track?.video && !isSpotifyUri(track.url)
+  // The panel and the room the page leaves for it read the same two variables. A picture asks for more room than sound.
   useEffect(() => {
     const root = document.documentElement.style
-    for (const [name, value] of [['--player-w', sizes.w], ['--player-h', sizes.h]] as const) {
+    for (const [name, value, forVideo] of [['--player-w', sizes.w, 'min(44vw, 48rem)'], ['--player-h', sizes.h, 'min(45vh, calc(35vw + 1rem))']] as const) {
       if (value) root.setProperty(name, `${value}px`)
+      else if (video) root.setProperty(name, forVideo)
       else root.removeProperty(name)
     }
-  }, [sizes])
+  }, [sizes, video])
 
   if (!track) return null
   const spotify = isSpotifyUri(track.url)
@@ -49,7 +51,7 @@ export function PlayerBar({ tools, below }: { tools?: (track: Track) => ReactNod
     <section
       ref={section}
       aria-label={t('player')}
-      className={`flex flex-col border-slate-300 bg-white dark:border-slate-700 dark:bg-slate-900 panel-${panel} ${slot ? INLINE : `safe-bottom fixed inset-x-0 bottom-0 z-10 max-h-[60vh] border-t ${panel === 'normal' ? `${PLAYER_CLASS[position]} ${side ? 'panel-side' : 'panel-flat'} ${sized}` : ''}`}`}
+      className={`flex flex-col border-slate-300 bg-white dark:border-slate-700 dark:bg-slate-900 panel-${panel} ${slot ? INLINE : `safe-bottom fixed inset-x-0 bottom-0 z-10 max-h-[60vh] border-t ${panel === 'normal' ? `${PLAYER_CLASS[position]} ${side ? 'panel-side' : 'panel-flat'} ${sized} ${video ? 'panel-video' : ''}` : ''}`}`}
     >
       {panel === 'normal' && !slot && <ResizeLine position={position} />}
       <div className="panel-body min-h-0 flex-1 overflow-y-auto p-3">
