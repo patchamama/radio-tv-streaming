@@ -84,6 +84,8 @@ body {
 @media (max-width: 767px) {
   .menu-open .tab { padding-inline: 0.625rem; }
 }
+/* The same beside a wide player, where the screen is large but the menu has the room of a phone. */
+.banner[data-narrow] .menu-open .tab { padding-inline: 0.625rem; }
 .card.playing { border-color: var(--accent); border-width: 2px; background-color: color-mix(in srgb, var(--accent) 14%, white); box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 30%, transparent); }
 .dark .card.playing { background-color: color-mix(in srgb, var(--accent) 28%, #0f172a); }
 .ticker-window { container-type: inline-size; overflow: hidden; white-space: nowrap; line-height: 1.6; }

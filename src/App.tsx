@@ -37,6 +37,7 @@ import { Labeled } from './shared/components/Labeled'
 import { EditionMenu } from './shared/components/EditionMenu'
 import { useRandom } from './shared/random'
 import { NewsTicker } from './shared/components/NewsTicker'
+import { NarrowContext, useNarrow } from './shared/components/narrow'
 import { MenuLine } from './shared/components/MenuLine'
 import { UpdateButton } from './shared/components/UpdateButton'
 import { useFilterPanel } from './shared/components/filter-panel'
@@ -159,6 +160,8 @@ function Shell() {
     media?.addEventListener('change', update)
     return () => media?.removeEventListener('change', update)
   }, [palette, mode])
+  const header = useRef<HTMLElement>(null)
+  const narrow = useNarrow(header)
   const View = PAGES[page]
   return (
     <div className={`min-h-screen ${playing ? (inCard ? 'pb-4' : pageClass(playerPosition, playerPanel)) : 'pb-4'}`}>
@@ -174,89 +177,91 @@ function Shell() {
       </a>
       <OfflineNotice />
       <AlarmWatch />
-      <header className="banner">
-        <div className="mx-auto flex max-w-[110rem] flex-wrap items-center gap-4 p-4">
-          <h1 className="text-xl font-extrabold tracking-tight">
-            Radio TV Streaming{' '}
-            <span className="rounded-full bg-black/25 px-2 py-0.5 text-xs font-medium">
-              v{__APP_VERSION__}
-            </span>
-            <UpdateButton />
-          </h1>
-          <button
-            type="button"
-            className="top-button ml-auto aria-pressed:bg-white/25 md:order-last md:ml-0"
-            aria-pressed={!menuExpanded}
-            aria-label={t('oneLine')}
-            title={t('oneLine')}
-            onClick={() => usePrefs.setState({ menuExpanded: !menuExpanded })}
-          >
-            <Icon name={menuExpanded ? 'fold' : 'unfold'} />
-          </button>
-          <MenuLine folded={!menuExpanded} current={page}>
-            <div
-              className={`flex items-center gap-1 ${menuExpanded ? 'menu-open w-full flex-wrap' : 'w-max min-w-full'}`}
+      <NarrowContext value={narrow}>
+        <header ref={header} className="banner" data-narrow={narrow || undefined}>
+          <div className="mx-auto flex max-w-[110rem] flex-wrap items-center gap-4 p-4">
+            <h1 className="text-xl font-extrabold tracking-tight">
+              Radio TV Streaming{' '}
+              <span className="rounded-full bg-black/25 px-2 py-0.5 text-xs font-medium">
+                v{__APP_VERSION__}
+              </span>
+              <UpdateButton />
+            </h1>
+            <button
+              type="button"
+              className={`top-button ml-auto aria-pressed:bg-white/25${narrow ? '' : ' md:order-last md:ml-0'}`}
+              aria-pressed={!menuExpanded}
+              aria-label={t('oneLine')}
+              title={t('oneLine')}
+              onClick={() => usePrefs.setState({ menuExpanded: !menuExpanded })}
             >
-              <nav className="contents">
-                {sections.map((p) => (
-                  <a key={p} href={`#${p}`} aria-current={p === page ? 'page' : undefined} className="tab" data-playing={p === sounding || undefined} aria-description={p === sounding ? t('playing') : undefined}>
-                    <Labeled icon={<Icon name={p} />} text={t(`nav.${p}`)} />
-                    {p === sounding && <PlayingMark />}
-                  </a>
-                ))}
-              </nav>
-              {pickRandom && (
-                <button
-                  type="button"
-                  className="tab cursor-pointer"
-                  aria-label={t('random')}
-                  title={t('random')}
-                  onClick={pickRandom}
-                >
-                  <Icon name="random" />
-                </button>
-              )}
-              {FILTERED.includes(page) && (
-                <button
-                  type="button"
-                  className="tab cursor-pointer aria-expanded:bg-white/25"
-                  aria-expanded={filters.open}
-                  aria-controls="filters"
-                  aria-label={t('filters')}
-                  title={t('filters')}
-                  onClick={filters.toggle}
-                >
-                  <Icon name="filter" />
-                </button>
-              )}
-              <div className={menuExpanded ? 'contents' : 'ml-auto flex items-center gap-1'}>
-                <EditionMenu />
-                {(['offline', 'search', 'settings'] as const).map((p) => (
-                  <a
-                    key={p}
-                    href={`#${p === page ? previous : p}`}
-                    aria-current={p === page ? 'page' : undefined}
-                    data-playing={p === sounding || undefined}
-                    aria-description={p === sounding ? t('playing') : p === 'settings' && armed ? t('alarmActive') : undefined}
-                    aria-label={t(p === 'offline' ? 'offlineListening' : `nav.${p}`)}
-                    title={t(p === 'offline' ? 'offlineListening' : `nav.${p}`)}
-                    className={`top-button shrink-0${p === 'offline' && !online ? ' is-offline' : ''}`}
+              <Icon name={menuExpanded ? 'fold' : 'unfold'} />
+            </button>
+            <MenuLine folded={!menuExpanded} current={page}>
+              <div
+                className={`flex items-center gap-1 ${menuExpanded ? 'menu-open w-full flex-wrap' : 'w-max min-w-full'}`}
+              >
+                <nav className="contents">
+                  {sections.map((p) => (
+                    <a key={p} href={`#${p}`} aria-current={p === page ? 'page' : undefined} className="tab" data-playing={p === sounding || undefined} aria-description={p === sounding ? t('playing') : undefined}>
+                      <Labeled icon={<Icon name={p} />} text={t(`nav.${p}`)} />
+                      {p === sounding && <PlayingMark />}
+                    </a>
+                  ))}
+                </nav>
+                {pickRandom && (
+                  <button
+                    type="button"
+                    className="tab cursor-pointer"
+                    aria-label={t('random')}
+                    title={t('random')}
+                    onClick={pickRandom}
                   >
-                    <Icon name={p} size={22} />
-                    {p === sounding && <PlayingMark />}
-                    {p === 'offline' && saving && (
-                      <sup className="record-mark" aria-hidden="true" />
-                    )}
-                    {p === 'settings' && armed && (
-                      <sup className="alarm-mark" aria-hidden="true"><Icon name="alarm" size={11} /></sup>
-                    )}
-                  </a>
-                ))}
+                    <Icon name="random" />
+                  </button>
+                )}
+                {FILTERED.includes(page) && (
+                  <button
+                    type="button"
+                    className="tab cursor-pointer aria-expanded:bg-white/25"
+                    aria-expanded={filters.open}
+                    aria-controls="filters"
+                    aria-label={t('filters')}
+                    title={t('filters')}
+                    onClick={filters.toggle}
+                  >
+                    <Icon name="filter" />
+                  </button>
+                )}
+                <div className={menuExpanded ? 'contents' : 'ml-auto flex items-center gap-1'}>
+                  <EditionMenu />
+                  {(['offline', 'search', 'settings'] as const).map((p) => (
+                    <a
+                      key={p}
+                      href={`#${p === page ? previous : p}`}
+                      aria-current={p === page ? 'page' : undefined}
+                      data-playing={p === sounding || undefined}
+                      aria-description={p === sounding ? t('playing') : p === 'settings' && armed ? t('alarmActive') : undefined}
+                      aria-label={t(p === 'offline' ? 'offlineListening' : `nav.${p}`)}
+                      title={t(p === 'offline' ? 'offlineListening' : `nav.${p}`)}
+                      className={`top-button shrink-0${p === 'offline' && !online ? ' is-offline' : ''}`}
+                    >
+                      <Icon name={p} size={22} />
+                      {p === sounding && <PlayingMark />}
+                      {p === 'offline' && saving && (
+                        <sup className="record-mark" aria-hidden="true" />
+                      )}
+                      {p === 'settings' && armed && (
+                        <sup className="alarm-mark" aria-hidden="true"><Icon name="alarm" size={11} /></sup>
+                      )}
+                    </a>
+                  ))}
+                </div>
               </div>
-            </div>
-          </MenuLine>
-        </div>
-      </header>
+            </MenuLine>
+          </div>
+        </header>
+      </NarrowContext>
       <main ref={gestureArea} id="content" tabIndex={-1} className="swipe-area mx-auto w-full max-w-[110rem] p-4">
         <h2 className="sr-only">{t(`nav.${page}` as MessageKey)}</h2>
         <div key={page} className={slide} onAnimationEnd={() => setSlide('')}>

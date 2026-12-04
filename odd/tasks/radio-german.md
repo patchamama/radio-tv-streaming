@@ -125,6 +125,7 @@ Static web app to listen/watch information in German (plus en-GB, en-US, es-ES, 
 - S121: "Deseo que se pueda configurar la app, quizás pasando el truco de la alarma y el audio sin sonido para programar que se guarde la transcripción de un streaming en un tiempo determinado de forma automática"; "La petición anterior es para programar que se guarde un stream en un momento del día determinado con la transcripción" (T95)
 - S122: "Es posible que si se detecta un sonido que pare la app en modo noche que se vuelva a retomar la app, quizás con la ayuda del worker"; accepted proposal: "Si, hazlo" (immediate retry, notification through the service worker, ignored pause buttons) (T96)
 - S123: "Cuando se está grabado en la app sin interactuar con ella ni sonido que se ponga en modo noche" (T97)
+- S124: "mejora que si se cambia el tamaños de la parte en que se muestra el menú y se estrecha, que el menú se convierta a como se ve en los dispositivos moviles, pues estoy cambiando el tamaño de la pantalla a la derecha del player y poniendolo grande y cuando se pone pequeño a la izquierda donde están los menues se pone en formato vertical, aunque los cards si se organizan bien ocupando una sola columna" (T98)
 - S9: app version shown in the frontend banner and matching git tag `vX.Y.Z`; no `.claude/` in commits; no AI co-author.
 
 ## Tasks
@@ -219,6 +220,7 @@ Static web app to listen/watch information in German (plus en-GB, en-US, es-ES, 
 | T95 | v2.33.0 scheduled recordings | S121 | inline | done (tag v2.33.0) |
 | T96 | v2.34.0 night mode interruptions | S122 | inline | done (tag v2.34.0) |
 | T97 | v2.35.0 automatic night mode while recording | S123 | inline | done (tag v2.35.0) |
+| T98 | v2.36.0 menu follows its room | S124 | inline | done (tag v2.36.0) |
 | T1 | v0.1.0 skeleton, i18n, banner, catalog, live radio, player | S1,S3,S9 | inline | done 31e3826 (RED/GREEN, v0.1.0) |
 | T2 | v0.2.0 aggregator, news, podcasts, filters | S1,S3,S4 | inline | done (tag v0.2.0) |
 | T3 | v0.3.0 live TV, YouTube views, unified search | S1,S8 | inline | done 469d73f (tag v0.3.0) |
@@ -301,3 +303,4 @@ Static web app to listen/watch information in German (plus en-GB, en-US, es-ES, 
 - L69: S121 logged. A scheduled recording is an alarm with a length: it saves instead of sounding, records what is left when the app wakes late, and night mode ends itself once nothing is waiting, being saved or written. Assumptions: once unless asked to repeat; default length that of the settings. Verified in Chromium with the speech model blocked (start at the hour, night mode kept, end after stopping). Not verified with a locked phone.
 - L70: S122 logged. Answered partly possible first; the worker cannot play or reopen the app. Verified in Chromium: a pause resumes within 600 ms, a blocked sound raises the notification, which goes away once it resumes. Not verified: a real call, a locked phone, tapping the notification, headset buttons on a device (unit tests only).
 - L71: S123 logged. Assumptions: left alone means 30 s without touch, or the screen locked or app hidden; sound includes an alarm ringing, Spotify and framed players; ending it by hand is respected for that recording; it ends by itself once recording and writing finish. Verified in Chromium (not at 20 s, on at 35 s, off after stopping). Not verified on iPhone, which may refuse sound not started by a touch: the toast then offers Play.
+- L72: S124 logged. The header measures itself; below 1024 px it takes the phone layout (name on its line, menu across, icons when labels are automatic). Container queries left aside to keep floating menus placed against the window. Verified in Chromium with the player at the right: 864 px and 384 px narrow, 1284 px full menu.

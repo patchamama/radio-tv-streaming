@@ -77,6 +77,7 @@ The Android and iPhone packages open the published web app. The desktop apps bun
   - A recording can be played after three minutes while saving goes on
   - Pausing, going back or closing a broadcast being transcribed goes on saving it in the background
   - Saved recordings have their own colour, play with the text in step, and are listed with the offline copies
+- Beside a wide player, a narrow page lays out its menu as on a phone
 - Lists load more by themselves when their end comes near
 - Night mode: silence played until the alarm hour, so it can sound with the phone locked
 - An interrupted night mode is retried at once, warns with a notification that leads back to the app, and ignores pause buttons of headsets and of the locked screen
@@ -223,6 +224,7 @@ Every push to `main` runs the tests and publishes the site to GitHub Pages: http
 | Recordings with transcript scheduled at a time of the day | 2.33.0 | Done |
 | Night mode resumes after an interruption and warns with a notification | 2.34.0 | Done |
 | Night mode starts by itself while recording in silence | 2.35.0 | Done |
+| The menu follows the room it has, also beside a wide player | 2.36.0 | Done |
 
 ## Pending
 
