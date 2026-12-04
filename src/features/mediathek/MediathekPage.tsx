@@ -63,6 +63,7 @@ function FromList({ source, title }: { source: Source; title: Title }) {
             id: `yt:${i.videoId}`, sourceId: source.id, title: i.title, summary: '', videoId: i.videoId,
             link: `https://www.youtube.com/watch?v=${i.videoId}`, image: `https://i.ytimg.com/vi/${i.videoId}/hqdefault.jpg`,
             duration: i.duration ? formatTime(i.duration) : undefined,
+            chapters: i.chapters,
           }} />
         ))}
       </ul>

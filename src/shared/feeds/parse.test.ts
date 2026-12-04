@@ -40,3 +40,9 @@ describe('parseFeed', () => {
     expect(parseFeed(xml, 's').map((i) => i.image)).toEqual(['https://x.test/i.jpg', 'https://x.test/d.png', undefined])
   })
 })
+
+it('takes the index of a video from its whole description', () => {
+  const long = 'x'.repeat(600)
+  const xml = `<feed xmlns:yt="y" xmlns:media="m"><entry><yt:videoId>abcdefghijk</yt:videoId><title>T</title><media:group><media:description>${long}\n0:00 Start\n5:30 Mitte &amp; Ende</media:description></media:group></entry></feed>`
+  expect(parseFeed(xml, 's')[0].chapters).toEqual([{ time: 0, title: 'Start' }, { time: 330, title: 'Mitte & Ende' }])
+})

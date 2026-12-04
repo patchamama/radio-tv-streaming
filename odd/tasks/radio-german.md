@@ -64,6 +64,12 @@ Static web app to listen/watch information in German (plus en-GB, en-US, es-ES, 
 - S60: "Por otro lado, me gustaría que se agregue un nuevo repo privado que contiene otros canales como este de youtube: [playlist] de nombre German-Buch y este otro canal: English-Audiobooks con esta url: [playlist] y ponle de nombre audios-privados siendo un repo privado y en el mismo se muestre en el README información del repo pero también un QR que permita con la ayuda de este agregar la fuente completa en la app, así que la app debe de permitir escanear y agregar por esta vía fuentes de gh y me gustaría que se ponga si es posible también en el qr el token del repo." (T40, T41; playlist addresses are kept only in the private repository)
 - S61: "En el caso de las mediotecas debe de ponerse con el nombre, entre paréntesis la cantidad de elementos encontrados." (T42)
 - S62: "por defecto la app debe de abrirse en el idioma del so en que se abra." (T43)
+- S63: "cómo puedo craer en gh un token fine-grained" / "agrega esta información de como crear el token y el qr en el repo audios-privado" (T41)
+- S64: "en el caso de videos de youtube que tienen una descripcion con tiempos en la misma, se debe de mostrar en el card un icono que permita mostrar el indice y moverse en posiciones del indice en youtube al tiempo seleccionado." (T44)
+- S65: "si se elije un elemento de un video de youtube, debe de mostrarse la barra de reproducción del mismo con el tiempo y la opción de mostrar los subtitulos en caso de tener subtitulos." (T45)
+- S66: "en el caso de mostrarse la mediatek ademas de la opción de mostrar la misma en un tab nuevo, debe de aparecer el play para reproducirlo en la app si eso funciona y es posible." (T46)
+- S67: "pon el icono de historial que permita al pulsar en este, ver lo que se ha visto cada día organizado por la hora en que se vio." (T47)
+- S68: "permitir que el card que se está reproduciendo se pueda ampliar al tamaño de la pantalla sin maximizar directamente, se ponga de tamaño normal o minimizar." (T48)
 - S9: app version shown in the frontend banner and matching git tag `vX.Y.Z`; no `.claude/` in commits; no AI co-author.
 
 ## Tasks
@@ -103,6 +109,12 @@ Static web app to listen/watch information in German (plus en-GB, en-US, es-ES, 
 | T41 | private repository audios-privados with README and QR | S60 | inline | done |
 | T42 | v2.2.0 entry counts in media libraries | S61 | inline | done (tag v2.2.0) |
 | T43 | v2.2.0 interface follows the system language | S62 | inline | done (tag v2.2.0) |
+| T44 | v2.3.0 video index with jumps | S64 | inline | done (tag v2.3.0) |
+| T45 | v2.3.0 YouTube playback bar with time and subtitles | S65 | inline | done (tag v2.3.0) |
+| T46 | v2.4.0 play media library programmes in the app | S66 | inline | open |
+| T47 | v2.4.0 history by day and hour | S67 | inline | open |
+| T44b | v2.3.0 chapter titles without the entry length | S64 | inline | done (tag v2.3.0) |
+| T48 | v2.4.0 playing video large, normal or minimized | S68 | inline | open |
 | T1 | v0.1.0 skeleton, i18n, banner, catalog, live radio, player | S1,S3,S9 | inline | done 31e3826 (RED/GREEN, v0.1.0) |
 | T2 | v0.2.0 aggregator, news, podcasts, filters | S1,S3,S4 | inline | done (tag v0.2.0) |
 | T3 | v0.3.0 live TV, YouTube views, unified search | S1,S8 | inline | done 469d73f (tag v0.3.0) |
@@ -143,3 +155,6 @@ Static web app to listen/watch information in German (plus en-GB, en-US, es-ES, 
 - L27: S58-S59 logged. Browser-readable libraries: ARD page-gateway (phoenix, tagesschau24), ARTE emac pages, RTVE programme lists; DW through its documentary video channels. ARTE and RTVE programmes open on their site (their player address cannot be read from the browser).
 - L28: S60-S61 logged. The token is not written into the repository: a committed token stays in its history. The README QR carries the repository only; the app draws a QR with the token on request, on the device.
 - L29: S62 logged. Applies to the interface language; the language of the sources keeps its own selector. Systems in other languages get English.
+- L30: S63-S64 logged. Private video lists get their index from update.py in their repository.
+- L31: S65-S67 logged. The YouTube player is followed and steered with its messages, without loading its scripts. Probe: ARTE (www.arte.tv/embeds) and RTVE (secure-embed.rtve.es) embeds play in a frame.
+- L32: S68 logged. Verified in Chromium on 2.3.0: index jumps, bar, time, pause, subtitle selector on a video with 49 subtitle tracks; none offered on videos without subtitles.

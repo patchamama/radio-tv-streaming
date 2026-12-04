@@ -2,6 +2,10 @@ export const LANGS = ['es', 'en', 'de'] as const
 export type Lang = (typeof LANGS)[number]
 
 const es = {
+  subtitles: "Subtítulos",
+  subtitlesOff: "Desactivados",
+  playHere: "Reproducir aquí",
+  index: "Índice",
   addByQr: "Añadir fuentes con QR",
   scanQr: "Escanear QR",
   qrFromPicture: "Leer QR desde una imagen",
@@ -217,6 +221,10 @@ const es = {
 export type MessageKey = keyof typeof es
 
 const en: typeof es = {
+  subtitles: "Subtitles",
+  subtitlesOff: "Off",
+  playHere: "Play here",
+  index: "Index",
   addByQr: "Add sources by QR code",
   scanQr: "Scan QR code",
   qrFromPicture: "Read QR from a picture",
@@ -430,6 +438,10 @@ const en: typeof es = {
 }
 
 const de: typeof es = {
+  subtitles: "Untertitel",
+  subtitlesOff: "Aus",
+  playHere: "Hier abspielen",
+  index: "Inhalt",
   addByQr: "Quellen per QR-Code hinzufügen",
   scanQr: "QR-Code scannen",
   qrFromPicture: "QR-Code aus Bild lesen",

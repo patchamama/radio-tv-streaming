@@ -1,20 +1,31 @@
-import { useState } from 'react'
+import { useId, useState } from 'react'
 import { formatWhen } from '../format'
 import { useT, usePrefs } from '../i18n/prefs'
 import { FavoriteButton } from '../library/FavoriteButton'
 import { usePlayer } from '../player/store'
 import type { FeedItem } from '../types'
 import { ArticleLink } from './ArticleLink'
+import { ChapterList } from './ChapterList'
+import { Icon } from './Icon'
 import { Logo } from './Logo'
 import { Marquee } from './Marquee'
 import { NowBadge, usePlayingCard } from './NowBadge'
 import { PlayButton } from './PlayButton'
+import { YouTubeVideo } from '../youtube/YouTubeVideo'
 
 export function ItemCard({ item, sourceName, logo }: { item: FeedItem; sourceName: string; logo?: string }) {
   const t = useT()
   const lang = usePrefs((s) => s.lang)
   const play = usePlayer((s) => s.play)
   const [embed, setEmbed] = useState(false)
+  // The time chosen in the index, and where the video is playing.
+  const [seek, setSeek] = useState<{ time: number } | null>(null)
+  const [time, setTime] = useState<number | null>(null)
+  const [index, setIndex] = useState(false)
+  const indexId = useId()
+  const chapters = item.videoId ? (item.chapters ?? []) : []
+  const position = time ?? seek?.time
+  const current = embed && position !== undefined ? (chapters.findLast((c) => c.time <= position)?.time ?? null) : null
   const track = item.audioUrl
     ? { id: item.id, title: item.title, subtitle: sourceName, url: item.audioUrl, live: false, link: item.link, logo }
     : null
@@ -34,12 +45,7 @@ export function ItemCard({ item, sourceName, logo }: { item: FeedItem; sourceNam
       {playing.on && <NowBadge />}
       {favorite.url && <FavoriteButton track={favorite} corner />}
       {embed ? (
-        <iframe
-          className="mb-2 aspect-video w-full rounded"
-          src={`https://www.youtube-nocookie.com/embed/${item.videoId}?autoplay=1`}
-          title={item.title}
-          allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
-        />
+        <YouTubeVideo videoId={item.videoId!} title={item.title} seek={seek} onTime={setTime} />
       ) : (
         item.image && (
           <img src={item.image} alt="" loading="lazy" referrerPolicy="no-referrer" className="mb-2 aspect-video w-full rounded object-cover"
@@ -56,8 +62,16 @@ export function ItemCard({ item, sourceName, logo }: { item: FeedItem; sourceNam
       <div className="mt-auto flex flex-wrap items-center gap-3 pt-3">
         {track && <PlayButton label={`${t('listen')} ${item.title}`} onClick={() => play(track)} />}
         {item.videoId && !embed && <PlayButton label={`${t('watch')} ${item.title}`} onClick={playVideo} />}
+        {chapters.length > 0 && (
+          <button type="button" className="icon-action aria-expanded:ring-2 aria-expanded:ring-accent" aria-expanded={index} aria-controls={indexId} aria-label={`${t('index')}: ${item.title}`} title={t('index')} onClick={() => setIndex(!index)}>
+            <Icon name="index" />
+          </button>
+        )}
         {item.link && <ArticleLink href={item.link} title={item.title} />}
       </div>
+      {index && chapters.length > 0 && (
+        <ChapterList id={indexId} chapters={chapters} current={current} onChoose={(chosen) => { setSeek({ time: chosen }); setTime(chosen); playVideo() }} />
+      )}
     </li>
   )
 }

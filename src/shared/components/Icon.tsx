@@ -23,6 +23,7 @@ const PATHS = {
   play: 'M8 5v14l11-7z',
   pause: 'M9 5v14M15 5v14',
   mediathek: 'M3 7h18v13H3zM7 4h10M10 10v7l6-3.5z',
+  index: 'M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01',
   fold: 'M7 15l5-5 5 5',
   unfold: 'M7 9l5 5 5-5',
   random: 'M3 7h3l10 10h5M3 17h3l3-3M14 9l2-2h5M18 4l3 3-3 3M18 14l3 3-3 3',

@@ -21,11 +21,15 @@ const isLibrary = (v: unknown) => {
   return !!l && among(['ard', 'arte', 'rtve', 'feed', 'list'], l.type) && typeof l.key === 'string' && /^[a-z0-9-]+$/i.test(l.key)
 }
 
+const isChapters = (v: unknown) =>
+  v === undefined ||
+  (Array.isArray(v) && v.every((c: { time?: unknown; title?: unknown } | null) => !!c && typeof c.time === 'number' && c.time >= 0 && typeof c.title === 'string'))
+
 const isItems = (v: unknown) =>
   v === undefined ||
   (Array.isArray(v) &&
-    v.every((i: { videoId?: unknown; title?: unknown; duration?: unknown } | null) =>
-      !!i && typeof i.videoId === 'string' && /^[\w-]{11}$/.test(i.videoId) && typeof i.title === 'string' && (i.duration === undefined || typeof i.duration === 'number')))
+    v.every((i: { videoId?: unknown; title?: unknown; duration?: unknown; chapters?: unknown } | null) =>
+      !!i && typeof i.videoId === 'string' && /^[\w-]{11}$/.test(i.videoId) && typeof i.title === 'string' && (i.duration === undefined || typeof i.duration === 'number') && isChapters(i.chapters)))
 
 function isSource(value: unknown): value is Source {
   const s = value as Record<string, unknown> | null

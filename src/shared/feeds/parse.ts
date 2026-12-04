@@ -1,4 +1,5 @@
 import { XMLParser } from 'fast-xml-parser'
+import { chaptersOf } from '../chapters'
 import type { FeedItem } from '../types'
 
 const parser = new XMLParser({
@@ -60,6 +61,9 @@ function toItem(item: Node, sourceId: string): FeedItem {
   const views = media?.['media:community']?.['media:statistics']?.['@views']
   const link = linkOf(item)
   const title = text(item.title)
+  const videoId = /^[\w-]{1,20}$/.test(raw(item['yt:videoId'])) ? raw(item['yt:videoId']) : undefined
+  // The index needs the line breaks that the summary loses.
+  const chapters = videoId ? chaptersOf(decode(decode(raw(media?.['media:description'])))) : []
   return {
     id: `${sourceId}:${raw(item.guid ?? item.id) || link || title}`,
     sourceId,
@@ -69,7 +73,8 @@ function toItem(item: Node, sourceId: string): FeedItem {
     image: imageOf(item, media),
     date: isoDate(item.pubDate ?? item['dc:date'] ?? item.published ?? item.updated),
     audioUrl: enclosure ? url(enclosure['@url']) || undefined : undefined,
-    videoId: /^[\w-]{1,20}$/.test(raw(item['yt:videoId'])) ? raw(item['yt:videoId']) : undefined,
+    videoId,
+    chapters: chapters.length ? chapters : undefined,
     views: views === undefined ? undefined : Number(views),
     duration: raw(item['itunes:duration']) || undefined,
   }

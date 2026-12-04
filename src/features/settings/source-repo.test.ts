@@ -42,3 +42,10 @@ it('keeps a video list only with well formed entries', () => {
   expect(parseSources([{ ...base, items: [{ videoId: 'abcdefghijk', title: 'A', duration: 5 }] }])).toHaveLength(1)
   expect(parseSources([{ ...base, items: [{ videoId: 'x"onload', title: 'A' }] }, { ...base, items: 'no' }, { ...base, items: [{ videoId: 'abcdefghijk' }] }])).toHaveLength(0)
 })
+
+it('keeps video indexes only when well formed', () => {
+  const base = { id: 'l', name: 'L', kind: 'audiobook', edition: 'de', category: 'learning', url: 'https://x.test/', homepage: 'https://x.test/' }
+  const video = (chapters: unknown) => ({ ...base, items: [{ videoId: 'abcdefghijk', title: 'A', chapters }] })
+  expect(parseSources([video([{ time: 0, title: 'a' }])])).toHaveLength(1)
+  expect(parseSources([video('x'), video([{ time: '0', title: 'a' }]), video([{ time: -1, title: 'a' }])])).toHaveLength(0)
+})

@@ -12,6 +12,7 @@ import { Marquee } from './Marquee'
 import { NowBadge, usePlayingCard } from './NowBadge'
 import { PlayButton } from './PlayButton'
 import { SpotifyEpisodes } from './SpotifyEpisodes'
+import { YouTubeVideo } from '../youtube/YouTubeVideo'
 import type { Result } from '../result'
 
 export function ResultCard({ result: r }: { result: Result }) {
@@ -49,8 +50,7 @@ export function ResultCard({ result: r }: { result: Result }) {
       <p className="text-sm opacity-70">{meta.join(' — ')}</p>
       {r.summary && <p className="mt-1 line-clamp-3 text-sm">{r.summary}</p>}
       {embed && r.videoId && (
-        <iframe className="mt-2 aspect-video w-full rounded" title={r.title} allow="autoplay; fullscreen"
-          src={`https://www.youtube-nocookie.com/embed/${r.videoId}?autoplay=1`} />
+        <div className="mt-2"><YouTubeVideo videoId={r.videoId} title={r.title} /></div>
       )}
       {embed && r.embedUrl && <iframe className="mt-2 h-40 w-full rounded" title={r.title} allow="autoplay; encrypted-media" src={r.embedUrl} />}
       <div className="mt-2 flex flex-wrap items-center gap-3">

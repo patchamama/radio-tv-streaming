@@ -19,12 +19,20 @@ export interface Library {
   key: string
 }
 
+/** One entry of the index of a video. */
+export interface Chapter {
+  /** Seconds from the start. */
+  time: number
+  title: string
+}
+
 /** One video of a list that a repository publishes. */
 export interface ListItem {
   videoId: string
   title: string
   /** Seconds. */
   duration?: number
+  chapters?: Chapter[]
 }
 
 export interface Source {
@@ -56,6 +64,7 @@ export interface FeedItem {
   videoId?: string
   views?: number
   duration?: string
+  chapters?: Chapter[]
 }
 
 export interface Track {
