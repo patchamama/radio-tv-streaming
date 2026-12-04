@@ -6,6 +6,7 @@ import { playerElement } from '../../shared/player/element'
 import { usePlayer } from '../../shared/player/store'
 import type { Track } from '../../shared/types'
 import { createEngine } from './engine'
+import { fitInPlayer } from './fit'
 import { currentLine, shownLines, useHeardLine, useWordFlow } from './reveal'
 import { useRewind } from './useRewind'
 import { downloadAudio, transcribeAll } from './full'
@@ -16,7 +17,6 @@ import { audioDuration, fileChunks, microphoneChunks, streamChunks } from './sou
 
 const LANGUAGES = ['de', 'en', 'es']
 const NONE: Line[] = []
-const HOLD = 4000
 
 export function TranscriptPanel({ track }: { track: Track }) {
   const t = useT()
@@ -40,15 +40,17 @@ export function TranscriptPanel({ track }: { track: Track }) {
   const heard = useHeardLine(lines, whole || back.where === 'video')
   const visible = whole ? lines : shownLines(lines, count)
   const current = back.where === 'replay' ? currentLine(visible, back.at) : whole || back.where === 'video' ? heard : visible.length - 1
-  /** Until when the reader's own scrolling is respected. */
-  const reading = useRef(0)
-  const hold = () => (reading.current = Date.now() + HOLD)
+  const follow = usePrefs((s) => s.followTranscript)
+  /** Writing goes on at the end; hearing something earlier goes on around that line. */
+  const writing = !whole && !back.where
   useEffect(() => {
     const box = list.current
-    const line = box?.children[current] as HTMLElement | undefined
-    if (!box || !line || Date.now() < reading.current) return
-    box.scrollTo?.({ top: line.offsetTop - (box.clientHeight - line.offsetHeight) / 2 })
-  }, [current, count])
+    if (!follow || !box) return
+    fitInPlayer(box)
+    const line = box.children[current] as HTMLElement | undefined
+    if (writing) box.scrollTo?.({ top: box.scrollHeight })
+    else if (line) box.scrollTo?.({ top: line.offsetTop - (box.clientHeight - line.offsetHeight) / 2 })
+  }, [follow, writing, current, count])
 
   const start = async () => {
     const abort = new AbortController()
@@ -64,7 +66,6 @@ export function TranscriptPanel({ track }: { track: Track }) {
     setRunning(true)
     setLines([])
     setWhole(false)
-    reading.current = 0
     back.forget()
     try {
       setStatus(t('loadingModel'))
@@ -160,6 +161,12 @@ export function TranscriptPanel({ track }: { track: Track }) {
           </>
         )}
         {lines.length > 0 && <button className="btn" onClick={save}>{t('export')}</button>}
+        {(running || lines.length > 0) && (
+          <label className="flex items-center gap-2 text-sm">
+            <input type="checkbox" checked={follow} onChange={(e) => usePrefs.setState({ followTranscript: e.target.checked })} />
+            {t('followLast')}
+          </label>
+        )}
         {back.where && <button className="btn-primary" onClick={back.live}>{t('backToLive')}</button>}
         <p role="status" className="text-sm opacity-70">{back.lost ? t('notKept') : status}</p>
       </div>
@@ -170,7 +177,7 @@ export function TranscriptPanel({ track }: { track: Track }) {
         </div>
       )}
       {visible.length > 0 && (
-        <ol ref={list} aria-live="polite" aria-relevant="additions" className="transcript" onWheel={hold} onTouchMove={hold} onPointerDown={hold}>
+        <ol ref={list} aria-live="polite" aria-relevant="additions" className="transcript">
           {visible.map((l, i) => (
             <li key={`${l.start}-${i}`} aria-current={i === current ? 'true' : undefined} className="flex gap-2">
               <button className="link shrink-0 self-start whitespace-nowrap" onClick={() => (track.live ? back.to(l.start) : usePlayer.getState().play(track, Math.floor(l.start)))}>{formatTime(l.start)}</button>

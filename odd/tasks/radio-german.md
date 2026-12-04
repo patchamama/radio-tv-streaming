@@ -108,6 +108,9 @@ Static web app to listen/watch information in German (plus en-GB, en-US, es-ES, 
 - S104: "Revisa el canal de TV DW pues no se está reproduciendo" (T81)
 - S105: "Si... adicionalmente a los canales en inglés y español asegúrate que de esté" - yes to a button opening the official page when a signal fails, and the German channel must be there too (T81)
 - S106: "Es posible en la transcripción moverse atrás a una posición anterior de un streaming en vivo?" - accepted with "Si": television first, then radio recording the last minutes (T82)
+- S107: "Arregla que el scroll automáticamente muestre la última línea si se erige una opción de que se active solamente" (T83)
+- S108: "En el caso de cards que se muestran con otros cards que tienen imágenes y otras no, los que no tienen instead que pongan una imagen vacía y así que haya uniformidad en los cards" (T84)
+- S109: "Si se cambia de idioma de los streamings o canales, que se refresque todo y por defecto los canales que no tienen contenidos que no se muestren en el menú" (T85)
 - S9: app version shown in the frontend banner and matching git tag `vX.Y.Z`; no `.claude/` in commits; no AI co-author.
 
 ## Tasks
@@ -187,6 +190,9 @@ Static web app to listen/watch information in German (plus en-GB, en-US, es-ES, 
 | T80 | v2.25.0 transcript word by word with autoscroll; one scroll bar in the player | S102, S103 | inline | done (tag v2.25.0) |
 | T81 | v2.26.0 official page on failure; German DW without live signal, with its videos | S104, S105 | inline | done (tag v2.26.0) |
 | T82 | v2.27.0 going back in live transcripts: TV window, radio replay | S106 | inline | done (tag v2.27.0) |
+| T83 | v2.28.0 follow the last line, optional, list fits the player | S107 | inline | done (tag v2.28.0) |
+| T84 | v2.28.0 empty pictures beside real ones | S108 | inline | done (tag v2.28.0) |
+| T85 | v2.28.0 fresh start on language change, empty sections hidden by default | S109 | inline | done (tag v2.28.0) |
 | T1 | v0.1.0 skeleton, i18n, banner, catalog, live radio, player | S1,S3,S9 | inline | done 31e3826 (RED/GREEN, v0.1.0) |
 | T2 | v0.2.0 aggregator, news, podcasts, filters | S1,S3,S4 | inline | done (tag v0.2.0) |
 | T3 | v0.3.0 live TV, YouTube views, unified search | S1,S8 | inline | done 469d73f (tag v0.3.0) |
@@ -259,3 +265,4 @@ Static web app to listen/watch information in German (plus en-GB, en-US, es-ES, 
 - L59: S102-S103 logged. The model times whole lines, so words are paced by their length inside each line. Verified in Chromium with generated German speech and whisper tiny on GPU (375x667, 390x844, side and top at 1280x720): at most one scroller, current line in view. Whole-transcript following covered by tests only.
 - L60: dwamdstream106 answers the master list but every quality is 404; DW announced in March 2023 the end of its German linear TV (teltarif.de). No German live address found; dwstream101 speaks English. Assumption: 'asegurate que de este' = the German DW must stay available, so it stays in the German TV list with its YouTube videos (yt-dwde). Verified in Chromium: card, videos list, official page link on a forced failure.
 - L61: S106. Chrome's native HLS gives no seekable range for live, so live television uses hls.js outside Apple browsers (falls back to native on fatal error). Radio keeps 16 kHz mono of the last 10 minutes and replays it with the live player muted. Verified in Chromium with DLF (replay, transcription continued, auto return) and DW Español (video jumped back inside a 30 min window and returned). Safari and phones not verified.
+- L62: S107-S109 logged. Assumptions: following the last line is a checkbox that starts on; the last line was hidden because the list ran below the player when a picture stood above. Language means the language of the sources (flag menu); the player keeps sounding. A setting can bring empty sections back. Verified in Chromium: DW Espanol on phone, small phone and side player keeps the last line visible and stops when unchecked; podcasts show 17 empty pictures beside 13 real ones; es-CU hides TV, podcasts and videos.

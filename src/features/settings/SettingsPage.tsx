@@ -34,14 +34,20 @@ export function SettingsPage() {
   const { model, setModel } = usePrefs()
   const left = useTimeLeft()
   const first = useAlarm((s) => soonest(s.alarms))
-  const { playerPosition, setPlayerPosition, playerInCard } = usePrefs()
+  const { playerPosition, setPlayerPosition, playerInCard, showEmpty } = usePrefs()
   return (
     <>
       <Block icon="data" title={t('version')}><VersionSection /></Block>
       <Block icon="refresh" title={t('sourcesTitle')}><RefreshSources /></Block>
       <Block icon="alarm" title={`${t('alarm')}${left(first)}`}><AlarmSection /></Block>
       <Block icon="gesture" title={t('gestures')}><GestureSection /></Block>
-      <Block icon="web" title={t('language')}><LanguageMenu /></Block>
+      <Block icon="web" title={t('language')}>
+        <LanguageMenu />
+        <label className="mt-2 flex items-center gap-2 text-sm">
+          <input type="checkbox" checked={showEmpty} onChange={(e) => usePrefs.setState({ showEmpty: e.target.checked })} />
+          {t('showEmpty')}
+        </label>
+      </Block>
       <Block icon="phone" title={t('installApp')}><InstallSection /></Block>
       <Block icon="plus" title={t('addByQr')}><AddSource /></Block>
       <Block icon="data" title={t('data')}><BackupSection /></Block>

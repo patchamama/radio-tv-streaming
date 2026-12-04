@@ -11,6 +11,7 @@ import { usePrefs, useT } from '../i18n/prefs'
 import { FavoriteButton } from '../library/FavoriteButton'
 import { usePlayer } from '../player/store'
 import { ArticleLink } from './ArticleLink'
+import { CardImage } from './CardImage'
 import { FileList } from './FileList'
 import { Marquee } from './Marquee'
 import { NowBadge, usePlayingCard } from './NowBadge'
@@ -51,6 +52,7 @@ export function ResultCard({ result: r }: { result: Result }) {
     <li className={`card relative${playing.className}`} aria-current={playing.current}>
       {playing.on && <NowBadge />}
       {favorite.url && <FavoriteButton track={favorite} corner />}
+      <CardImage />
       <h3 className="min-h-8 min-w-0 pr-12 font-semibold"><Marquee text={r.title} /></h3>
       <p className="flex items-center gap-2 text-sm">
         {r.videoId && <YouTubeMark />}

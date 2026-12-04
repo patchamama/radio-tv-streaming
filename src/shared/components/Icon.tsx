@@ -24,6 +24,7 @@ const PATHS = {
   play: 'M8 5v14l11-7z',
   pause: 'M9 5v14M15 5v14',
   mediathek: 'M3 7h18v13H3zM7 4h10M10 10v7l6-3.5z',
+  image: 'M3 5h18v14H3zM3 16l5-5 4 4 3-3 6 6M15.5 9.5h.01',
   index: 'M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01',
   history: 'M3 12a9 9 0 1 0 3-6.7L3 8M3 3v5h5M12 7v5l4 2',
   expand: 'M15 3h6v6M21 3l-7 7M9 21H3v-6M3 21l7-7',

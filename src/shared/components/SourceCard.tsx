@@ -6,6 +6,7 @@ import { formatWhen } from '../format'
 import { usePrefs, useT } from '../i18n/prefs'
 import { FavoriteButton } from '../library/FavoriteButton'
 import type { FeedItem, Source } from '../types'
+import { CardImage } from './CardImage'
 import { Icon } from './Icon'
 import { LibraryLink } from './LibraryLink'
 import { LiveNow } from './LiveNow'
@@ -22,6 +23,7 @@ export function SourceCard({ source, latest, children }: { source: Source; lates
     <li className={`card relative${playing.className}`} aria-current={playing.current}>
       {playing.on && <NowBadge />}
       <FavoriteButton track={sourceTrack(source)} corner />
+      <CardImage />
       <div className="flex items-center gap-3 pr-12">
         <Logo src={source.logo} name={source.name} />
         <div className="min-w-0 flex-1">

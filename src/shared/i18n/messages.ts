@@ -2,6 +2,8 @@ export const LANGS = ['es', 'en', 'de'] as const
 export type Lang = (typeof LANGS)[number]
 
 const es = {
+  showEmpty: "Mostrar secciones sin contenido",
+  followLast: "Seguir la última línea",
   backToLive: "Volver al directo",
   notKept: "Ese momento ya no está disponible",
   noSignal: "Sin señal en vivo: este canal ya no se emite",
@@ -304,6 +306,8 @@ const es = {
 export type MessageKey = keyof typeof es
 
 const en: typeof es = {
+  showEmpty: "Show sections without content",
+  followLast: "Follow the last line",
   backToLive: "Back to live",
   notKept: "That moment is no longer available",
   noSignal: "No live signal: this channel is no longer broadcast",
@@ -604,6 +608,8 @@ const en: typeof es = {
 }
 
 const de: typeof es = {
+  showEmpty: "Bereiche ohne Inhalt anzeigen",
+  followLast: "Der letzten Zeile folgen",
   backToLive: "Zurück zum Livesignal",
   notKept: "Dieser Moment ist nicht mehr verfügbar",
   noSignal: "Kein Livesignal: Dieser Sender wird nicht mehr ausgestrahlt",

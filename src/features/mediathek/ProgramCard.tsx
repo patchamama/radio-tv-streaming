@@ -2,6 +2,7 @@ import { sharedTrack } from '../../shared/share/link'
 import { ShareButton } from '../../shared/share/ShareButton'
 import { useQuery } from '@tanstack/react-query'
 import { useState } from 'react'
+import { CardImage } from '../../shared/components/CardImage'
 import { FrameVideo } from '../../shared/components/FrameVideo'
 import { DownloadButton } from '../../shared/offline/DownloadButton'
 import { useHistory } from '../../shared/history/store'
@@ -36,10 +37,7 @@ export function ProgramCard({ program, source }: { program: Program; source: Sou
       {playing.on && <NowBadge />}
       <FavoriteButton track={track ?? page} corner />
       {open && embed && <FrameVideo src={embed} title={program.title} onClose={() => setOpen(false)} />}
-      {program.cover && !open && (
-        <img src={program.cover} alt="" loading="lazy" referrerPolicy="no-referrer" className="mb-2 aspect-video w-full rounded object-cover"
-          onError={(e) => (e.currentTarget.hidden = true)} />
-      )}
+      {!open && <CardImage src={program.cover} />}
       <h3 className={`font-semibold${program.cover ? '' : ' pr-12'}`}>{program.title}</h3>
       {program.subtitle && <p className="text-sm font-medium text-accent-text">{program.subtitle}</p>}
       <p className="text-sm opacity-70">{[formatWhen(program.date, lang), program.duration].filter(Boolean).join(' — ')}</p>

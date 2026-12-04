@@ -142,3 +142,21 @@ it('goes back in live television inside the window the channel offers', async ()
   playerElement.current = null
   vi.restoreAllMocks()
 })
+
+it('follows the last line only while that is chosen', async () => {
+  usePrefs.setState({ lang: 'en', model: 'tiny', followTranscript: true })
+  const scrolled = vi.fn()
+  HTMLElement.prototype.scrollTo = scrolled
+  render(<TranscriptPanel track={{ id: 'a', title: 'A', url: 'https://x.test/a.mp3', live: false }} />)
+  await userEvent.click(screen.getByRole('button', { name: 'Transcribe' }))
+  await screen.findByText('Guten Morgen', {}, { timeout: 3000 })
+  expect(scrolled).toHaveBeenCalled()
+  await userEvent.click(screen.getByRole('checkbox', { name: 'Follow the last line' }))
+  expect(usePrefs.getState().followTranscript).toBe(false)
+  scrolled.mockClear()
+  await userEvent.click(screen.getByRole('button', { name: 'Stop transcription' }))
+  await userEvent.click(screen.getByRole('button', { name: 'Transcribe' }))
+  await screen.findByText('Guten Morgen', {}, { timeout: 3000 })
+  expect(scrolled).not.toHaveBeenCalled()
+  usePrefs.setState({ followTranscript: true })
+})

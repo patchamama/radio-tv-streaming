@@ -1,5 +1,5 @@
-import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
-import { useEffect, useState } from 'react'
+import { QueryClient, QueryClientProvider, useQueryClient } from '@tanstack/react-query'
+import { useEffect, useRef, useState } from 'react'
 import { AllPage } from './features/all/AllPage'
 import { FeedPage } from './features/news/FeedPage'
 import { takeSourceFromAddress } from './features/settings/add-source'
@@ -107,10 +107,20 @@ function Shell() {
   const sounding = usePlayer((s) => sectionOf(s.track, catalog ?? [], s.origin))
   const kinds = available(catalog ?? [], { edition }).kinds
   // A section without channels in this language is left out, unless it is the one open.
-  const sections = NAV.filter(
-    (p) =>
-      p === page || !catalog || !(CHANNELS as readonly string[]).includes(p) || kinds.has(p as SourceKind),
-  )
+  const showEmpty = usePrefs((s) => s.showEmpty)
+  const hasContent = (p: string) => !catalog || !(CHANNELS as readonly string[]).includes(p) || kinds.has(p as SourceKind)
+  const sections = NAV.filter((p) => p === page || showEmpty || hasContent(p))
+  // Another language of the sources starts over: fresh data, and out of a section that has none.
+  const client = useQueryClient()
+  const shownEdition = useRef(edition)
+  const emptyHere = !showEmpty && !hasContent(page)
+  useEffect(() => {
+    if (shownEdition.current === edition) return
+    shownEdition.current = edition
+    void client.invalidateQueries()
+    if (emptyHere) window.location.hash = 'all'
+    window.scrollTo?.({ top: 0 })
+  }, [edition, emptyHere, client])
   // Which side the new section comes from after a swipe.
   const [slide, setSlide] = useState('')
   const goSection = (step: 1 | -1) => {
@@ -243,7 +253,7 @@ function Shell() {
       <main ref={gestureArea} id="content" tabIndex={-1} className="swipe-area mx-auto w-full max-w-[110rem] p-4">
         <h2 className="sr-only">{t(`nav.${page}` as MessageKey)}</h2>
         <div key={page} className={slide} onAnimationEnd={() => setSlide('')}>
-          <View />
+          <View key={(FILTERED as string[]).includes(page) ? `${page}:${edition}` : page} />
         </div>
       </main>
       <PlayerBar

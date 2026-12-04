@@ -209,3 +209,7 @@ section:has(#player-options.flex .transcript) .ticker { display: none; }
 }
 .transcript li { @apply rounded px-1; }
 .transcript li[aria-current] { background: color-mix(in srgb, var(--accent) 16%, transparent); font-weight: 600; }
+
+/* Empty pictures appear only beside real ones. */
+.card-blank { display: none; }
+.cards:has(> li > .has-picture) > li > .card-blank { display: flex; }

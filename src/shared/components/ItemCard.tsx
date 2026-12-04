@@ -9,6 +9,7 @@ import { FavoriteButton } from '../library/FavoriteButton'
 import { usePlayer } from '../player/store'
 import type { FeedItem } from '../types'
 import { ArticleLink } from './ArticleLink'
+import { CardImage } from './CardImage'
 import { ChannelLink } from './ChannelLink'
 import { ChapterList } from './ChapterList'
 import { Icon } from './Icon'
@@ -62,10 +63,7 @@ export function ItemCard({ item, sourceName, logo, channel }: Props) {
       {embed ? (
         <YouTubeVideo videoId={item.videoId!} title={item.title} seek={seek} onTime={setTime} onClose={() => { setEmbed(false); setSeek(null); setTime(null) }} />
       ) : (
-        item.image && (
-          <img src={item.image} alt="" loading="lazy" referrerPolicy="no-referrer" className="mb-2 aspect-video w-full rounded object-cover"
-            onError={(e) => (e.currentTarget.hidden = true)} />
-        )
+        <CardImage src={item.image} />
       )}
       <p className="mb-1 flex min-h-8 items-center gap-2 pr-12 text-xs font-semibold uppercase tracking-wide text-accent-text">
         <Logo src={logo} name={sourceName} size={24} />
