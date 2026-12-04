@@ -10,12 +10,14 @@ export function DownloadButton({ track }: { track: Track }) {
   const t = useT()
   const listed = useSaved((s) => !!s.items[track.url])
   const [found, setFound] = useState(false)
+  const saving = useSaved((s) => !!s.saving[track.url])
   const [state, setState] = useState<'idle' | 'busy' | 'failed'>('idle')
   useEffect(() => {
     void isDownloaded(track.url).then(setFound, () => {})
   }, [track.url])
   if (!canDownload(track)) return null
   const saved = listed || found
+  const busy = saving || state === 'busy'
   const toggle = async () => {
     setState('busy')
     try {
@@ -27,10 +29,10 @@ export function DownloadButton({ track }: { track: Track }) {
       setState('failed')
     }
   }
-  const text = t(state === 'busy' ? 'downloading' : state === 'failed' ? 'downloadFailed' : saved ? 'removeDownload' : 'download')
+  const text = t(busy ? 'downloading' : state === 'failed' ? 'downloadFailed' : saved ? 'removeDownload' : 'download')
   return (
-    <button type="button" className={`icon-action${saved ? ' is-saved' : ''}${state === 'busy' ? ' animate-pulse' : ''}${state === 'failed' ? ' is-failed' : ''}`} disabled={state === 'busy'} aria-label={`${text}: ${track.title}`} title={text} onClick={() => void toggle()}>
-      <Icon name={state === 'failed' ? 'failed' : saved ? 'saved' : 'download'} />
+    <button type="button" className={`icon-action${saved ? ' is-saved' : ''}${busy ? ' is-busy' : ''}${state === 'failed' ? ' is-failed' : ''}`} disabled={busy} aria-busy={busy} aria-label={`${text}: ${track.title}`} title={text} onClick={() => void toggle()}>
+      {busy ? <span className="spinner" aria-hidden="true" /> : <Icon name={state === 'failed' ? 'failed' : saved ? 'saved' : 'download'} />}
     </button>
   )
 }

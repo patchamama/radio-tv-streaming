@@ -92,3 +92,19 @@ it('also lists what earlier versions saved without a title', async () => {
   render(<App />)
   expect(await screen.findByRole('heading', { name: 'old show.mp3' })).toBeInTheDocument()
 })
+
+it('spins until the file is kept, also on the card opened again meanwhile', async () => {
+  let arrive: (res: Response) => void = () => {}
+  vi.stubGlobal('fetch', vi.fn(() => new Promise<Response>((resolve) => (arrive = resolve))))
+  const first = render(<ul><ItemCard item={item} sourceName="Show" /></ul>)
+  await userEvent.click(screen.getByRole('button', { name: 'Download: Episode' }))
+  const busy = () => screen.getByRole('button', { name: 'Downloading…: Episode' })
+  expect(busy().querySelector('.spinner')).toBeInTheDocument()
+  expect(busy()).toBeDisabled()
+  first.unmount()
+  render(<ul><ItemCard item={item} sourceName="Show" /></ul>)
+  expect(busy().querySelector('.spinner')).toBeInTheDocument()
+  await act(async () => arrive(new Response('sound')))
+  const done = await screen.findByRole('button', { name: 'Remove download: Episode' })
+  expect(done.querySelector('.spinner')).not.toBeInTheDocument()
+})

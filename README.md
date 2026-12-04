@@ -163,6 +163,7 @@ Every push to `main` runs the tests and publishes the site to GitHub Pages: http
 | Update sources button | 2.6.0 | Done |
 | Transcription works in Safari; stale repository lists removed | 2.6.1 | Done |
 | Offline listening: saved audio, save icon on cards, connection warning | 2.7.0 | Done |
+| Spinner while saving for offline | 2.7.1 | Done |
 
 ## Pending
 
