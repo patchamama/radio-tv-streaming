@@ -4,6 +4,7 @@ import { isLocalMusic } from '../music/local'
 import { playerElement } from '../player/element'
 import { usePlayer } from '../player/store'
 import { isBusy, useRecordings } from '../recording/store'
+import { useAutoNight } from './auto-night'
 import { isNight } from './night'
 import { clearNotice, notify } from './notice'
 import { soonest, useAlarm } from './store'
@@ -39,6 +40,7 @@ export function AlarmWatch() {
   const waiting = useAlarm((s) => soonest(s.alarms) !== null || s.starting > 0)
   const busy = useRecordings(isBusy)
   const interrupted = usePlayer((s) => isNight(s.track?.url) && !s.sounding)
+  useAutoNight()
   const cutTitle = t('nightCut')
   const cutBody = t('nightCutBody')
   // Only a silence that had begun can be cut: starting it is not an interruption.

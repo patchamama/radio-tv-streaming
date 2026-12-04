@@ -72,6 +72,7 @@ The Android and iPhone packages open the published web app. The desktop apps bun
   - Phones use the graphics processor with lighter weights, and fall back to the processor if that closed the page
 - Saving with transcript, from any card whose audio has an address of its own (radio, television, episodes, files)
   - A running timer shows how long is being recorded
+  - With nothing sounding, night mode starts by itself after 30 seconds untouched or once the screen is locked
   - Broadcasts are saved for up to one hour by default (15 minutes to 4 hours, chosen in the settings, next to the transcription model)
   - A recording can be played after three minutes while saving goes on
   - Pausing, going back or closing a broadcast being transcribed goes on saving it in the background
@@ -221,6 +222,7 @@ Every push to `main` runs the tests and publishes the site to GitHub Pages: http
 | Settings for the longest recording and the transcription model | 2.32.0 | Done |
 | Recordings with transcript scheduled at a time of the day | 2.33.0 | Done |
 | Night mode resumes after an interruption and warns with a notification | 2.34.0 | Done |
+| Night mode starts by itself while recording in silence | 2.35.0 | Done |
 
 ## Pending
 
