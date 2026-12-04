@@ -35,6 +35,7 @@ import { MenuLine } from './shared/components/MenuLine'
 import { UpdateButton } from './shared/components/UpdateButton'
 import { useFilterPanel } from './shared/components/filter-panel'
 import { pageClass } from './shared/player/layout'
+import { useFollowTrack } from './shared/player/neighbours'
 import { PlayerBar } from './shared/player/PlayerBar'
 import { usePlayer } from './shared/player/store'
 import { applyTheme } from './shared/theme'
@@ -88,6 +89,7 @@ function Shell() {
   const menuExpanded = usePrefs((s) => s.menuExpanded)
   const edition = usePrefs((s) => s.edition)
   const catalog = useCatalog().data
+  useFollowTrack(catalog)
   const kinds = available(catalog ?? [], { edition }).kinds
   // A section without channels in this language is left out, unless it is the one open.
   const sections = NAV.filter(

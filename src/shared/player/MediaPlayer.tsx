@@ -5,6 +5,7 @@ import { offlineUrl } from '../offline/downloads'
 import type { Track } from '../types'
 import { playerElement } from './element'
 import { bindMediaSession, setPlaying, updatePosition } from './media-session'
+import { useNeighbours } from './neighbours'
 import { usePlayer } from './store'
 
 const isHls = (url: string) => url.split('?')[0].endsWith('.m3u8')
@@ -57,9 +58,16 @@ export function MediaPlayer({ track }: { track: Track }) {
     }
   }, [track, noCors])
 
+  const around = useNeighbours()
+  const known = around.url === track.url
+  const next = known ? around.next : undefined
+  const previous = known ? around.previous : undefined
+
   useEffect(
     () =>
       bindMediaSession(track, {
+        next: next && (() => usePlayer.getState().play(next)),
+        previous: previous && (() => usePlayer.getState().play(previous)),
         play: () => void ref.current?.play()?.catch(() => {}),
         pause: () => ref.current?.pause(),
         stop,
@@ -70,7 +78,7 @@ export function MediaPlayer({ track }: { track: Track }) {
           if (ref.current) ref.current.currentTime = seconds
         },
       }),
-    [track, stop],
+    [track, stop, next, previous],
   )
 
   // Pressing play on a restored track, or choosing it again, starts the loaded element.

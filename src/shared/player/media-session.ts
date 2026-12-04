@@ -6,6 +6,9 @@ export interface MediaControls {
   stop: () => void
   seekBy: (seconds: number) => void
   seekTo: (seconds: number) => void
+  /** Moves to what follows or came before, when there is such a thing. */
+  next?: () => void
+  previous?: () => void
 }
 
 const BACK = 15
@@ -29,15 +32,18 @@ export function bindMediaSession(track: Track, controls: MediaControls): () => v
     })
   }
   const seekable = !track.live
-  // Headsets send "track" buttons on double and triple press: map them to jumps as well.
+  // Phones show either jump buttons or "next" on a locked screen: with something to move to, "next" wins.
+  const moves = !!(controls.next || controls.previous)
+  const jumps = seekable && !moves
+  // Headsets send "track" buttons on double and triple press: without neighbours they jump.
   const handlers: Partial<Record<MediaSessionAction, MediaSessionActionHandler | null>> = {
     play: () => controls.play(),
     pause: () => controls.pause(),
     stop: () => controls.stop(),
-    seekbackward: seekable ? (d) => controls.seekBy(-(d.seekOffset || BACK)) : null,
-    seekforward: seekable ? (d) => controls.seekBy(d.seekOffset || FORWARD) : null,
-    previoustrack: seekable ? () => controls.seekBy(-BACK) : null,
-    nexttrack: seekable ? () => controls.seekBy(FORWARD) : null,
+    seekbackward: jumps ? (d) => controls.seekBy(-(d.seekOffset || BACK)) : null,
+    seekforward: jumps ? (d) => controls.seekBy(d.seekOffset || FORWARD) : null,
+    previoustrack: controls.previous ?? (seekable ? () => controls.seekBy(-BACK) : null),
+    nexttrack: controls.next ?? (jumps ? () => controls.seekBy(FORWARD) : null),
     seekto: seekable ? (d) => d.seekTime !== undefined && controls.seekTo(d.seekTime) : null,
   }
   const set = (action: string, handler: MediaSessionActionHandler | null) => {

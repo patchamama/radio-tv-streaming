@@ -1,4 +1,4 @@
-import { channelEntries } from '../feeds/channel'
+import { neighboursOf } from '../player/neighbours'
 import { usePlayer } from '../player/store'
 import type { Source } from '../types'
 
@@ -8,15 +8,11 @@ import type { Source } from '../types'
  */
 export async function playNextOfActive(sources: Source[]): Promise<boolean> {
   const track = usePlayer.getState().track
-  const source = track?.channel ? sources.find((s) => s.id === track.channel) : undefined
-  if (!track || !source) return false
-  const entries = await channelEntries(source).then((all) => all.filter((e) => e.audioUrl), () => [])
-  const at = entries.findIndex((e) => e.id === track.id || e.audioUrl === track.url)
-  if (at < 0) return false
-  const next = entries[at + 1]
+  // Live stations are left to the cards on screen.
+  if (!track || track.live) return false
+  const found = await neighboursOf(track, sources, '')
+  if (!found) return false
   // Something else may have been chosen while the list was on its way.
-  if (next && usePlayer.getState().track?.url === track.url) {
-    usePlayer.getState().play({ id: next.id, title: next.title, subtitle: source.name, url: next.audioUrl!, live: false, link: next.link, logo: source.logo, channel: source.id })
-  }
+  if (found.next && usePlayer.getState().track?.url === track.url) usePlayer.getState().play(found.next)
   return true
 }
