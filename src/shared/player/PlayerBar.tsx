@@ -10,6 +10,8 @@ import { usePrefs, useT } from '../i18n/prefs'
 import { BookmarkForm } from '../library/BookmarkForm'
 import { FavoriteButton } from '../library/FavoriteButton'
 import { isNight } from '../alarm/night'
+import { FramedPlayer } from './FramedPlayer'
+import { isFramed } from './framed'
 import { DownloadButton } from '../offline/DownloadButton'
 import { isRecording } from '../recording/files'
 import type { Track } from '../types'
@@ -31,13 +33,14 @@ export function PlayerBar({ tools, below }: { tools?: (track: Track) => ReactNod
   const { track, rate, setRate, stop, autoplay } = usePlayer()
   const [expanded, setExpanded] = useState(false)
   const night = isNight(track?.url)
+  const framed = isFramed(track)
   const slot = useCardSlot()
   const section = useDock(slot)
   useRoom(section)
   const position = usePrefs((s) => s.playerPosition)
   const panel = usePrefs((s) => s.playerPanel)
   const sizes = usePrefs((s) => s.playerSizes)
-  const video = !!track?.video && !isSpotifyUri(track.url)
+  const video = (!!track?.video || framed) && !!track && !isSpotifyUri(track.url)
   // The panel and the room the page leaves for it read the same two variables.
   // Above or below the page a picture asks for more height than sound; at a side nothing changes.
   useEffect(() => {
@@ -72,8 +75,8 @@ export function PlayerBar({ tools, below }: { tools?: (track: Track) => ReactNod
           {track.live && <LiveNow guide={track.nowPlaying} />}
           <p className="truncate text-sm opacity-70">{[!track.live && track.subtitle, !autoplay && t('resume')].filter(Boolean).join(' — ')}</p>
         </div>
-        {panel === 'min' && <MiniToggle />}
-        <div className="panel-media contents">{spotify ? <SpotifyPlayer key={track.url} track={track} /> : <MediaPlayer track={track} />}</div>
+        {panel === 'min' && !framed && <MiniToggle />}
+        <div className="panel-media contents">{framed ? <FramedPlayer track={track} /> : spotify ? <SpotifyPlayer key={track.url} track={track} /> : <MediaPlayer track={track} />}</div>
         {!night && <FavoriteButton track={track} />}
         {!night && <button className="btn" aria-expanded={expanded} aria-controls="player-options" onClick={() => setExpanded(!expanded)}>
           <Labeled icon={<span className={`inline-block ${expanded ? 'rotate-180' : ''}`}><Icon name="more" /></span>} text={t('options')} />
@@ -84,7 +87,7 @@ export function PlayerBar({ tools, below }: { tools?: (track: Track) => ReactNod
           <>
         {/* Hidden rather than unmounted, so a running transcription survives folding. */}
         <div id="player-options" className={`w-full flex-wrap items-center gap-3 ${expanded ? 'flex' : 'hidden'}`}>
-          {!track.live && !spotify && (
+          {!track.live && !spotify && !framed && (
             <label className="text-sm">
               {t('speed')}{' '}
               <select className="field" value={rate} onChange={(e) => setRate(Number(e.target.value))}>
@@ -94,10 +97,10 @@ export function PlayerBar({ tools, below }: { tools?: (track: Track) => ReactNod
               </select>
             </label>
           )}
-          {!spotify && <DownloadButton key={`keep:${track.url}`} track={track} />}
-          {!track.live && <BookmarkForm key={track.id} track={track} />}
+          {!spotify && !framed && <DownloadButton key={`keep:${track.url}`} track={track} />}
+          {!track.live && !framed && <BookmarkForm key={track.id} track={track} />}
           {!isRecording(track.url) && <ShareButton key={`share:${track.url}`} item={sharedTrack(track)} />}
-          {!spotify && tools?.(track)}
+          {!spotify && !framed && tools?.(track)}
         </div>
           </>
         )}

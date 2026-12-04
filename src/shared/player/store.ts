@@ -1,6 +1,7 @@
 import { create } from 'zustand'
 import { persist } from 'zustand/middleware'
 import { isNight } from '../alarm/night'
+import { isFramed } from './framed'
 import type { Track } from '../types'
 
 interface PlayerState {
@@ -48,7 +49,7 @@ export const usePlayer = create<PlayerState>()(
         if (!track.live) set((s) => ({ positions: { ...s.positions, [track.id]: seconds } }))
       },
     }),
-    { name: 'rg-player', // The silence of night mode means nothing on a later visit.
-      partialize: (s) => ({ track: isNight(s.track?.url) ? null : s.track, positions: s.positions, rate: s.rate, origin: s.origin }) },
+    { name: 'rg-player', // The silence of night mode means nothing on a later visit, and a framed player would start on its own.
+      partialize: (s) => ({ track: isNight(s.track?.url) || isFramed(s.track) ? null : s.track, positions: s.positions, rate: s.rate, origin: s.origin }) },
   ),
 )

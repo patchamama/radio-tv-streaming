@@ -1,4 +1,5 @@
-import { listSections, programDetail } from './providers'
+import { programDetail } from '../../shared/ard'
+import { listSections } from './providers'
 
 const answers: Record<string, unknown> = {}
 beforeEach(() => {

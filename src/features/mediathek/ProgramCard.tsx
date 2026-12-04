@@ -14,7 +14,8 @@ import { usePrefs, useT } from '../../shared/i18n/prefs'
 import { FavoriteButton } from '../../shared/library/FavoriteButton'
 import { usePlayer } from '../../shared/player/store'
 import type { Source, Track } from '../../shared/types'
-import { programDetail, type Program } from './providers'
+import { programDetail } from '../../shared/ard'
+import type { Program } from './providers'
 
 export function ProgramCard({ program, source }: { program: Program; source: Source }) {
   const t = useT()
@@ -25,7 +26,7 @@ export function ProgramCard({ program, source }: { program: Program; source: Sou
   const track = video ? { id: program.id, title: program.title, subtitle: source.name, url: video, live: false, video: true, link: program.link, logo: program.cover } : null
   const playing = usePlayingCard(video)
   const [open, setOpen] = useState(false)
-  const page: Track = { id: program.id, title: program.title, subtitle: source.name, url: program.link, live: false, page: true, logo: program.cover }
+  const page: Track = { id: program.id, title: program.title, subtitle: source.name, url: program.link, live: false, page: true, logo: program.cover, detail: program.detail }
   const embed = track ? undefined : program.embed
   const openEmbed = () => {
     usePlayer.getState().stop()

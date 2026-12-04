@@ -12,7 +12,6 @@ import { DownloadButton } from '../../shared/offline/DownloadButton'
 import { useHistory, type Seen } from '../../shared/history/store'
 import { usePrefs, useT } from '../../shared/i18n/prefs'
 import { usePlayer } from '../../shared/player/store'
-import { YouTubeVideo } from '../../shared/youtube/YouTubeVideo'
 
 export function HistoryPage() {
   const t = useT()
@@ -54,17 +53,15 @@ export function HistoryPage() {
 function SeenCard({ entry }: { entry: Seen }) {
   const t = useT()
   const lang = usePrefs((s) => s.lang)
-  // Where the open video was asked to start; it stays while the saved position moves on.
-  const [from, setFrom] = useState<{ time: number } | null>(null)
   const [open, setOpen] = useState(false)
   const { track, videoId, embed, position } = entry
-  const playing = usePlayingCard(track.page ? undefined : track.url)
+  const playing = usePlayingCard(track.page && !videoId ? undefined : track.url)
+  const watching = usePlayer((s) => !!videoId && s.track?.videoId === videoId)
   const link = track.page ? track.url : track.link
   const inPage = !!(videoId || embed)
   return (
     <li className={`card relative${playing.className}`} aria-current={playing.current}>
       {playing.on && <NowBadge />}
-      {open && videoId && <YouTubeVideo videoId={videoId} title={track.title} seek={from} onClose={() => setOpen(false)} />}
       {open && !videoId && embed && <FrameVideo src={embed} title={track.title} onClose={() => setOpen(false)} />}
       <div className="flex items-center gap-3">
         <time className="shrink-0 font-mono text-sm font-semibold tabular-nums" dateTime={new Date(entry.at).toISOString()}>
@@ -79,7 +76,8 @@ function SeenCard({ entry }: { entry: Seen }) {
         </div>
       </div>
       <div className="mt-2 flex flex-wrap items-center gap-3">
-        {inPage && !open && <PlayButton label={`${t('play')} ${track.title}`} onClick={() => { usePlayer.getState().stop(); setFrom(position ? { time: position } : null); setOpen(true) }} />}
+        {videoId && !watching && <PlayButton label={`${t('play')} ${track.title}`} onClick={() => usePlayer.getState().play({ ...track, videoId }, position || undefined)} />}
+        {!videoId && embed && !open && <PlayButton label={`${t('play')} ${track.title}`} onClick={() => { usePlayer.getState().stop(); setOpen(true) }} />}
         {!inPage && !track.page && <PlayButton label={`${t('play')} ${track.title}`} name={track.title} url={track.url} onClick={() => usePlayer.getState().play(track, position || undefined)} />}
         {!inPage && <DownloadButton track={track} />}
         {track.channel && <ChannelLink id={track.channel} name={track.subtitle ?? track.title} />}

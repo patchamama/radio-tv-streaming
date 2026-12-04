@@ -83,6 +83,11 @@ export interface Track {
   nowPlaying?: NowPlaying
   /** Vault account used to play it (Spotify). */
   account?: string
-  /** A favorite that is a web page, not something the player can play. */
+  /** A favorite saved as a web page: the player cannot play its address. */
   page?: boolean
+  /** YouTube video, or player of its publisher, to show in the player instead. */
+  videoId?: string
+  embed?: string
+  /** Where the video of a programme of a media library is asked for. */
+  detail?: string
 }

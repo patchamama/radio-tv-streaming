@@ -65,7 +65,10 @@ export const markVideo = (videoId: string, time: number, duration: number) =>
 export const recordPlayback = () =>
   usePlayer.subscribe((now, before) => {
     if (now.track && !isNight(now.track.url) && now.autoplay && (now.track.url !== before.track?.url || !before.autoplay))
-      useHistory.getState().see({ track: now.track })
+    {
+      const { videoId, embed, ...track } = now.track
+      useHistory.getState().see({ track, ...(videoId && { videoId }), ...(embed && { embed }) })
+    }
     if (now.positions === before.positions) return
     for (const [id, position] of Object.entries(now.positions)) {
       if (before.positions[id] !== position) useHistory.getState().mark((e) => !e.videoId && !e.embed && e.track.id === id, position)

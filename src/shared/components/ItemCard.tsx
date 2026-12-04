@@ -1,7 +1,6 @@
 import { sharedTrack } from '../share/link'
 import { ShareButton } from '../share/ShareButton'
 import { useId, useState } from 'react'
-import { useHistory } from '../history/store'
 import { DownloadButton } from '../offline/DownloadButton'
 import { formatWhen } from '../format'
 import { useT, usePrefs } from '../i18n/prefs'
@@ -18,7 +17,6 @@ import { Marquee } from './Marquee'
 import { NowBadge, usePlayingCard } from './NowBadge'
 import { PlayButton } from './PlayButton'
 import { YouTubeMark } from './YouTubeMark'
-import { YouTubeVideo } from '../youtube/YouTubeVideo'
 
 interface Props {
   item: FeedItem
@@ -32,39 +30,29 @@ export function ItemCard({ item, sourceName, logo, channel }: Props) {
   const t = useT()
   const lang = usePrefs((s) => s.lang)
   const play = usePlayer((s) => s.play)
-  const [embed, setEmbed] = useState(false)
-  // The time chosen in the index, and where the video is playing.
-  const [seek, setSeek] = useState<{ time: number } | null>(null)
-  const [time, setTime] = useState<number | null>(null)
+  const watching = usePlayer((s) => !!item.videoId && s.track?.videoId === item.videoId)
+  // Where the video is in the player, while it is this one.
+  const time = usePlayer((s) => (item.videoId && s.track?.videoId === item.videoId ? Math.floor(s.time) : null))
   const [index, setIndex] = useState(false)
   const indexId = useId()
   const chapters = item.videoId ? (item.chapters ?? []) : []
-  const position = time ?? seek?.time
-  const current = embed && position !== undefined ? (chapters.findLast((c) => c.time <= position)?.time ?? null) : null
+  const current = time === null ? null : (chapters.findLast((c) => c.time <= time)?.time ?? null)
   const track = item.audioUrl
     ? { id: item.id, title: item.title, subtitle: sourceName, url: item.audioUrl, live: false, link: item.link, logo, ...(channel && { channel: item.sourceId }) }
     : null
   const favorite = track ?? { id: item.id, title: item.title, subtitle: sourceName, url: item.link, live: false, page: true, logo }
-  const playing = usePlayingCard(item.audioUrl)
+  const playing = usePlayingCard(item.audioUrl ?? (item.videoId ? item.link : undefined))
   const meta = [
     formatWhen(item.date, lang),
     item.views !== undefined && `${item.views.toLocaleString(lang)} ${t('views')}`,
     item.duration,
   ].filter(Boolean)
-  const playVideo = () => {
-    usePlayer.getState().stop()
-    if (!embed) useHistory.getState().see({ track: favorite, videoId: item.videoId })
-    setEmbed(true)
-  }
+  const playVideo = (at?: number) => play({ ...favorite, videoId: item.videoId }, at)
   return (
     <li data-channel={item.sourceId} className={`card relative flex flex-col overflow-hidden${playing.className}`} aria-current={playing.current}>
       {playing.on && <NowBadge />}
       {favorite.url && <FavoriteButton track={favorite} corner />}
-      {embed ? (
-        <YouTubeVideo videoId={item.videoId!} title={item.title} seek={seek} onTime={setTime} onClose={() => { setEmbed(false); setSeek(null); setTime(null) }} />
-      ) : (
-        <CardImage src={item.image} />
-      )}
+      <CardImage src={item.image} />
       <p className="mb-1 flex min-h-8 items-center gap-2 pr-12 text-xs font-semibold uppercase tracking-wide text-accent-text">
         <Logo src={logo} name={sourceName} size={24} />
         {sourceName}
@@ -75,7 +63,7 @@ export function ItemCard({ item, sourceName, logo, channel }: Props) {
       {item.summary && <p className="mt-1 line-clamp-3 text-sm">{item.summary}</p>}
       <div className="mt-auto flex flex-wrap items-center gap-3 pt-3">
         {track && <PlayButton label={`${t('listen')} ${item.title}`} name={item.title} url={track.url} onClick={() => play(track)} />}
-        {item.videoId && !embed && <PlayButton label={`${t('watch')} ${item.title}`} onClick={playVideo} />}
+        {item.videoId && !watching && <PlayButton label={`${t('watch')} ${item.title}`} onClick={() => playVideo()} />}
         {track && <DownloadButton track={track} />}
         {channel === 'open' && <ChannelLink id={item.sourceId} name={sourceName} />}
         {chapters.length > 0 && (
@@ -87,7 +75,7 @@ export function ItemCard({ item, sourceName, logo, channel }: Props) {
         <ShareButton item={{ ...(item.videoId ? { title: item.title, from: sourceName, logo, yt: item.videoId } : track ? sharedTrack(track) : { title: item.title, from: sourceName, logo, page: item.link }), channel: item.sourceId || undefined }} />
       </div>
       {index && chapters.length > 0 && (
-        <ChapterList id={indexId} chapters={chapters} current={current} onChoose={(chosen) => { setSeek({ time: chosen }); setTime(chosen); playVideo() }} />
+        <ChapterList id={indexId} chapters={chapters} current={current} onChoose={playVideo} />
       )}
     </li>
   )

@@ -1,3 +1,4 @@
+import { ARD } from '../../shared/ard'
 import { formatTime } from '../../shared/format'
 import type { Library } from '../../shared/types'
 
@@ -26,7 +27,6 @@ export interface Section {
   count?: number
 }
 
-const ARD = 'https://api.ardmediathek.de/page-gateway/'
 const ARTE_PAGES = [['DOR', 'Dokus'], ['HOME', 'Highlights'], ['SCI', 'Wissenschaft'], ['HIS', 'Geschichte'], ['DEC', 'Entdeckung'], ['ACT', 'Gesellschaft']]
 const RTVE_PROGRAMS = [['1631', 'Informe Semanal'], ['1688', 'Paraísos cercanos'], ['1573', 'Cuéntame cómo pasó']]
 
@@ -74,16 +74,6 @@ async function ardSections(station: string): Promise<Section[]> {
       const programs = unique(w.teasers!.map((t) => ardProgram(t, station)))
       return { id: String(n), title: w.title!, count: programs.length, load: async () => programs }
     })
-}
-
-export async function programDetail(url: string): Promise<{ description?: string; video?: string }> {
-  if (!url.startsWith(ARD)) throw new Error('Unknown address')
-  const page = await json<{ widgets?: { synopsis?: string; mediaCollection?: { embedded?: { streams?: { media?: { url?: string; mimeType?: string }[] }[] } } }[] }>(url)
-  const widget = page.widgets?.[0]
-  const media = widget?.mediaCollection?.embedded?.streams?.[0]?.media ?? []
-  // A plain file plays everywhere; the adaptive list is the fallback.
-  const video = media.find((m) => m.mimeType === 'video/mp4') ?? media[0]
-  return { description: widget?.synopsis, video: secure(video?.url) }
 }
 
 interface ArteTeaser {

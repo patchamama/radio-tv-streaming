@@ -84,6 +84,7 @@ export function sharedTrack(track: Track): Shared {
     const [, kind, id] = track.url.split(':')
     return { ...base, page: `https://open.spotify.com/${kind}/${id}` }
   }
-  if (track.page) return { ...base, page: track.url }
+  if (track.videoId) return { ...base, yt: track.videoId }
+  if (track.page) return { ...base, page: track.url, ...(track.embed && EMBEDS.some((start) => track.embed!.startsWith(start)) && { embed: track.embed }) }
   return { ...base, url: track.url, live: track.live || undefined, video: track.video || undefined, page: track.link, channel: track.channel, id: track.live ? track.id : undefined }
 }

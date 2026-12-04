@@ -129,6 +129,8 @@ Static web app to listen/watch information in German (plus en-GB, en-US, es-ES, 
 - S125: "en el caso de desearse ver con subtitulos o transcripción algún stream, para que se vea sincronizado, retrassa unos segundos el mismo y para que el transcriptor vaya con tiempo y se genere sincronizado el streaming. Así para que se haga de forma inteligente, puede retrasarse automáticamente aumentando los segundos de retraso hasta detectarse que va fluido." (T99)
 - S126: "El modo de noche que se activa cuando se pone una alarma o cuando se manda a guardar un streaming, debe de activarse en alarmas solo cuando está conectado el mobil a la corriente y se detecta que está conectado a la corriente, sino no ponerlo, aunque en settings se puede poner una opción que permita activar en modo noche o no cuando se conecte el tel. a la corriente o no." (T100)
 - S127: "en el caso de los favoritos, poner play para reproducirlo pues me sale nada más para abrirlo externamente en el caso de fuentes como ARTE" (T101)
+- S128: "revisa que los videos y audios que se pongan en favoritos, que tengan play y si se pulsa el play debe de verse en el player aparte" (T102)
+- S129: "también en videos de youtube que se use el player" (T102)
 - S9: app version shown in the frontend banner and matching git tag `vX.Y.Z`; no `.claude/` in commits; no AI co-author.
 
 ## Tasks
@@ -227,6 +229,7 @@ Static web app to listen/watch information in German (plus en-GB, en-US, es-ES, 
 | T101 | v2.37.0 play for saved pages | S127 | inline | done (tag v2.37.0) |
 | T100 | v2.37.0 night mode for alarms when plugged in | S126 | inline | done (tag v2.37.0) |
 | T99 | v2.37.0 delayed sound for transcripts | S125 | inline | done (tag v2.37.0) |
+| T102 | v2.38.0 favourites and YouTube videos play in the player | S128, S129 | inline | done (tag v2.38.0) |
 | T1 | v0.1.0 skeleton, i18n, banner, catalog, live radio, player | S1,S3,S9 | inline | done 31e3826 (RED/GREEN, v0.1.0) |
 | T2 | v0.2.0 aggregator, news, podcasts, filters | S1,S3,S4 | inline | done (tag v0.2.0) |
 | T3 | v0.3.0 live TV, YouTube views, unified search | S1,S8 | inline | done 469d73f (tag v0.3.0) |
@@ -311,3 +314,4 @@ Static web app to listen/watch information in German (plus en-GB, en-US, es-ES, 
 - L71: S123 logged. Assumptions: left alone means 30 s without touch, or the screen locked or app hidden; sound includes an alarm ringing, Spotify and framed players; ending it by hand is respected for that recording; it ends by itself once recording and writing finish. Verified in Chromium (not at 20 s, on at 35 s, off after stopping). Not verified on iPhone, which may refuse sound not started by a touch: the toast then offers Play.
 - L72: S124 logged. The header measures itself; below 1024 px it takes the phone layout (name on its line, menu across, icons when labels are automatic). Container queries left aside to keep floating menus placed against the window. Verified in Chromium with the player at the right: 864 px and 384 px narrow, 1284 px full menu.
 - L73: S125-S127 logged. Delay: Web Audio delay line over the copied player sound (8-60 s, starts at the last value that was enough), recordings are paused until their file is read ahead; television pictures left out. Charger: Battery Status API only; where missing nothing starts by itself. Favourites: players derived for ARTE and RTVE programmes and shared ones; channels open inside the app. Verified in Chromium: real Whisper tiny on Deutschlandfunk (delay grew 10 to 13 s and held, text in step, player unmuted on stop), ARTE favourite playing. Not verified: Safari and iPhone, a real charger, long sessions.
+- L74: S128-S129 logged. Framed players (YouTube, ARTE, RTVE, Spotify) live in the player panel; they are not restored on a later visit. ARD favourites saved from now on keep where their video is asked for; older ones cannot be rebuilt and play after saving them again. ARTE and RTVE programmes inside the media library still open in their card. Verified in Chromium: audiobook favourite sounding, channel video in the player on phone and wide screens.

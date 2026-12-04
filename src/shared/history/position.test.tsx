@@ -2,6 +2,7 @@ import { act, render, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { HistoryPage } from '../../features/history/HistoryPage'
 import { usePrefs } from '../i18n/prefs'
+import { PlayerBar } from '../player/PlayerBar'
 import { usePlayer } from '../player/store'
 import { YouTubeVideo } from '../youtube/YouTubeVideo'
 import { recordPlayback, useHistory } from './store'
@@ -57,10 +58,16 @@ it('keeps where a YouTube video is every ten seconds, on pause and on closing, a
 it('starts again from the saved position when chosen in the history', async () => {
   useHistory.setState({ entries: [{ at: Date.now(), track: video, videoId: 'abcdefghijk', position: 754 }, { at: Date.now() - 1, track, position: 90 }] })
   vi.spyOn(HTMLMediaElement.prototype, 'play').mockResolvedValue()
-  render(<HistoryPage />)
+  render(
+    <>
+      <HistoryPage />
+      <PlayerBar />
+    </>,
+  )
   expect(screen.getByText('Stopped at 12:34')).toBeInTheDocument()
   await userEvent.click(screen.getByRole('button', { name: 'Play Podcast' }))
   expect(usePlayer.getState()).toMatchObject({ seekTo: 90 })
   await userEvent.click(screen.getByRole('button', { name: 'Play Talk' }))
   expect(document.querySelector('iframe')!.src).toContain('&start=754')
+  expect(document.querySelector('li iframe')).toBeNull()
 })
