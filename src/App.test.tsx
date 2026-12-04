@@ -11,7 +11,7 @@ const catalog = [
 beforeEach(() => {
   window.location.hash = ''
   useFilterPanel.setState({ open: false })
-  usePrefs.setState({ edition: 'de' })
+  usePrefs.setState({ edition: 'de', menuExpanded: true })
   usePrefs.setState({ lang: 'es' })
   vi.stubGlobal('fetch', vi.fn(async () => new Response(JSON.stringify(catalog))))
   vi.spyOn(HTMLMediaElement.prototype, 'play').mockResolvedValue()
@@ -115,10 +115,22 @@ it('plays a random channel of the selected language', async () => {
   expect(screen.getByRole('region', { name: 'Reproductor' })).toHaveTextContent('Deutschlandfunk')
 })
 
-it('keeps sections, language, search and settings on the same sliding line', () => {
+it('keeps sections, language, search and settings on the same sliding line when folded', () => {
+  usePrefs.setState({ menuExpanded: false })
   render(<App />)
   const line = screen.getByRole('navigation').closest('.scroll-track')!
   expect(line).toContainElement(screen.getByRole('button', { name: /Idioma de las fuentes/ }))
   expect(line).toContainElement(screen.getByRole('link', { name: 'Buscar' }))
   expect(line).toContainElement(screen.getByRole('link', { name: 'Ajustes' }))
+})
+
+it('shows the menu unfolded by default and folds it into one line with its button', async () => {
+  render(<App />)
+  const toggle = screen.getByRole('button', { name: 'Menú en una línea' })
+  expect(toggle).toHaveAttribute('aria-pressed', 'false')
+  expect(screen.getByRole('navigation').closest('.scroll-track')).toBeNull()
+  await userEvent.click(toggle)
+  expect(screen.getByRole('button', { name: 'Menú en una línea' })).toHaveAttribute('aria-pressed', 'true')
+  expect(screen.getByRole('navigation').closest('.scroll-track')).not.toBeNull()
+  expect(usePrefs.getState().menuExpanded).toBe(false)
 })

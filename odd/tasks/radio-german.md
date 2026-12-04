@@ -41,6 +41,12 @@ Static web app to listen/watch information in German (plus en-GB, en-US, es-ES, 
 - S37: "en modo teléfono o mobile por defecto que se muestren solo los iconos de las fuentes sin texto, pero se puede cambiar en los settings" (T26)
 - S38: "la parte de las fuentes debe de mostrarse en una sola linea que se puede mover a los lados con icono que muestra que hay más iconos o opciones" (T26)
 - S39: "pon todo en el menú movible en una sola linea, también el idioma a seleccionar, el buscador y settings" (T27)
+- S40: "y en ese menú no debe de quedar nada afuera como filtros y random, todo dentro" (T27)
+- S41: "pero poner un botón que permita desplegar en dos lineas el menu o contraerlo en una sola linea, por defecto en dos lineas" (T28)
+- S42: "agrega en settings opción que permita en android y iphone agregar a las apps la aplicacion en el telefono como una aplicación más." (T29)
+- S43: "es posible en iphone desde settings solicitar que se vuelva a abrir la app en safari por si uno lo abre en otro browser?" (T29)
+- S44: "no veo en setting la opción de importar los datos y fuentes, al importarse se coinciden con otras definidas, no duplicar." (T30)
+- S45: "cuando se esté reproduciendo un canal, que aparezca también en el card resaltado con otro color." (T31)
 - S9: app version shown in the frontend banner and matching git tag `vX.Y.Z`; no `.claude/` in commits; no AI co-author.
 
 ## Tasks
@@ -64,6 +70,10 @@ Static web app to listen/watch information in German (plus en-GB, en-US, es-ES, 
 | T25 | v1.5.0 on air titles, moving titles, last entry time | S33-S35 | inline | done (tag v1.5.0) |
 | T26 | v1.6.0 random channel, source language in header, icons on phones, one-line rows | S36-S38 | inline | done (tag v1.6.0) |
 | T27 | v1.7.0 single sliding menu line | S39 | inline | done (tag v1.7.0) |
+| T28 | v1.8.0 unfold or fold the menu | S41 | inline | done (tag v1.8.0) |
+| T29 | v1.8.0 add-to-phone button with per-device steps, reopen in Safari | S42-S43 | inline | done (tag v1.8.0) |
+| T30 | v1.8.0 visible import without duplicates | S44 | inline | done (tag v1.8.0) |
+| T31 | v1.8.0 playing card highlight | S45 | inline | done (tag v1.8.0) |
 | T1 | v0.1.0 skeleton, i18n, banner, catalog, live radio, player | S1,S3,S9 | inline | done 31e3826 (RED/GREEN, v0.1.0) |
 | T2 | v0.2.0 aggregator, news, podcasts, filters | S1,S3,S4 | inline | done (tag v0.2.0) |
 | T3 | v0.3.0 live TV, YouTube views, unified search | S1,S8 | inline | done 469d73f (tag v0.3.0) |
@@ -93,3 +103,7 @@ Static web app to listen/watch information in German (plus en-GB, en-US, es-ES, 
 - L16: S34-S36 logged. Radio metadata inside streams needs a request header that most servers do not allow from browsers; supported guides: ARD programme API, WDR radio text, ORF API. 1.5.0 also fixes the narrow content area of the top player position shipped in 1.4.0.
 - L17: S37-S38 logged. A stored 'icons and text' preference (the former default) becomes automatic. Chromium at 390px: no horizontal overflow on any page; axe without violations on radio, podcast, settings, all.
 - L18: S39 logged. The app title keeps its own line on phones.
+- L19: S40-S41 logged. The fold button sits beside the title so it is reachable in both states.
+- L20: S42 logged. iPhone and iPad have no programmatic installation: the button shows the Safari steps. Not tested on real devices.
+- L21: S43 logged. x-safari-https is undocumented (community reports only); copy address is the fallback. WebKit states third-party browsers can offer Add to Home Screen since iOS 16.4.
+- L22: S44-S45 logged. Two sources are the same when kind and address match (scheme, case and trailing slash ignored); an own source also hides a default with the same address.

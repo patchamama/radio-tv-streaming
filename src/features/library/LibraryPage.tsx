@@ -11,6 +11,7 @@ import { usePlayer } from '../../shared/player/store'
 export function LibraryPage() {
   const t = useT()
   const play = usePlayer((s) => s.play)
+  const playingUrl = usePlayer((s) => s.track?.url)
   const { favorites, bookmarks, editBookmark, remove } = useLibrary()
   const favs = alive(favorites)
   const marks = alive(bookmarks)
@@ -20,7 +21,7 @@ export function LibraryPage() {
       {!favs.length && <p className="opacity-70">{t('empty')}</p>}
       <ul className="cards mb-6">
         {favs.map((f) => (
-          <li key={f.id} className="card with-corner relative flex flex-wrap items-center gap-3">
+          <li key={f.id} className={`card with-corner relative flex flex-wrap items-center gap-3${f.track.url === playingUrl ? ' playing' : ''}`} aria-current={f.track.url === playingUrl || undefined}>
             <FavoriteButton track={f.track} corner />
             <Logo src={f.track.logo} name={f.track.title} />
             <span className="min-w-0 flex-1 truncate">{f.track.title}</span>

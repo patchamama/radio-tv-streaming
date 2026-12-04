@@ -9,6 +9,7 @@ import { usePlayer } from '../player/store'
 import { ArticleLink } from './ArticleLink'
 import { FileList } from './FileList'
 import { Marquee } from './Marquee'
+import { NowBadge, usePlayingCard } from './NowBadge'
 import { PlayButton } from './PlayButton'
 import { SpotifyEpisodes } from './SpotifyEpisodes'
 import type { Result } from '../result'
@@ -31,6 +32,7 @@ export function ResultCard({ result: r }: { result: Result }) {
   })
   const files = useQuery({ queryKey: ['archive', r.archiveId], enabled: open && !!r.archiveId, queryFn: () => archiveFiles(r.archiveId!) })
   const favorite = r.track ?? { id: r.id, title: r.title, subtitle: r.subtitle, url: r.link ?? '', live: false, page: true }
+  const playing = usePlayingCard(r.track?.url)
   const meta = [
     r.subtitle,
     r.date && new Date(r.date).toLocaleDateString(lang, { dateStyle: 'medium' }),
@@ -40,7 +42,8 @@ export function ResultCard({ result: r }: { result: Result }) {
     r.subscribers !== undefined && `${r.subscribers.toLocaleString(lang)} ${t('subscribers')}`,
   ].filter(Boolean)
   return (
-    <li className="card relative">
+    <li className={`card relative${playing.className}`} aria-current={playing.current}>
+      {playing.on && <NowBadge />}
       {favorite.url && <FavoriteButton track={favorite} corner />}
       <h3 className="min-h-8 min-w-0 pr-12 font-semibold"><Marquee text={r.title} /></h3>
       <p className="text-sm opacity-70">{meta.join(' — ')}</p>

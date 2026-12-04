@@ -1,13 +1,13 @@
 import { useSubscriptions } from '../../shared/catalog/subscriptions'
 import { DISPLAYS, usePrefs } from '../../shared/i18n/prefs'
 import { LANGS } from '../../shared/i18n/messages'
-import { merge, type Stamped } from '../../shared/library/merge'
 import { useLibrary, type LibraryData } from '../../shared/library/store'
 import { MODELS } from '../../shared/models'
 import { POSITIONS } from '../../shared/player/layout'
 import { VAULT_STORAGE } from '../../shared/secrets'
 import { MODES, PALETTES } from '../../shared/theme'
-import { EDITIONS } from '../../shared/types'
+import { EDITIONS, type Source } from '../../shared/types'
+import { mergeMarks, mergeSources, type Summary } from './import-merge'
 import { parseSources } from './source-repo'
 
 const LIBRARY: (keyof LibraryData)[] = ['favorites', 'bookmarks', 'sources']
@@ -19,6 +19,7 @@ const ALLOWED = {
   palette: Object.keys(PALETTES),
   mode: MODES,
   playerPosition: POSITIONS,
+  menuExpanded: [true, false],
   edition: ['', ...EDITIONS],
 } as const
 type Setting = keyof typeof ALLOWED
@@ -38,17 +39,16 @@ export function buildBackup(options: { credentials?: boolean } = {}) {
 }
 
 /** Imports a full backup, an older library export or a plain list of sources. Files are untrusted input. */
-export function restoreBackup(data: unknown) {
-  if (Array.isArray(data)) {
-    const sources = Object.fromEntries(parseSources(data).map((s) => [s.id, { ...s, updatedAt: Date.now() }]))
-    useLibrary.getState().absorb({ sources: merge(useLibrary.getState().sources, sources) })
-    return
-  }
+export function restoreBackup(data: unknown, defaults: Source[] = []): Summary {
   if (!data || typeof data !== 'object') throw new Error('Not a backup file')
-  const file = data as Partial<LibraryData> & { settings?: Record<string, unknown>; repositories?: Record<string, unknown>; vault?: unknown }
-  for (const name of LIBRARY) {
-    if (file[name]) useLibrary.getState().absorb({ [name]: merge<Stamped>(useLibrary.getState()[name], file[name]) })
-  }
+  const library = useLibrary.getState()
+  const file = (Array.isArray(data) ? { sources: data } : data) as Partial<LibraryData> & { settings?: Record<string, unknown>; repositories?: Record<string, unknown>; vault?: unknown }
+  const { result, added, skipped } = mergeSources(library.sources, file.sources, defaults)
+  library.absorb({
+    sources: result,
+    ...(file.favorites ? { favorites: mergeMarks(library.favorites, file.favorites) } : {}),
+    ...(file.bookmarks ? { bookmarks: mergeMarks(library.bookmarks, file.bookmarks) } : {}),
+  })
   const settings = Object.entries(file.settings ?? {}).filter(([key, value]) => (ALLOWED[key as Setting] as readonly unknown[] | undefined)?.includes(value))
   usePrefs.setState(Object.fromEntries(settings))
   for (const [id, sources] of Object.entries(file.repositories ?? {})) useSubscriptions.getState().set(id, parseSources(sources))
@@ -57,4 +57,5 @@ export function restoreBackup(data: unknown) {
   if (vault && Object.values(vault).every((v) => typeof v === 'string' || typeof v === 'number') && !localStorage.getItem(VAULT_STORAGE)) {
     localStorage.setItem(VAULT_STORAGE, JSON.stringify(vault))
   }
+  return { added, skipped }
 }

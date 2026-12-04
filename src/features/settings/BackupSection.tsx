@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useRef, useState } from 'react'
 import { cacheClear } from '../../shared/cache/db'
 import { dataUrl, fetchJson } from '../../shared/catalog/useCatalog'
 import { mergeCatalog } from '../../shared/catalog/merge-catalog'
@@ -20,25 +20,33 @@ export function BackupSection() {
   const t = useT()
   const [credentials, setCredentials] = useState(false)
   const [message, setMessage] = useState('')
+  const picker = useRef<HTMLInputElement>(null)
+  const defaults = () => fetchJson<Source[]>(dataUrl('sources.json'))
+  const importFile = async (file: File) => {
+    try {
+      // Without the default catalog (offline, first visit) repeated sources are still hidden when listed.
+      const { added, skipped } = restoreBackup(JSON.parse(await file.text()), await defaults().catch(() => []))
+      setMessage(`${t('imported')} ${added} ${t('importedNew')}, ${skipped} ${t('importedSkipped')}.`)
+    } catch {
+      setMessage(t('loadError'))
+    }
+  }
   const exportSources = async () => {
-    const defaults = await fetchJson<Source[]>(dataUrl('sources.json'))
-    download('sources.json', mergeCatalog(defaults, useLibrary.getState().sources, useSubscriptions.getState().repos))
+    download('sources.json', mergeCatalog(await defaults(), useLibrary.getState().sources, useSubscriptions.getState().repos))
   }
   return (
     <div className="flex flex-wrap items-center gap-3">
+      <button type="button" className="btn-primary" onClick={() => picker.current?.click()}>{t('importAll')}</button>
+      <input ref={picker} type="file" className="sr-only" tabIndex={-1} aria-label={t('importAll')} accept="application/json,.json" onChange={(e) => {
+        const file = e.target.files?.[0]
+        e.target.value = ''
+        if (file) void importFile(file)
+      }} />
       <button type="button" className="btn" onClick={() => download('radio-tv-streaming-backup.json', buildBackup({ credentials }))}>{t('exportAll')}</button>
       <label className="text-sm">
         <input type="checkbox" checked={credentials} onChange={(e) => setCredentials(e.target.checked)} /> {t('includeVault')}
       </label>
       <button type="button" className="btn" onClick={() => void exportSources().catch(() => setMessage(t('loadError')))}>{t('exportSources')}</button>
-      <label className="text-sm">
-        {t('import')}{' '}
-        <input type="file" accept="application/json,.json" onChange={(e) => {
-          const file = e.target.files?.[0]
-          e.target.value = ''
-          if (file) void file.text().then((text) => restoreBackup(JSON.parse(text))).then(() => setMessage(t('imported')), () => setMessage(t('loadError')))
-        }} />
-      </label>
       <button type="button" className="btn" onClick={() => void cacheClear().then(() => setMessage(t('synced')))}>{t('clearCache')}</button>
       <p role="status" className="w-full text-sm">{message}</p>
     </div>

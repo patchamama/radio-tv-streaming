@@ -15,7 +15,7 @@ import { Icon } from './shared/components/Icon'
 import { Labeled } from './shared/components/Labeled'
 import { EditionMenu } from './shared/components/EditionMenu'
 import { useRandom } from './shared/random'
-import { ScrollRow } from './shared/components/ScrollRow'
+import { MenuLine } from './shared/components/MenuLine'
 import { useFilterPanel } from './shared/components/filter-panel'
 import { PAGE_CLASS } from './shared/player/layout'
 import { PlayerBar } from './shared/player/PlayerBar'
@@ -58,6 +58,7 @@ function Shell() {
   if (!isPanel(page) && page !== previous) setPrevious(page)
   const filters = useFilterPanel()
   const pickRandom = useRandom((s) => s.pick)
+  const menuExpanded = usePrefs((s) => s.menuExpanded)
   useEffect(() => {
     const onHash = () => setPage(fromHash())
     window.addEventListener('hashchange', onHash)
@@ -97,9 +98,21 @@ function Shell() {
               v{__APP_VERSION__}
             </span>
           </h1>
-          <ScrollRow current={page} className="w-full md:w-auto md:flex-1">
-            <div className="flex w-max min-w-full items-center gap-1">
-              <nav className="flex gap-1">
+          <button
+            type="button"
+            className="top-button ml-auto aria-pressed:bg-white/25 md:order-last md:ml-0"
+            aria-pressed={!menuExpanded}
+            aria-label={t('oneLine')}
+            title={t('oneLine')}
+            onClick={() => usePrefs.setState({ menuExpanded: !menuExpanded })}
+          >
+            <Icon name={menuExpanded ? 'fold' : 'unfold'} />
+          </button>
+          <MenuLine folded={!menuExpanded} current={page}>
+            <div
+              className={`flex items-center gap-1 ${menuExpanded ? 'menu-open w-full flex-wrap' : 'w-max min-w-full'}`}
+            >
+              <nav className="contents">
                 {NAV.map((p) => (
                   <a key={p} href={`#${p}`} aria-current={p === page ? 'page' : undefined} className="tab">
                     <Labeled icon={<Icon name={p} />} text={t(`nav.${p}`)} />
@@ -130,7 +143,7 @@ function Shell() {
                   <Icon name="filter" />
                 </button>
               )}
-              <div className="ml-auto flex items-center gap-1">
+              <div className={menuExpanded ? 'contents' : 'ml-auto flex items-center gap-1'}>
                 <EditionMenu />
                 {(['search', 'settings'] as const).map((p) => (
                   <a
@@ -146,7 +159,7 @@ function Shell() {
                 ))}
               </div>
             </div>
-          </ScrollRow>
+          </MenuLine>
         </div>
       </header>
       <main id="content" tabIndex={-1} className="mx-auto w-full max-w-[110rem] p-4">

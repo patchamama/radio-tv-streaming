@@ -7,6 +7,7 @@ import type { FeedItem } from '../types'
 import { ArticleLink } from './ArticleLink'
 import { Logo } from './Logo'
 import { Marquee } from './Marquee'
+import { NowBadge, usePlayingCard } from './NowBadge'
 import { PlayButton } from './PlayButton'
 
 export function ItemCard({ item, sourceName, logo }: { item: FeedItem; sourceName: string; logo?: string }) {
@@ -18,6 +19,7 @@ export function ItemCard({ item, sourceName, logo }: { item: FeedItem; sourceNam
     ? { id: item.id, title: item.title, subtitle: sourceName, url: item.audioUrl, live: false, link: item.link, logo }
     : null
   const favorite = track ?? { id: item.id, title: item.title, subtitle: sourceName, url: item.link, live: false, page: true, logo }
+  const playing = usePlayingCard(item.audioUrl)
   const meta = [
     formatWhen(item.date, lang),
     item.views !== undefined && `${item.views.toLocaleString(lang)} ${t('views')}`,
@@ -28,7 +30,8 @@ export function ItemCard({ item, sourceName, logo }: { item: FeedItem; sourceNam
     setEmbed(true)
   }
   return (
-    <li className="card relative flex flex-col overflow-hidden">
+    <li className={`card relative flex flex-col overflow-hidden${playing.className}`} aria-current={playing.current}>
+      {playing.on && <NowBadge />}
       {favorite.url && <FavoriteButton track={favorite} corner />}
       {embed ? (
         <iframe

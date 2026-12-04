@@ -8,13 +8,16 @@ import { Icon } from './Icon'
 import { LiveNow } from './LiveNow'
 import { Logo } from './Logo'
 import { Marquee } from './Marquee'
+import { NowBadge, usePlayingCard } from './NowBadge'
 
 export function SourceCard({ source, latest, children }: { source: Source; latest?: FeedItem; children?: ReactNode }) {
   const t = useT()
   const lang = usePrefs((s) => s.lang)
+  const playing = usePlayingCard(source.url)
   const live = source.kind === 'radio' || source.kind === 'tv'
   return (
-    <li className="card relative">
+    <li className={`card relative${playing.className}`} aria-current={playing.current}>
+      {playing.on && <NowBadge />}
       <FavoriteButton track={sourceTrack(source)} corner />
       <div className="flex items-center gap-3 pr-12">
         <Logo src={source.logo} name={source.name} />

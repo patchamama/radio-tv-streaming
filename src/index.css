@@ -81,3 +81,8 @@ body {
 .scroll-track::-webkit-scrollbar { display: none; }
 .scroll-arrow { @apply absolute top-1/2 z-10 flex h-9 w-9 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full border border-slate-300 bg-white text-2xl leading-none text-slate-900 shadow-md dark:border-slate-600 dark:bg-slate-800 dark:text-white; }
 .field { max-width: 100%; }
+@media (max-width: 767px) {
+  .menu-open .tab { padding-inline: 0.625rem; }
+}
+.card.playing { border-color: var(--accent); border-width: 2px; background-color: color-mix(in srgb, var(--accent) 14%, white); box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 30%, transparent); }
+.dark .card.playing { background-color: color-mix(in srgb, var(--accent) 28%, #0f172a); }

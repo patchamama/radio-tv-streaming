@@ -55,7 +55,9 @@ Listen to and watch information in German, British and American English, and Spa
 - Latest entry of each news, podcast and video source, showing only the time when it is from today
 - Random channel button that chooses within the source language and the filters in force
 - Source language selector in the header; interface language in Settings
-- On phones, sections show icons only by default; sections and filter chips stay on one line that slides sideways, with arrows pointing to hidden options
+- On phones, sections show icons only by default; the header menu can be unfolded (default) or folded into one line that slides sideways; filter chips always slide, with arrows pointing to hidden options
+- The card of what is playing is highlighted and labelled
+- Importing skips sources, favorites and bookmarks that are already there
 - Interface in Spanish, English and German
 - Source catalog filtered by edition, category and CEFR level
 
@@ -105,11 +107,13 @@ Every push to `main` runs the tests and publishes the site to GitHub Pages: http
 | On air titles, moving titles, latest entry time | 1.5.0 | Done |
 | Random channel, source language selector, one-line sections, icons on phones | 1.6.0 | Done |
 | Whole menu, source language, search and settings on one sliding line | 1.7.0 | Done |
+| Playing card highlighted, import that never duplicates, button to unfold the menu over two lines or fold it into one, unfolded by default; add-to-phone button with steps for Android and iPhone, and reopening in Safari from other iPhone browsers | 1.8.0 | Done |
 
 ## Pending
 
 - [ ] Play a Spotify episode with a real Premium account (the player is only tested against a simulated Spotify)
 - [ ] On air titles for more radios: most streams reject the browser request for their metadata
+- [ ] Check on a real iPhone that "Open in Safari" works: it relies on an address scheme Apple does not document
 - [ ] Test installation, offline use and transcription on real iPhone, iPad and Safari on macOS
 - [ ] Run `build.bat` on Windows and `build.sh` on Linux
 - [ ] Verify GitHub synchronization and Spotify, Podcast Index and YouTube search with real accounts

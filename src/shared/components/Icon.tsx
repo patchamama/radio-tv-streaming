@@ -20,6 +20,8 @@ const PATHS = {
   plus: 'M12 5v14M5 12h14',
   data: 'M4 6c0-4 16-4 16 0s-16 4-16 0v12c0 4 16 4 16 0V6M4 12c0 4 16 4 16 0',
   text: 'M5 6V4h14v2M12 4v16M9 20h6',
+  fold: 'M7 15l5-5 5 5',
+  unfold: 'M7 9l5 5 5-5',
   random: 'M3 7h3l10 10h5M3 17h3l3-3M14 9l2-2h5M18 4l3 3-3 3M18 14l3 3-3 3',
   filter: 'M3 5h18l-7 8v6l-4 2v-8z',
   article: 'M6 2h9l5 5v15H6zM14 2v6h6M9 12h8M9 16h8M9 8h2',

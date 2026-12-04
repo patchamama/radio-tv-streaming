@@ -28,6 +28,8 @@ export function SettingsPage() {
   return (
     <>
       <Block icon="web" title={t('language')}><LanguageMenu /></Block>
+      <Block icon="phone" title={t('installApp')}><InstallSection /></Block>
+      <Block icon="data" title={t('data')}><BackupSection /></Block>
       <Block icon="palette" title={t('appearance')}><ThemeSection /></Block>
       <Block icon="palette" title={t('playerPlace')}>
         <select className="field" aria-label={t('playerPlace')} value={playerPosition} onChange={(e) => setPlayerPosition(e.target.value as PlayerPosition)}>
@@ -36,7 +38,6 @@ export function SettingsPage() {
         <p className="mt-1 text-sm opacity-70">{t('playerPlaceNote')}</p>
       </Block>
       <Block icon="phone" title={t('openOnPhone')}><ShareSection /></Block>
-      <Block icon="phone" title={t('installApp')}><InstallSection /></Block>
       <Block icon="key" title={t('accounts')}><VaultSection /></Block>
       <Block icon="plus" title={t('customSources')}><SourcesSection /></Block>
       <Block icon="text" title={t('transcription')}>
@@ -46,7 +47,6 @@ export function SettingsPage() {
           ))}
         </select>
       </Block>
-      <Block icon="data" title={t('data')}><BackupSection /></Block>
     </>
   )
 }

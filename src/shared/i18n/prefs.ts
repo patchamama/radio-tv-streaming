@@ -19,6 +19,8 @@ interface Prefs {
   playerPosition: PlayerPosition
   /** Language of the sources shown; empty for all of them. */
   edition: Edition | ''
+  /** The header menu wraps over several lines; folded, it is one sliding line. */
+  menuExpanded: boolean
   setPlayerPosition: (playerPosition: PlayerPosition) => void
   setDisplay: (display: Display) => void
   palette: Palette
@@ -30,7 +32,7 @@ interface Prefs {
 
 export const usePrefs = create<Prefs>()(
   persist(
-    (set) => ({ lang: detected(), model: 'base', display: 'auto', playerPosition: 'right', edition: 'de', setPlayerPosition: (playerPosition) => set({ playerPosition }), setDisplay: (display) => set({ display }), palette: 'ocean', mode: 'system', setTheme: (theme) => set(theme), setLang: (lang) => set({ lang }), setModel: (model) => set({ model }) }),
+    (set) => ({ lang: detected(), model: 'base', display: 'auto', playerPosition: 'right', edition: 'de', menuExpanded: true, setPlayerPosition: (playerPosition) => set({ playerPosition }), setDisplay: (display) => set({ display }), palette: 'ocean', mode: 'system', setTheme: (theme) => set(theme), setLang: (lang) => set({ lang }), setModel: (model) => set({ model }) }),
     {
       name: 'rg-prefs',
       version: 1,
