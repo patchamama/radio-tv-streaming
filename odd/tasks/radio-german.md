@@ -91,6 +91,7 @@ Static web app to listen/watch information in German (plus en-GB, en-US, es-ES, 
 - S87: "Eso último si pantalla está bloqueada mostrar opción de próxima elemento" (T68)
 - S88: "El audio o elemento que se esté reproduciendo, si se cambia de menú, debe de permanecer el menú de alguna forma marcado con un subrayado o icono pequeño de play que indique donde se está reproduciendo" (T69)
 - S89: "Pon que en las tarjetas o cards se puedan compartir con los elementos del teléfono compartiendo la dirección de tu de la app deployada con una URL de lo compartido de forma que cualquiera pueda abrirlo así que hay que agregar opción de parámetros get a la app en deploy" (T70)
+- S90: "Cuando el card del player se minimice, que aparezca siempre el botón de play o stop" (T71)
 - S9: app version shown in the frontend banner and matching git tag `vX.Y.Z`; no `.claude/` in commits; no AI co-author.
 
 ## Tasks
@@ -158,6 +159,7 @@ Static web app to listen/watch information in German (plus en-GB, en-US, es-ES, 
 | T68 | v2.15.0 next element on the locked screen | S87 | inline | done (tag v2.15.0) |
 | T69 | v2.16.0 menu entry marked where something plays | S88 | inline | done (tag v2.16.0) |
 | T70 | v2.17.0 share cards with a public link and query parameters | S89 | inline | done (tag v2.17.0) |
+| T71 | v2.18.0 play or pause when minimized | S90 | inline | done (tag v2.18.0) |
 | T1 | v0.1.0 skeleton, i18n, banner, catalog, live radio, player | S1,S3,S9 | inline | done 31e3826 (RED/GREEN, v0.1.0) |
 | T2 | v0.2.0 aggregator, news, podcasts, filters | S1,S3,S4 | inline | done (tag v0.2.0) |
 | T3 | v0.3.0 live TV, YouTube views, unified search | S1,S8 | inline | done 469d73f (tag v0.3.0) |
@@ -219,3 +221,4 @@ Static web app to listen/watch information in German (plus en-GB, en-US, es-ES, 
 - L48: S87 logged. Done with the Media Session next/previous actions. When there is a neighbour, the jump handlers are released so phones show next/previous (assumption about iOS behaviour, not tried on a device). Live radio and TV move among stations of the same kind and language.
 - L49: S88 logged. Section = kind of the source of the track; otherwise the page where it was chosen. Marked while loaded in the player, also when paused. Videos embedded in a card stop on leaving the page, so they are not marked.
 - L50: S89 logged. The query carries the content (?share=1&title&url|yt|embed|page...), so no server or list lookup is needed; values are validated on read (https media, listed embed hosts, no autoplay). Spotify shares its public page.
+- L51: S90 logged. Applied to both minimized forms: the player strip and the floating YouTube video. The button pauses (closing still stops). Embedded players of other libraries keep only their own controls.

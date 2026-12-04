@@ -3,7 +3,7 @@ import { Sizeable } from '../components/Sizeable'
 import { useT } from '../i18n/prefs'
 import { offlineUrl } from '../offline/downloads'
 import type { Track } from '../types'
-import { playerElement } from './element'
+import { playerElement, playerToggle } from './element'
 import { bindMediaSession, setPlaying, updatePosition } from './media-session'
 import { useNeighbours } from './neighbours'
 import { usePlayer } from './store'
@@ -81,6 +81,19 @@ export function MediaPlayer({ track }: { track: Track }) {
     [track, stop, next, previous],
   )
 
+  useEffect(() => {
+    playerToggle.current = () => {
+      const el = ref.current
+      if (!el) return
+      if (!el.paused) return el.pause()
+      usePlayer.setState({ autoplay: true })
+      void el.play()?.catch(() => {})
+    }
+    return () => {
+      playerToggle.current = null
+    }
+  }, [])
+
   // Pressing play on a restored track, or choosing it again, starts the loaded element.
   useEffect(() => {
     if (autoplay && ref.current?.paused && ref.current.readyState > 0) void ref.current.play()?.catch(() => {})
@@ -119,12 +132,19 @@ export function MediaPlayer({ track }: { track: Track }) {
           if (!track.live && resume) e.currentTarget.currentTime = resume
           e.currentTarget.playbackRate = track.live ? 1 : rate
         }}
-        onPlay={() => setPlaying(true)}
+        onPlay={() => {
+          setPlaying(true)
+          usePlayer.setState({ sounding: true })
+        }}
         onPause={(e) => {
           setPlaying(false)
+          usePlayer.setState({ sounding: false })
           if (e.currentTarget.currentTime > 0) savePosition(track, Math.floor(e.currentTarget.currentTime))
         }}
-        onEnded={() => savePosition(track, 0)}
+        onEnded={() => {
+          usePlayer.setState({ sounding: false })
+          savePosition(track, 0)
+        }}
         onTimeUpdate={(e) => {
           const el = e.currentTarget
           const now = Math.floor(el.currentTime)

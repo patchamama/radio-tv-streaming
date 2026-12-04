@@ -3,6 +3,7 @@ import { formatTime } from '../format'
 import { useT } from '../i18n/prefs'
 import { startSpotify, type SpotifyController, type SpotifyFailure } from '../spotify-play'
 import type { Track } from '../types'
+import { playerToggle } from './element'
 import { bindMediaSession, setPlaying } from './media-session'
 import { usePlayer } from './store'
 
@@ -28,6 +29,7 @@ export function SpotifyPlayer({ track }: { track: Track }) {
             if (!s || closed) return
             setState(s)
             setPlaying(!s.paused)
+            usePlayer.setState({ sounding: !s.paused })
             const now = Math.floor(s.position)
             setTime(now)
             if (now > 0 && now % 5 === 0) savePosition(track, now)
@@ -60,13 +62,21 @@ export function SpotifyPlayer({ track }: { track: Track }) {
     [track, stop],
   )
 
+  const toggle = () => {
+    setFailure(null)
+    if (autoplay) controller.current?.toggle()
+    else play(track)
+  }
+  useEffect(() => {
+    playerToggle.current = toggle
+    return () => {
+      playerToggle.current = null
+    }
+  })
+
   return (
     <div className="flex w-full max-w-md flex-wrap items-center gap-2">
-      <button type="button" className="btn" onClick={() => {
-        setFailure(null)
-        if (autoplay) controller.current?.toggle()
-        else play(track)
-      }}>
+      <button type="button" className="btn" onClick={toggle}>
         {autoplay && !state.paused ? t('pause') : t('play')}
       </button>
       <input type="range" className="min-w-0 flex-1" aria-label={t('position')} min={0} max={Math.max(1, Math.floor(state.duration))} value={Math.floor(state.position)}

@@ -182,6 +182,7 @@ Every push to `main` runs the tests and publishes the site to GitHub Pages: http
 | Next and previous buttons on the locked screen | 2.15.0 | Done |
 | Menu entry marked where something is playing | 2.16.0 | Done |
 | Share cards through the share sheet with a link that opens the content | 2.17.0 | Done |
+| Play or pause on the minimized player and floating video | 2.18.0 | Done |
 
 ## Pending
 

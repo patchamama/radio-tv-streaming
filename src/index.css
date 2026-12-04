@@ -108,7 +108,9 @@ body {
 .sizeable.size-large > .size-body > :is(iframe, video) { aspect-ratio: auto; min-height: 0; max-height: none; width: 100%; flex: 1 1 0; }
 .sizeable.size-large .video-bar, .sizeable.size-large .size-tools { flex-shrink: 0; }
 .sizeable.size-mini { @apply fixed right-2 m-0 rounded-lg border border-slate-300 bg-white p-1 shadow-2xl dark:border-slate-700 dark:bg-slate-900; z-index: 40; bottom: calc(9rem + env(safe-area-inset-bottom)); width: 14rem; }
-.size-mini .video-bar { display: none; }
+/* A floating video keeps play or pause within reach. */
+.size-mini .video-bar > :not(.video-toggle) { display: none; }
+.size-mini .video-bar { justify-content: center; }
 /* A card that lifts or blurs would hold a fixed video inside itself. */
 .card:has(.size-large, .size-mini) { transition: none; backdrop-filter: none; overflow: visible; animation: none; }
 /* Kept apart: written together with "transform", the build turns it into a zero move, which still holds the video inside. */

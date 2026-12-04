@@ -14,6 +14,7 @@ import type { Track } from '../types'
 import { isSpotifyUri } from '../spotify-play'
 import { PLAYER_CLASS } from './layout'
 import { MediaPlayer } from './MediaPlayer'
+import { MiniToggle } from './MiniToggle'
 import { PanelSize } from './PanelSize'
 import { ResizeLine } from './ResizeLine'
 import { SpotifyPlayer } from './SpotifyPlayer'
@@ -56,6 +57,7 @@ export function PlayerBar({ tools, below }: { tools?: (track: Track) => ReactNod
           {track.live && <LiveNow guide={track.nowPlaying} />}
           <p className="truncate text-sm opacity-70">{[!track.live && track.subtitle, !autoplay && t('resume')].filter(Boolean).join(' — ')}</p>
         </div>
+        {panel === 'min' && <MiniToggle />}
         <div className="panel-media contents">{spotify ? <SpotifyPlayer key={track.url} track={track} /> : <MediaPlayer track={track} />}</div>
         <FavoriteButton track={track} />
         <button className="btn" aria-expanded={expanded} aria-controls="player-options" onClick={() => setExpanded(!expanded)}>

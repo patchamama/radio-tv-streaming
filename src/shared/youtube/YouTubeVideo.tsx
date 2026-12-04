@@ -119,7 +119,7 @@ export function YouTubeVideo({ videoId, title, seek, onTime, onClose }: Props) {
       />
       {state.duration > 0 && (
         <div className="video-bar mt-1 flex flex-wrap items-center gap-2 text-sm">
-          <button type="button" className="icon-action" aria-label={t(state.playing ? 'pause' : 'play')} title={t(state.playing ? 'pause' : 'play')} onClick={() => command(state.playing ? 'pauseVideo' : 'playVideo')}>
+          <button type="button" className="video-toggle icon-action" aria-label={t(state.playing ? 'pause' : 'play')} title={t(state.playing ? 'pause' : 'play')} onClick={() => command(state.playing ? 'pauseVideo' : 'playVideo')}>
             <Icon name={state.playing ? 'pause' : 'play'} />
           </button>
           <input type="range" className="min-w-0 flex-1 accent-accent" aria-label={t('position')} aria-valuetext={formatTime(time)} min={0} max={Math.floor(state.duration)} value={Math.min(time, Math.floor(state.duration))} onChange={(e) => command('seekTo', Number(e.target.value), true)} />
