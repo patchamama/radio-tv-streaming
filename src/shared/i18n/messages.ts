@@ -2,11 +2,17 @@ export const LANGS = ['es', 'en', 'de'] as const
 export type Lang = (typeof LANGS)[number]
 
 const es = {
+  keepOffline: "Fijar sin conexión",
+  deleteCopy: "Borrar copia",
+  pinned: "Fijados",
+  playedRecently: "Reproducidos hace poco",
+  autoSave: "Guardar automáticamente lo que reproduzco (los últimos {count})",
+  openChannel: "Todos los episodios",
+  offlineHelp: "Lo que reproduces se guarda un tiempo; lo que fijas con el icono de las cards se queda hasta que lo quites.",
   openSaved: "Ver guardados",
   "nav.offline": "Sin conexión",
   offlineListening: "Escucha sin conexión",
   connection: "Conexión",
-  offlineHelp: "Lo que guardas con el icono de descarga de las cards se puede escuchar sin Internet en este dispositivo.",
   nothingSaved: "Todavía no hay nada guardado.",
   reposSkipped: "Los repositorios no se actualizaron: la bóveda está bloqueada.",
   sourcesTitle: "Fuentes",
@@ -245,11 +251,17 @@ const es = {
 export type MessageKey = keyof typeof es
 
 const en: typeof es = {
+  keepOffline: "Keep offline",
+  deleteCopy: "Delete copy",
+  pinned: "Pinned",
+  playedRecently: "Played recently",
+  autoSave: "Save what I play automatically (the last {count})",
+  openChannel: "All episodes",
+  offlineHelp: "What you play is kept for a while; what you pin with the icon of the cards stays until you remove it.",
   openSaved: "Open saved",
   "nav.offline": "Offline",
   offlineListening: "Offline listening",
   connection: "Connection",
-  offlineHelp: "What you keep with the download icon of the cards can be played on this device without internet.",
   nothingSaved: "Nothing saved yet.",
   reposSkipped: "The repositories were not updated: the vault is locked.",
   sourcesTitle: "Sources",
@@ -486,11 +498,17 @@ const en: typeof es = {
 }
 
 const de: typeof es = {
+  keepOffline: "Offline behalten",
+  deleteCopy: "Kopie löschen",
+  pinned: "Fixiert",
+  playedRecently: "Kürzlich gespielt",
+  autoSave: "Gespieltes automatisch speichern (die letzten {count})",
+  openChannel: "Alle Folgen",
+  offlineHelp: "Gespieltes bleibt eine Weile; was du mit dem Symbol der Karten fixierst, bleibt, bis du es entfernst.",
   openSaved: "Gespeichertes öffnen",
   "nav.offline": "Offline",
   offlineListening: "Offline hören",
   connection: "Verbindung",
-  offlineHelp: "Was du mit dem Download-Symbol der Karten speicherst, läuft auf diesem Gerät ohne Internet.",
   nothingSaved: "Noch nichts gespeichert.",
   reposSkipped: "Die Repositorys wurden nicht aktualisiert: Der Tresor ist gesperrt.",
   sourcesTitle: "Quellen",

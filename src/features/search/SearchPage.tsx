@@ -116,7 +116,7 @@ function LocalResults({ query, edition }: { query: string; edition: Edition }) {
             {live(s) && <PlayButton label={`${t('play')} ${s.name}`} onClick={() => play({ id: s.id, title: s.name, url: s.url, live: true, video: s.kind === 'tv' })} />}
           </SourceCard>
         ))}
-        {items.map((i) => <ItemCard key={i.id} item={i} sourceName={inEdition.find((s) => s.id === i.sourceId)?.name ?? i.sourceId} />)}
+        {items.map((i) => <ItemCard key={i.id} channel={inEdition.find((s) => s.id === i.sourceId)?.kind === 'podcast' ? 'open' : undefined} item={i} sourceName={inEdition.find((s) => s.id === i.sourceId)?.name ?? i.sourceId} />)}
       </ul>
     </section>
   )

@@ -34,7 +34,7 @@ export function FeedPage({ kind }: { kind: Extract<SourceKind, 'news' | 'podcast
       <Status loading={catalog.isLoading || feeds.loading} error={catalog.isError} empty={!feeds.loading && items.length === 0} />
       <ul className="cards">
         {items.slice(0, shown).map((i) => (
-          <ItemCard key={i.id} item={i} sourceName={byId.get(i.sourceId)?.name ?? i.sourceId} logo={byId.get(i.sourceId)?.logo} />
+          <ItemCard key={i.id} channel={kind === 'podcast' ? 'open' : undefined} item={i} sourceName={byId.get(i.sourceId)?.name ?? i.sourceId} logo={byId.get(i.sourceId)?.logo} />
         ))}
       </ul>
       {items.length > shown && <button className="btn mt-4" onClick={() => setShown(shown + PAGE)}>{t('more')}</button>}

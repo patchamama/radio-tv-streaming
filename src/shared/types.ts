@@ -76,6 +76,8 @@ export interface Track {
   video?: boolean
   link?: string
   logo?: string
+  /** Id of the source it is an episode of, to open everything that source published. */
+  channel?: string
   nowPlaying?: NowPlaying
   /** Vault account used to play it (Spotify). */
   account?: string

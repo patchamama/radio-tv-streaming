@@ -2,11 +2,15 @@ const CACHE = 'rg-downloads'
 
 const store = () => (typeof caches === 'undefined' ? null : caches.open(CACHE))
 
-export async function download(url: string): Promise<void> {
+export async function download(url: string, maxBytes = Infinity): Promise<void> {
   const cache = await store()
   if (!cache) throw new Error('Offline storage is not available')
   const res = await fetch(url)
   if (!res.ok) throw new Error(`HTTP ${res.status}`)
+  if (Number(res.headers.get('content-length')) > maxBytes) {
+    void res.body?.cancel().catch(() => {})
+    throw new Error('Too large to keep')
+  }
   await cache.put(url, res)
   await navigator.storage?.persist?.()
 }

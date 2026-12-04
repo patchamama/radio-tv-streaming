@@ -7,6 +7,7 @@ import { FavoriteButton } from '../library/FavoriteButton'
 import { usePlayer } from '../player/store'
 import type { FeedItem } from '../types'
 import { ArticleLink } from './ArticleLink'
+import { ChannelLink } from './ChannelLink'
 import { ChapterList } from './ChapterList'
 import { Icon } from './Icon'
 import { Logo } from './Logo'
@@ -16,7 +17,15 @@ import { PlayButton } from './PlayButton'
 import { YouTubeMark } from './YouTubeMark'
 import { YouTubeVideo } from '../youtube/YouTubeVideo'
 
-export function ItemCard({ item, sourceName, logo }: { item: FeedItem; sourceName: string; logo?: string }) {
+interface Props {
+  item: FeedItem
+  sourceName: string
+  logo?: string
+  /** Set for episodes of a listed source: 'open' offers its whole channel, 'here' means it is on screen. */
+  channel?: 'open' | 'here'
+}
+
+export function ItemCard({ item, sourceName, logo, channel }: Props) {
   const t = useT()
   const lang = usePrefs((s) => s.lang)
   const play = usePlayer((s) => s.play)
@@ -30,7 +39,7 @@ export function ItemCard({ item, sourceName, logo }: { item: FeedItem; sourceNam
   const position = time ?? seek?.time
   const current = embed && position !== undefined ? (chapters.findLast((c) => c.time <= position)?.time ?? null) : null
   const track = item.audioUrl
-    ? { id: item.id, title: item.title, subtitle: sourceName, url: item.audioUrl, live: false, link: item.link, logo }
+    ? { id: item.id, title: item.title, subtitle: sourceName, url: item.audioUrl, live: false, link: item.link, logo, ...(channel && { channel: item.sourceId }) }
     : null
   const favorite = track ?? { id: item.id, title: item.title, subtitle: sourceName, url: item.link, live: false, page: true, logo }
   const playing = usePlayingCard(item.audioUrl)
@@ -68,6 +77,7 @@ export function ItemCard({ item, sourceName, logo }: { item: FeedItem; sourceNam
         {track && <PlayButton label={`${t('listen')} ${item.title}`} onClick={() => play(track)} />}
         {item.videoId && !embed && <PlayButton label={`${t('watch')} ${item.title}`} onClick={playVideo} />}
         {track && <DownloadButton track={track} />}
+        {channel === 'open' && <ChannelLink id={item.sourceId} name={sourceName} />}
         {chapters.length > 0 && (
           <button type="button" className="icon-action aria-expanded:ring-2 aria-expanded:ring-accent" aria-expanded={index} aria-controls={indexId} aria-label={`${t('index')}: ${item.title}`} title={t('index')} onClick={() => setIndex(!index)}>
             <Icon name="index" />

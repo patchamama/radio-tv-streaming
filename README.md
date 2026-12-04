@@ -52,6 +52,8 @@ The Android and iPhone packages open the published web app. The desktop apps bun
 - Favorites and timestamped bookmarks with notes, resume where you left off
 - Responsive layout for phones, installable as an app, works offline (shell, catalog, last feeds and downloaded episodes)
 - Offline listening: a download icon on the cards that can be kept, a menu page with everything saved, and a warning while there is no internet
+- What is played is kept automatically (the last 10, up to 300 MB each); pinned copies stay until removed
+- Every podcast episode opens its channel with up to 500 episodes
 - Transcription in the browser with a selectable Whisper model, on the GPU through WebGPU when available; audio never leaves the device
   - Simultaneous: captures the sound the player is producing, live or on demand
   - Complete file: downloads the audio and transcribes it with a progress bar while playback continues
@@ -164,6 +166,7 @@ Every push to `main` runs the tests and publishes the site to GitHub Pages: http
 | Transcription works in Safari; stale repository lists removed | 2.6.1 | Done |
 | Offline listening: saved audio, save icon on cards, connection warning | 2.7.0 | Done |
 | Spinner while saving for offline | 2.7.1 | Done |
+| Automatic and pinned offline copies; full channel view for podcasts | 2.8.0 | Done |
 
 ## Pending
 

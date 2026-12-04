@@ -10,6 +10,8 @@ import { AudiobooksPage } from './features/audiobooks/AudiobooksPage'
 import { LibraryPage } from './features/library/LibraryPage'
 import { MediathekPage } from './features/mediathek/MediathekPage'
 import { LivePage } from './features/live/LivePage'
+import { ChannelPage } from './features/channel/ChannelPage'
+import { watchAutoSave } from './shared/offline/saved'
 import { OfflinePage } from './features/offline/OfflinePage'
 import { useOnline } from './shared/offline/online'
 import { HistoryPage } from './features/history/HistoryPage'
@@ -48,6 +50,7 @@ const PAGES = {
   mediathek: () => <MediathekPage />,
   history: () => <HistoryPage />,
   offline: () => <OfflinePage />,
+  channel: () => <ChannelPage />,
 } as const
 type Page = keyof typeof PAGES
 
@@ -88,6 +91,7 @@ function Shell() {
       p === page || !catalog || !(CHANNELS as readonly string[]).includes(p) || kinds.has(p as SourceKind),
   )
   useEffect(() => recordPlayback(), [])
+  useEffect(() => watchAutoSave(), [])
   useEffect(() => {
     const onHash = () => {
       setPage(fromHash())

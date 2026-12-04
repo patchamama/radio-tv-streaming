@@ -4,7 +4,8 @@ dist/
 .atl/
 .codegraph/
 coverage/
-public/data/feeds/
+public/data/feeds
+public/data/channels/
 .DS_Store
 .playwright-mcp/
 packaging/desktop/site/

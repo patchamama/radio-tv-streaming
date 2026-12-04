@@ -21,7 +21,7 @@ beforeEach(() => {
   window.location.hash = 'radio'
   usePrefs.setState({ lang: 'en', edition: 'de', menuExpanded: true, ticker: false })
   usePlayer.getState().stop()
-  useSaved.setState({ items: {} })
+  useSaved.setState({ items: {}, saving: {}, auto: true })
   useOnline.setState({ online: true })
   vi.spyOn(navigator, 'onLine', 'get').mockImplementation(() => line)
   vi.spyOn(HTMLMediaElement.prototype, 'play').mockResolvedValue()
@@ -107,4 +107,18 @@ it('spins until the file is kept, also on the card opened again meanwhile', asyn
   await act(async () => arrive(new Response('sound')))
   const done = await screen.findByRole('button', { name: 'Remove download: Episode' })
   expect(done.querySelector('.spinner')).not.toBeInTheDocument()
+})
+
+it('pins an automatic copy, which until then can also be removed from the offline page', async () => {
+  files.set(item.audioUrl, new Response('x'))
+  useSaved.setState({ items: { [item.audioUrl]: { track: { id: 'e', title: 'Episode', url: item.audioUrl, live: false }, at: 1, pinned: false } } })
+  window.location.hash = 'offline'
+  render(<App />)
+  const main = within(screen.getByRole('main'))
+  expect(await main.findByRole('heading', { name: /Played recently/ })).toBeInTheDocument()
+  expect(main.getByRole('button', { name: 'Delete copy: Episode' })).toBeInTheDocument()
+  await userEvent.click(main.getByRole('button', { name: 'Keep offline: Episode' }))
+  expect(useSaved.getState().items[item.audioUrl].pinned).toBe(true)
+  expect(main.getByRole('heading', { name: /Pinned/ })).toBeInTheDocument()
+  expect(main.getByRole('button', { name: 'Remove download: Episode' })).toBeInTheDocument()
 })

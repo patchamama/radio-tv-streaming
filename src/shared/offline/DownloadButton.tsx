@@ -3,22 +3,26 @@ import { Icon } from '../components/Icon'
 import { useT } from '../i18n/prefs'
 import type { Track } from '../types'
 import { isDownloaded } from './downloads'
-import { canDownload, useSaved } from './saved'
+import { canDownload, isPinned, useSaved } from './saved'
 
 /** Keeps a file for listening without internet. Shown only for what can be kept. */
 export function DownloadButton({ track }: { track: Track }) {
   const t = useT()
-  const listed = useSaved((s) => !!s.items[track.url])
+  const record = useSaved((s) => s.items[track.url])
+  const listed = !!record
   const [found, setFound] = useState(false)
   const saving = useSaved((s) => !!s.saving[track.url])
   const [state, setState] = useState<'idle' | 'busy' | 'failed'>('idle')
   useEffect(() => {
     void isDownloaded(track.url).then(setFound, () => {})
-  }, [track.url])
+  }, [track.url, listed])
   if (!canDownload(track)) return null
-  const saved = listed || found
+  // A copy made by playing it can still be pinned, so it stays.
+  const temporary = !!record && !isPinned(record)
+  const saved = !temporary && (listed || found)
   const busy = saving || state === 'busy'
   const toggle = async () => {
+    if (temporary) return useSaved.getState().pin(track.url)
     setState('busy')
     try {
       const { save, drop } = useSaved.getState()
@@ -29,10 +33,10 @@ export function DownloadButton({ track }: { track: Track }) {
       setState('failed')
     }
   }
-  const text = t(busy ? 'downloading' : state === 'failed' ? 'downloadFailed' : saved ? 'removeDownload' : 'download')
+  const text = t(busy ? 'downloading' : state === 'failed' ? 'downloadFailed' : saved ? 'removeDownload' : temporary ? 'keepOffline' : 'download')
   return (
     <button type="button" className={`icon-action${saved ? ' is-saved' : ''}${busy ? ' is-busy' : ''}${state === 'failed' ? ' is-failed' : ''}`} disabled={busy} aria-busy={busy} aria-label={`${text}: ${track.title}`} title={text} onClick={() => void toggle()}>
-      {busy ? <span className="spinner" aria-hidden="true" /> : <Icon name={state === 'failed' ? 'failed' : saved ? 'saved' : 'download'} />}
+      {busy ? <span className="spinner" aria-hidden="true" /> : <Icon name={state === 'failed' ? 'failed' : saved ? 'saved' : temporary ? 'pin' : 'download'} />}
     </button>
   )
 }

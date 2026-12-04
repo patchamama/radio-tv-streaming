@@ -7,6 +7,7 @@ import { NowBadge, usePlayingCard } from '../../shared/components/NowBadge'
 import { PlayButton } from '../../shared/components/PlayButton'
 import { YouTubeMark } from '../../shared/components/YouTubeMark'
 import { formatTime } from '../../shared/format'
+import { ChannelLink } from '../../shared/components/ChannelLink'
 import { DownloadButton } from '../../shared/offline/DownloadButton'
 import { useHistory, type Seen } from '../../shared/history/store'
 import { usePrefs, useT } from '../../shared/i18n/prefs'
@@ -81,6 +82,7 @@ function SeenCard({ entry }: { entry: Seen }) {
         {inPage && !open && <PlayButton label={`${t('play')} ${track.title}`} onClick={() => { usePlayer.getState().stop(); setFrom(position ? { time: position } : null); setOpen(true) }} />}
         {!inPage && !track.page && <PlayButton label={`${t('play')} ${track.title}`} onClick={() => usePlayer.getState().play(track, position || undefined)} />}
         {!inPage && <DownloadButton track={track} />}
+        {track.channel && <ChannelLink id={track.channel} name={track.subtitle ?? track.title} />}
         {link && <ArticleLink href={link} title={track.title} />}
         <button type="button" className="btn ml-auto" aria-label={`${t('delete')}: ${track.title}`} onClick={() => useHistory.getState().forget(entry)}>{t('delete')}</button>
       </div>
