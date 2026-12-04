@@ -2,6 +2,9 @@ export const LANGS = ['es', 'en', 'de'] as const
 export type Lang = (typeof LANGS)[number]
 
 const es = {
+  noSignal: "Sin señal en vivo: este canal ya no se emite",
+  watchVideos: "Ver sus videos",
+  officialPage: "Abrir la página oficial",
   alarmSound: "Sonido de la alarma",
   chooseSound: "Elige emisora o canción",
   alarmRepeat: "Dejar activa los días siguientes",
@@ -299,6 +302,9 @@ const es = {
 export type MessageKey = keyof typeof es
 
 const en: typeof es = {
+  noSignal: "No live signal: this channel is no longer broadcast",
+  watchVideos: "Watch its videos",
+  officialPage: "Open the official page",
   alarmSound: "Alarm sound",
   chooseSound: "Choose a station or song",
   alarmRepeat: "Keep it for the following days",
@@ -594,6 +600,9 @@ const en: typeof es = {
 }
 
 const de: typeof es = {
+  noSignal: "Kein Livesignal: Dieser Sender wird nicht mehr ausgestrahlt",
+  watchVideos: "Videos ansehen",
+  officialPage: "Offizielle Seite öffnen",
   alarmSound: "Weckton",
   chooseSound: "Sender oder Titel wählen",
   alarmRepeat: "Für die nächsten Tage behalten",

@@ -1,6 +1,7 @@
 import { useQueries } from '@tanstack/react-query'
 import { useState, type FormEvent } from 'react'
 import { filterSources, normalize } from '../../shared/catalog/filter'
+import { isLive } from '../../shared/catalog/source-track'
 import { useCatalog } from '../../shared/catalog/useCatalog'
 import { ItemCard } from '../../shared/components/ItemCard'
 import { PlayButton } from '../../shared/components/PlayButton'
@@ -11,7 +12,7 @@ import { useFeeds } from '../../shared/feeds/useFeeds'
 import { usePrefs, useT } from '../../shared/i18n/prefs'
 import { usePlayer } from '../../shared/player/store'
 import { useSecrets } from '../../shared/secrets'
-import { EDITIONS, type Edition, type Source } from '../../shared/types'
+import { EDITIONS, type Edition } from '../../shared/types'
 import { cachePut } from '../../shared/cache/db'
 import { ALL, PRIVATE, searchJobs } from './jobs'
 import { providers, type ProviderId, type Result } from './providers'
@@ -106,14 +107,13 @@ function LocalResults({ query, edition }: { query: string; edition: Edition }) {
   const sources = inEdition.filter((s) => normalize(s.name).includes(needle))
   const items = feeds.items.filter((i) => normalize(`${i.title} ${i.summary}`).includes(needle)).slice(0, 30)
   if (!sources.length && !items.length) return null
-  const live = (s: Source) => s.kind === 'radio' || s.kind === 'tv'
   return (
     <section className="mb-6">
       <h2 className="mb-2 text-lg font-semibold">{t('provider.local')}</h2>
       <ul className="cards">
         {sources.map((s) => (
           <SourceCard key={s.id} source={s}>
-            {live(s) && <PlayButton label={`${t('play')} ${s.name}`} name={s.name} url={s.url} onClick={() => play({ id: s.id, title: s.name, url: s.url, live: true, video: s.kind === 'tv' })} />}
+            {isLive(s) && <PlayButton label={`${t('play')} ${s.name}`} name={s.name} url={s.url} onClick={() => play({ id: s.id, title: s.name, url: s.url, live: true, video: s.kind === 'tv' })} />}
           </SourceCard>
         ))}
         {items.map((i) => <ItemCard key={i.id} channel={inEdition.find((s) => s.id === i.sourceId)?.kind === 'podcast' ? 'open' : undefined} item={i} sourceName={inEdition.find((s) => s.id === i.sourceId)?.name ?? i.sourceId} />)}

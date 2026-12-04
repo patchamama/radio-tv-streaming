@@ -1,6 +1,6 @@
 import { MyMusicCard } from './MyMusicCard'
 import { filterSources } from '../../shared/catalog/filter'
-import { sourceTrack } from '../../shared/catalog/source-track'
+import { isLive, sourceTrack } from '../../shared/catalog/source-track'
 import { useSourceFilter } from '../../shared/catalog/useSourceFilter'
 import { useCatalog } from '../../shared/catalog/useCatalog'
 import { Filters } from '../../shared/components/Filters'
@@ -16,7 +16,7 @@ export function LivePage({ kind }: { kind: Extract<SourceKind, 'radio' | 'tv'> }
   const [filter, setFilter] = useSourceFilter()
   const play = usePlayer((s) => s.play)
   const list = filterSources(catalog.data ?? [], { ...filter, kinds: [kind] })
-  useRandomPick(list, (source) => play(sourceTrack(source)))
+  useRandomPick(list.filter(isLive), (source) => play(sourceTrack(source)))
   return (
     <>
       <Filters kinds={[kind]} value={filter} onChange={setFilter} />

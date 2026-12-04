@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { available } from '../../shared/catalog/available'
 import { filterSources } from '../../shared/catalog/filter'
-import { sourceTrack } from '../../shared/catalog/source-track'
+import { isLive, sourceTrack } from '../../shared/catalog/source-track'
 import { useSourceFilter } from '../../shared/catalog/useSourceFilter'
 import { useCatalog } from '../../shared/catalog/useCatalog'
 import { Chips } from '../../shared/components/Chips'
@@ -33,7 +33,7 @@ export function AllPage() {
   const present = available(catalog.data ?? [], { edition: filter.edition }).kinds
   useRandomPick(matching, (source) => {
     setOnly(source)
-    if (source.kind === 'radio' || source.kind === 'tv') play(sourceTrack(source))
+    if (isLive(source)) play(sourceTrack(source))
   })
   const feeds = useFeeds(list.filter((s) => s.kind === 'news' || s.kind === 'podcast' || s.kind === 'youtube'))
   // Items arrive newest first.

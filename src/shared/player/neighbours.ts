@@ -1,7 +1,7 @@
 import { useEffect } from 'react'
 import { create } from 'zustand'
 import { filterSources } from '../catalog/filter'
-import { sourceTrack } from '../catalog/source-track'
+import { isLive, sourceTrack } from '../catalog/source-track'
 import { channelEntries } from '../feeds/channel'
 import { usePrefs } from '../i18n/prefs'
 import { isLocalMusic } from '../music/local'
@@ -22,7 +22,7 @@ export async function neighboursOf(track: Track, sources: Source[], edition: Edi
   if (track.live) {
     const own = sources.find((s) => s.id === track.id)
     if (!own) return null
-    const list = filterSources(sources, { kinds: [own.kind], edition })
+    const list = filterSources(sources, { kinds: [own.kind], edition }).filter(isLive)
     const at = list.findIndex((s) => s.id === own.id)
     if (at < 0 || list.length < 2) return null
     const around = (step: number) => sourceTrack(list[(at + step + list.length) % list.length])

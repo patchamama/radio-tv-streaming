@@ -259,10 +259,11 @@
   "url": "https://dwamdstream106.akamaized.net/hls/live/2017965/dwstream106/index.m3u8",
   "homepage": "https://www.dw.com/de/",
   "cors": true,
+  "noSignal": true,
   "logo": "https://www.dw.com/images/icons/favicon-180x180.png",
   "library": {
    "type": "feed",
-   "key": "yt-dw-doku"
+   "key": "yt-dwde"
   }
  },
  {

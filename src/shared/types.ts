@@ -50,6 +50,8 @@ export interface Source {
   levels?: Level[]
   cors?: boolean
   external?: boolean
+  /** A channel that is no longer broadcast: it stays for what it offers on demand. */
+  noSignal?: boolean
 }
 
 export interface FeedItem {

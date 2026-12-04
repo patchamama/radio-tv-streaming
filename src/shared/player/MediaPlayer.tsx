@@ -7,6 +7,7 @@ import type { Track } from '../types'
 import { playerElement, playerToggle } from './element'
 import { bindMediaSession, setPlaying, updatePosition } from './media-session'
 import { useNeighbours } from './neighbours'
+import { OfficialPage } from './OfficialPage'
 import { usePlayer } from './store'
 
 const isHls = (url: string) => url.split('?')[0].endsWith('.m3u8')
@@ -37,6 +38,10 @@ export function MediaPlayer({ track }: { track: Track }) {
       void import('hls.js').then(({ default: Hls }) => {
         if (cancelled) return
         const hls = new Hls()
+        // Unlike the native player, this one reports a broken stream here and not on the element.
+        hls.on(Hls.Events.ERROR, (_, data) => {
+          if (data.fatal) setFailed(track.url)
+        })
         hls.loadSource(track.url)
         hls.attachMedia(el)
         destroy = () => hls.destroy()
@@ -162,7 +167,7 @@ export function MediaPlayer({ track }: { track: Track }) {
   return (
     <>
       {track.video ? <Sizeable title={track.title} className="w-full max-w-sm xl:max-w-none">{element}</Sizeable> : element}
-      {failed === track.url && <p role="alert" className="w-full text-sm text-red-600">{t('playError')}</p>}
+      {failed === track.url && <p role="alert" className="w-full text-sm text-red-600">{t('playError')}<OfficialPage url={track.url} /></p>}
     </>
   )
 }

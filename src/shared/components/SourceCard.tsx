@@ -1,7 +1,7 @@
 import { sharedTrack } from '../share/link'
 import { ShareButton } from '../share/ShareButton'
 import type { ReactNode } from 'react'
-import { sourceTrack } from '../catalog/source-track'
+import { isLive, sourceTrack } from '../catalog/source-track'
 import { formatWhen } from '../format'
 import { usePrefs, useT } from '../i18n/prefs'
 import { FavoriteButton } from '../library/FavoriteButton'
@@ -17,7 +17,7 @@ export function SourceCard({ source, latest, children }: { source: Source; lates
   const t = useT()
   const lang = usePrefs((s) => s.lang)
   const playing = usePlayingCard(source.url)
-  const live = source.kind === 'radio' || source.kind === 'tv'
+  const live = isLive(source)
   return (
     <li className={`card relative${playing.className}`} aria-current={playing.current}>
       {playing.on && <NowBadge />}
@@ -32,6 +32,7 @@ export function SourceCard({ source, latest, children }: { source: Source; lates
         </div>
       </div>
       {live && <LiveNow guide={source.nowPlaying} />}
+      {source.noSignal && <p className="mt-1 text-sm">{t('noSignal')}</p>}
       {latest && (
         <p className="mt-1 flex min-w-0 gap-2 text-xs opacity-70">
           <span className="shrink-0">{t('latest')}: {formatWhen(latest.date, lang)}</span>
@@ -40,6 +41,7 @@ export function SourceCard({ source, latest, children }: { source: Source; lates
       )}
       <div className="mt-2 flex flex-wrap items-center gap-3">
         {children}
+        {source.noSignal && source.library && <a className="btn" href={`#mediathek/${encodeURIComponent(source.id)}`}>{t('watchVideos')}</a>}
         {source.library && <LibraryLink source={source} />}
         <a className="icon-action" href={source.homepage} target="_blank" rel="noreferrer" aria-label={`${t('site')}: ${source.name}`} title={t('site')}>
           <Icon name="web" />
