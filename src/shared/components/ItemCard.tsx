@@ -12,6 +12,7 @@ import { Logo } from './Logo'
 import { Marquee } from './Marquee'
 import { NowBadge, usePlayingCard } from './NowBadge'
 import { PlayButton } from './PlayButton'
+import { YouTubeMark } from './YouTubeMark'
 import { YouTubeVideo } from '../youtube/YouTubeVideo'
 
 export function ItemCard({ item, sourceName, logo }: { item: FeedItem; sourceName: string; logo?: string }) {
@@ -57,6 +58,7 @@ export function ItemCard({ item, sourceName, logo }: { item: FeedItem; sourceNam
       <p className="mb-1 flex min-h-8 items-center gap-2 pr-12 text-xs font-semibold uppercase tracking-wide text-accent-text">
         <Logo src={logo} name={sourceName} size={24} />
         {sourceName}
+        {item.videoId && <YouTubeMark />}
       </p>
       <h3 className="font-semibold"><Marquee text={item.title} /></h3>
       <p className="text-sm opacity-70">{meta.join(' — ')}</p>

@@ -12,6 +12,7 @@ import { FileList } from './FileList'
 import { Marquee } from './Marquee'
 import { NowBadge, usePlayingCard } from './NowBadge'
 import { PlayButton } from './PlayButton'
+import { YouTubeMark } from './YouTubeMark'
 import { SpotifyEpisodes } from './SpotifyEpisodes'
 import { YouTubeVideo } from '../youtube/YouTubeVideo'
 import type { Result } from '../result'
@@ -48,7 +49,10 @@ export function ResultCard({ result: r }: { result: Result }) {
       {playing.on && <NowBadge />}
       {favorite.url && <FavoriteButton track={favorite} corner />}
       <h3 className="min-h-8 min-w-0 pr-12 font-semibold"><Marquee text={r.title} /></h3>
-      <p className="text-sm opacity-70">{meta.join(' — ')}</p>
+      <p className="flex items-center gap-2 text-sm">
+        {r.videoId && <YouTubeMark />}
+        <span className="opacity-70">{meta.join(' — ')}</span>
+      </p>
       {r.summary && <p className="mt-1 line-clamp-3 text-sm">{r.summary}</p>}
       {embed && r.videoId && (
         <div className="mt-2"><YouTubeVideo videoId={r.videoId} title={r.title} onClose={() => setEmbed(false)} /></div>

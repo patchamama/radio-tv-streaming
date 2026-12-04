@@ -71,6 +71,8 @@ Static web app to listen/watch information in German (plus en-GB, en-US, es-ES, 
 - S67: "pon el icono de historial que permita al pulsar en este, ver lo que se ha visto cada día organizado por la hora en que se vio." (T47)
 - S68: "permitir que el card que se está reproduciendo se pueda ampliar al tamaño de la pantalla sin maximizar directamente, se ponga de tamaño normal o minimizar." (T48)
 - S69: "en modo escritorio, al poner un video, si el mismo se ubica en modo botton el player, se ve mucho más grande que el tamaño exitente en el bottom, por otro lado, en modo escritorio la linea que separa el player y el apartado de cards debe de ser una linea movible. También debe de aparecer aquí un botón que permita cambiar el tamaño del apartado del player a maximizado, minimizado y normal que debe de aparecer en la parte superior derecha" (T49)
+- S70: "si se maximiza un video de youtube, no se muestra más los subtitulos, por otro lado, en videos de youtube debe de mostrarse el icono de youtube" (T50)
+- S71: "al reproducirse un medio, debe de registrarse cada cierto tiempo, ejemplo, 10 segundos en el historial la última posición y si se pulsa en el historial en ese video, revisa que se empiece a reproducir a partir de la última posición." (T51)
 - S9: app version shown in the frontend banner and matching git tag `vX.Y.Z`; no `.claude/` in commits; no AI co-author.
 
 ## Tasks
@@ -117,6 +119,8 @@ Static web app to listen/watch information in German (plus en-GB, en-US, es-ES, 
 | T44b | v2.3.0 chapter titles without the entry length | S64 | inline | done (tag v2.3.0) |
 | T48 | v2.4.0 playing video large, normal or minimized | S68 | inline | done (tag v2.4.0) |
 | T49 | v2.4.0 video height in a bottom player, movable line, player size buttons | S69 | inline | done (tag v2.4.0) |
+| T50 | v2.4.1 subtitles in large video; YouTube sign | S70 | inline | done (tag v2.5.0) |
+| T51 | v2.5.0 saved position in the history and continue from it | S71 | inline | done (tag v2.5.0) |
 | T1 | v0.1.0 skeleton, i18n, banner, catalog, live radio, player | S1,S3,S9 | inline | done 31e3826 (RED/GREEN, v0.1.0) |
 | T2 | v0.2.0 aggregator, news, podcasts, filters | S1,S3,S4 | inline | done (tag v0.2.0) |
 | T3 | v0.3.0 live TV, YouTube views, unified search | S1,S8 | inline | done 469d73f (tag v0.3.0) |
@@ -161,3 +165,5 @@ Static web app to listen/watch information in German (plus en-GB, en-US, es-ES, 
 - L31: S65-S67 logged. The YouTube player is followed and steered with its messages, without loading its scripts. Probe: ARTE (www.arte.tv/embeds) and RTVE (secure-embed.rtve.es) embeds play in a frame.
 - L32: S68 logged. Verified in Chromium on 2.3.0: index jumps, bar, time, pause, subtitle selector on a video with 49 subtitle tracks; none offered on videos without subtitles.
 - L33: S69 logged. Verified in Chromium: bottom video 199x112, larger as the line is dragged; maximize 1152x648; minimize keeps playing; ARTE and RTVE play in the app; large and floating video over the page; history by day and hour. The build merged translate and transform into a zero move that held a large video inside its card: rules kept apart.
+- L34: S70 logged. Not reproduced in Chromium with the app's large size (subtitles stayed in 12 of 12 samples, selector visible at 1366x700, 390x844 and 844x390); YouTube full screen could not be engaged headless. Hardened: the large layout keeps bar and subtitles inside the window, and the chosen subtitles are asked for again after full screen or size changes. Awaiting the user's confirmation on their device.
+- L35: S71 logged. The player saves every 5 s and on pause; YouTube videos every 10 s, on pause and on closing. ARTE and RTVE frames do not tell their position. Within 15 s of the end counts as finished.

@@ -5,6 +5,8 @@ import { Logo } from '../../shared/components/Logo'
 import { Marquee } from '../../shared/components/Marquee'
 import { NowBadge, usePlayingCard } from '../../shared/components/NowBadge'
 import { PlayButton } from '../../shared/components/PlayButton'
+import { YouTubeMark } from '../../shared/components/YouTubeMark'
+import { formatTime } from '../../shared/format'
 import { useHistory, type Seen } from '../../shared/history/store'
 import { usePrefs, useT } from '../../shared/i18n/prefs'
 import { usePlayer } from '../../shared/player/store'
@@ -50,29 +52,33 @@ export function HistoryPage() {
 function SeenCard({ entry }: { entry: Seen }) {
   const t = useT()
   const lang = usePrefs((s) => s.lang)
+  // Where the open video was asked to start; it stays while the saved position moves on.
+  const [from, setFrom] = useState<{ time: number } | null>(null)
   const [open, setOpen] = useState(false)
-  const { track, videoId, embed } = entry
+  const { track, videoId, embed, position } = entry
   const playing = usePlayingCard(track.page ? undefined : track.url)
   const link = track.page ? track.url : track.link
   const inPage = !!(videoId || embed)
   return (
     <li className={`card relative${playing.className}`} aria-current={playing.current}>
       {playing.on && <NowBadge />}
-      {open && videoId && <YouTubeVideo videoId={videoId} title={track.title} onClose={() => setOpen(false)} />}
+      {open && videoId && <YouTubeVideo videoId={videoId} title={track.title} seek={from} onClose={() => setOpen(false)} />}
       {open && !videoId && embed && <FrameVideo src={embed} title={track.title} onClose={() => setOpen(false)} />}
       <div className="flex items-center gap-3">
         <time className="shrink-0 font-mono text-sm font-semibold tabular-nums" dateTime={new Date(entry.at).toISOString()}>
           {new Date(entry.at).toLocaleTimeString(lang, { hour: '2-digit', minute: '2-digit', hourCycle: 'h23' })}
         </time>
         <Logo src={track.logo} name={track.title} />
+        {videoId && <YouTubeMark />}
         <div className="min-w-0 flex-1">
           <h4 className="font-semibold"><Marquee text={track.title} /></h4>
           {track.subtitle && <p className="truncate text-sm opacity-70">{track.subtitle}</p>}
+          {!!position && <p className="text-sm font-medium text-accent-text">{t('stoppedAt')} {formatTime(position)}</p>}
         </div>
       </div>
       <div className="mt-2 flex flex-wrap items-center gap-3">
-        {inPage && !open && <PlayButton label={`${t('play')} ${track.title}`} onClick={() => { usePlayer.getState().stop(); setOpen(true) }} />}
-        {!inPage && !track.page && <PlayButton label={`${t('play')} ${track.title}`} onClick={() => usePlayer.getState().play(track)} />}
+        {inPage && !open && <PlayButton label={`${t('play')} ${track.title}`} onClick={() => { usePlayer.getState().stop(); setFrom(position ? { time: position } : null); setOpen(true) }} />}
+        {!inPage && !track.page && <PlayButton label={`${t('play')} ${track.title}`} onClick={() => usePlayer.getState().play(track, position || undefined)} />}
         {link && <ArticleLink href={link} title={track.title} />}
         <button type="button" className="btn ml-auto" aria-label={`${t('delete')}: ${track.title}`} onClick={() => useHistory.getState().forget(entry)}>{t('delete')}</button>
       </div>

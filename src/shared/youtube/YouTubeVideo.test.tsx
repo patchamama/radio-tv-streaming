@@ -1,4 +1,4 @@
-import { act, fireEvent, render, screen } from '@testing-library/react'
+import { act, fireEvent, render, screen, waitFor } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { usePrefs } from '../i18n/prefs'
 import { YouTubeVideo } from './YouTubeVideo'
@@ -51,4 +51,20 @@ it('offers subtitles only when the video has them', async () => {
   expect(commands().slice(-2)).toMatchObject([{ func: 'loadModule', args: ['captions'] }, { func: 'setOption', args: ['captions', 'track', { languageCode: 'de' }] }])
   await userEvent.selectOptions(select, 'Off')
   expect(commands().at(-1)).toMatchObject({ func: 'unloadModule', args: ['captions'] })
+})
+
+it('asks again for the chosen subtitles after going full screen or changing size', async () => {
+  const { says, commands } = setup()
+  says({ currentTime: 1, duration: 10, captions: { tracklist: [{ languageCode: 'de', displayName: 'German' }] } })
+  const again = () => commands().filter((c) => c.func === 'setOption').length
+  await userEvent.selectOptions(screen.getByRole('combobox', { name: 'Subtitles' }), 'German')
+  expect(again()).toBe(1)
+  act(() => void document.dispatchEvent(new Event('fullscreenchange')))
+  await waitFor(() => expect(again()).toBe(2))
+  await userEvent.click(screen.getByRole('button', { name: 'Large' }))
+  await waitFor(() => expect(again()).toBe(3))
+  await userEvent.selectOptions(screen.getByRole('combobox', { name: 'Subtitles' }), 'Off')
+  act(() => void document.dispatchEvent(new Event('fullscreenchange')))
+  await new Promise((done) => setTimeout(done, 900))
+  expect(again()).toBe(3)
 })

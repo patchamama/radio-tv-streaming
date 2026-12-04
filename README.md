@@ -89,7 +89,8 @@ The Android and iPhone packages open the published web app. The desktop apps bun
 - phoenix, tagesschau24, ARTE and RTVE programmes play inside the app, and still open in a new tab
 - A playing video can fill the window, return to its size, float in a corner or be closed
 - On wide screens the line between the player and the cards can be moved, and the player maximized, restored or minimized
-- History of what was watched and listened to, by day and hour
+- History of what was watched and listened to, by day and hour; choosing a line continues where it was left
+- YouTube videos carry the YouTube sign; their chosen subtitles are kept when the video changes size
 - YouTube videos have a playback bar with the time, and a subtitle selector when the video has subtitles
 - Levels, categories and channel icons appear only when something is behind them
 - Installers for macOS, Windows, Linux, Android and iPhone with every release
@@ -155,6 +156,8 @@ Every push to `main` runs the tests and publishes the site to GitHub Pages: http
 | Video index from the description, with jumps to each time | 2.3.0 | Done |
 | Playback bar with time and subtitles for YouTube videos | 2.3.0 | Done |
 | ARTE and RTVE playback in the app, history, video sizes, resizable player | 2.4.0 | Done |
+| YouTube sign; subtitles kept in large and full screen video | 2.5.0 | Done |
+| Saved positions in the history, continued when chosen | 2.5.0 | Done |
 
 ## Pending
 

@@ -2,6 +2,7 @@ import { formatTime } from '../../shared/format'
 import { ArticleLink } from '../../shared/components/ArticleLink'
 import { Logo } from '../../shared/components/Logo'
 import { PlayButton } from '../../shared/components/PlayButton'
+import { YouTubeMark } from '../../shared/components/YouTubeMark'
 import { useT } from '../../shared/i18n/prefs'
 import { FavoriteButton } from '../../shared/library/FavoriteButton'
 import { alive, useLibrary } from '../../shared/library/store'
@@ -24,6 +25,7 @@ export function LibraryPage() {
           <li key={f.id} className={`card with-corner relative flex flex-wrap items-center gap-3${f.track.url === playingUrl ? ' playing' : ''}`} aria-current={f.track.url === playingUrl || undefined}>
             <FavoriteButton track={f.track} corner />
             <Logo src={f.track.logo} name={f.track.title} />
+            {f.track.url.startsWith('https://www.youtube.com/watch') && <YouTubeMark />}
             <span className="min-w-0 flex-1 truncate">{f.track.title}</span>
             {f.track.page ? (
               <ArticleLink href={f.track.url} title={f.track.title} />

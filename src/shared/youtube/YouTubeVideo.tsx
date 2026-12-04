@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { formatTime } from '../format'
+import { markVideo } from '../history/store'
 import { useT } from '../i18n/prefs'
 import { Icon } from '../components/Icon'
 import { Sizeable } from '../components/Sizeable'
@@ -54,9 +55,59 @@ export function YouTubeVideo({ videoId, title, seek, onTime, onClose }: Props) {
     command('setOption', 'captions', 'track', { languageCode: code })
   }
 
+  // The player can drop the subtitles when it changes size, so the chosen ones are asked for again.
+  const wanted = useRef('')
+  const steer = useRef(command)
+  useEffect(() => {
+    wanted.current = subtitles ?? ''
+    steer.current = command
+  })
+  useEffect(() => {
+    let timer: ReturnType<typeof setTimeout>
+    const restore = () => {
+      clearTimeout(timer)
+      timer = setTimeout(() => {
+        if (!wanted.current) return
+        steer.current('loadModule', 'captions')
+        steer.current('setOption', 'captions', 'track', { languageCode: wanted.current })
+      }, 600)
+    }
+    document.addEventListener('fullscreenchange', restore)
+    const sizes = window.ResizeObserver && new ResizeObserver(restore)
+    sizes?.observe(frame.current!)
+    return () => {
+      clearTimeout(timer)
+      document.removeEventListener('fullscreenchange', restore)
+      sizes?.disconnect()
+    }
+  }, [])
+  const [size, setSize] = useState('normal')
+  useEffect(() => {
+    if (size === 'normal' && !wanted.current) return
+    document.dispatchEvent(new Event('fullscreenchange'))
+  }, [size])
+
+  // The history keeps where the video is: every ten seconds, when paused and when it goes away.
+  const where = useRef({ time: 0, duration: 0, saved: 0 })
+  useEffect(() => {
+    if (!state.duration || state.time < 1) return
+    const at = where.current
+    at.time = state.time
+    at.duration = state.duration
+    if (state.playing && Math.abs(state.time - at.saved) < 10) return
+    at.saved = state.time
+    markVideo(videoId, state.time, state.duration)
+  }, [videoId, state.time, state.duration, state.playing])
+  useEffect(() => {
+    const at = where.current
+    return () => {
+      if (at.time) markVideo(videoId, at.time, at.duration)
+    }
+  }, [videoId])
+
   const query = `autoplay=1&enablejsapi=1&origin=${encodeURIComponent(window.location.origin)}${address === undefined ? '' : `&start=${address}`}`
   return (
-    <Sizeable title={title} className="mb-2" onClose={onClose}>
+    <Sizeable title={title} className="mb-2" onClose={onClose} onSize={setSize}>
       <iframe
         ref={frame}
         onLoad={listen}

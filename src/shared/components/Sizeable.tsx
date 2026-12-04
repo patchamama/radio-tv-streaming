@@ -1,4 +1,4 @@
-import { useEffect, useState, type ReactNode } from 'react'
+import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { useT } from '../i18n/prefs'
 import { Icon } from './Icon'
 
@@ -8,9 +8,18 @@ type Size = 'normal' | 'large' | 'mini'
  * Lets a video fill the window, keep its place or float in a corner. Only styles change:
  * moving the video in the page would start it again.
  */
-export function Sizeable({ title, className = '', onClose, children }: { title: string; className?: string; onClose?: () => void; children: ReactNode }) {
+export function Sizeable({ title, className = '', onClose, onSize, children }: { title: string; className?: string; onClose?: () => void; onSize?: (size: Size) => void; children: ReactNode }) {
   const t = useT()
   const [size, setSize] = useState<Size>('normal')
+  const told = useRef(onSize)
+  const first = useRef(true)
+  useEffect(() => {
+    told.current = onSize
+  })
+  useEffect(() => {
+    if (first.current) first.current = false
+    else told.current?.(size)
+  }, [size])
   useEffect(() => {
     if (size !== 'large') return
     const leave = (e: KeyboardEvent) => e.key === 'Escape' && setSize('normal')

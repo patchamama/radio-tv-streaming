@@ -102,8 +102,11 @@ body {
 /* A playing video keeps its place, fills the window or floats in a corner. Only styles change, so it never restarts. */
 .size-tools { @apply mb-1 flex justify-end gap-1; }
 .size-button { @apply flex h-8 w-8 cursor-pointer items-center justify-center rounded-full border border-slate-300 hover:border-accent hover:text-accent-text dark:border-slate-700; }
-.sizeable.size-large { @apply fixed inset-0 m-0 flex max-w-none flex-col justify-center overflow-y-auto bg-white p-3 text-slate-900 dark:bg-slate-950 dark:text-slate-100; z-index: 60; padding-top: max(0.75rem, env(safe-area-inset-top)); }
-.size-large > .size-body { width: 100%; max-width: max(18rem, calc((100dvh - 12rem) * 16 / 9)); margin-inline: auto; }
+.sizeable.size-large { @apply fixed inset-0 m-0 flex max-w-none flex-col bg-white p-3 text-slate-900 dark:bg-slate-950 dark:text-slate-100; z-index: 60; padding-top: max(0.75rem, env(safe-area-inset-top)); padding-bottom: max(0.75rem, env(safe-area-inset-bottom)); }
+/* The video takes what is left after the buttons, the bar and the subtitles: they never leave the window. */
+.sizeable.size-large > .size-body { display: flex; min-height: 0; width: 100%; flex: 1 1 0; flex-direction: column; }
+.sizeable.size-large > .size-body > :is(iframe, video) { aspect-ratio: auto; min-height: 0; max-height: none; width: 100%; flex: 1 1 0; }
+.sizeable.size-large .video-bar, .sizeable.size-large .size-tools { flex-shrink: 0; }
 .sizeable.size-mini { @apply fixed right-2 m-0 rounded-lg border border-slate-300 bg-white p-1 shadow-2xl dark:border-slate-700 dark:bg-slate-900; z-index: 40; bottom: calc(9rem + env(safe-area-inset-bottom)); width: 14rem; }
 .size-mini .video-bar { display: none; }
 /* A card that lifts or blurs would hold a fixed video inside itself. */

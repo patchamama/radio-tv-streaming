@@ -2,6 +2,7 @@ export const LANGS = ['es', 'en', 'de'] as const
 export type Lang = (typeof LANGS)[number]
 
 const es = {
+  stoppedAt: "Quedó en",
   resizePlayer: "Cambiar tamaño del reproductor",
   playerMax: "Maximizar reproductor",
   playerNormal: "Reproductor normal",
@@ -232,6 +233,7 @@ const es = {
 export type MessageKey = keyof typeof es
 
 const en: typeof es = {
+  stoppedAt: "Stopped at",
   resizePlayer: "Resize player",
   playerMax: "Maximize player",
   playerNormal: "Normal player",
@@ -460,6 +462,7 @@ const en: typeof es = {
 }
 
 const de: typeof es = {
+  stoppedAt: "Stand bei",
   resizePlayer: "Playergröße ändern",
   playerMax: "Player maximieren",
   playerNormal: "Normaler Player",
