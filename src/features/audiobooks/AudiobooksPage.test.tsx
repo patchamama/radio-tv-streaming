@@ -26,5 +26,5 @@ it('lists audiobooks by language and genre, then their chapters', async () => {
   const url = decodeURIComponent(String(fetch.mock.calls.filter(([u]) => u.includes('advancedsearch')).at(-1)![0]))
   expect(url).toContain('subject:(poetry)')
   await userEvent.click(await screen.findByRole('button', { name: 'episodes' }))
-  expect(await screen.findByRole('button', { name: /Chapter 1/ })).toBeInTheDocument()
+  expect(await screen.findByRole('button', { name: /▶ Chapter 1/ })).toBeInTheDocument()
 })

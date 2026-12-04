@@ -10,6 +10,8 @@ import { AudiobooksPage } from './features/audiobooks/AudiobooksPage'
 import { LibraryPage } from './features/library/LibraryPage'
 import { MediathekPage } from './features/mediathek/MediathekPage'
 import { LivePage } from './features/live/LivePage'
+import { OfflinePage } from './features/offline/OfflinePage'
+import { useOnline } from './shared/offline/online'
 import { HistoryPage } from './features/history/HistoryPage'
 import { recordPlayback } from './shared/history/store'
 import { available } from './shared/catalog/available'
@@ -45,6 +47,7 @@ const PAGES = {
   settings: () => <SettingsPage />,
   mediathek: () => <MediathekPage />,
   history: () => <HistoryPage />,
+  offline: () => <OfflinePage />,
 } as const
 type Page = keyof typeof PAGES
 
@@ -55,7 +58,7 @@ const NAV = ['all', 'radio', 'tv', 'news', 'podcast', 'youtube', 'audiobooks', '
 const CHANNELS = ['radio', 'tv', 'news', 'podcast', 'youtube'] as const
 
 const FILTERED: Page[] = ['all', 'radio', 'tv', 'news', 'podcast', 'youtube', 'audiobooks']
-const isPanel = (page: Page) => page === 'search' || page === 'settings'
+const isPanel = (page: Page) => page === 'search' || page === 'settings' || page === 'offline'
 
 const fromHash = (): Page => {
   takeSourceFromAddress()
@@ -67,6 +70,7 @@ function Shell() {
   const t = useT()
   const lang = usePrefs((s) => s.lang)
   const playing = usePlayer((s) => !!s.track)
+  const online = useOnline((s) => s.online)
   const [page, setPage] = useState(fromHash)
   // The address to return to when search or settings are closed with their own icon.
   const [previous, setPrevious] = useState(() =>
@@ -174,14 +178,14 @@ function Shell() {
               )}
               <div className={menuExpanded ? 'contents' : 'ml-auto flex items-center gap-1'}>
                 <EditionMenu />
-                {(['search', 'settings'] as const).map((p) => (
+                {(['offline', 'search', 'settings'] as const).map((p) => (
                   <a
                     key={p}
                     href={`#${p === page ? previous : p}`}
                     aria-current={p === page ? 'page' : undefined}
-                    aria-label={t(`nav.${p}`)}
-                    title={t(`nav.${p}`)}
-                    className="top-button shrink-0"
+                    aria-label={t(p === 'offline' ? 'offlineListening' : `nav.${p}`)}
+                    title={t(p === 'offline' ? 'offlineListening' : `nav.${p}`)}
+                    className={`top-button shrink-0${p === 'offline' && !online ? ' is-offline' : ''}`}
                   >
                     <Icon name={p} size={22} />
                   </a>

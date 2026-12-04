@@ -23,3 +23,9 @@ export async function offlineUrl(url: string): Promise<string | null> {
 export async function removeDownload(url: string): Promise<void> {
   await (await store())?.delete(url)
 }
+
+/** The addresses kept, or null where the browser has no storage for them. */
+export async function savedUrls(): Promise<string[] | null> {
+  const cache = await store()
+  return cache ? (await cache.keys()).map((request) => request.url) : null
+}

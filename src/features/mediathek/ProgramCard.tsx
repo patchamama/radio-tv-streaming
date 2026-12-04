@@ -1,6 +1,7 @@
 import { useQuery } from '@tanstack/react-query'
 import { useState } from 'react'
 import { FrameVideo } from '../../shared/components/FrameVideo'
+import { DownloadButton } from '../../shared/offline/DownloadButton'
 import { useHistory } from '../../shared/history/store'
 import { ArticleLink } from '../../shared/components/ArticleLink'
 import { NowBadge, usePlayingCard } from '../../shared/components/NowBadge'
@@ -44,6 +45,7 @@ export function ProgramCard({ program, source }: { program: Program; source: Sou
       <div className="mt-auto flex flex-wrap items-center gap-3 pt-3">
         {track && <PlayButton label={`${t('watch')} ${program.title}`} onClick={() => usePlayer.getState().play(track)} />}
         {embed && !open && <PlayButton label={`${t('watch')} ${program.title}`} onClick={openEmbed} />}
+        {track && <DownloadButton track={track} />}
         <ArticleLink href={program.link} title={program.title} />
       </div>
     </li>

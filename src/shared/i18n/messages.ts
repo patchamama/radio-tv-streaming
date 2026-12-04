@@ -2,6 +2,12 @@ export const LANGS = ['es', 'en', 'de'] as const
 export type Lang = (typeof LANGS)[number]
 
 const es = {
+  openSaved: "Ver guardados",
+  "nav.offline": "Sin conexión",
+  offlineListening: "Escucha sin conexión",
+  connection: "Conexión",
+  offlineHelp: "Lo que guardas con el icono de descarga de las cards se puede escuchar sin Internet en este dispositivo.",
+  nothingSaved: "Todavía no hay nada guardado.",
   reposSkipped: "Los repositorios no se actualizaron: la bóveda está bloqueada.",
   sourcesTitle: "Fuentes",
   updateSources: "Actualizar fuentes",
@@ -165,7 +171,7 @@ const es = {
   loadingModel: "Cargando modelo…",
   transcribeError: "No se puede leer este audio directamente. Prueba con el micrófono.",
   micError: "No se pudo usar el micrófono o el modelo.",
-  offline: "Sin conexión: se muestran los datos guardados.",
+  offline: "Sin conexión a Internet. Se muestran los datos guardados.",
   download: "Descargar",
   downloading: "Descargando…",
   removeDownload: "Quitar descarga",
@@ -239,6 +245,12 @@ const es = {
 export type MessageKey = keyof typeof es
 
 const en: typeof es = {
+  openSaved: "Open saved",
+  "nav.offline": "Offline",
+  offlineListening: "Offline listening",
+  connection: "Connection",
+  offlineHelp: "What you keep with the download icon of the cards can be played on this device without internet.",
+  nothingSaved: "Nothing saved yet.",
   reposSkipped: "The repositories were not updated: the vault is locked.",
   sourcesTitle: "Sources",
   updateSources: "Update sources",
@@ -402,7 +414,7 @@ const en: typeof es = {
   loadingModel: "Loading model…",
   transcribeError: "This audio cannot be read directly. Try the microphone.",
   micError: "The microphone or the model could not be used.",
-  offline: "Offline: showing saved data.",
+  offline: "No internet connection. Saved data is shown.",
   download: "Download",
   downloading: "Downloading…",
   removeDownload: "Remove download",
@@ -474,6 +486,12 @@ const en: typeof es = {
 }
 
 const de: typeof es = {
+  openSaved: "Gespeichertes öffnen",
+  "nav.offline": "Offline",
+  offlineListening: "Offline hören",
+  connection: "Verbindung",
+  offlineHelp: "Was du mit dem Download-Symbol der Karten speicherst, läuft auf diesem Gerät ohne Internet.",
+  nothingSaved: "Noch nichts gespeichert.",
   reposSkipped: "Die Repositorys wurden nicht aktualisiert: Der Tresor ist gesperrt.",
   sourcesTitle: "Quellen",
   updateSources: "Quellen aktualisieren",
@@ -637,7 +655,7 @@ const de: typeof es = {
   loadingModel: "Modell wird geladen…",
   transcribeError: "Dieses Audio kann nicht direkt gelesen werden. Versuche das Mikrofon.",
   micError: "Mikrofon oder Modell nicht nutzbar.",
-  offline: "Offline: gespeicherte Daten werden angezeigt.",
+  offline: "Keine Internetverbindung. Gespeicherte Daten werden angezeigt.",
   download: "Herunterladen",
   downloading: "Wird geladen…",
   removeDownload: "Download entfernen",

@@ -1,17 +1,17 @@
-import { useSyncExternalStore } from 'react'
+import { useEffect } from 'react'
 import { useT } from '../i18n/prefs'
+import { useOnline, watchConnection } from './online'
 
-const subscribe = (fn: () => void) => {
-  window.addEventListener('online', fn)
-  window.addEventListener('offline', fn)
-  return () => {
-    window.removeEventListener('online', fn)
-    window.removeEventListener('offline', fn)
-  }
-}
-
+/** A message that stays on screen for as long as there is no internet. */
 export function OfflineNotice() {
   const t = useT()
-  const online = useSyncExternalStore(subscribe, () => navigator.onLine)
-  return online ? null : <p role="status" className="bg-amber-200 px-4 py-2 text-center text-sm text-amber-950">{t('offline')}</p>
+  const online = useOnline((s) => s.online)
+  useEffect(() => watchConnection(), [])
+  if (online) return null
+  return (
+    <div role="status" aria-label={t('connection')} className="toast">
+      <span>{t('offline')}</span>
+      <a className="font-semibold underline" href="#offline">{t('openSaved')}</a>
+    </div>
+  )
 }

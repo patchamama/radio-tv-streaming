@@ -1,6 +1,7 @@
 import { useQuery } from '@tanstack/react-query'
 import { useState } from 'react'
 import { useHistory } from '../history/store'
+import { DownloadButton } from '../offline/DownloadButton'
 import { archiveFiles } from '../archive'
 import { ItemCard } from './ItemCard'
 import { parseFeed } from '../feeds/parse'
@@ -68,6 +69,7 @@ export function ResultCard({ result: r }: { result: Result }) {
             setEmbed(true)
           }} />
         )}
+        {r.track && <DownloadButton track={r.track} />}
         {(r.feedUrl || r.archiveId) && (
           <button className="btn" aria-expanded={open} onClick={() => setOpen(!open)}>{t('episodes')}</button>
         )}

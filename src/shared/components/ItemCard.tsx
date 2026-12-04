@@ -1,5 +1,6 @@
 import { useId, useState } from 'react'
 import { useHistory } from '../history/store'
+import { DownloadButton } from '../offline/DownloadButton'
 import { formatWhen } from '../format'
 import { useT, usePrefs } from '../i18n/prefs'
 import { FavoriteButton } from '../library/FavoriteButton'
@@ -66,6 +67,7 @@ export function ItemCard({ item, sourceName, logo }: { item: FeedItem; sourceNam
       <div className="mt-auto flex flex-wrap items-center gap-3 pt-3">
         {track && <PlayButton label={`${t('listen')} ${item.title}`} onClick={() => play(track)} />}
         {item.videoId && !embed && <PlayButton label={`${t('watch')} ${item.title}`} onClick={playVideo} />}
+        {track && <DownloadButton track={track} />}
         {chapters.length > 0 && (
           <button type="button" className="icon-action aria-expanded:ring-2 aria-expanded:ring-accent" aria-expanded={index} aria-controls={indexId} aria-label={`${t('index')}: ${item.title}`} title={t('index')} onClick={() => setIndex(!index)}>
             <Icon name="index" />

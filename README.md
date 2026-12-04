@@ -51,6 +51,7 @@ The Android and iPhone packages open the published web app. The desktop apps bun
 - Optional synchronization of favorites, bookmarks and custom sources to a GitHub repository
 - Favorites and timestamped bookmarks with notes, resume where you left off
 - Responsive layout for phones, installable as an app, works offline (shell, catalog, last feeds and downloaded episodes)
+- Offline listening: a download icon on the cards that can be kept, a menu page with everything saved, and a warning while there is no internet
 - Transcription in the browser with a selectable Whisper model, on the GPU through WebGPU when available; audio never leaves the device
   - Simultaneous: captures the sound the player is producing, live or on demand
   - Complete file: downloads the audio and transcribes it with a progress bar while playback continues
@@ -161,6 +162,7 @@ Every push to `main` runs the tests and publishes the site to GitHub Pages: http
 | Saved positions in the history, continued when chosen | 2.5.0 | Done |
 | Update sources button | 2.6.0 | Done |
 | Transcription works in Safari; stale repository lists removed | 2.6.1 | Done |
+| Offline listening: saved audio, save icon on cards, connection warning | 2.7.0 | Done |
 
 ## Pending
 

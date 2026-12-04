@@ -136,3 +136,9 @@ section:has(.size-large) { z-index: 60; }
   .panel-flat .panel-media .sizeable.size-normal { width: auto; max-width: 100%; }
   .panel-flat .panel-media .size-normal video { width: auto; max-width: 100%; height: clamp(6rem, calc(var(--player-h, 15rem) - 8rem), 70vh); }
 }
+
+/* Without internet: a message that stays, and the offline icon calls for attention. */
+.toast { @apply sticky top-2 mx-auto my-2 flex w-fit max-w-[calc(100%-1rem)] flex-wrap items-center justify-center gap-x-3 rounded-2xl bg-amber-300 px-4 py-2 text-center text-sm text-amber-950 shadow-lg; z-index: 70; }
+.banner .top-button.is-offline { @apply bg-amber-300 text-amber-950 ring-2 ring-white; }
+.icon-action.is-saved { @apply border-accent bg-accent text-white hover:text-white; }
+.icon-action.is-failed { @apply border-red-500 text-red-600; }
