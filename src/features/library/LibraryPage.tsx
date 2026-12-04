@@ -1,3 +1,5 @@
+import { sharedTrack } from '../../shared/share/link'
+import { ShareButton } from '../../shared/share/ShareButton'
 import { formatTime } from '../../shared/format'
 import { ArticleLink } from '../../shared/components/ArticleLink'
 import { Logo } from '../../shared/components/Logo'
@@ -33,6 +35,7 @@ export function LibraryPage() {
               <PlayButton label={`${t('play')} ${f.track.title}`} onClick={() => play(f.track)} />
             )}
             {!f.track.live && !f.track.page && <DownloadButton track={f.track} />}
+            <ShareButton item={sharedTrack(f.track)} />
           </li>
         ))}
       </ul>

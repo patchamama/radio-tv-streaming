@@ -16,6 +16,8 @@ import { AlarmWatch } from './shared/alarm/AlarmWatch'
 import { runAction } from './shared/gestures/actions'
 import { useGestures } from './shared/gestures/store'
 import { useGestureEvents } from './shared/gestures/useGestureEvents'
+import { SharedPage } from './features/shared/SharedPage'
+import { parseShared } from './shared/share/link'
 import { OfflinePage } from './features/offline/OfflinePage'
 import { useOnline } from './shared/offline/online'
 import { HistoryPage } from './features/history/HistoryPage'
@@ -57,6 +59,7 @@ const PAGES = {
   mediathek: () => <MediathekPage />,
   history: () => <HistoryPage />,
   offline: () => <OfflinePage />,
+  shared: () => <SharedPage />,
   channel: () => <ChannelPage />,
 } as const
 type Page = keyof typeof PAGES
@@ -72,6 +75,8 @@ const isPanel = (page: Page) => page === 'search' || page === 'settings' || page
 
 const fromHash = (): Page => {
   takeSourceFromAddress()
+  // A shared link carries its content in the query and opens on it until another page is chosen.
+  if (!window.location.hash && parseShared(window.location.search)) return 'shared'
   const page = window.location.hash.slice(1).split('/')[0]
   return page in PAGES ? (page as Page) : 'radio'
 }

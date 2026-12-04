@@ -1,3 +1,5 @@
+import { sharedTrack } from '../../shared/share/link'
+import { ShareButton } from '../../shared/share/ShareButton'
 import { useQuery } from '@tanstack/react-query'
 import { useState } from 'react'
 import { FrameVideo } from '../../shared/components/FrameVideo'
@@ -47,6 +49,7 @@ export function ProgramCard({ program, source }: { program: Program; source: Sou
         {embed && !open && <PlayButton label={`${t('watch')} ${program.title}`} onClick={openEmbed} />}
         {track && <DownloadButton track={track} />}
         <ArticleLink href={program.link} title={program.title} />
+        <ShareButton item={track ? sharedTrack(track) : { title: program.title, from: source.name, embed, page: program.link }} />
       </div>
     </li>
   )

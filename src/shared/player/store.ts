@@ -32,7 +32,9 @@ export const usePlayer = create<PlayerState>()(
       play: (track, at) =>
         set((s) => {
           const same = s.track?.url === track.url
-          const page = typeof window === 'undefined' ? '' : window.location.hash.slice(1).split('/')[0] || 'radio'
+          const address = typeof window === 'undefined' ? null : window.location
+          // A shared link opens without a page of the menu.
+          const page = !address ? '' : address.hash.slice(1).split('/')[0] || (address.search.includes('share=1') ? 'shared' : 'radio')
           return { track: same ? s.track : track, seekTo: at ?? null, time: at ?? 0, autoplay: true, origin: same ? s.origin : page }
         }),
       stop: () => set({ track: null }),

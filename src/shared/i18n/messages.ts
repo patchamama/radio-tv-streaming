@@ -2,6 +2,10 @@ export const LANGS = ['es', 'en', 'de'] as const
 export type Lang = (typeof LANGS)[number]
 
 const es = {
+  share: "Compartir",
+  linkCopied: "Enlace copiado",
+  sharedWithYou: "Compartido contigo",
+  brokenLink: "Este enlace no se puede leer.",
   "action.channel-play": "Reproducir el siguiente del canal activo",
   "action.channel-next": "Mostrar la siguiente entrada de ese canal",
   gestures: "Gestos",
@@ -276,6 +280,10 @@ const es = {
 export type MessageKey = keyof typeof es
 
 const en: typeof es = {
+  share: "Share",
+  linkCopied: "Link copied",
+  sharedWithYou: "Shared with you",
+  brokenLink: "This link cannot be read.",
   "action.channel-play": "Play the next one of the active channel",
   "action.channel-next": "Show the next entry of that channel",
   gestures: "Gestures",
@@ -548,6 +556,10 @@ const en: typeof es = {
 }
 
 const de: typeof es = {
+  share: "Teilen",
+  linkCopied: "Link kopiert",
+  sharedWithYou: "Mit dir geteilt",
+  brokenLink: "Dieser Link kann nicht gelesen werden.",
   "action.channel-play": "Nächsten Beitrag des aktiven Senders abspielen",
   "action.channel-next": "Nächsten Beitrag dieses Senders zeigen",
   gestures: "Gesten",

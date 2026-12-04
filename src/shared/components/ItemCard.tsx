@@ -1,3 +1,5 @@
+import { sharedTrack } from '../share/link'
+import { ShareButton } from '../share/ShareButton'
 import { useId, useState } from 'react'
 import { useHistory } from '../history/store'
 import { DownloadButton } from '../offline/DownloadButton'
@@ -84,6 +86,7 @@ export function ItemCard({ item, sourceName, logo, channel }: Props) {
           </button>
         )}
         {item.link && <ArticleLink href={item.link} title={item.title} />}
+        <ShareButton item={item.videoId ? { title: item.title, from: sourceName, logo, yt: item.videoId } : track ? sharedTrack(track) : { title: item.title, from: sourceName, logo, page: item.link }} />
       </div>
       {index && chapters.length > 0 && (
         <ChapterList id={indexId} chapters={chapters} current={current} onChoose={(chosen) => { setSeek({ time: chosen }); setTime(chosen); playVideo() }} />

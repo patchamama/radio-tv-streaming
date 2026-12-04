@@ -1,3 +1,5 @@
+import { sharedTrack } from '../../shared/share/link'
+import { ShareButton } from '../../shared/share/ShareButton'
 import { useEffect } from 'react'
 import { ChannelLink } from '../../shared/components/ChannelLink'
 import { Icon } from '../../shared/components/Icon'
@@ -70,6 +72,7 @@ function SavedCard({ saved }: { saved: Saved }) {
           </button>
         )}
         {track.channel && <ChannelLink id={track.channel} name={track.subtitle ?? track.title} />}
+        <ShareButton item={sharedTrack(track)} />
       </div>
     </li>
   )

@@ -1,3 +1,5 @@
+import { sharedTrack } from '../share/link'
+import { ShareButton } from '../share/ShareButton'
 import { useEffect, useState, type ReactNode } from 'react'
 import { Icon } from '../components/Icon'
 import { LiveNow } from '../components/LiveNow'
@@ -75,6 +77,7 @@ export function PlayerBar({ tools, below }: { tools?: (track: Track) => ReactNod
           )}
           {!track.live && !spotify && <DownloadButton key={track.url} track={track} />}
           {!track.live && <BookmarkForm key={track.id} track={track} />}
+          <ShareButton key={`share:${track.url}`} item={sharedTrack(track)} />
           {!spotify && tools?.(track)}
         </div>
       </div>

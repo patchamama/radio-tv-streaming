@@ -1,6 +1,6 @@
+import { APP_URL } from '../../shared/share/link'
 import { parseRepo } from './sync'
 
-const APP = 'https://patchamama.github.io/radio-tv-streaming/'
 
 export interface SourceLink {
   repo: string
@@ -11,7 +11,7 @@ export interface SourceLink {
 /** The address a QR code carries. It travels after "#", which browsers never send to a server. */
 export function sourceLink({ repo, name, token }: SourceLink): string {
   const query = new URLSearchParams({ repo, ...(name ? { name } : {}), ...(token ? { token } : {}) })
-  return `${APP}#add-source?${query}`
+  return `${APP_URL}#add-source?${query}`
 }
 
 const REPO = /^[\w-]+\/(?!\.{1,2}$)[\w.-]+$/

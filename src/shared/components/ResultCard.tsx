@@ -1,3 +1,5 @@
+import { sharedTrack } from '../share/link'
+import { ShareButton } from '../share/ShareButton'
 import { useQuery } from '@tanstack/react-query'
 import { useState } from 'react'
 import { useHistory } from '../history/store'
@@ -81,6 +83,7 @@ export function ResultCard({ result: r }: { result: Result }) {
           <button type="button" className="btn" onClick={() => { usePlayer.getState().stop(); setEmbed(true) }}>{t('spotifyEmbed')}</button>
         )}
         {r.link && <ArticleLink href={r.link} title={r.title} />}
+        {(r.videoId || r.track || r.link) && <ShareButton item={r.videoId ? { title: r.title, from: r.subtitle, yt: r.videoId } : r.track ? sharedTrack(r.track) : { title: r.title, from: r.subtitle, page: r.link }} />}
       </div>
       {picking && r.spotifyShow && <SpotifyEpisodes show={r.spotifyShow.id} account={r.spotifyShow.account} market={r.spotifyShow.market} title={r.title} />}
       {open && (
