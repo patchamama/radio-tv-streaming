@@ -5,6 +5,7 @@ import { Labeled } from '../../shared/components/Labeled'
 import { usePrefs, useT } from '../../shared/i18n/prefs'
 import { MODELS, type ModelId } from '../../shared/models'
 import { AddSource } from './AddSource'
+import { AlarmSection } from './AlarmSection'
 import { RefreshSources } from './RefreshSources'
 import { InstallSection } from './InstallSection'
 import { TickerSection } from './TickerSection'
@@ -33,6 +34,7 @@ export function SettingsPage() {
     <>
       <Block icon="data" title={t('version')}><VersionSection /></Block>
       <Block icon="refresh" title={t('sourcesTitle')}><RefreshSources /></Block>
+      <Block icon="alarm" title={t('alarm')}><AlarmSection /></Block>
       <Block icon="web" title={t('language')}><LanguageMenu /></Block>
       <Block icon="phone" title={t('installApp')}><InstallSection /></Block>
       <Block icon="plus" title={t('addByQr')}><AddSource /></Block>

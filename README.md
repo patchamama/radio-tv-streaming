@@ -55,6 +55,7 @@ The Android and iPhone packages open the published web app. The desktop apps bun
 - What is played is kept automatically (the last 10, up to 300 MB each); pinned copies stay until removed
 - Every podcast episode opens its channel with up to 500 episodes
 - On touch screens, swiping left or right moves to the next or previous section of the menu
+- Radio alarm in the settings: opens a station every day at the chosen time while the app stays open
 - Transcription in the browser with a selectable Whisper model, on the GPU through WebGPU when available; audio never leaves the device
   - Simultaneous: captures the sound the player is producing, live or on demand
   - Complete file: downloads the audio and transcribes it with a progress bar while playback continues
@@ -169,6 +170,7 @@ Every push to `main` runs the tests and publishes the site to GitHub Pages: http
 | Spinner while saving for offline | 2.7.1 | Done |
 | Automatic and pinned offline copies; full channel view for podcasts | 2.8.0 | Done |
 | Swipe between menu sections on touch screens | 2.9.0 | Done |
+| Radio alarm; 3sat (audio) and ZIB 2 added | 2.10.0 | Done |
 
 ## Pending
 

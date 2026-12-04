@@ -37,6 +37,7 @@ const PATHS = {
   pin: 'M9 4h6l-1 6 3 3v2H7v-2l3-3-1-6m3 11v5',
   trash: 'M4 7h16M9 7V4h6v3m-9 0 1 13h10l1-13',
   channel: 'M4 6h11M4 12h11M4 18h7m8-8v8l4-4Z',
+  alarm: 'M12 21a8 8 0 1 0 0-16 8 8 0 0 0 0 16Zm0-12v4l3 2M5 3 2 6m17-3 3 3',
   fold: 'M7 15l5-5 5 5',
   unfold: 'M7 9l5 5 5-5',
   random: 'M3 7h3l10 10h5M3 17h3l3-3M14 9l2-2h5M18 4l3 3-3 3M18 14l3 3-3 3',

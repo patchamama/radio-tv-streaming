@@ -80,6 +80,8 @@ Static web app to listen/watch information in German (plus en-GB, en-US, es-ES, 
 - S76: "En el caso de reproducirse medios que se orden guardar en caché, que automáticamente se guarden en caché pero que también se pueda poner fijo en caché elementos que se seleccionen." (T57)
 - S77: "En el caso de podcasts al mostrar la ficha con algún elemento o capítulo, que se muestre un icono que permita abrir ese canal con todos los elementos" (T58)
 - S78: "Si se mueve en el teléfono la pantalla a la derecha izquierda, que se muestre el próximo menú a la izquierda i derecha" (T59)
+- S79: "En setting agregar alarma que permita abrir un canal de radio a la hora que se programe." (T60)
+- S80: "Agrega 3sats y zib2 a los canales radio" (T61)
 - S9: app version shown in the frontend banner and matching git tag `vX.Y.Z`; no `.claude/` in commits; no AI co-author.
 
 ## Tasks
@@ -136,6 +138,8 @@ Static web app to listen/watch information in German (plus en-GB, en-US, es-ES, 
 | T57 | v2.8.0 automatic copies of what is played, pinned copies | S76 | inline | done (tag v2.8.0) |
 | T58 | v2.8.0 channel view from podcast cards | S77 | inline | done (tag v2.8.0) |
 | T59 | v2.9.0 swipe between menu sections | S78 | inline | done (tag v2.9.0) |
+| T60 | v2.10.0 daily radio alarm | S79 | inline | done (tag v2.10.0) |
+| T61 | v2.10.0 3sat and ZIB 2 sources | S80 | inline | done (tag v2.10.0) |
 | T1 | v0.1.0 skeleton, i18n, banner, catalog, live radio, player | S1,S3,S9 | inline | done 31e3826 (RED/GREEN, v0.1.0) |
 | T2 | v0.2.0 aggregator, news, podcasts, filters | S1,S3,S4 | inline | done (tag v0.2.0) |
 | T3 | v0.3.0 live TV, YouTube views, unified search | S1,S8 | inline | done 469d73f (tag v0.3.0) |
@@ -188,3 +192,4 @@ Static web app to listen/watch information in German (plus en-GB, en-US, es-ES, 
 - L39: S75 logged; spinner state lives in the saved store so it survives changing page.
 - L40: S76, S77 logged. Assumptions (not asked): "se orden guardar" read as "se puedan guardar"; automatic copies start after 5 s, keep the last 10, skip files over 300 MB and data-saver connections, can be switched off; "todos los elementos" capped at 500 per podcast, published by the aggregator in data/channels.
 - L41: S78 logged. Swipe left opens the next section, right the previous one; stops at the ends; ignored on controls, sideways-scrolling rows, the player, screen edges and pages outside the menu. Verified with emulated touch in Chromium.
+- L42: S79, S80 logged. The alarm only works with the app open (a web page cannot wake a closed app or a sleeping phone); screen kept on where possible. 3sat is a television channel: added to radio as the audio of its live stream. ZIB 2 has no live stream of its own: added as podcast with the official ORF feed instead of a radio channel (deviation from S80, reported).

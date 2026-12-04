@@ -12,6 +12,7 @@ import { MediathekPage } from './features/mediathek/MediathekPage'
 import { LivePage } from './features/live/LivePage'
 import { ChannelPage } from './features/channel/ChannelPage'
 import { watchAutoSave } from './shared/offline/saved'
+import { AlarmWatch } from './shared/alarm/AlarmWatch'
 import { useSwipe } from './shared/components/useSwipe'
 import { OfflinePage } from './features/offline/OfflinePage'
 import { useOnline } from './shared/offline/online'
@@ -137,6 +138,7 @@ function Shell() {
         {t('skip')}
       </a>
       <OfflineNotice />
+      <AlarmWatch />
       <header className="banner">
         <div className="mx-auto flex max-w-[110rem] flex-wrap items-center gap-4 p-4">
           <h1 className="text-xl font-extrabold tracking-tight">

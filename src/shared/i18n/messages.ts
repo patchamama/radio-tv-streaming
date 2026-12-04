@@ -2,6 +2,15 @@ export const LANGS = ['es', 'en', 'de'] as const
 export type Lang = (typeof LANGS)[number]
 
 const es = {
+  alarm: "Alarma",
+  alarmTime: "Hora de la alarma",
+  alarmStation: "Emisora de la alarma",
+  chooseStation: "Elige una emisora",
+  alarmOn: "Alarma activada",
+  keepAwake: "Mantener la pantalla encendida",
+  nextAlarm: "Próxima alarma",
+  stopAlarm: "Parar alarma",
+  alarmHelp: "Suena cada día mientras la app siga abierta. Una web no puede despertar el teléfono ni abrirse sola: déjala abierta, con el cargador y el volumen alto. Si el navegador no deja empezar el sonido, pulsa Reproducir en el aviso.",
   keepOffline: "Fijar sin conexión",
   deleteCopy: "Borrar copia",
   pinned: "Fijados",
@@ -251,6 +260,15 @@ const es = {
 export type MessageKey = keyof typeof es
 
 const en: typeof es = {
+  alarm: "Alarm",
+  alarmTime: "Alarm time",
+  alarmStation: "Alarm station",
+  chooseStation: "Choose a station",
+  alarmOn: "Alarm on",
+  keepAwake: "Keep the screen on",
+  nextAlarm: "Next alarm",
+  stopAlarm: "Stop alarm",
+  alarmHelp: "It rings every day while the app stays open. A web page cannot wake the phone or open itself: leave it open, charging and with the volume up. If the browser does not let the sound start, press Play in the message.",
   keepOffline: "Keep offline",
   deleteCopy: "Delete copy",
   pinned: "Pinned",
@@ -498,6 +516,15 @@ const en: typeof es = {
 }
 
 const de: typeof es = {
+  alarm: "Wecker",
+  alarmTime: "Weckzeit",
+  alarmStation: "Wecksender",
+  chooseStation: "Sender wählen",
+  alarmOn: "Wecker an",
+  keepAwake: "Bildschirm eingeschaltet lassen",
+  nextAlarm: "Nächster Weckruf",
+  stopAlarm: "Wecker stoppen",
+  alarmHelp: "Der Wecker klingelt täglich, solange die App offen ist. Eine Webseite kann das Telefon nicht wecken oder sich selbst öffnen: offen lassen, laden und laut stellen. Startet der Ton nicht, im Hinweis auf Abspielen tippen.",
   keepOffline: "Offline behalten",
   deleteCopy: "Kopie löschen",
   pinned: "Fixiert",
