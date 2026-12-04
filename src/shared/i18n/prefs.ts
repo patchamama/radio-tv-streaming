@@ -34,6 +34,8 @@ interface Prefs {
   display: Display
   playerPosition: PlayerPosition
   playerPanel: PanelState
+  /** The player is shown on the playing card instead of apart, while that card is on screen. */
+  playerInCard: boolean
   /** Width of a side player and height of a top or bottom one, once the person moved the line. */
   playerSizes: { w?: number; h?: number }
   /** Language of the sources shown; empty for all of them. */
@@ -51,7 +53,7 @@ interface Prefs {
 
 export const usePrefs = create<Prefs>()(
   persist(
-    (set) => ({ lang: systemLanguage(), langChosen: false, model: 'base', display: 'auto', playerPosition: 'right', playerPanel: 'normal', playerSizes: {}, edition: 'de', menuExpanded: true, ticker: true, tickerSpeed: 'normal', setPlayerPosition: (playerPosition) => set({ playerPosition }), setDisplay: (display) => set({ display }), palette: 'grape', mode: 'system', setTheme: (theme) => set(theme), setLang: (lang) => set({ lang, langChosen: true }), setModel: (model) => set({ model }) }),
+    (set) => ({ lang: systemLanguage(), langChosen: false, model: 'base', display: 'auto', playerPosition: 'right', playerPanel: 'normal', playerInCard: false, playerSizes: {}, edition: 'de', menuExpanded: true, ticker: true, tickerSpeed: 'normal', setPlayerPosition: (playerPosition) => set({ playerPosition }), setDisplay: (display) => set({ display }), palette: 'grape', mode: 'system', setTheme: (theme) => set(theme), setLang: (lang) => set({ lang, langChosen: true }), setModel: (model) => set({ model }) }),
     {
       name: 'rg-prefs',
       version: 3,

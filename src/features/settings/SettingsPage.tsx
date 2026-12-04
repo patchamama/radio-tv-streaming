@@ -30,7 +30,7 @@ function Block({ title, icon, children }: { title: string; icon: IconName; child
 export function SettingsPage() {
   const t = useT()
   const { model, setModel } = usePrefs()
-  const { playerPosition, setPlayerPosition } = usePrefs()
+  const { playerPosition, setPlayerPosition, playerInCard } = usePrefs()
   return (
     <>
       <Block icon="data" title={t('version')}><VersionSection /></Block>
@@ -47,6 +47,11 @@ export function SettingsPage() {
           {POSITIONS.map((p) => <option key={p} value={p}>{t(`place.${p}`)}</option>)}
         </select>
         <p className="mt-1 text-sm opacity-70">{t('playerPlaceNote')}</p>
+        <label className="mt-3 flex items-center gap-2">
+          <input type="checkbox" checked={playerInCard} onChange={(e) => usePrefs.setState({ playerInCard: e.target.checked, playerPanel: 'normal' })} />
+          {t('playerInCard')}
+        </label>
+        <p className="mt-1 text-sm opacity-70">{t('playerInCardNote')}</p>
       </Block>
       <Block icon="article" title={t('headlines')}><TickerSection /></Block>
       <Block icon="phone" title={t('openOnPhone')}><ShareSection /></Block>

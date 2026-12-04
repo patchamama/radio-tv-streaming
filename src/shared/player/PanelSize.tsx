@@ -3,7 +3,7 @@ import { usePrefs, useT } from '../i18n/prefs'
 import { PlayerPlace } from './PlayerPlace'
 
 /** Maximizes, restores or minimizes the player, from its top right corner. */
-export function PanelSize() {
+export function PanelSize({ inCard = false }: { inCard?: boolean }) {
   const t = useT()
   const panel = usePrefs((s) => s.playerPanel)
   const choices = [
@@ -13,7 +13,7 @@ export function PanelSize() {
   ] as const
   return (
     <div className="flex flex-wrap justify-end gap-1">
-      {panel === 'normal' && <PlayerPlace />}
+      {panel === 'normal' && !inCard && <PlayerPlace />}
       {choices.map(([value, icon, label]) =>
         value === panel ? null : (
           <button key={value} type="button" className="size-button" aria-label={label} title={label} onClick={() => usePrefs.setState({ playerPanel: value })}>

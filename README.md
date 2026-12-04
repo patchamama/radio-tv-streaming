@@ -57,6 +57,7 @@ The Android and iPhone packages open the published web app. The desktop apps bun
 - Programmable gestures in the settings: swipe left, swipe right and double tap or double click can change section, play the next or previous channel, episode or story, pause, jump or pick at random (by default swipes change section and a double tap plays the next entry of the channel being heard)
 - Cards can be shared with the apps of the phone (or copied): the link opens the published app on that content, and offers to add its source when the app does not have it
 - On tablets and desktops the player can be moved from itself; the button of the playing card pauses and resumes it, with turning rings while it sounds
+- Optionally (Settings) the player is shown inside the playing card instead of apart
 - The menu marks, with a line and a play sign, the section whose content is in the player
 - Locked screen and headset buttons move to the next or previous episode of the channel, or station while listening live
 - Radio alarm in the settings: opens a station every day at the chosen time while the app stays open
@@ -186,6 +187,7 @@ Every push to `main` runs the tests and publishes the site to GitHub Pages: http
 | Play or pause on the minimized player and floating video | 2.18.0 | Done |
 | Add to personal sources what a shared link brings and the app does not have | 2.19.0 | Done |
 | Player position from the player; spinning play and pause on the playing card | 2.20.0 | Done |
+| Optional player inside the playing card | 2.21.0 | Done |
 
 ## Pending
 

@@ -2,6 +2,8 @@ export const LANGS = ['es', 'en', 'de'] as const
 export type Lang = (typeof LANGS)[number]
 
 const es = {
+  playerInCard: "Mostrar el reproductor dentro de la tarjeta que suena",
+  playerInCardNote: "Si esa tarjeta no está en pantalla, el reproductor aparece aparte.",
   addToSources: "Añadir a mis fuentes",
   unknownSource: "Esta fuente no está en tu app:",
   sourceAdded: "Añadida. Verla en tus fuentes",
@@ -283,6 +285,8 @@ const es = {
 export type MessageKey = keyof typeof es
 
 const en: typeof es = {
+  playerInCard: "Show the player inside the playing card",
+  playerInCardNote: "When that card is not on screen, the player appears apart.",
   addToSources: "Add to my sources",
   unknownSource: "This source is not in your app:",
   sourceAdded: "Added. See it in your sources",
@@ -562,6 +566,8 @@ const en: typeof es = {
 }
 
 const de: typeof es = {
+  playerInCard: "Player in der laufenden Karte anzeigen",
+  playerInCardNote: "Ist diese Karte nicht sichtbar, erscheint der Player separat.",
   addToSources: "Zu meinen Quellen hinzufügen",
   unknownSource: "Diese Quelle ist nicht in deiner App:",
   sourceAdded: "Hinzugefügt. In deinen Quellen ansehen",

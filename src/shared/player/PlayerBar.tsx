@@ -17,13 +17,18 @@ import { MediaPlayer } from './MediaPlayer'
 import { MiniToggle } from './MiniToggle'
 import { PanelSize } from './PanelSize'
 import { ResizeLine } from './ResizeLine'
+import { useCardSlot, useDock } from './slot'
 import { SpotifyPlayer } from './SpotifyPlayer'
 import { usePlayer } from './store'
+
+const INLINE = 'panel-inline absolute z-[5] overflow-hidden rounded-xl border'
 
 export function PlayerBar({ tools, below }: { tools?: (track: Track) => ReactNode; below?: (track: Track) => ReactNode }) {
   const t = useT()
   const { track, rate, setRate, stop, autoplay } = usePlayer()
   const [expanded, setExpanded] = useState(false)
+  const slot = useCardSlot()
+  const section = useDock(slot)
   const position = usePrefs((s) => s.playerPosition)
   const panel = usePrefs((s) => s.playerPanel)
   const sizes = usePrefs((s) => s.playerSizes)
@@ -42,17 +47,19 @@ export function PlayerBar({ tools, below }: { tools?: (track: Track) => ReactNod
   const sized = side ? '' : sizes.h ? 'panel-sized' : ''
   return (
     <section
+      ref={section}
       aria-label={t('player')}
-      className={`safe-bottom fixed inset-x-0 bottom-0 z-10 flex max-h-[60vh] flex-col border-t border-slate-300 bg-white dark:border-slate-700 dark:bg-slate-900 panel-${panel} ${panel === 'normal' ? `${PLAYER_CLASS[position]} ${side ? 'panel-side' : 'panel-flat'} ${sized}` : ''}`}
+      className={`flex flex-col border-slate-300 bg-white dark:border-slate-700 dark:bg-slate-900 panel-${panel} ${slot ? INLINE : `safe-bottom fixed inset-x-0 bottom-0 z-10 max-h-[60vh] border-t ${panel === 'normal' ? `${PLAYER_CLASS[position]} ${side ? 'panel-side' : 'panel-flat'} ${sized}` : ''}`}`}
     >
-      {panel === 'normal' && <ResizeLine position={position} />}
+      {panel === 'normal' && !slot && <ResizeLine position={position} />}
       <div className="panel-body min-h-0 flex-1 overflow-y-auto p-3">
       <div className="mx-auto max-w-6xl">
-        <PanelSize />
+        <PanelSize inCard={!!slot} />
       </div>
       <div className={`panel-row mx-auto flex max-w-6xl flex-wrap items-center gap-3 ${side ? 'md:content-start' : ''}`}>
-        {track.logo && <Logo src={track.logo} name={track.title} />}
-        <div className="panel-keep min-w-0 flex-1">
+        {track.logo && !slot && <Logo src={track.logo} name={track.title} />}
+        {/* On its card the title is already there. */}
+        <div className={slot ? 'sr-only' : 'panel-keep min-w-0 flex-1'}>
           <p className="font-semibold"><Marquee text={track.title} /></p>
           {track.live && <LiveNow guide={track.nowPlaying} />}
           <p className="truncate text-sm opacity-70">{[!track.live && track.subtitle, !autoplay && t('resume')].filter(Boolean).join(' — ')}</p>

@@ -6,6 +6,7 @@ import { Logo } from '../../shared/components/Logo'
 import { PlayButton } from '../../shared/components/PlayButton'
 import { YouTubeMark } from '../../shared/components/YouTubeMark'
 import { useT } from '../../shared/i18n/prefs'
+import { PlayerSlot } from '../../shared/player/PlayerSlot'
 import { FavoriteButton } from '../../shared/library/FavoriteButton'
 import { alive, useLibrary } from '../../shared/library/store'
 import { DownloadButton } from '../../shared/offline/DownloadButton'
@@ -36,6 +37,7 @@ export function LibraryPage() {
             )}
             {!f.track.live && !f.track.page && <DownloadButton track={f.track} />}
             <ShareButton item={sharedTrack(f.track)} />
+            {f.track.url === playingUrl && <PlayerSlot />}
           </li>
         ))}
       </ul>

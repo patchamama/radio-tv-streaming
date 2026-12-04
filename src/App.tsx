@@ -38,6 +38,7 @@ import { MenuLine } from './shared/components/MenuLine'
 import { UpdateButton } from './shared/components/UpdateButton'
 import { useFilterPanel } from './shared/components/filter-panel'
 import { pageClass } from './shared/player/layout'
+import { useCardSlot } from './shared/player/slot'
 import { useFollowTrack } from './shared/player/neighbours'
 import { PlayingMark } from './shared/player/PlayingMark'
 import { sectionOf } from './shared/player/section'
@@ -134,6 +135,7 @@ function Shell() {
     document.documentElement.lang = lang
   }, [lang])
   const { palette, mode, playerPosition, playerPanel } = usePrefs()
+  const inCard = !!useCardSlot()
   useEffect(() => {
     applyTheme(palette, mode)
     const media = window.matchMedia?.('(prefers-color-scheme: dark)')
@@ -143,7 +145,7 @@ function Shell() {
   }, [palette, mode])
   const View = PAGES[page]
   return (
-    <div className={`min-h-screen ${playing ? pageClass(playerPosition, playerPanel) : 'pb-4'}`}>
+    <div className={`min-h-screen ${playing ? (inCard ? 'pb-4' : pageClass(playerPosition, playerPanel)) : 'pb-4'}`}>
       <a
         className="skip"
         href="#content"
