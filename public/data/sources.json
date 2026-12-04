@@ -756,6 +756,66 @@
   "cors": true
  },
  {
+  "id": "salsa-top",
+  "name": "Top Salsa Radio",
+  "kind": "radio",
+  "edition": "es-CU",
+  "category": "music",
+  "url": "https://radio.dominiserver.com/proxy/topsalsaradio?mp=/stream",
+  "homepage": "https://latina104.net/top-salsa-radio/",
+  "cors": true
+ },
+ {
+  "id": "salsa-maestra",
+  "name": "La Salsa Maestra",
+  "kind": "radio",
+  "edition": "es-CU",
+  "category": "music",
+  "url": "https://stream.zeno.fm/c1skkw28pfeuv",
+  "homepage": "https://www.facebook.com/lasalsamaestra/",
+  "cors": true
+ },
+ {
+  "id": "forro-ceara",
+  "name": "Forró Ceará",
+  "kind": "radio",
+  "edition": "es-CU",
+  "category": "music",
+  "url": "https://radio.forroceara.com.br/listen/forroceara/radio.mp3",
+  "homepage": "https://radio.forroceara.com.br/",
+  "cors": true
+ },
+ {
+  "id": "forro-mgt",
+  "name": "MGT Forró",
+  "kind": "radio",
+  "edition": "es-CU",
+  "category": "music",
+  "url": "https://cast.mgtradio.net/radio/8050/aac",
+  "homepage": "https://www.mgtradio.net/",
+  "cors": true
+ },
+ {
+  "id": "zouk-allzic",
+  "name": "Allzic Radio Zouk",
+  "kind": "radio",
+  "edition": "es-CU",
+  "category": "music",
+  "url": "https://allzic28.ice.infomaniak.ch/allzic28.mp3",
+  "homepage": "https://www.allzicradio.com/",
+  "cors": true
+ },
+ {
+  "id": "zouk-emotion",
+  "name": "Radio Zouk Emotion",
+  "kind": "radio",
+  "edition": "es-CU",
+  "category": "music",
+  "url": "https://stream.radiozoukemotion.com/rze",
+  "homepage": "https://www.radiozoukemotion.com/",
+  "cors": true
+ },
+ {
   "id": "progreso-rss",
   "name": "Radio Progreso (noticias)",
   "kind": "news",

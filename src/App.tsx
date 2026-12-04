@@ -104,7 +104,7 @@ function Shell() {
     window.location.hash = next
     window.scrollTo?.({ top: 0 })
   }
-  const gestureArea = useGestureEvents<HTMLElement>((gesture, area) => runAction(useGestures.getState()[gesture], area, goSection))
+  const gestureArea = useGestureEvents<HTMLElement>((gesture, area, touched) => runAction(useGestures.getState()[gesture], area, goSection, touched))
   useEffect(() => recordPlayback(), [])
   useEffect(() => watchAutoSave(), [])
   useEffect(() => {

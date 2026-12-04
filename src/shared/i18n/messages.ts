@@ -2,6 +2,7 @@ export const LANGS = ['es', 'en', 'de'] as const
 export type Lang = (typeof LANGS)[number]
 
 const es = {
+  "action.channel-next": "Mostrar la siguiente entrada de ese canal",
   gestures: "Gestos",
   "gesture.swipeLeft": "Deslizar a la izquierda",
   "gesture.swipeRight": "Deslizar a la derecha",
@@ -274,6 +275,7 @@ const es = {
 export type MessageKey = keyof typeof es
 
 const en: typeof es = {
+  "action.channel-next": "Show the next entry of that channel",
   gestures: "Gestures",
   "gesture.swipeLeft": "Swipe left",
   "gesture.swipeRight": "Swipe right",
@@ -544,6 +546,7 @@ const en: typeof es = {
 }
 
 const de: typeof es = {
+  "action.channel-next": "Nächsten Beitrag dieses Senders zeigen",
   gestures: "Gesten",
   "gesture.swipeLeft": "Nach links wischen",
   "gesture.swipeRight": "Nach rechts wischen",

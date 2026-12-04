@@ -24,7 +24,7 @@ function claimed(target: EventTarget | null) {
 const pressable = (target: EventTarget | null) => target instanceof Element && !!target.closest('a, button, label, summary, iframe, [role=button]')
 
 /** Reports sideways swipes and double taps (or double clicks) made on the element. */
-export function useGestureEvents<T extends HTMLElement>(onGesture: (gesture: Gesture, area: T) => void) {
+export function useGestureEvents<T extends HTMLElement>(onGesture: (gesture: Gesture, area: T, touched: Element | null) => void) {
   const ref = useRef<T>(null)
   const handler = useRef(onGesture)
   useEffect(() => {
@@ -54,18 +54,18 @@ export function useGestureEvents<T extends HTMLElement>(onGesture: (gesture: Ges
         if (pressable(e.target)) return void (last = null)
         const twice = last && touched - last.at < DOUBLE && Math.abs(x - last.x) < NEAR && Math.abs(y - last.y) < NEAR
         last = twice ? null : { x, y, at: touched }
-        if (twice) handler.current('doubleTap', el)
+        if (twice) handler.current('doubleTap', el, e.target as Element)
         return
       }
       last = null
-      if (!edge && quick && Math.abs(dx) >= DISTANCE && Math.abs(dx) > 2 * Math.abs(dy)) handler.current(dx < 0 ? 'swipeLeft' : 'swipeRight', el)
+      if (!edge && quick && Math.abs(dx) >= DISTANCE && Math.abs(dx) > 2 * Math.abs(dy)) handler.current(dx < 0 ? 'swipeLeft' : 'swipeRight', el, null)
     }
     const cancel = () => (start = null)
     const click = (e: MouseEvent) => {
       // Touch screens also send a double click: that one was already counted.
       if (Date.now() - touched < 800 || claimed(e.target) || pressable(e.target)) return
       window.getSelection?.()?.removeAllRanges()
-      handler.current('doubleTap', el)
+      handler.current('doubleTap', el, e.target as Element)
     }
     el.addEventListener('touchstart', down, { passive: true })
     el.addEventListener('touchend', up, { passive: true })

@@ -54,7 +54,7 @@ The Android and iPhone packages open the published web app. The desktop apps bun
 - Offline listening: a download icon on the cards that can be kept, a menu page with everything saved, and a warning while there is no internet
 - What is played is kept automatically (the last 10, up to 300 MB each); pinned copies stay until removed
 - Every podcast episode opens its channel with up to 500 episodes
-- Programmable gestures in the settings: swipe left, swipe right and double tap or double click can change section, play the next or previous channel, episode or story, pause, jump or pick at random (swipes change section by default)
+- Programmable gestures in the settings: swipe left, swipe right and double tap or double click can change section, play the next or previous channel, episode or story, pause, jump or pick at random (by default swipes change section and a double tap shows the next entry of the touched channel)
 - Radio alarm in the settings: opens a station every day at the chosen time while the app stays open
 - Transcription in the browser with a selectable Whisper model, on the GPU through WebGPU when available; audio never leaves the device
   - Simultaneous: captures the sound the player is producing, live or on demand
@@ -174,6 +174,7 @@ Every push to `main` runs the tests and publishes the site to GitHub Pages: http
 | 3sat added to TV with picture | 2.10.1 | Done |
 | Programmable gestures: swipes and double tap | 2.11.0 | Done |
 | Radio Enciclopedia; classic jazz, Latin jazz and Brazilian music channels | 2.12.0 | Done |
+| Double tap shows the next entry of the channel by default; salsa, forró and zouk stations | 2.13.0 | Done |
 
 ## Pending
 

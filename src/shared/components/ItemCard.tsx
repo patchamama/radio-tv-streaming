@@ -54,7 +54,7 @@ export function ItemCard({ item, sourceName, logo, channel }: Props) {
     setEmbed(true)
   }
   return (
-    <li className={`card relative flex flex-col overflow-hidden${playing.className}`} aria-current={playing.current}>
+    <li data-channel={item.sourceId} className={`card relative flex flex-col overflow-hidden${playing.className}`} aria-current={playing.current}>
       {playing.on && <NowBadge />}
       {favorite.url && <FavoriteButton track={favorite} corner />}
       {embed ? (
