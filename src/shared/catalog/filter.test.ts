@@ -26,3 +26,9 @@ describe('filterSources', () => {
     expect(ids({})).toEqual(['a', 'b', 'c'])
   })
 })
+
+it('offers music whatever language is chosen, and the rest only in its own', () => {
+  const base = { kind: 'radio' as const, edition: 'es-CU' as const, url: '', homepage: '' }
+  const list = [{ ...base, id: 'jazz', name: 'Jazz', category: 'music' as const }, { ...base, id: 'news', name: 'News', category: 'news' as const }]
+  expect(filterSources(list, { edition: 'de' }).map((s) => s.id)).toEqual(['jazz'])
+})

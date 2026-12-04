@@ -13,6 +13,7 @@ const PATHS = {
   culture: 'M9 18V5l11-2v13M9 18a3 2.5 0 1 1-6 0 3 2.5 0 0 1 6 0M20 16a3 2.5 0 1 1-6 0 3 2.5 0 0 1 6 0',
   documentary: 'M4 4h16v16H4zM8 4v16M16 4v16M4 9h4M4 15h4M16 9h4M16 15h4',
   youth: 'M13 2L4 14h7l-1 8 9-12h-7z',
+  music: 'M9 18V5l11-2v13M9 18a3 3 0 1 1-6 0 3 3 0 0 1 6 0Zm11-2a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z',
   learning: 'M2 9l10-5 10 5-10 5zM6 11v6c3 3 9 3 12 0v-6M22 9v6',
   phone: 'M7 2h10v20H7zM11 18h2',
   key: 'M8 10a5 5 0 1 0 .01 0M12 14l9-9M17 9l3 3',

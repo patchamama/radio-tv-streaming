@@ -173,6 +173,7 @@ Every push to `main` runs the tests and publishes the site to GitHub Pages: http
 | Radio alarm; 3sat (audio) and ZIB 2 added | 2.10.0 | Done |
 | 3sat added to TV with picture | 2.10.1 | Done |
 | Programmable gestures: swipes and double tap | 2.11.0 | Done |
+| Radio Enciclopedia; classic jazz, Latin jazz and Brazilian music channels | 2.12.0 | Done |
 
 ## Pending
 

@@ -15,7 +15,8 @@ export function filterSources(sources: Source[], f: SourceFilter): Source[] {
   return sources.filter(
     (s) =>
       (!f.kinds || f.kinds.includes(s.kind)) &&
-      (!f.edition || s.edition === f.edition) &&
+      // Music needs no language: it is offered with every one of them.
+      (!f.edition || s.edition === f.edition || s.category === 'music') &&
       (!f.category || s.category === f.category) &&
       (!f.level || (s.levels?.includes(f.level) ?? false)) &&
       (!text || normalize(s.name).includes(text)),

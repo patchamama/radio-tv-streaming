@@ -714,6 +714,48 @@
   "logo": "https://www.radiorebelde.cu/favicon.ico"
  },
  {
+  "id": "radio-enciclopedia",
+  "name": "Radio Enciclopedia",
+  "kind": "radio",
+  "edition": "es-CU",
+  "category": "culture",
+  "url": "https://icecast.teveo.cu/9Rnrbjzq",
+  "homepage": "https://www.radioenciclopedia.cu/",
+  "cors": true
+ },
+ {
+  "id": "jazz-classic",
+  "name": "Classic Jazz (Jazz Radio)",
+  "kind": "radio",
+  "edition": "es-CU",
+  "category": "music",
+  "url": "https://jazz-wr01.ice.infomaniak.ch/jazz-wr01-128.mp3",
+  "homepage": "https://www.jazzradio.fr/",
+  "cors": true,
+  "logo": "https://www.jazzradio.fr/favicon.ico"
+ },
+ {
+  "id": "jazz-latin",
+  "name": "Latin Jazz (Jazz Radio)",
+  "kind": "radio",
+  "edition": "es-CU",
+  "category": "music",
+  "url": "https://jazz-wr09.ice.infomaniak.ch/jazz-wr09-128.mp3",
+  "homepage": "https://www.jazzradio.fr/",
+  "cors": true,
+  "logo": "https://www.jazzradio.fr/favicon.ico"
+ },
+ {
+  "id": "alpha-mpb",
+  "name": "Alpha MPB (Brasil)",
+  "kind": "radio",
+  "edition": "es-CU",
+  "category": "music",
+  "url": "https://playerservices.streamtheworld.com/api/livestream-redirect/ALPHAMPBAAC.aac",
+  "homepage": "https://www.alphafm.com.br/",
+  "cors": true
+ },
+ {
   "id": "progreso-rss",
   "name": "Radio Progreso (noticias)",
   "kind": "news",

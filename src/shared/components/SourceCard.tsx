@@ -25,7 +25,7 @@ export function SourceCard({ source, latest, children }: { source: Source; lates
         <div className="min-w-0 flex-1">
           <h3 className="font-semibold"><Marquee text={source.items ? `${source.name} (${source.items.length})` : source.name} /></h3>
           <p className="text-sm opacity-70">
-            {[source.edition, t(`cat.${source.category}`), source.levels?.join(' · ')].filter(Boolean).join(' — ')}
+            {[source.category !== 'music' && source.edition, t(`cat.${source.category}`), source.levels?.join(' · ')].filter(Boolean).join(' — ')}
           </p>
         </div>
       </div>

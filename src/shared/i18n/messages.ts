@@ -266,7 +266,7 @@ const es = {
   edition: 'Edición', category: 'Categoría', level: 'Nivel', all: 'Todos', filterText: 'Filtrar por nombre',
   loading: 'Cargando…', loadError: 'No se pudo cargar.', empty: 'Sin resultados.',
   'cat.news': 'Noticias', 'cat.culture': 'Cultura', 'cat.documentary': 'Documental', 'cat.youth': 'Joven',
-  'cat.learning': 'Aprendizaje',
+  'cat.learning': 'Aprendizaje', 'cat.music': 'Música',
   'nav.radio': 'Radio',
   views: 'vistas', play: 'Reproducir', more: 'Ver más', 'nav.tv': 'Televisión', 'nav.news': 'Noticias', 'nav.podcast': 'Podcasts', 'nav.youtube': 'Videos',
 }
@@ -538,7 +538,7 @@ const en: typeof es = {
   edition: 'Edition', category: 'Category', level: 'Level', all: 'All', filterText: 'Filter by name',
   loading: 'Loading…', loadError: 'Could not load.', empty: 'No results.',
   'cat.news': 'News', 'cat.culture': 'Culture', 'cat.documentary': 'Documentary', 'cat.youth': 'Youth',
-  'cat.learning': 'Learning',
+  'cat.learning': 'Learning', 'cat.music': 'Music',
   'nav.radio': 'Radio',
   views: 'views', play: 'Play', more: 'Load more', 'nav.tv': 'TV', 'nav.news': 'News', 'nav.podcast': 'Podcasts', 'nav.youtube': 'Videos',
 }
@@ -808,7 +808,7 @@ const de: typeof es = {
   edition: 'Ausgabe', category: 'Kategorie', level: 'Niveau', all: 'Alle', filterText: 'Nach Name filtern',
   loading: 'Wird geladen…', loadError: 'Laden fehlgeschlagen.', empty: 'Keine Ergebnisse.',
   'cat.news': 'Nachrichten', 'cat.culture': 'Kultur', 'cat.documentary': 'Doku', 'cat.youth': 'Jugend',
-  'cat.learning': 'Lernen',
+  'cat.learning': 'Lernen', 'cat.music': 'Musik',
   'nav.radio': 'Radio',
   views: 'Aufrufe', play: 'Abspielen', more: 'Mehr laden', 'nav.tv': 'Fernsehen', 'nav.news': 'Nachrichten', 'nav.podcast': 'Podcasts', 'nav.youtube': 'Videos',
 }

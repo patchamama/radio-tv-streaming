@@ -84,6 +84,7 @@ Static web app to listen/watch information in German (plus en-GB, en-US, es-ES, 
 - S80: "Agrega 3sats y zib2 a los canales radio" (T61)
 - S81: "Agrega entonces 3sat también a TV Zib2 entonces en podcast" (T62)
 - S82: "Mejora que en settings se pueda programar la acción de swip a derecha y izquierda pudiendo elegir también próximo canal de radio o anterior o noticia o podcast, en dependencia de donde se esté, quizás que se pueda definir acción con doble clic o cosas así que se puedan programar" (T63)
+- S83: "Agrega radio enciclopedia a canal de Cuba y un canal de jazz clásico y jazz latino  y de música brasileña directa en audios" (T64)
 - S9: app version shown in the frontend banner and matching git tag `vX.Y.Z`; no `.claude/` in commits; no AI co-author.
 
 ## Tasks
@@ -144,6 +145,7 @@ Static web app to listen/watch information in German (plus en-GB, en-US, es-ES, 
 | T61 | v2.10.0 3sat and ZIB 2 sources | S80 | inline | done (tag v2.10.0) |
 | T62 | v2.10.1 3sat also in TV; ZIB 2 stays in podcasts | S81 | inline | done (tag v2.10.1) |
 | T63 | v2.11.0 programmable gestures | S82 | inline | done (tag v2.11.0) |
+| T64 | v2.12.0 Radio Enciclopedia and three music stations | S83 | inline | done (tag v2.12.0) |
 | T1 | v0.1.0 skeleton, i18n, banner, catalog, live radio, player | S1,S3,S9 | inline | done 31e3826 (RED/GREEN, v0.1.0) |
 | T2 | v0.2.0 aggregator, news, podcasts, filters | S1,S3,S4 | inline | done (tag v0.2.0) |
 | T3 | v0.3.0 live TV, YouTube views, unified search | S1,S8 | inline | done 469d73f (tag v0.3.0) |
@@ -199,3 +201,4 @@ Static web app to listen/watch information in German (plus en-GB, en-US, es-ES, 
 - L42: S79, S80 logged. The alarm only works with the app open (a web page cannot wake a closed app or a sleeping phone); screen kept on where possible. 3sat is a television channel: added to radio as the audio of its live stream. ZIB 2 has no live stream of its own: added as podcast with the official ORF feed instead of a radio channel (deviation from S80, reported).
 - L43: S81 logged; confirms the ZIB 2 deviation of L42.
 - L44: S82 logged. Gestures: swipe left, swipe right, double tap or click. Next/previous follows the cards on screen: plays when the card can play, otherwise scrolls to it and outlines it; only the cards already loaded.
+- L45: S83 logged. New category 'music', offered in every language edition (assumption: music should not hide under one language). Streams checked with curl: audio content type and CORS. Enciclopedia mount taken from the 2023 Wikipedia snapshot, its icy-name confirms it.

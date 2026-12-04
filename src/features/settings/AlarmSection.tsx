@@ -22,7 +22,7 @@ export function AlarmSection() {
         }}>
           <option value="">{t('chooseStation')}</option>
           {station && !radios.some((s) => s.id === station.id) && <option value={station.id}>{station.title}</option>}
-          {radios.map((s) => <option key={s.id} value={s.id}>{s.name} ({s.edition})</option>)}
+          {radios.map((s) => <option key={s.id} value={s.id}>{s.name} ({s.category === 'music' ? t('cat.music') : s.edition})</option>)}
         </select>
         <label className="flex items-center gap-2">
           <input type="checkbox" checked={enabled} disabled={!station || !time} onChange={(e) => program({ enabled: e.target.checked })} />
