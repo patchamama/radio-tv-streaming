@@ -32,7 +32,7 @@ function Block({ title, icon, children }: { title: string; icon: IconName; child
 export function SettingsPage() {
   const t = useT()
   const left = useTimeLeft()
-  const first = useAlarm((s) => soonest(s.alarms))
+  const first = useAlarm((s) => soonest(s.alarms.filter((a) => !a.minutes)))
   const { playerPosition, setPlayerPosition, playerInCard, showEmpty } = usePrefs()
   return (
     <>

@@ -1,6 +1,6 @@
 import { usePrefs, useT } from '../../shared/i18n/prefs'
 import { MODELS, type ModelId } from '../../shared/models'
-import { RECORD_MINUTES } from '../../shared/recording/store'
+import { lengthText, RECORD_MINUTES } from '../../shared/recording/store'
 import { GPU_TRIAL } from '../../shared/speech/engine'
 
 export function TranscriptionSection() {
@@ -21,7 +21,7 @@ export function TranscriptionSection() {
         {t('recordLongest')}
         <select className="field self-start" aria-label={t('recordLongest')} value={recordMinutes} onChange={(e) => usePrefs.setState({ recordMinutes: Number(e.target.value) })}>
           {RECORD_MINUTES.map((minutes) => (
-            <option key={minutes} value={minutes}>{minutes < 60 ? `${minutes} min` : `${minutes / 60} h`}</option>
+            <option key={minutes} value={minutes}>{lengthText(minutes)}</option>
           ))}
         </select>
         <span className="opacity-70">{t('recordLongestNote')}</span>

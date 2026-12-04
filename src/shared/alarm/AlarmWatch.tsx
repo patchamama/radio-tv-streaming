@@ -3,8 +3,9 @@ import { useT } from '../i18n/prefs'
 import { isLocalMusic } from '../music/local'
 import { playerElement } from '../player/element'
 import { usePlayer } from '../player/store'
+import { isBusy, useRecordings } from '../recording/store'
 import { isNight } from './night'
-import { useAlarm } from './store'
+import { soonest, useAlarm } from './store'
 
 const EVERY = 5000
 
@@ -22,7 +23,14 @@ export function AlarmWatch() {
   const { ringing, awake, dismiss } = useAlarm()
   const enabled = useAlarm((s) => s.alarms.some((a) => a.enabled))
   const night = usePlayer((s) => isNight(s.track?.url))
+  const waiting = useAlarm((s) => soonest(s.alarms) !== null || s.starting > 0)
+  const busy = useRecordings(isBusy)
   const interrupted = usePlayer((s) => isNight(s.track?.url) && !s.sounding)
+  // With nothing left to wait for or to write, the silence would only drain the battery.
+  useEffect(() => {
+    if (night && !waiting && !busy) usePlayer.getState().stop()
+  }, [night, waiting, busy])
+
   useEffect(() => {
     const look = () => useAlarm.getState().tick(Date.now())
     /** A call or another app may have stopped the silence: without it there is no night mode. */

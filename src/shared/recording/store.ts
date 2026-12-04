@@ -14,6 +14,7 @@ import { keepAwake } from './wake'
 export const LIVE_LIMIT = 3600
 /** The lengths offered there, in minutes. */
 export const RECORD_MINUTES = [15, 30, 60, 120, 180, 240]
+export const lengthText = (minutes: number) => (minutes < 60 ? `${minutes} min` : `${minutes / 60} h`)
 /** A broadcast still being saved can be played once this much of it is kept. */
 export const PLAYABLE = 180
 
@@ -38,6 +39,9 @@ export interface Recording {
 }
 
 export const isPlayable = (r: Recording) => r.starts.length > 0 && (r.capture !== 'on' || r.seconds >= PLAYABLE)
+
+/** Whether something is still being saved or written down. */
+export const isBusy = (s: { items: Record<string, Recording> }) => Object.values(s.items).some((r) => r.capture === 'on' || r.text === 'on')
 
 export const recordingTrack = (r: Recording): Track => ({
   id: r.id,

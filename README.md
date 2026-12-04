@@ -78,6 +78,7 @@ The Android and iPhone packages open the published web app. The desktop apps bun
   - Saved recordings have their own colour, play with the text in step, and are listed with the offline copies
 - Lists load more by themselves when their end comes near
 - Night mode: silence played until the alarm hour, so it can sound with the phone locked
+- Scheduled recordings: a station or channel saved with its transcript at a time of the day, once or daily, for 15 minutes to 4 hours; night mode keeps the app awake until it is saved and written
 - Headlines in motion show their full title: as a note above the mouse, or in a small window on a phone
 - Das Erste and ZDF with their media libraries
   - Complete file: downloads the audio and transcribes it with a progress bar while playback continues
@@ -217,6 +218,7 @@ Every push to `main` runs the tests and publishes the site to GitHub Pages: http
 | Night mode, so the alarm can sound with the phone locked | 2.30.0 | Done |
 | Running timer while something is being saved with its transcript | 2.31.0 | Done |
 | Settings for the longest recording and the transcription model | 2.32.0 | Done |
+| Recordings with transcript scheduled at a time of the day | 2.33.0 | Done |
 
 ## Pending
 
@@ -246,7 +248,7 @@ Every push to `main` runs the tests and publishes the site to GitHub Pages: http
 
 ## Known limitations
 
-- The alarm needs the app open. Night mode keeps it awake behind a locked screen by playing silence, which is not guaranteed: a call, another audio app or the system may stop it, and it uses battery.
+- Alarms and scheduled recordings need the app open. Night mode keeps it awake behind a locked screen by playing silence, which is not guaranteed: a call, another audio app or the system may stop it, and it uses battery.
 - Saving with transcript goes on only while the app is open. A web app cannot keep recording once the system suspends it, which phones do when it is hidden and silent; a service worker cannot do this work either.
 - Web players (YouTube, Spotify, embedded pages), stations that forbid copying and locked channels cannot be saved.
 - Single files of containers such as MP4 or M4A can be saved up to 60 MB.
