@@ -22,3 +22,17 @@ it('plays a video found by the search in the player', async () => {
   expect(document.querySelector('li iframe')).toBeNull()
   expect(screen.getByRole('region', { name: 'Player' }).querySelector('iframe')!.src).toContain('embed/abcdefghijk')
 })
+
+it('plays what only the player of Spotify can play there too, also beside its account player', async () => {
+  const embedUrl = 'https://open.spotify.com/embed/episode/abc'
+  const track = { id: 'e', title: 'Show', url: 'spotify:episode:abc', live: false }
+  render(
+    <QueryClientProvider client={new QueryClient()}>
+      <ul><ResultCard result={{ id: 'e', title: 'Show', link: 'https://open.spotify.com/episode/abc', embedUrl, track }} /></ul>
+      <PlayerBar />
+    </QueryClientProvider>,
+  )
+  await userEvent.click(screen.getByRole('button', { name: /Spotify/ }))
+  expect(document.querySelector('li iframe')).toBeNull()
+  expect(screen.getByRole('region', { name: 'Player' }).querySelector('iframe')).toHaveAttribute('src', embedUrl)
+})

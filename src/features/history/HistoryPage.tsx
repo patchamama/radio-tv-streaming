@@ -1,6 +1,5 @@
 import { useState } from 'react'
 import { ArticleLink } from '../../shared/components/ArticleLink'
-import { FrameVideo } from '../../shared/components/FrameVideo'
 import { Logo } from '../../shared/components/Logo'
 import { Marquee } from '../../shared/components/Marquee'
 import { NowBadge, usePlayingCard } from '../../shared/components/NowBadge'
@@ -53,16 +52,14 @@ export function HistoryPage() {
 function SeenCard({ entry }: { entry: Seen }) {
   const t = useT()
   const lang = usePrefs((s) => s.lang)
-  const [open, setOpen] = useState(false)
   const { track, videoId, embed, position } = entry
-  const playing = usePlayingCard(track.page && !videoId ? undefined : track.url)
-  const watching = usePlayer((s) => !!videoId && s.track?.videoId === videoId)
+  const playing = usePlayingCard(track.page && !videoId && !embed ? undefined : track.url)
+  const watching = usePlayer((s) => (videoId ? s.track?.videoId === videoId : !!embed && s.track?.embed === embed))
   const link = track.page ? track.url : track.link
   const inPage = !!(videoId || embed)
   return (
     <li className={`card relative${playing.className}`} aria-current={playing.current}>
       {playing.on && <NowBadge />}
-      {open && !videoId && embed && <FrameVideo src={embed} title={track.title} onClose={() => setOpen(false)} />}
       <div className="flex items-center gap-3">
         <time className="shrink-0 font-mono text-sm font-semibold tabular-nums" dateTime={new Date(entry.at).toISOString()}>
           {new Date(entry.at).toLocaleTimeString(lang, { hour: '2-digit', minute: '2-digit', hourCycle: 'h23' })}
@@ -77,7 +74,7 @@ function SeenCard({ entry }: { entry: Seen }) {
       </div>
       <div className="mt-2 flex flex-wrap items-center gap-3">
         {videoId && !watching && <PlayButton label={`${t('play')} ${track.title}`} onClick={() => usePlayer.getState().play({ ...track, videoId }, position || undefined)} />}
-        {!videoId && embed && !open && <PlayButton label={`${t('play')} ${track.title}`} onClick={() => { usePlayer.getState().stop(); setOpen(true) }} />}
+        {!videoId && embed && !watching && <PlayButton label={`${t('play')} ${track.title}`} onClick={() => usePlayer.getState().play({ ...track, embed })} />}
         {!inPage && !track.page && <PlayButton label={`${t('play')} ${track.title}`} name={track.title} url={track.url} onClick={() => usePlayer.getState().play(track, position || undefined)} />}
         {!inPage && <DownloadButton track={track} />}
         {track.channel && <ChannelLink id={track.channel} name={track.subtitle ?? track.title} />}

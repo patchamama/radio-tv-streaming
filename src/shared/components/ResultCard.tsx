@@ -2,7 +2,6 @@ import { sharedTrack } from '../share/link'
 import { ShareButton } from '../share/ShareButton'
 import { useQuery } from '@tanstack/react-query'
 import { useState } from 'react'
-import { useHistory } from '../history/store'
 import { DownloadButton } from '../offline/DownloadButton'
 import { archiveFiles } from '../archive'
 import { ItemCard } from './ItemCard'
@@ -25,7 +24,6 @@ export function ResultCard({ result: r }: { result: Result }) {
   const lang = usePrefs((s) => s.lang)
   const play = usePlayer((s) => s.play)
   const [open, setOpen] = useState(false)
-  const [embed, setEmbed] = useState(false)
   const [picking, setPicking] = useState(false)
   const episodes = useQuery({
     queryKey: ['feed', r.feedUrl],
@@ -38,8 +36,10 @@ export function ResultCard({ result: r }: { result: Result }) {
   })
   const files = useQuery({ queryKey: ['archive', r.archiveId], enabled: open && !!r.archiveId, queryFn: () => archiveFiles(r.archiveId!) })
   const favorite = r.track ?? { id: r.id, title: r.title, subtitle: r.subtitle, url: r.link ?? '', live: false, page: true }
-  const playing = usePlayingCard(r.track?.url ?? (r.videoId ? favorite.url : undefined))
-  const watching = usePlayer((s) => !!r.videoId && s.track?.videoId === r.videoId)
+  const playing = usePlayingCard(r.track?.url ?? (r.videoId || r.embedUrl ? favorite.url : undefined))
+  const watching = usePlayer((s) => (r.videoId ? s.track?.videoId === r.videoId : !!r.embedUrl && s.track?.embed === r.embedUrl))
+  // Its own address: the same one as the account player would keep that one on screen.
+  const playEmbed = () => play({ id: r.id, title: r.title, subtitle: r.subtitle, url: r.link ?? r.embedUrl!, live: false, page: true, embed: r.embedUrl })
   const meta = [
     r.subtitle,
     r.date && new Date(r.date).toLocaleDateString(lang, { dateStyle: 'medium' }),
@@ -59,17 +59,10 @@ export function ResultCard({ result: r }: { result: Result }) {
         <span className="opacity-70">{meta.join(' — ')}</span>
       </p>
       {r.summary && <p className="mt-1 line-clamp-3 text-sm">{r.summary}</p>}
-      {embed && r.embedUrl && <iframe className="mt-2 h-40 w-full rounded" title={r.title} allow="autoplay; encrypted-media" src={r.embedUrl} />}
       <div className="mt-2 flex flex-wrap items-center gap-3">
         {r.track && <PlayButton label={`${t('play')} ${r.title}`} name={r.title} url={r.track.url} onClick={() => play(r.track!)} />}
         {r.videoId && !watching && <PlayButton label={`${t('play')} ${r.title}`} onClick={() => play({ ...favorite, videoId: r.videoId })} />}
-        {!r.videoId && r.embedUrl && !r.track && !embed && (
-          <PlayButton label={`${t('play')} ${r.title}`} onClick={() => {
-            usePlayer.getState().stop()
-            useHistory.getState().see({ track: favorite, embed: r.embedUrl })
-            setEmbed(true)
-          }} />
-        )}
+        {!r.videoId && r.embedUrl && !r.track && !watching && <PlayButton label={`${t('play')} ${r.title}`} onClick={playEmbed} />}
         {r.track && <DownloadButton track={r.track} />}
         {(r.feedUrl || r.archiveId) && (
           <button className="btn" aria-expanded={open} onClick={() => setOpen(!open)}>{t('episodes')}</button>
@@ -77,9 +70,9 @@ export function ResultCard({ result: r }: { result: Result }) {
         {r.spotifyShow && (
           <button type="button" className="btn" aria-expanded={picking} onClick={() => setPicking(!picking)}>{t('episodes')}</button>
         )}
-        {r.track && r.embedUrl && !embed && (
+        {r.track && r.embedUrl && !watching && (
           // Without Premium, Spotify's own embedded player offers what the account allows.
-          <button type="button" className="btn" onClick={() => { usePlayer.getState().stop(); setEmbed(true) }}>{t('spotifyEmbed')}</button>
+          <button type="button" className="btn" onClick={playEmbed}>{t('spotifyEmbed')}</button>
         )}
         {r.link && <ArticleLink href={r.link} title={r.title} />}
         {(r.videoId || r.track || r.link) && <ShareButton item={r.videoId ? { title: r.title, from: r.subtitle, yt: r.videoId } : r.track ? sharedTrack(r.track) : { title: r.title, from: r.subtitle, page: r.link }} />}

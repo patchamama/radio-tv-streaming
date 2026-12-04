@@ -81,7 +81,7 @@ The Android and iPhone packages open the published web app. The desktop apps bun
 - While transcribing, the sound is delayed so the text arrives in time, and the delay grows by itself until it keeps up; recordings wait for their text instead
 - Night mode starts by itself for a waiting alarm only while the phone is plugged in (can be switched off)
 - Favourites that can be heard or watched (YouTube, ARTE, RTVE, ARD, Spotify, audiobooks) play in the player
-- YouTube videos play in the player, so browsing goes on while they run
+- Every video, also YouTube, media libraries and Spotify embeds, plays in the player, so browsing goes on while it runs
 - Lists load more by themselves when their end comes near
 - Night mode: silence played until the alarm hour, so it can sound with the phone locked
 - An interrupted night mode is retried at once, warns with a notification that leads back to the app, and ignores pause buttons of headsets and of the locked screen
@@ -231,6 +231,7 @@ Every push to `main` runs the tests and publishes the site to GitHub Pages: http
 | The menu follows the room it has, also beside a wide player | 2.36.0 | Done |
 | Delayed sound so the transcript keeps up; night mode for alarms only when plugged in; play for saved ARTE and RTVE programmes | 2.37.0 | Done |
 | Saved videos and sound, and every YouTube video, play in the player instead of inside their card | 2.38.0 | Done |
+| Media library programmes, history, shared links and Spotify embeds play in the player too | 2.39.0 | Done |
 
 ## Pending
 
