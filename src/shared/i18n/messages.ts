@@ -2,6 +2,11 @@ export const LANGS = ['es', 'en', 'de'] as const
 export type Lang = (typeof LANGS)[number]
 
 const es = {
+  sourcesTitle: "Fuentes",
+  updateSources: "Actualizar fuentes",
+  sourcesUpdated: "Fuentes actualizadas",
+  refreshFailed: "No se pudieron descargar las fuentes. Se conservan las que tenías.",
+  refreshLocked: "Escribe la clave maestra para actualizar también tus repositorios.",
   stoppedAt: "Quedó en",
   resizePlayer: "Cambiar tamaño del reproductor",
   playerMax: "Maximizar reproductor",
@@ -233,6 +238,11 @@ const es = {
 export type MessageKey = keyof typeof es
 
 const en: typeof es = {
+  sourcesTitle: "Sources",
+  updateSources: "Update sources",
+  sourcesUpdated: "Sources updated",
+  refreshFailed: "The sources could not be downloaded. The ones you had are kept.",
+  refreshLocked: "Type the master password to update your repositories too.",
   stoppedAt: "Stopped at",
   resizePlayer: "Resize player",
   playerMax: "Maximize player",
@@ -462,6 +472,11 @@ const en: typeof es = {
 }
 
 const de: typeof es = {
+  sourcesTitle: "Quellen",
+  updateSources: "Quellen aktualisieren",
+  sourcesUpdated: "Quellen aktualisiert",
+  refreshFailed: "Die Quellen konnten nicht geladen werden. Die vorhandenen bleiben erhalten.",
+  refreshLocked: "Gib das Master-Passwort ein, um auch deine Repositorys zu aktualisieren.",
   stoppedAt: "Stand bei",
   resizePlayer: "Playergröße ändern",
   playerMax: "Player maximieren",

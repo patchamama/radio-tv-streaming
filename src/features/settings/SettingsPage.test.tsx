@@ -1,9 +1,12 @@
+import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
 import { render, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { usePrefs } from '../../shared/i18n/prefs'
 import { alive, useLibrary } from '../../shared/library/store'
 import { useSecrets } from '../../shared/secrets'
 import { SettingsPage } from './SettingsPage'
+
+const renderPage = () => render(<QueryClientProvider client={new QueryClient()}><SettingsPage /></QueryClientProvider>)
 
 beforeEach(() => {
   usePrefs.setState({ lang: 'en', model: 'base' })
@@ -12,7 +15,7 @@ beforeEach(() => {
 })
 
 it('adds a custom source for an edition and category', async () => {
-  render(<SettingsPage />)
+  renderPage()
   await userEvent.type(screen.getByLabelText('Name'), 'Mi radio')
   await userEvent.type(screen.getByLabelText('Stream or feed URL'), 'https://x.test/live.mp3')
   await userEvent.selectOptions(screen.getByLabelText('Source edition'), 'es-MX')
@@ -22,13 +25,13 @@ it('adds a custom source for an edition and category', async () => {
 })
 
 it('chooses the transcription model', async () => {
-  render(<SettingsPage />)
+  renderPage()
   await userEvent.selectOptions(screen.getByLabelText('Transcription model'), 'tiny')
   expect(usePrefs.getState().model).toBe('tiny')
 })
 
 it('stores accounts encrypted and keeps them locked after locking', async () => {
-  render(<SettingsPage />)
+  renderPage()
   await userEvent.type(screen.getByLabelText('Master password'), 'correct horse')
   await userEvent.click(screen.getByRole('button', { name: 'Unlock or create vault' }))
   await userEvent.type(await screen.findByLabelText('repo'), 'me/data')

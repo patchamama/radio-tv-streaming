@@ -29,6 +29,7 @@ const PATHS = {
   normal: 'M4 14h6v6M10 14l-7 7M20 10h-6V4M14 10l7-7',
   minimize: 'M5 19h14',
   close: 'M6 6l12 12M18 6L6 18',
+  refresh: 'M21 12a9 9 0 0 1-15.5 6.200M3 12a9 9 0 0 1 15.5-6.200M18.5 2v4h-4M5.5 22v-4h4',
   fold: 'M7 15l5-5 5 5',
   unfold: 'M7 9l5 5 5-5',
   random: 'M3 7h3l10 10h5M3 17h3l3-3M14 9l2-2h5M18 4l3 3-3 3M18 14l3 3-3 3',
