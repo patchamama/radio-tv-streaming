@@ -37,7 +37,7 @@ export function BackupSection() {
   return (
     <div className="flex flex-wrap items-center gap-3">
       <button type="button" className="btn-primary" onClick={() => picker.current?.click()}>{t('importAll')}</button>
-      <input ref={picker} type="file" className="sr-only" tabIndex={-1} aria-label={t('importAll')} accept="application/json,.json" onChange={(e) => {
+      <input ref={picker} type="file" className="sr-only" tabIndex={-1} aria-hidden="true" aria-label={t('importAll')} accept="application/json,.json" onChange={(e) => {
         const file = e.target.files?.[0]
         e.target.value = ''
         if (file) void importFile(file)

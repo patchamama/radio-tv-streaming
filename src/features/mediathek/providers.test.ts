@@ -22,6 +22,7 @@ it('reads the ARD library of a station as sections with covers', async () => {
   const [section, ...rest] = await listSections({ type: 'ard', key: 'phoenix' })
   expect(rest).toEqual([])
   expect(section.title).toBe('New videos')
+  expect(section.count).toBe(1)
   expect(await section.load()).toEqual([
     { id: 'ard:abc', title: 'Report', cover: 'https://img.test/a?w=480', date: '2026-12-03T15:21:00Z', duration: '6:16', link: 'https://www.ardmediathek.de/video/abc', detail: item },
   ])

@@ -2,6 +2,19 @@ export const LANGS = ['es', 'en', 'de'] as const
 export type Lang = (typeof LANGS)[number]
 
 const es = {
+  addByQr: "Añadir fuentes con QR",
+  scanQr: "Escanear QR",
+  qrFromPicture: "Leer QR desde una imagen",
+  noCamera: "No se pudo usar la cámara.",
+  noQr: "No se encontró un código QR en la imagen.",
+  notASource: "Ese código no es un repositorio de fuentes.",
+  addFrom: "¿Añadir las fuentes de",
+  tokenOptional: "Token (solo si el repositorio es privado)",
+  addSourceNote: "El repositorio y el token se guardan cifrados con tu clave maestra. Usa un token que solo pueda leer ese repositorio.",
+  addThese: "Añadir estas fuentes",
+  cancel: "Cancelar",
+  includeToken: "Incluir el token",
+  tokenWarning: "Quien vea este código podrá leer el repositorio. No lo publiques ni lo compartas en capturas.",
   "nav.mediathek": "Mediateca",
   mediathek: "Mediateca",
   sections: "Secciones",
@@ -204,6 +217,19 @@ const es = {
 export type MessageKey = keyof typeof es
 
 const en: typeof es = {
+  addByQr: "Add sources by QR code",
+  scanQr: "Scan QR code",
+  qrFromPicture: "Read QR from a picture",
+  noCamera: "The camera could not be used.",
+  noQr: "No QR code was found in the picture.",
+  notASource: "That code is not a source repository.",
+  addFrom: "Add the sources of",
+  tokenOptional: "Token (only for a private repository)",
+  addSourceNote: "The repository and token are stored encrypted with your master password. Use a token that can only read that repository.",
+  addThese: "Add these sources",
+  cancel: "Cancel",
+  includeToken: "Include the token",
+  tokenWarning: "Anyone who sees this code can read the repository. Do not publish it or share screenshots of it.",
   "nav.mediathek": "Media library",
   mediathek: "Media library",
   sections: "Sections",
@@ -404,6 +430,19 @@ const en: typeof es = {
 }
 
 const de: typeof es = {
+  addByQr: "Quellen per QR-Code hinzufügen",
+  scanQr: "QR-Code scannen",
+  qrFromPicture: "QR-Code aus Bild lesen",
+  noCamera: "Die Kamera konnte nicht verwendet werden.",
+  noQr: "Im Bild wurde kein QR-Code gefunden.",
+  notASource: "Dieser Code ist kein Quellen-Repository.",
+  addFrom: "Quellen hinzufügen von",
+  tokenOptional: "Token (nur für private Repositorys)",
+  addSourceNote: "Repository und Token werden mit deinem Master-Passwort verschlüsselt gespeichert. Verwende ein Token, das nur dieses Repository lesen darf.",
+  addThese: "Diese Quellen hinzufügen",
+  cancel: "Abbrechen",
+  includeToken: "Token einschließen",
+  tokenWarning: "Wer diesen Code sieht, kann das Repository lesen. Nicht veröffentlichen oder als Screenshot teilen.",
   "nav.mediathek": "Mediathek",
   mediathek: "Mediathek",
   sections: "Rubriken",

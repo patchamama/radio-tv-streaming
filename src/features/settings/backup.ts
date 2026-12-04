@@ -14,6 +14,7 @@ const LIBRARY: (keyof LibraryData)[] = ['favorites', 'bookmarks', 'sources']
 
 const ALLOWED = {
   lang: LANGS,
+  langChosen: [true, false],
   model: Object.keys(MODELS),
   display: DISPLAYS,
   palette: Object.keys(PALETTES),

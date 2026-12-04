@@ -36,3 +36,9 @@ it('keeps a media library only with a known provider and a plain key', () => {
   expect(parseSources([{ ...tv, library: { type: 'ard', key: 'phoenix' } }])).toHaveLength(1)
   expect(parseSources([{ ...tv, library: { type: 'ard', key: '../x' } }, { ...tv, library: { type: 'web', key: 'a' } }])).toHaveLength(0)
 })
+
+it('keeps a video list only with well formed entries', () => {
+  const base = { id: 'l', name: 'L', kind: 'audiobook', edition: 'de', category: 'learning', url: 'https://x.test/', homepage: 'https://x.test/', library: { type: 'list', key: 'PLx' } }
+  expect(parseSources([{ ...base, items: [{ videoId: 'abcdefghijk', title: 'A', duration: 5 }] }])).toHaveLength(1)
+  expect(parseSources([{ ...base, items: [{ videoId: 'x"onload', title: 'A' }] }, { ...base, items: 'no' }, { ...base, items: [{ videoId: 'abcdefghijk' }] }])).toHaveLength(0)
+})

@@ -15,8 +15,16 @@ export interface NowPlaying {
 
 /** Where a channel publishes what can be watched on demand. */
 export interface Library {
-  type: 'ard' | 'arte' | 'rtve' | 'feed'
+  type: 'ard' | 'arte' | 'rtve' | 'feed' | 'list'
   key: string
+}
+
+/** One video of a list that a repository publishes. */
+export interface ListItem {
+  videoId: string
+  title: string
+  /** Seconds. */
+  duration?: number
 }
 
 export interface Source {
@@ -30,6 +38,7 @@ export interface Source {
   logo?: string
   nowPlaying?: NowPlaying
   library?: Library
+  items?: ListItem[]
   levels?: Level[]
   cors?: boolean
   external?: boolean

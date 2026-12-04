@@ -81,7 +81,10 @@ The Android and iPhone packages open the published web app. The desktop apps bun
 - Source language selector in the header; interface language in Settings
 - On phones, sections show icons only by default; the header menu can be unfolded (default) or folded into one line that slides sideways; filter chips always slide, with arrows pointing to hidden options
 - Opening the settings checks the published version
+- Source repositories can be added by scanning a QR code (camera or picture), and shared the same way, with the token only if asked
+- Repositories can publish video lists; every media library shows how many entries it found
 - Media libraries of the television channels (phoenix, tagesschau24, ARTE, RTVE, DW documentaries) as cards with cover and description
+- The interface opens in the language of the system until another one is chosen
 - Levels, categories and channel icons appear only when something is behind them
 - Installers for macOS, Windows, Linux, Android and iPhone with every release
 - The latest headlines in the language of what is playing move on two lines under the player (switch and speed in settings)
@@ -142,6 +145,7 @@ Every push to `main` runs the tests and publishes the site to GitHub Pages: http
 | Moving headlines under the player; a GitHub release for every version | 1.10.0 | Done |
 | Version 2: installers for five systems, grape colors by default, empty choices hidden | 2.0.0 | Done |
 | Media libraries of the television channels | 2.1.0 | Done |
+| Add and share source repositories by QR code, video lists, entry counts | 2.2.0 | Done |
 
 ## Pending
 

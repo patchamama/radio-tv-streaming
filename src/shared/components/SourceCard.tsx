@@ -5,6 +5,7 @@ import { usePrefs, useT } from '../i18n/prefs'
 import { FavoriteButton } from '../library/FavoriteButton'
 import type { FeedItem, Source } from '../types'
 import { Icon } from './Icon'
+import { LibraryLink } from './LibraryLink'
 import { LiveNow } from './LiveNow'
 import { Logo } from './Logo'
 import { Marquee } from './Marquee'
@@ -22,7 +23,7 @@ export function SourceCard({ source, latest, children }: { source: Source; lates
       <div className="flex items-center gap-3 pr-12">
         <Logo src={source.logo} name={source.name} />
         <div className="min-w-0 flex-1">
-          <h3 className="font-semibold"><Marquee text={source.name} /></h3>
+          <h3 className="font-semibold"><Marquee text={source.items ? `${source.name} (${source.items.length})` : source.name} /></h3>
           <p className="text-sm opacity-70">
             {[source.edition, t(`cat.${source.category}`), source.levels?.join(' · ')].filter(Boolean).join(' — ')}
           </p>
@@ -37,6 +38,7 @@ export function SourceCard({ source, latest, children }: { source: Source; lates
       )}
       <div className="mt-2 flex flex-wrap items-center gap-3">
         {children}
+        {source.library && <LibraryLink source={source} />}
         <a className="icon-action" href={source.homepage} target="_blank" rel="noreferrer" aria-label={`${t('site')}: ${source.name}`} title={t('site')}>
           <Icon name="web" />
         </a>

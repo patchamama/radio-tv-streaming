@@ -61,6 +61,9 @@ Static web app to listen/watch information in German (plus en-GB, en-US, es-ES, 
 - S57: "cada vez que se acceda a settings que se chequee la version actual de la app." (T38)
 - S58: "es posible entonces acceder desde android con USB RTL-SDR si se conecta en el teléfono, existen estos dispositivos para usb c?" (question, answered: yes through WebUSB; not implemented)
 - S59: "me gustaría que en el caso de los canales de televisión que tienen mediatek, como arte, que se ponga un icono que permita ver las opciones que hay en la mediateck de ese canal, mostrando en cards los titulos, con cover y descripción de los docmentales u otros programas disponibles." (T39)
+- S60: "Por otro lado, me gustaría que se agregue un nuevo repo privado que contiene otros canales como este de youtube: [playlist] de nombre German-Buch y este otro canal: English-Audiobooks con esta url: [playlist] y ponle de nombre audios-privados siendo un repo privado y en el mismo se muestre en el README información del repo pero también un QR que permita con la ayuda de este agregar la fuente completa en la app, así que la app debe de permitir escanear y agregar por esta vía fuentes de gh y me gustaría que se ponga si es posible también en el qr el token del repo." (T40, T41; playlist addresses are kept only in the private repository)
+- S61: "En el caso de las mediotecas debe de ponerse con el nombre, entre paréntesis la cantidad de elementos encontrados." (T42)
+- S62: "por defecto la app debe de abrirse en el idioma del so en que se abra." (T43)
 - S9: app version shown in the frontend banner and matching git tag `vX.Y.Z`; no `.claude/` in commits; no AI co-author.
 
 ## Tasks
@@ -96,6 +99,10 @@ Static web app to listen/watch information in German (plus en-GB, en-US, es-ES, 
 | T37 | v2.0.0 hide empty levels, categories and channel icons; readable settings headings | S52 | inline | done (tag v2.0.0) |
 | T38 | v2.0.0 version check on opening settings | S57 | inline | done (tag v2.0.0) |
 | T39 | v2.1.0 media libraries of television channels | S59 | inline | done (tag v2.1.0) |
+| T40 | v2.2.0 add and share source repositories by QR code; video lists | S60 | inline | done (tag v2.2.0) |
+| T41 | private repository audios-privados with README and QR | S60 | inline | done |
+| T42 | v2.2.0 entry counts in media libraries | S61 | inline | done (tag v2.2.0) |
+| T43 | v2.2.0 interface follows the system language | S62 | inline | done (tag v2.2.0) |
 | T1 | v0.1.0 skeleton, i18n, banner, catalog, live radio, player | S1,S3,S9 | inline | done 31e3826 (RED/GREEN, v0.1.0) |
 | T2 | v0.2.0 aggregator, news, podcasts, filters | S1,S3,S4 | inline | done (tag v0.2.0) |
 | T3 | v0.3.0 live TV, YouTube views, unified search | S1,S8 | inline | done 469d73f (tag v0.3.0) |
@@ -134,3 +141,5 @@ Static web app to listen/watch information in German (plus en-GB, en-US, es-ES, 
 - L25: S50-S55 logged. Packages: Electron for desktop, Trusted Web Activity for Android (debug signed), unsigned web clip profile for iOS (no signed IPA without an Apple developer account). The x-safari-https address opened Safari on Settings in an iOS 18.2 simulator. Colors: the former default is migrated to grape.
 - L26: S56-S57 logged.
 - L27: S58-S59 logged. Browser-readable libraries: ARD page-gateway (phoenix, tagesschau24), ARTE emac pages, RTVE programme lists; DW through its documentary video channels. ARTE and RTVE programmes open on their site (their player address cannot be read from the browser).
+- L28: S60-S61 logged. The token is not written into the repository: a committed token stays in its history. The README QR carries the repository only; the app draws a QR with the token on request, on the device.
+- L29: S62 logged. Applies to the interface language; the language of the sources keeps its own selector. Systems in other languages get English.

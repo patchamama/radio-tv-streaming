@@ -2,6 +2,7 @@ import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
 import { useEffect, useState } from 'react'
 import { AllPage } from './features/all/AllPage'
 import { FeedPage } from './features/news/FeedPage'
+import { takeSourceFromAddress } from './features/settings/add-source'
 import { SettingsPage } from './features/settings/SettingsPage'
 import { TranscriptPanel } from './features/transcription/TranscriptPanel'
 import { SearchPage } from './features/search/SearchPage'
@@ -54,6 +55,7 @@ const FILTERED: Page[] = ['all', 'radio', 'tv', 'news', 'podcast', 'youtube', 'a
 const isPanel = (page: Page) => page === 'search' || page === 'settings'
 
 const fromHash = (): Page => {
+  takeSourceFromAddress()
   const page = window.location.hash.slice(1).split('/')[0]
   return page in PAGES ? (page as Page) : 'radio'
 }

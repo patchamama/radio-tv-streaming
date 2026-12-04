@@ -18,8 +18,14 @@ const isGuide = (v: unknown) => {
 const isLibrary = (v: unknown) => {
   if (v === undefined) return true
   const l = v as { type?: unknown; key?: unknown } | null
-  return !!l && among(['ard', 'arte', 'rtve', 'feed'], l.type) && typeof l.key === 'string' && /^[a-z0-9-]+$/i.test(l.key)
+  return !!l && among(['ard', 'arte', 'rtve', 'feed', 'list'], l.type) && typeof l.key === 'string' && /^[a-z0-9-]+$/i.test(l.key)
 }
+
+const isItems = (v: unknown) =>
+  v === undefined ||
+  (Array.isArray(v) &&
+    v.every((i: { videoId?: unknown; title?: unknown; duration?: unknown } | null) =>
+      !!i && typeof i.videoId === 'string' && /^[\w-]{11}$/.test(i.videoId) && typeof i.title === 'string' && (i.duration === undefined || typeof i.duration === 'number')))
 
 function isSource(value: unknown): value is Source {
   const s = value as Record<string, unknown> | null
@@ -27,7 +33,7 @@ function isSource(value: unknown): value is Source {
     !!s && typeof s === 'object' && !s.deleted &&
     typeof s.id === 'string' && typeof s.name === 'string' &&
     among(KINDS, s.kind) && among(EDITIONS, s.edition) && among(CATEGORIES, s.category) &&
-    web(s.url) && web(s.homepage) && optionalWeb(s.logo) && isGuide(s.nowPlaying) && isLibrary(s.library) &&
+    web(s.url) && web(s.homepage) && optionalWeb(s.logo) && isGuide(s.nowPlaying) && isLibrary(s.library) && isItems(s.items) &&
     (s.levels === undefined || (Array.isArray(s.levels) && s.levels.every((l) => among(LEVELS, l))))
   )
 }

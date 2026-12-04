@@ -18,6 +18,8 @@ export interface Section {
   id: string
   title: string
   load: () => Promise<Program[]>
+  /** Entries, when known before opening the section. */
+  count?: number
 }
 
 const ARD = 'https://api.ardmediathek.de/page-gateway/'
@@ -64,7 +66,10 @@ async function ardSections(station: string): Promise<Section[]> {
   const page = await json<{ widgets?: { title?: string; teasers?: ArdTeaser[] }[] }>(`${ARD}pages/${station}/home?embedded=true`)
   return (page.widgets ?? [])
     .filter((w) => w.title && w.teasers?.length)
-    .map((w, n) => ({ id: String(n), title: w.title!, load: async () => unique(w.teasers!.map((t) => ardProgram(t, station))) }))
+    .map((w, n) => {
+      const programs = unique(w.teasers!.map((t) => ardProgram(t, station)))
+      return { id: String(n), title: w.title!, count: programs.length, load: async () => programs }
+    })
 }
 
 export async function programDetail(url: string): Promise<{ description?: string; video?: string }> {

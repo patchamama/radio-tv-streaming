@@ -4,6 +4,7 @@ import { hasVault, PLATFORMS, useSecrets, type Account, type Platform } from '..
 import { authorizeUrl, redirectUri, spotifyToken } from '../../shared/spotify'
 import { useSubscriptions } from '../../shared/catalog/subscriptions'
 import { RepoSetup } from './RepoSetup'
+import { ShareRepo } from './ShareRepo'
 import { loadRepo, SourceRepoActions } from './SourceRepoActions'
 import { parseRepo, syncLibrary } from './sync'
 
@@ -76,6 +77,7 @@ export function VaultSection() {
           <li key={a.id} className="card flex flex-wrap items-center gap-3">
             <span className="flex-1">{a.platform} — {a.label}</span>
             {a.platform === 'github' && reads(a) && <SourceRepoActions account={a} run={run} />}
+            {a.platform === 'github' && reads(a) && <ShareRepo account={a} />}
             {a.platform === 'github' && !reads(a) && (
               <button className="btn-primary" onClick={() => void attempt(() => syncLibrary({ repo: a.fields.repo, token: a.fields.token }), t('synced'))}>{t('syncNow')}</button>
             )}

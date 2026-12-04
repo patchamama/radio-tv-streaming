@@ -6,7 +6,15 @@ import type { Mode, Palette } from '../theme'
 import type { Edition } from '../types'
 import { LANGS, messages, type Lang, type MessageKey } from './messages'
 
-const detected = (): Lang => LANGS.find((l) => navigator.language.startsWith(l)) ?? 'es'
+/** The first language of the system that the app speaks; English otherwise. */
+export function systemLanguage(): Lang {
+  const wanted = navigator.languages?.length ? navigator.languages : [navigator.language]
+  for (const language of wanted) {
+    const known = LANGS.find((l) => language.toLowerCase().startsWith(l))
+    if (known) return known
+  }
+  return 'en'
+}
 
 /** `auto` shows only icons on phones and icons with text on larger screens. */
 export const DISPLAYS = ['auto', 'both', 'text', 'icons'] as const
@@ -20,6 +28,8 @@ interface Prefs {
   ticker: boolean
   tickerSpeed: TickerSpeed
   lang: Lang
+  /** False while the app follows the language of the system. */
+  langChosen: boolean
   model: ModelId
   display: Display
   playerPosition: PlayerPosition
@@ -38,16 +48,22 @@ interface Prefs {
 
 export const usePrefs = create<Prefs>()(
   persist(
-    (set) => ({ lang: detected(), model: 'base', display: 'auto', playerPosition: 'right', edition: 'de', menuExpanded: true, ticker: true, tickerSpeed: 'normal', setPlayerPosition: (playerPosition) => set({ playerPosition }), setDisplay: (display) => set({ display }), palette: 'grape', mode: 'system', setTheme: (theme) => set(theme), setLang: (lang) => set({ lang }), setModel: (model) => set({ model }) }),
+    (set) => ({ lang: systemLanguage(), langChosen: false, model: 'base', display: 'auto', playerPosition: 'right', edition: 'de', menuExpanded: true, ticker: true, tickerSpeed: 'normal', setPlayerPosition: (playerPosition) => set({ playerPosition }), setDisplay: (display) => set({ display }), palette: 'grape', mode: 'system', setTheme: (theme) => set(theme), setLang: (lang) => set({ lang, langChosen: true }), setModel: (model) => set({ model }) }),
     {
       name: 'rg-prefs',
-      version: 2,
+      version: 3,
       // Former defaults move to the current ones; anything the user chose differently stays.
       migrate: (stored, version) => {
         const prefs = { ...(stored as Prefs) }
         if (version < 1 && prefs.display === 'both') prefs.display = 'auto'
-        if (prefs.palette === 'ocean') prefs.palette = 'grape'
+        if (version < 2 && prefs.palette === 'ocean') prefs.palette = 'grape'
+        // Earlier versions stored the detected language too: only a different one was surely chosen.
+        if (version < 3) prefs.langChosen = !!prefs.lang && prefs.lang !== systemLanguage()
         return prefs
+      },
+      merge: (stored, current) => {
+        const prefs = { ...current, ...(stored as Partial<Prefs>) }
+        return prefs.langChosen ? prefs : { ...prefs, lang: systemLanguage() }
       },
     },
   ),
