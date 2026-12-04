@@ -3,6 +3,7 @@ import { useT } from '../i18n/prefs'
 import { isLocalMusic } from '../music/local'
 import { playerElement } from '../player/element'
 import { usePlayer } from '../player/store'
+import { isNight } from './night'
 import { useAlarm } from './store'
 
 const EVERY = 5000
@@ -20,20 +21,34 @@ export function AlarmWatch() {
   const t = useT()
   const { ringing, awake, dismiss } = useAlarm()
   const enabled = useAlarm((s) => s.alarms.some((a) => a.enabled))
+  const night = usePlayer((s) => isNight(s.track?.url))
+  const interrupted = usePlayer((s) => isNight(s.track?.url) && !s.sounding)
   useEffect(() => {
     const look = () => useAlarm.getState().tick(Date.now())
+    /** A call or another app may have stopped the silence: without it there is no night mode. */
+    const insist = () => {
+      const el = playerElement.current
+      if (isNight(usePlayer.getState().track?.url) && el?.paused) void el.play()?.catch(() => {})
+    }
+    const check = () => (look(), insist())
     look()
-    const timer = setInterval(look, EVERY)
-    document.addEventListener('visibilitychange', look)
+    const timer = setInterval(check, EVERY)
+    document.addEventListener('visibilitychange', check)
+    // Behind a locked screen timers are held back, but the sound that goes on keeps reporting its time.
+    const unfollow = usePlayer.subscribe((now, before) => {
+      if (now.time !== before.time && isNight(now.track?.url)) look()
+    })
     return () => {
+      unfollow()
       clearInterval(timer)
-      document.removeEventListener('visibilitychange', look)
+      document.removeEventListener('visibilitychange', check)
     }
   }, [])
   // A sleeping device runs no timers, so the screen is kept on where the browser allows it.
   useEffect(() => {
     const wake = (navigator as { wakeLock?: { request: (type: 'screen') => Promise<Lock> } }).wakeLock
-    if (!enabled || !awake || !wake) return
+    // In night mode the sound keeps the app awake, so the screen may rest.
+    if (!enabled || !awake || night || !wake) return
     let lock: Lock | null = null
     let over = false
     const ask = () => {
@@ -50,7 +65,7 @@ export function AlarmWatch() {
       document.removeEventListener('visibilitychange', ask)
       void lock?.release()
     }
-  }, [enabled, awake])
+  }, [enabled, awake, night])
   // A single song would wake nobody once it ends: it starts again until somebody answers.
   const sounding = usePlayer((s) => s.sounding)
   useEffect(() => {
@@ -58,7 +73,15 @@ export function AlarmWatch() {
     repeat(true)
     return () => repeat(false)
   }, [ringing, sounding])
-  if (!ringing) return null
+  if (!ringing) {
+    if (!interrupted) return null
+    return (
+      <div role="status" className="toast">
+        <span>{t('nightInterrupted')}</span>
+        <button type="button" className="btn" onClick={() => void playerElement.current?.play()?.catch(() => {})}>{t('play')}</button>
+      </div>
+    )
+  }
   return (
     <div role="alert" className="toast">
       <span className="font-semibold">{t('alarm')}: {ringing.title}</span>

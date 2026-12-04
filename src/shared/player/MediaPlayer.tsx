@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
+import { isNight, quietAddress } from '../alarm/night'
 import { Sizeable } from '../components/Sizeable'
 import { useT } from '../i18n/prefs'
 import { isLocalMusic } from '../music/local'
@@ -39,7 +40,16 @@ export function MediaPlayer({ track }: { track: Track }) {
     const native = !!el.canPlayType('application/vnd.apple.mpegurl')
     // Only Apple's own player lets live television go back; elsewhere that takes hls.js, which needs CORS.
     const rewindable = !!track.video && !!track.live && withCors && !/Apple/.test(navigator.vendor) && 'MediaSource' in window
-    if (isHls(track.url) && (!native || rewindable)) {
+    if (isNight(track.url)) {
+      // Started without waiting for anything, while the touch that asked for it still counts.
+      el.removeAttribute('crossorigin')
+      el.src = quietAddress()
+      el.loop = true
+      start()
+      destroy = () => {
+        el.loop = false
+      }
+    } else if (isHls(track.url) && (!native || rewindable)) {
       void import('hls.js').then(({ default: Hls }) => {
         if (cancelled) return
         if (native && !Hls.isSupported()) {

@@ -1,3 +1,4 @@
+import { isNight } from '../alarm/night'
 import { isLocalMusic, MUSIC_CACHE } from '../music/local'
 import { segments, type Segment } from '../speech/frames'
 import { isSpotifyUri } from '../spotify-play'
@@ -13,7 +14,7 @@ const RETRIES = 5
 
 /** Only sound with an address of its own can be copied: no web pages, embedded players or Spotify. */
 export const canRecord = (track: Track) =>
-  !track.page && !isSpotifyUri(track.url) && !isRecording(track.url) && /^https?:\/\//i.test(track.url)
+  !track.page && !isSpotifyUri(track.url) && !isRecording(track.url) && !isNight(track.url) && /^https?:\/\//i.test(track.url)
 
 export interface Part extends Segment {
   type: string

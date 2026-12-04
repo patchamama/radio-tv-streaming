@@ -2,6 +2,12 @@ export const LANGS = ['es', 'en', 'de'] as const
 export type Lang = (typeof LANGS)[number]
 
 const es = {
+  nightMode: "Modo noche",
+  startNight: "Activar modo noche",
+  endNight: "Salir del modo noche",
+  nightOn: "Modo noche activo: se puede bloquear el teléfono",
+  nightInterrupted: "El modo noche está interrumpido: así la alarma no sonará con la pantalla bloqueada",
+  nightHelp: "Reproduce silencio hasta la hora para que la alarma suene con la pantalla bloqueada. Activarlo cada noche, dejar la aplicación abierta, el teléfono cargando y el volumen multimedia alto. No está garantizado: una llamada, otra aplicación de audio o el sistema pueden cortarlo.",
   downloadingModel: "Descargando el modelo (solo la primera vez)…",
   saveText: "Guardar con transcripción",
   saveAnother: "Guardar otra a partir de ahora",
@@ -75,7 +81,7 @@ const es = {
   keepAwake: "Mantener la pantalla encendida",
   nextAlarm: "Próxima alarma",
   stopAlarm: "Parar alarma",
-  alarmHelp: "Las alarmas suenan mientras la app siga abierta. Una web no puede despertar el teléfono ni abrirse sola: déjala abierta, con el cargador y el volumen alto. Si el navegador no deja empezar el sonido, pulsa Reproducir en el aviso.",
+  alarmHelp: "Las alarmas suenan mientras la app siga abierta. Una web no puede despertar el teléfono ni abrirse sola: déjala abierta, con el cargador y el volumen alto. Si el navegador no deja empezar el sonido, pulsa Reproducir en el aviso. Para que suene con la pantalla bloqueada, activa el modo noche.",
   keepOffline: "Fijar sin conexión",
   deleteCopy: "Borrar copia",
   pinned: "Fijados",
@@ -325,6 +331,12 @@ const es = {
 export type MessageKey = keyof typeof es
 
 const en: typeof es = {
+  nightMode: "Night mode",
+  startNight: "Start night mode",
+  endNight: "End night mode",
+  nightOn: "Night mode is on: the phone may be locked",
+  nightInterrupted: "Night mode is interrupted: the alarm will not sound with the screen locked",
+  nightHelp: "Plays silence until the hour so the alarm can sound with the screen locked. Start it every night, leave the app open, the phone charging and the media volume up. It is not guaranteed: a call, another audio app or the system may stop it.",
   downloadingModel: "Downloading the model (only the first time)…",
   saveText: "Save with transcript",
   saveAnother: "Start saving another from now",
@@ -398,7 +410,7 @@ const en: typeof es = {
   keepAwake: "Keep the screen on",
   nextAlarm: "Next alarm",
   stopAlarm: "Stop alarm",
-  alarmHelp: "Alarms ring while the app stays open. A web page cannot wake the phone or open itself: leave it open, charging and with the volume up. If the browser does not let the sound start, press Play in the message.",
+  alarmHelp: "Alarms ring while the app stays open. A web page cannot wake the phone or open itself: leave it open, charging and with the volume up. If the browser does not let the sound start, press Play in the message. To ring with the screen locked, start night mode.",
   keepOffline: "Keep offline",
   deleteCopy: "Delete copy",
   pinned: "Pinned",
@@ -646,6 +658,12 @@ const en: typeof es = {
 }
 
 const de: typeof es = {
+  nightMode: "Nachtmodus",
+  startNight: "Nachtmodus starten",
+  endNight: "Nachtmodus beenden",
+  nightOn: "Nachtmodus aktiv: Das Telefon kann gesperrt werden",
+  nightInterrupted: "Nachtmodus unterbrochen: Der Wecker klingelt bei gesperrtem Bildschirm nicht",
+  nightHelp: "Spielt bis zur Weckzeit Stille ab, damit der Wecker bei gesperrtem Bildschirm klingelt. Jeden Abend starten, App offen lassen, Telefon laden und Medienlautstärke aufdrehen. Ohne Garantie: Ein Anruf, eine andere Audio-App oder das System können ihn beenden.",
   downloadingModel: "Modell wird heruntergeladen (nur beim ersten Mal)…",
   saveText: "Mit Transkript speichern",
   saveAnother: "Ab jetzt neu speichern",
@@ -719,7 +737,7 @@ const de: typeof es = {
   keepAwake: "Bildschirm eingeschaltet lassen",
   nextAlarm: "Nächster Weckruf",
   stopAlarm: "Wecker stoppen",
-  alarmHelp: "Wecker klingeln, solange die App offen ist. Eine Webseite kann das Telefon nicht wecken oder sich selbst öffnen: offen lassen, laden und laut stellen. Startet der Ton nicht, im Hinweis auf Abspielen tippen.",
+  alarmHelp: "Wecker klingeln, solange die App offen ist. Eine Webseite kann das Telefon nicht wecken oder sich selbst öffnen: offen lassen, laden und laut stellen. Startet der Ton nicht, im Hinweis auf Abspielen tippen. Damit er bei gesperrtem Bildschirm klingelt, den Nachtmodus starten.",
   keepOffline: "Offline behalten",
   deleteCopy: "Kopie löschen",
   pinned: "Fixiert",

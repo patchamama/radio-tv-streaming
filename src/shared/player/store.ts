@@ -1,5 +1,6 @@
 import { create } from 'zustand'
 import { persist } from 'zustand/middleware'
+import { isNight } from '../alarm/night'
 import type { Track } from '../types'
 
 interface PlayerState {
@@ -47,6 +48,7 @@ export const usePlayer = create<PlayerState>()(
         if (!track.live) set((s) => ({ positions: { ...s.positions, [track.id]: seconds } }))
       },
     }),
-    { name: 'rg-player', partialize: (s) => ({ track: s.track, positions: s.positions, rate: s.rate, origin: s.origin }) },
+    { name: 'rg-player', // The silence of night mode means nothing on a later visit.
+      partialize: (s) => ({ track: isNight(s.track?.url) ? null : s.track, positions: s.positions, rate: s.rate, origin: s.origin }) },
   ),
 )

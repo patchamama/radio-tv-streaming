@@ -1,5 +1,6 @@
 import { create } from 'zustand'
 import { persist } from 'zustand/middleware'
+import { isNight } from '../alarm/night'
 import { usePlayer } from '../player/store'
 import type { Track } from '../types'
 
@@ -63,7 +64,7 @@ export const markVideo = (videoId: string, time: number, duration: number) =>
 /** Notes what the player starts. A track restored from a previous visit counts once it is played. */
 export const recordPlayback = () =>
   usePlayer.subscribe((now, before) => {
-    if (now.track && now.autoplay && (now.track.url !== before.track?.url || !before.autoplay))
+    if (now.track && !isNight(now.track.url) && now.autoplay && (now.track.url !== before.track?.url || !before.autoplay))
       useHistory.getState().see({ track: now.track })
     if (now.positions === before.positions) return
     for (const [id, position] of Object.entries(now.positions)) {

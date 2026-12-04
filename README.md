@@ -75,6 +75,7 @@ The Android and iPhone packages open the published web app. The desktop apps bun
   - Pausing, going back or closing a broadcast being transcribed goes on saving it in the background
   - Saved recordings have their own colour, play with the text in step, and are listed with the offline copies
 - Lists load more by themselves when their end comes near
+- Night mode: silence played until the alarm hour, so it can sound with the phone locked
 - Headlines in motion show their full title: as a note above the mouse, or in a small window on a phone
 - Das Erste and ZDF with their media libraries
   - Complete file: downloads the audio and transcribes it with a progress bar while playback continues
@@ -211,6 +212,7 @@ Every push to `main` runs the tests and publishes the site to GitHub Pages: http
 | Going back in live transcripts, on television and radio | 2.27.0 | Done |
 | Option to follow the last line; even cards; fresh start and no empty sections on language change | 2.28.0 | Done |
 | Saving audio with its transcript; automatic paging; headline notes; Das Erste and ZDF; the speech model kept ready | 2.29.0 | Done |
+| Night mode, so the alarm can sound with the phone locked | 2.30.0 | Done |
 
 ## Pending
 
@@ -240,6 +242,7 @@ Every push to `main` runs the tests and publishes the site to GitHub Pages: http
 
 ## Known limitations
 
+- The alarm needs the app open. Night mode keeps it awake behind a locked screen by playing silence, which is not guaranteed: a call, another audio app or the system may stop it, and it uses battery.
 - Saving with transcript goes on only while the app is open. A web app cannot keep recording once the system suspends it, which phones do when it is hidden and silent; a service worker cannot do this work either.
 - Web players (YouTube, Spotify, embedded pages), stations that forbid copying and locked channels cannot be saved.
 - Single files of containers such as MP4 or M4A can be saved up to 60 MB.

@@ -9,6 +9,7 @@ import { Labeled } from '../components/Labeled'
 import { usePrefs, useT } from '../i18n/prefs'
 import { BookmarkForm } from '../library/BookmarkForm'
 import { FavoriteButton } from '../library/FavoriteButton'
+import { isNight } from '../alarm/night'
 import { DownloadButton } from '../offline/DownloadButton'
 import { isRecording } from '../recording/files'
 import type { Track } from '../types'
@@ -29,6 +30,7 @@ export function PlayerBar({ tools, below }: { tools?: (track: Track) => ReactNod
   const t = useT()
   const { track, rate, setRate, stop, autoplay } = usePlayer()
   const [expanded, setExpanded] = useState(false)
+  const night = isNight(track?.url)
   const slot = useCardSlot()
   const section = useDock(slot)
   useRoom(section)
@@ -72,12 +74,14 @@ export function PlayerBar({ tools, below }: { tools?: (track: Track) => ReactNod
         </div>
         {panel === 'min' && <MiniToggle />}
         <div className="panel-media contents">{spotify ? <SpotifyPlayer key={track.url} track={track} /> : <MediaPlayer track={track} />}</div>
-        <FavoriteButton track={track} />
-        <button className="btn" aria-expanded={expanded} aria-controls="player-options" onClick={() => setExpanded(!expanded)}>
+        {!night && <FavoriteButton track={track} />}
+        {!night && <button className="btn" aria-expanded={expanded} aria-controls="player-options" onClick={() => setExpanded(!expanded)}>
           <Labeled icon={<span className={`inline-block ${expanded ? 'rotate-180' : ''}`}><Icon name="more" /></span>} text={t('options')} />
-        </button>
+        </button>}
         <button className="panel-keep btn" onClick={stop}>{t('close')}</button>
         {below?.(track)}
+        {!night && (
+          <>
         {/* Hidden rather than unmounted, so a running transcription survives folding. */}
         <div id="player-options" className={`w-full flex-wrap items-center gap-3 ${expanded ? 'flex' : 'hidden'}`}>
           {!track.live && !spotify && (
@@ -95,6 +99,8 @@ export function PlayerBar({ tools, below }: { tools?: (track: Track) => ReactNod
           {!isRecording(track.url) && <ShareButton key={`share:${track.url}`} item={sharedTrack(track)} />}
           {!spotify && tools?.(track)}
         </div>
+          </>
+        )}
       </div>
       </div>
     </section>
