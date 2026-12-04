@@ -171,6 +171,7 @@ Every push to `main` runs the tests and publishes the site to GitHub Pages: http
 | Automatic and pinned offline copies; full channel view for podcasts | 2.8.0 | Done |
 | Swipe between menu sections on touch screens | 2.9.0 | Done |
 | Radio alarm; 3sat (audio) and ZIB 2 added | 2.10.0 | Done |
+| 3sat added to TV with picture | 2.10.1 | Done |
 
 ## Pending
 

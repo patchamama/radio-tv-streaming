@@ -266,6 +266,17 @@
   }
  },
  {
+  "id": "3sat-tv",
+  "name": "3sat",
+  "kind": "tv",
+  "edition": "de",
+  "category": "culture",
+  "url": "https://zdf-hls-18.akamaized.net/hls/live/2016501/dach/high/master.m3u8",
+  "homepage": "https://www.3sat.de/",
+  "cors": true,
+  "logo": "https://www.3sat.de/static/0.114.181/img/appicons/apple-touch-icon.png"
+ },
+ {
   "id": "dw-en",
   "name": "DW English TV",
   "kind": "tv",
