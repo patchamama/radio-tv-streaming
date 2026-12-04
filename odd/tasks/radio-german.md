@@ -96,6 +96,7 @@ Static web app to listen/watch information in German (plus en-GB, en-US, es-ES, 
 - S92: "En modo desktop y tablet junto con el player poner opción que permite cambiar posición del mismo en la web app. En el card que se está seleccionado pues se está reproduciendo, poner play con círculos dando vuelta si está en play y si está parado, normal y que funcione este botón para esas acciones" (T73)
 - S93: "También agregar opción de mostrar directamente en el card seleccionado el player y no como un player aparte y poner eso en el settings" (T74)
 - S94: "Arregla que si el reproductor muestra top o right, que el visor en vídeo se vea completamente en el área con el height maximizado ocupando todo el espacio posible a la izquierda disponible y pon los textos y controles de este a la derecha, revisa y prueba esta opción para que se vea bien pues ahora aparece muy pequeño el visor en vídeos pero en audios puede quedarse como está" (T75)
+- S95: "En top o botom\nCorrección, no right , solo en arriba y abajo al mostrarse el player\nEn el tel al ponerse el player en tamaño normal, los cards últimos no salen visibles en el contenido mostrado y hay que minimizarlo si se desea abrir un card de los últimos" (T76)
 - S9: app version shown in the frontend banner and matching git tag `vX.Y.Z`; no `.claude/` in commits; no AI co-author.
 
 ## Tasks
@@ -168,6 +169,7 @@ Static web app to listen/watch information in German (plus en-GB, en-US, es-ES, 
 | T73 | v2.20.0 player position on the player; playing card button plays and pauses | S92 | inline | done (tag v2.20.0) |
 | T74 | v2.21.0 optional player inside the playing card | S93 | inline | done (tag v2.21.0) |
 | T75 | v2.22.0 large video viewer in the player panel | S94 | inline | done (tag v2.22.0) |
+| T76 | v2.23.0 side player as before; page leaves the real height of the player | S94, S95 | inline | done (tag v2.23.0) |
 | T1 | v0.1.0 skeleton, i18n, banner, catalog, live radio, player | S1,S3,S9 | inline | done 31e3826 (RED/GREEN, v0.1.0) |
 | T2 | v0.2.0 aggregator, news, podcasts, filters | S1,S3,S4 | inline | done (tag v0.2.0) |
 | T3 | v0.3.0 live TV, YouTube views, unified search | S1,S8 | inline | done 469d73f (tag v0.3.0) |
@@ -234,3 +236,4 @@ Static web app to listen/watch information in German (plus en-GB, en-US, es-ES, 
 - L53: S92 logged. Position buttons shown from tablet width, in the normal size of the player. The icon stays a play triangle, as asked; its name says Pause while sounding. Videos embedded inside a card keep their own bar.
 - L54: S93 logged. Off by default. The player is laid over room kept by the card, never moved in the page, so nothing restarts. Without the card on screen (another page, filtered out) it appears apart as before; maximized and minimized work as before.
 - L55: S94 logged. Baseline at 1280x800: top 199x112, right 391x220. Assumption: video left with texts right applies to the flat panels (top and bottom); a side panel is narrow, so there the video goes first at full width and the panel starts wider. Sizes chosen by the person win. Audio unchanged.
+- L56: S95 logged. It corrects S94: the large viewer is only for top and bottom; the wider side panel of 2.22.0 is removed. The fixed bottom padding (16rem) was shorter than a phone player with video (479px of 844): the player now publishes its height in --player-room. Verified in Chromium: rewriting that variable (and the in-card slot) removed it for an instant and the browser pulled the page up; both now replace the value.

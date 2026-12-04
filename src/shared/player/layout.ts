@@ -11,18 +11,19 @@ export const PLAYER_CLASS: Record<PlayerPosition, string> = {
   bottom: '',
 }
 
-const BELOW = 'pb-64'
+/** The player measures itself: the last cards must be able to scroll above it. */
+const BELOW = 'pb-(--player-room,16rem)'
 
 /** How much room the page leaves to the player. */
 export const PAGE_CLASS: Record<PlayerPosition, string> = {
   right: `${BELOW} md:pb-4 md:pr-(--player-w)`,
   left: `${BELOW} md:pb-4 md:pl-(--player-w)`,
   top: `${BELOW} md:pb-4 flex flex-col`,
-  bottom: `${BELOW} md:pb-(--player-h,16rem)`,
+  bottom: BELOW,
 }
 
 export type PanelState = 'normal' | 'max' | 'min'
 
 /** A minimized player is a thin strip at the bottom, wherever it was; a maximized one covers the window. */
 export const pageClass = (position: PlayerPosition, panel: PanelState) =>
-  panel === 'min' ? 'pb-28' : PAGE_CLASS[position]
+  panel === 'min' ? 'pb-(--player-room,7rem)' : PAGE_CLASS[position]

@@ -53,6 +53,7 @@ export function useDock(slot: HTMLElement | undefined) {
       for (const name of events) window.removeEventListener(name, place, true)
       release(el, slot)
     }
-  })
+    // Only another slot starts over: giving its room back on every change would jump the page up.
+  }, [slot])
   return player
 }

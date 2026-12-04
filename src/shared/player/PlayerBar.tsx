@@ -17,6 +17,7 @@ import { MediaPlayer } from './MediaPlayer'
 import { MiniToggle } from './MiniToggle'
 import { PanelSize } from './PanelSize'
 import { ResizeLine } from './ResizeLine'
+import { useRoom } from './room'
 import { useCardSlot, useDock } from './slot'
 import { SpotifyPlayer } from './SpotifyPlayer'
 import { usePlayer } from './store'
@@ -29,16 +30,18 @@ export function PlayerBar({ tools, below }: { tools?: (track: Track) => ReactNod
   const [expanded, setExpanded] = useState(false)
   const slot = useCardSlot()
   const section = useDock(slot)
+  useRoom(section)
   const position = usePrefs((s) => s.playerPosition)
   const panel = usePrefs((s) => s.playerPanel)
   const sizes = usePrefs((s) => s.playerSizes)
   const video = !!track?.video && !isSpotifyUri(track.url)
-  // The panel and the room the page leaves for it read the same two variables. A picture asks for more room than sound.
+  // The panel and the room the page leaves for it read the same two variables.
+  // Above or below the page a picture asks for more height than sound; at a side nothing changes.
   useEffect(() => {
     const root = document.documentElement.style
-    for (const [name, value, forVideo] of [['--player-w', sizes.w, 'min(44vw, 48rem)'], ['--player-h', sizes.h, 'min(45vh, calc(35vw + 1rem))']] as const) {
+    for (const [name, value, forVideo] of [['--player-w', sizes.w, ''], ['--player-h', sizes.h, 'min(45vh, calc(35vw + 1rem))']] as const) {
       if (value) root.setProperty(name, `${value}px`)
-      else if (video) root.setProperty(name, forVideo)
+      else if (video && forVideo) root.setProperty(name, forVideo)
       else root.removeProperty(name)
     }
   }, [sizes, video])

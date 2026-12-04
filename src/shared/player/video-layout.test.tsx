@@ -21,7 +21,7 @@ it('gives a video a roomy panel, and leaves audio as it was', () => {
   render(<PlayerBar />)
   expect(panel()).toHaveClass('panel-video', 'panel-flat')
   expect(room('--player-h')).toBe('min(45vh, calc(35vw + 1rem))')
-  expect(room('--player-w')).toBe('min(44vw, 48rem)')
+  expect(room('--player-w')).toBe('')
   act(() => usePlayer.getState().play(audio))
   expect(panel()).not.toHaveClass('panel-video')
   expect(room('--player-h')).toBe('')
