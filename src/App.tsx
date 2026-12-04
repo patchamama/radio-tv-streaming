@@ -15,6 +15,7 @@ import { Icon } from './shared/components/Icon'
 import { Labeled } from './shared/components/Labeled'
 import { EditionMenu } from './shared/components/EditionMenu'
 import { useRandom } from './shared/random'
+import { NewsTicker } from './shared/components/NewsTicker'
 import { MenuLine } from './shared/components/MenuLine'
 import { UpdateButton } from './shared/components/UpdateButton'
 import { useFilterPanel } from './shared/components/filter-panel'
@@ -168,7 +169,10 @@ function Shell() {
         <h2 className="sr-only">{t(`nav.${page}` as MessageKey)}</h2>
         <View />
       </main>
-      <PlayerBar tools={(track) => <TranscriptPanel key={track.url} track={track} />} />
+      <PlayerBar
+        below={(track) => <NewsTicker track={track} />}
+        tools={(track) => <TranscriptPanel key={track.url} track={track} />}
+      />
     </div>
   )
 }

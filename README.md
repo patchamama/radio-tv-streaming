@@ -56,6 +56,7 @@ Listen to and watch information in German, British and American English, and Spa
 - Random channel button that chooses within the source language and the filters in force
 - Source language selector in the header; interface language in Settings
 - On phones, sections show icons only by default; the header menu can be unfolded (default) or folded into one line that slides sideways; filter chips always slide, with arrows pointing to hidden options
+- The latest headlines in the language of what is playing move on two lines under the player (switch and speed in settings)
 - An "Update!" button appears beside the version when a newer one is published
 - The card of what is playing is highlighted and labelled
 - Importing skips sources, favorites and bookmarks that are already there
@@ -110,6 +111,7 @@ Every push to `main` runs the tests and publishes the site to GitHub Pages: http
 | Whole menu, source language, search and settings on one sliding line | 1.7.0 | Done |
 | Playing card highlighted, import that never duplicates, button to unfold the menu over two lines or fold it into one, unfolded by default; add-to-phone button with steps for Android and iPhone, and reopening in Safari from other iPhone browsers | 1.8.0 | Done |
 | "Update!" button beside the version when a newer one is published | 1.9.0 | Done |
+| Moving headlines under the player; a GitHub release for every version | 1.10.0 | Done |
 
 ## Pending
 

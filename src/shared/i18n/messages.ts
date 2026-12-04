@@ -2,6 +2,13 @@ export const LANGS = ['es', 'en', 'de'] as const
 export type Lang = (typeof LANGS)[number]
 
 const es = {
+  headlines: "Titulares",
+  showHeadlines: "Mostrar titulares bajo el reproductor",
+  headlinesSpeed: "Velocidad de los titulares",
+  "speed.slow": "Lenta",
+  "speed.normal": "Normal",
+  "speed.fast": "Rápida",
+  pauseHeadlines: "Pausar titulares",
   updateTo: "Actualizar a",
   playing: "Reproduciendo",
   importAll: "Importar datos y fuentes",
@@ -189,6 +196,13 @@ const es = {
 export type MessageKey = keyof typeof es
 
 const en: typeof es = {
+  headlines: "Headlines",
+  showHeadlines: "Show headlines under the player",
+  headlinesSpeed: "Speed of the headlines",
+  "speed.slow": "Slow",
+  "speed.normal": "Normal",
+  "speed.fast": "Fast",
+  pauseHeadlines: "Pause headlines",
   updateTo: "Update to",
   playing: "Playing",
   importAll: "Import data and sources",
@@ -374,6 +388,13 @@ const en: typeof es = {
 }
 
 const de: typeof es = {
+  headlines: "Schlagzeilen",
+  showHeadlines: "Schlagzeilen unter dem Player zeigen",
+  headlinesSpeed: "Tempo der Schlagzeilen",
+  "speed.slow": "Langsam",
+  "speed.normal": "Normal",
+  "speed.fast": "Schnell",
+  pauseHeadlines: "Schlagzeilen anhalten",
   updateTo: "Aktualisieren auf",
   playing: "Läuft",
   importAll: "Daten und Quellen importieren",

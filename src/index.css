@@ -86,3 +86,15 @@ body {
 }
 .card.playing { border-color: var(--accent); border-width: 2px; background-color: color-mix(in srgb, var(--accent) 14%, white); box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 30%, transparent); }
 .dark .card.playing { background-color: color-mix(in srgb, var(--accent) 28%, #0f172a); }
+.ticker-window { container-type: inline-size; overflow: hidden; white-space: nowrap; line-height: 1.6; }
+.ticker-strip { display: flex; width: max-content; animation: ticker linear infinite; }
+.ticker-list { display: flex; flex-shrink: 0; min-width: 100cqw; }
+.ticker-list li::after { content: '•'; margin-inline: 0.75rem; opacity: 0.5; }
+.ticker-list a:hover { text-decoration: underline; }
+.ticker:hover .ticker-strip, .ticker:focus-within .ticker-strip, .ticker-paused .ticker-strip { animation-play-state: paused; }
+@keyframes ticker { to { transform: translateX(-50%); } }
+@media (prefers-reduced-motion: reduce) {
+  .ticker-window { overflow-x: auto; }
+  .ticker-strip { animation: none; }
+  .ticker-copy, .ticker-pause { display: none; }
+}

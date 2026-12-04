@@ -5,6 +5,7 @@ import { Labeled } from '../../shared/components/Labeled'
 import { usePrefs, useT } from '../../shared/i18n/prefs'
 import { MODELS, type ModelId } from '../../shared/models'
 import { InstallSection } from './InstallSection'
+import { TickerSection } from './TickerSection'
 import { POSITIONS, type PlayerPosition } from '../../shared/player/layout'
 import { BackupSection } from './BackupSection'
 import { ShareSection } from './ShareSection'
@@ -37,6 +38,7 @@ export function SettingsPage() {
         </select>
         <p className="mt-1 text-sm opacity-70">{t('playerPlaceNote')}</p>
       </Block>
+      <Block icon="article" title={t('headlines')}><TickerSection /></Block>
       <Block icon="phone" title={t('openOnPhone')}><ShareSection /></Block>
       <Block icon="key" title={t('accounts')}><VaultSection /></Block>
       <Block icon="plus" title={t('customSources')}><SourcesSection /></Block>

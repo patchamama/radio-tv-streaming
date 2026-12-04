@@ -15,7 +15,7 @@ import { MediaPlayer } from './MediaPlayer'
 import { SpotifyPlayer } from './SpotifyPlayer'
 import { usePlayer } from './store'
 
-export function PlayerBar({ tools }: { tools?: (track: Track) => ReactNode }) {
+export function PlayerBar({ tools, below }: { tools?: (track: Track) => ReactNode; below?: (track: Track) => ReactNode }) {
   const t = useT()
   const { track, rate, setRate, stop, autoplay } = usePlayer()
   const [expanded, setExpanded] = useState(false)
@@ -41,6 +41,7 @@ export function PlayerBar({ tools }: { tools?: (track: Track) => ReactNode }) {
           <Labeled icon={<span className={`inline-block ${expanded ? 'rotate-180' : ''}`}><Icon name="more" /></span>} text={t('options')} />
         </button>
         <button className="btn" onClick={stop}>{t('close')}</button>
+        {below?.(track)}
         {/* Hidden rather than unmounted, so a running transcription survives folding. */}
         <div id="player-options" className={`w-full flex-wrap items-center gap-3 ${expanded ? 'flex' : 'hidden'}`}>
           {!track.live && !spotify && (

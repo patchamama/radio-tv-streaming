@@ -49,6 +49,8 @@ Static web app to listen/watch information in German (plus en-GB, en-US, es-ES, 
 - S45: "cuando se esté reproduciendo un canal, que aparezca también en el card resaltado con otro color." (T31)
 - S46: "si se encuentra una version más moderna en la app, mostrar junto con la version en el frontend "Update!" y si se pulsa ahí, que se actualice la misma" (T32)
 - S47: "no me sale opciòn que permite mostrar en 2 lineas todas las opciones" (T28)
+- S48: "mientras se escuchan noticias, deseo que las principales noticias se muestren bajo la card de reproduccion en dos líneas por defecto en texto mobil pero en settings se puede elegir si se muestra esta linea de información o no y la velocidad." (T33)
+- S49: "crear releases también con cada actualización" (T34)
 - S9: app version shown in the frontend banner and matching git tag `vX.Y.Z`; no `.claude/` in commits; no AI co-author.
 
 ## Tasks
@@ -77,6 +79,8 @@ Static web app to listen/watch information in German (plus en-GB, en-US, es-ES, 
 | T30 | v1.8.0 visible import without duplicates | S44 | inline | done (tag v1.8.0) |
 | T31 | v1.8.0 playing card highlight | S45 | inline | done (tag v1.8.0) |
 | T32 | v1.9.0 update button | S46 | inline | done (tag v1.9.0) |
+| T33 | v1.10.0 moving headlines under the player | S48 | inline | done (tag v1.10.0) |
+| T34 | v1.10.0 release per version tag | S49 | inline | done (tag v1.10.0) |
 | T1 | v0.1.0 skeleton, i18n, banner, catalog, live radio, player | S1,S3,S9 | inline | done 31e3826 (RED/GREEN, v0.1.0) |
 | T2 | v0.2.0 aggregator, news, podcasts, filters | S1,S3,S4 | inline | done (tag v0.2.0) |
 | T3 | v0.3.0 live TV, YouTube views, unified search | S1,S8 | inline | done 469d73f (tag v0.3.0) |
@@ -111,3 +115,4 @@ Static web app to listen/watch information in German (plus en-GB, en-US, es-ES, 
 - L21: S43 logged. x-safari-https is undocumented (community reports only); copy address is the fallback. WebKit states third-party browsers can offer Add to Home Screen since iOS 16.4.
 - L22: S44-S45 logged. Two sources are the same when kind and address match (scheme, case and trailing slash ignored); an own source also hides a default with the same address.
 - L23: S46-S47 logged. S47: 1.8.0 was not yet published when asked. S46: builds emit version.json, checked on load, on return to the tab and every 15 minutes; copies older than 1.9.0 have no button.
+- L24: S48-S49 logged. Assumptions: "texto mobil" read as moving text; headlines show while anything plays, in the language of the playing source. Releases are created by CI from 1.10.0 on; earlier tags have none.

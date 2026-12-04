@@ -20,6 +20,8 @@ const PATHS = {
   plus: 'M12 5v14M5 12h14',
   data: 'M4 6c0-4 16-4 16 0s-16 4-16 0v12c0 4 16 4 16 0V6M4 12c0 4 16 4 16 0',
   text: 'M5 6V4h14v2M12 4v16M9 20h6',
+  play: 'M8 5v14l11-7z',
+  pause: 'M9 5v14M15 5v14',
   fold: 'M7 15l5-5 5 5',
   unfold: 'M7 9l5 5 5-5',
   random: 'M3 7h3l10 10h5M3 17h3l3-3M14 9l2-2h5M18 4l3 3-3 3M18 14l3 3-3 3',

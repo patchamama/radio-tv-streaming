@@ -1,5 +1,5 @@
 import { useSubscriptions } from '../../shared/catalog/subscriptions'
-import { DISPLAYS, usePrefs } from '../../shared/i18n/prefs'
+import { DISPLAYS, usePrefs, TICKER_SPEEDS } from '../../shared/i18n/prefs'
 import { LANGS } from '../../shared/i18n/messages'
 import { useLibrary, type LibraryData } from '../../shared/library/store'
 import { MODELS } from '../../shared/models'
@@ -20,6 +20,8 @@ const ALLOWED = {
   mode: MODES,
   playerPosition: POSITIONS,
   menuExpanded: [true, false],
+  ticker: [true, false],
+  tickerSpeed: TICKER_SPEEDS,
   edition: ['', ...EDITIONS],
 } as const
 type Setting = keyof typeof ALLOWED

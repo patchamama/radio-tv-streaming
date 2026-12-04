@@ -12,7 +12,13 @@ const detected = (): Lang => LANGS.find((l) => navigator.language.startsWith(l))
 export const DISPLAYS = ['auto', 'both', 'text', 'icons'] as const
 export type Display = (typeof DISPLAYS)[number]
 
+export const TICKER_SPEEDS = ['slow', 'normal', 'fast'] as const
+export type TickerSpeed = (typeof TICKER_SPEEDS)[number]
+
 interface Prefs {
+  /** Moving headlines under the player. */
+  ticker: boolean
+  tickerSpeed: TickerSpeed
   lang: Lang
   model: ModelId
   display: Display
@@ -32,7 +38,7 @@ interface Prefs {
 
 export const usePrefs = create<Prefs>()(
   persist(
-    (set) => ({ lang: detected(), model: 'base', display: 'auto', playerPosition: 'right', edition: 'de', menuExpanded: true, setPlayerPosition: (playerPosition) => set({ playerPosition }), setDisplay: (display) => set({ display }), palette: 'ocean', mode: 'system', setTheme: (theme) => set(theme), setLang: (lang) => set({ lang }), setModel: (model) => set({ model }) }),
+    (set) => ({ lang: detected(), model: 'base', display: 'auto', playerPosition: 'right', edition: 'de', menuExpanded: true, ticker: true, tickerSpeed: 'normal', setPlayerPosition: (playerPosition) => set({ playerPosition }), setDisplay: (display) => set({ display }), palette: 'ocean', mode: 'system', setTheme: (theme) => set(theme), setLang: (lang) => set({ lang }), setModel: (model) => set({ model }) }),
     {
       name: 'rg-prefs',
       version: 1,
