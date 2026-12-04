@@ -87,6 +87,7 @@ Static web app to listen/watch information in German (plus en-GB, en-US, es-ES, 
 - S83: "Agrega radio enciclopedia a canal de Cuba y un canal de jazz clásico y jazz latino  y de música brasileña directa en audios" (T64)
 - S84: "Pon por defecto doble toque que muestra próxima entrada de ese canal" (T65)
 - S85: "Agrada en canal de música salsa, forro y zug selecciones" (T66)
+- S86: "Pon por defecto que doble toque en pantalla es reproducir próximo elemento del canal activo" (T67)
 - S9: app version shown in the frontend banner and matching git tag `vX.Y.Z`; no `.claude/` in commits; no AI co-author.
 
 ## Tasks
@@ -150,6 +151,7 @@ Static web app to listen/watch information in German (plus en-GB, en-US, es-ES, 
 | T64 | v2.12.0 Radio Enciclopedia and three music stations | S83 | inline | done (tag v2.12.0) |
 | T65 | v2.13.0 double tap shows the next entry of the channel, by default | S84 | inline | done (tag v2.13.0) |
 | T66 | v2.13.0 salsa, forró and zouk stations | S85 | inline | done (tag v2.13.0) |
+| T67 | v2.14.0 double tap plays the next entry of the active channel, by default | S86 | inline | done (tag v2.14.0) |
 | T1 | v0.1.0 skeleton, i18n, banner, catalog, live radio, player | S1,S3,S9 | inline | done 31e3826 (RED/GREEN, v0.1.0) |
 | T2 | v0.2.0 aggregator, news, podcasts, filters | S1,S3,S4 | inline | done (tag v0.2.0) |
 | T3 | v0.3.0 live TV, YouTube views, unified search | S1,S8 | inline | done 469d73f (tag v0.3.0) |
@@ -207,3 +209,4 @@ Static web app to listen/watch information in German (plus en-GB, en-US, es-ES, 
 - L44: S82 logged. Gestures: swipe left, swipe right, double tap or click. Next/previous follows the cards on screen: plays when the card can play, otherwise scrolls to it and outlines it; only the cards already loaded.
 - L45: S83 logged. New category 'music', offered in every language edition (assumption: music should not hide under one language). Streams checked with curl: audio content type and CORS. Enciclopedia mount taken from the 2023 Wikipedia snapshot, its icy-name confirms it.
 - L46: S84, S85 logged. Assumptions: "muestra" = scroll and outline without playing; "ese canal" = channel of the touched card; no further entry opens the channel page; cards without a channel (radio, TV) show the next card; "zug" read as zouk. Stations checked with curl (audio type and CORS).
+- L47: S86 logged; replaces the default of S84. "Canal activo" = channel of what is in the player; next = the following entry of its list (newest first, so the older one). Without a channel (radio, TV, nothing playing) the next card plays.

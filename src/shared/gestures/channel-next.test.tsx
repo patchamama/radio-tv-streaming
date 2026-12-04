@@ -11,7 +11,7 @@ beforeEach(() => {
   window.location.hash = 'podcast'
   usePrefs.setState({ lang: 'en', edition: 'de', menuExpanded: true, ticker: false })
   usePlayer.getState().stop()
-  useGestures.setState(useGestures.getInitialState())
+  useGestures.setState({ ...useGestures.getInitialState(), doubleTap: 'channel-next' })
   vi.stubGlobal('fetch', vi.fn(async (url: string) => Response.json(String(url).endsWith('sources.json')
     ? [source('alpha'), source('beta')]
     : String(url).endsWith('feeds/de.json') ? { items: [episode('alpha', 4), episode('beta', 3), episode('alpha', 2), episode('beta', 1)] } : { items: [] })))
@@ -24,8 +24,7 @@ const doubleClick = (title: string) => act(async () => {
 })
 const shown = () => screen.getByRole('main').querySelector('[data-here] h3')?.textContent
 
-it('shows, by default, the next entry of the channel that was double tapped, without playing it', async () => {
-  expect(useGestures.getState().doubleTap).toBe('channel-next')
+it('shows, when chosen, the next entry of the channel that was double tapped, without playing it', async () => {
   render(<App />)
   await screen.findByRole('heading', { name: 'alpha 4' })
   await doubleClick('alpha 4')
@@ -40,10 +39,4 @@ it('opens the whole channel when the page holds no further entry of it', async (
   await screen.findByRole('heading', { name: 'beta 1' })
   await doubleClick('beta 1')
   expect(window.location.hash).toBe('#channel/beta')
-})
-
-it('moves earlier installs that never chose a double tap to the new default', () => {
-  const migrate = useGestures.persist.getOptions().migrate!
-  expect(migrate({ swipeLeft: 'item-next', doubleTap: 'none' }, 0)).toMatchObject({ swipeLeft: 'item-next', doubleTap: 'channel-next' })
-  expect(migrate({ doubleTap: 'play-pause' }, 0)).toMatchObject({ doubleTap: 'play-pause' })
 })

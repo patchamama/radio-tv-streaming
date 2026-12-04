@@ -1,5 +1,7 @@
 import { playerElement } from '../player/element'
 import { useRandom } from '../random'
+import type { Source } from '../types'
+import { playNextOfActive } from './play-next'
 import type { Action } from './store'
 
 const FORWARD = 30
@@ -53,7 +55,14 @@ export function nextOfChannel(area: HTMLElement, touched?: Element | null) {
   else base.querySelector<HTMLAnchorElement>('a[href^="#channel/"]')?.click()
 }
 
-export function runAction(action: Action, area: HTMLElement, section: (step: 1 | -1) => void, touched?: Element | null) {
+interface Context {
+  area: HTMLElement
+  section: (step: 1 | -1) => void
+  sources: Source[]
+  touched?: Element | null
+}
+
+export function runAction(action: Action, { area, section, sources, touched }: Context) {
   const element = playerElement.current
   const jump = (seconds: number) => {
     if (element) element.currentTime = Math.max(0, element.currentTime + seconds)
@@ -62,6 +71,8 @@ export function runAction(action: Action, area: HTMLElement, section: (step: 1 |
     none: () => {},
     'section-next': () => section(1),
     'section-prev': () => section(-1),
+    // Without a channel to follow, the next card of the page is what comes next.
+    'channel-play': () => void playNextOfActive(sources).then((done) => done || stepCard(area, 1)),
     'channel-next': () => nextOfChannel(area, touched),
     'item-next': () => stepCard(area, 1),
     'item-prev': () => stepCard(area, -1),
