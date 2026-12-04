@@ -161,7 +161,6 @@ Every push to `main` runs the tests and publishes the site to GitHub Pages: http
 - [ ] Play a Spotify episode with a real Premium account (the player is only tested against a simulated Spotify)
 - [ ] On air titles for more radios: most streams reject the browser request for their metadata
 - [ ] FM tuning with an external USB receiver (RTL-SDR) through WebUSB; the phone's own FM chip is not reachable from the web
-- [ ] Play ARTE and RTVE programmes inside the app (today they open on their own site)
 - [ ] Sign and notarize the desktop packages; a stable signing key for Android
 - [ ] Verify the Android address bar disappears (needs assetlinks.json at the domain root)
 - [ ] Check on a real iPhone that "Open in Safari" works: it relies on an address scheme Apple does not document
