@@ -146,3 +146,11 @@ section:has(.size-large) { z-index: 60; }
 /* Saving: the button stays fully visible while its ring turns. */
 .icon-action.is-busy { @apply border-accent text-accent opacity-100; }
 .spinner { @apply inline-block size-5 animate-spin rounded-full border-2 border-current border-t-transparent; }
+
+/* Swiping sideways changes section; the page itself keeps scrolling up and down. */
+.swipe-area { min-height: 70vh; overflow-x: clip; }
+.from-right { animation: from-right 0.2s ease-out; }
+.from-left { animation: from-left 0.2s ease-out; }
+@keyframes from-right { from { transform: translateX(3rem); opacity: 0.3; } }
+@keyframes from-left { from { transform: translateX(-3rem); opacity: 0.3; } }
+@media (prefers-reduced-motion: reduce) { .from-right, .from-left { animation: none; } }

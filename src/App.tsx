@@ -12,6 +12,7 @@ import { MediathekPage } from './features/mediathek/MediathekPage'
 import { LivePage } from './features/live/LivePage'
 import { ChannelPage } from './features/channel/ChannelPage'
 import { watchAutoSave } from './shared/offline/saved'
+import { useSwipe } from './shared/components/useSwipe'
 import { OfflinePage } from './features/offline/OfflinePage'
 import { useOnline } from './shared/offline/online'
 import { HistoryPage } from './features/history/HistoryPage'
@@ -90,6 +91,16 @@ function Shell() {
     (p) =>
       p === page || !catalog || !(CHANNELS as readonly string[]).includes(p) || kinds.has(p as SourceKind),
   )
+  // Which side the new section comes from after a swipe.
+  const [slide, setSlide] = useState('')
+  const swipeArea = useSwipe<HTMLElement>((step) => {
+    const at = (sections as readonly string[]).indexOf(page)
+    const next = at < 0 ? undefined : sections[at + step]
+    if (!next) return
+    setSlide(step > 0 ? 'from-right' : 'from-left')
+    window.location.hash = next
+    window.scrollTo?.({ top: 0 })
+  })
   useEffect(() => recordPlayback(), [])
   useEffect(() => watchAutoSave(), [])
   useEffect(() => {
@@ -199,9 +210,11 @@ function Shell() {
           </MenuLine>
         </div>
       </header>
-      <main id="content" tabIndex={-1} className="mx-auto w-full max-w-[110rem] p-4">
+      <main ref={swipeArea} id="content" tabIndex={-1} className="swipe-area mx-auto w-full max-w-[110rem] p-4">
         <h2 className="sr-only">{t(`nav.${page}` as MessageKey)}</h2>
-        <View />
+        <div key={page} className={slide} onAnimationEnd={() => setSlide('')}>
+          <View />
+        </div>
       </main>
       <PlayerBar
         below={(track) => <NewsTicker track={track} />}
