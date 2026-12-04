@@ -195,6 +195,7 @@ Every push to `main` runs the tests and publishes the site to GitHub Pages: http
 | Large viewer only above or below; last cards reachable under the player | 2.23.0 | Done |
 | Several alarms, music of the device, time left and alarm mark | 2.24.0 | Done |
 | My music folded while empty, after the stations | 2.24.1 | Done |
+| Transcript word by word, following the current line; fewer scroll bars in the player | 2.25.0 | Done |
 
 ## Pending
 

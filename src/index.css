@@ -189,3 +189,23 @@ li.card:has([data-player-slot]), li.card:has([data-player-slot]):hover { transla
 /* A small clock on the settings icon while an alarm is waiting. */
 .banner .top-button:has(.alarm-mark) { position: relative; }
 .alarm-mark { position: absolute; right: -0.15rem; top: -0.15rem; display: grid; width: 1.1rem; height: 1.1rem; place-items: center; border-radius: 9999px; background: #fcd34d; color: #451a03; line-height: 1; pointer-events: none; }
+
+/* The transcript: the line being heard stands out and is kept in sight. */
+/* While there is text it is meant to be the only thing that scrolls: the player grows to hold it and the news line steps aside. */
+.transcript { @apply relative mt-2 space-y-1 overflow-y-auto text-sm; max-height: max(5rem, min(15rem, calc(82vh - 26rem))); scrollbar-width: thin; overscroll-behavior: contain; }
+.transcript-controls .field { max-width: 11rem; font-size: 0.875rem; }
+.panel-body { scrollbar-width: thin; }
+.ticker-window { scrollbar-width: none; }
+@media (max-width: 47.99rem) {
+  section.safe-bottom:has(#player-options.flex .transcript):not(.panel-max) { max-height: 82vh; }
+}
+section:has(#player-options.flex .transcript) .ticker { display: none; }
+.panel-max .transcript { max-height: calc(100dvh - 27rem); min-height: 8rem; }
+@media (min-width: 48rem) {
+  /* At a side the player has the whole height; above or below it may take three quarters. */
+  .panel-side .transcript { max-height: max(8rem, calc(100dvh - 27rem)); }
+  .panel-flat .transcript { max-height: max(6rem, calc(75vh - 22rem)); }
+  .panel-flat:has(#player-options.flex .transcript):not(.panel-sized) { max-height: 75vh; }
+}
+.transcript li { @apply rounded px-1; }
+.transcript li[aria-current] { background: color-mix(in srgb, var(--accent) 16%, transparent); font-weight: 600; }

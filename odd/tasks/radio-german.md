@@ -103,6 +103,8 @@ Static web app to listen/watch information in German (plus en-GB, en-US, es-ES, 
 - S99: "Si hay alguna alarma activa poner junto al icono de settings en superíndice un icono de alarma" (T77)
 - S100: "Y que se puedan poner varias alarmas y activarlas, borrarlas o desactivarlas" (T77)
 - S101: "Pon el card de mi música minimizado si no hay música seleccionada y pon esta al final de los cards" (T79)
+- S102: "Me gustaría que en la transcripción si es posible que mejor se vaya saliendo palabra a palabra y que se haga autoscroll para ver la línea actual que va saliendo" (T80)
+- S103: "además revisa pues se ven varios scroll bar en el player y se ve feo y hay que optimizar eso" (T80)
 - S9: app version shown in the frontend banner and matching git tag `vX.Y.Z`; no `.claude/` in commits; no AI co-author.
 
 ## Tasks
@@ -179,6 +181,7 @@ Static web app to listen/watch information in German (plus en-GB, en-US, es-ES, 
 | T77 | v2.24.0 several alarms, keep or ring once, time left, mark on settings | S96, S98-S100 | inline | done (tag v2.24.0) |
 | T78 | v2.24.0 music of the device and as alarm sound | S97 | inline | done (tag v2.24.0) |
 | T79 | v2.24.1 my music folded while empty, at the end | S101 | inline | done (tag v2.24.1) |
+| T80 | v2.25.0 transcript word by word with autoscroll; one scroll bar in the player | S102, S103 | inline | done (tag v2.25.0) |
 | T1 | v0.1.0 skeleton, i18n, banner, catalog, live radio, player | S1,S3,S9 | inline | done 31e3826 (RED/GREEN, v0.1.0) |
 | T2 | v0.2.0 aggregator, news, podcasts, filters | S1,S3,S4 | inline | done (tag v0.2.0) |
 | T3 | v0.3.0 live TV, YouTube views, unified search | S1,S8 | inline | done 469d73f (tag v0.3.0) |
@@ -248,3 +251,4 @@ Static web app to listen/watch information in German (plus en-GB, en-US, es-ES, 
 - L56: S95 logged. It corrects S94: the large viewer is only for top and bottom; the wider side panel of 2.22.0 is removed. The fixed bottom padding (16rem) was shorter than a phone player with video (479px of 844): the player now publishes its height in --player-room. Verified in Chromium: rewriting that variable (and the in-card slot) removed it for an instant and the browser pulled the page up; both now replace the value.
 - L57: S96-S100 logged. Assumption: 'se deja permanecer' = after ringing the alarm stays on for the next days (default) or switches off. A web app cannot keep access to a folder, so songs are copied into browser storage ('rg-music'). The card is on the radio page, with no category or the music one. Verified in Chromium with two generated WAV files: opened, kept after reload, next song by itself, one-off alarm rang and switched off. A song used as alarm repeats until the message is answered.
 - L58: S101 logged. 'No music selected' read as no music opened yet; the card can still be unfolded or folded by hand.
+- L59: S102-S103 logged. The model times whole lines, so words are paced by their length inside each line. Verified in Chromium with generated German speech and whisper tiny on GPU (375x667, 390x844, side and top at 1280x720): at most one scroller, current line in view. Whole-transcript following covered by tests only.

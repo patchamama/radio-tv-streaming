@@ -6,6 +6,7 @@ import { playerElement } from '../../shared/player/element'
 import { usePlayer } from '../../shared/player/store'
 import type { Track } from '../../shared/types'
 import { createEngine } from './engine'
+import { shownLines, useHeardLine, useWordFlow } from './reveal'
 import { downloadAudio, transcribeAll } from './full'
 import { canCapture, playerChunks } from './player-tap'
 import { transcribe, type Chunk, type Line } from './session'
@@ -13,6 +14,8 @@ import { withFallback } from './fallback'
 import { audioDuration, fileChunks, microphoneChunks, streamChunks } from './sources'
 
 const LANGUAGES = ['de', 'en', 'es']
+const NONE: Line[] = []
+const HOLD = 4000
 
 export function TranscriptPanel({ track }: { track: Track }) {
   const t = useT()
@@ -24,13 +27,26 @@ export function TranscriptPanel({ track }: { track: Track }) {
   const [running, setRunning] = useState(false)
   const [status, setStatus] = useState('')
   const [lines, setLines] = useState<Line[]>([])
+  /** Whether the lines are a finished transcript, shown at once. */
+  const [whole, setWhole] = useState(false)
   const stop = useRef<() => void>(() => {})
   const list = useRef<HTMLOListElement>(null)
 
   useEffect(() => () => stop.current(), [])
+  // Live capture and the microphone deliver words after they were heard: nothing to wait for.
+  const count = useWordFlow(whole ? NONE : lines, !track.live && input !== 'microphone')
+  const heard = useHeardLine(lines, whole)
+  const visible = whole ? lines : shownLines(lines, count)
+  const current = whole ? heard : visible.length - 1
+  /** Until when the reader's own scrolling is respected. */
+  const reading = useRef(0)
+  const hold = () => (reading.current = Date.now() + HOLD)
   useEffect(() => {
-    list.current?.scrollTo?.({ top: list.current.scrollHeight })
-  }, [lines])
+    const box = list.current
+    const line = box?.children[current] as HTMLElement | undefined
+    if (!box || !line || Date.now() < reading.current) return
+    box.scrollTo?.({ top: line.offsetTop - (box.clientHeight - line.offsetHeight) / 2 })
+  }, [current, count])
 
   const start = async () => {
     const abort = new AbortController()
@@ -45,6 +61,8 @@ export function TranscriptPanel({ track }: { track: Track }) {
     const position = () => (track.live ? null : usePlayer.getState().time)
     setRunning(true)
     setLines([])
+    setWhole(false)
+    reading.current = 0
     try {
       setStatus(t('loadingModel'))
       const device = await engine.load(MODELS[model].repo, (p) => setStatus(`${t('loadingModel')} ${p}%`))
@@ -65,6 +83,7 @@ export function TranscriptPanel({ track }: { track: Track }) {
         })
         if (abort.signal.aborted) return
         setLines(result)
+        setWhole(true)
         engine.close()
         setRunning(false)
         setProgress(null)
@@ -108,22 +127,27 @@ export function TranscriptPanel({ track }: { track: Track }) {
 
   return (
     <div className="w-full">
-      <div className="flex flex-wrap items-center gap-2">
+      <div className="transcript-controls flex flex-wrap items-center gap-2">
         <button className="btn" onClick={() => (running ? stop.current() : void start())}>{running ? t('stopTranscript') : t('transcribe')}</button>
-        <select className="field" aria-label={t('audioLanguage')} value={language} disabled={running} onChange={(e) => setLanguage(e.target.value)}>
-          {LANGUAGES.map((l) => <option key={l}>{l}</option>)}
-        </select>
-        {!track.live && (
-          <select className="field" aria-label={t('transcriptMode')} value={mode} disabled={running} onChange={(e) => setMode(e.target.value as typeof mode)}>
-            <option value="live">{t('modeLive')}</option>
-            <option value="full">{t('modeFull')}</option>
-          </select>
+        {/* They cannot be changed while writing: the room is better used by the text. */}
+        {!running && (
+          <>
+            <select className="field" aria-label={t('audioLanguage')} value={language} onChange={(e) => setLanguage(e.target.value)}>
+              {LANGUAGES.map((l) => <option key={l}>{l}</option>)}
+            </select>
+            {!track.live && (
+              <select className="field" aria-label={t('transcriptMode')} value={mode} onChange={(e) => setMode(e.target.value as typeof mode)}>
+                <option value="live">{t('modeLive')}</option>
+                <option value="full">{t('modeFull')}</option>
+              </select>
+            )}
+            {(track.live || mode === 'live') && (<select className="field" aria-label={t('audioInput')} value={input} onChange={(e) => setInput(e.target.value as typeof input)}>
+              <option value="player">{t('inputPlayer')}</option>
+              <option value="stream">{t('inputStream')}</option>
+              <option value="microphone">{t('inputMic')}</option>
+            </select>)}
+          </>
         )}
-        {(track.live || mode === 'live') && (<select className="field" aria-label={t('audioInput')} value={input} disabled={running} onChange={(e) => setInput(e.target.value as typeof input)}>
-          <option value="player">{t('inputPlayer')}</option>
-          <option value="stream">{t('inputStream')}</option>
-          <option value="microphone">{t('inputMic')}</option>
-        </select>)}
         {lines.length > 0 && <button className="btn" onClick={save}>{t('export')}</button>}
         <p role="status" className="text-sm opacity-70">{status}</p>
       </div>
@@ -133,10 +157,10 @@ export function TranscriptPanel({ track }: { track: Track }) {
           <span>{Math.round(progress * 100)}%</span>
         </div>
       )}
-      {lines.length > 0 && (
-        <ol ref={list} aria-live="polite" className="mt-2 max-h-40 space-y-1 overflow-y-auto text-sm xl:max-h-[45vh]">
-          {lines.map((l) => (
-            <li key={`${l.start}-${l.text}`} className="flex gap-2">
+      {visible.length > 0 && (
+        <ol ref={list} aria-live="polite" aria-relevant="additions" className="transcript" onWheel={hold} onTouchMove={hold} onPointerDown={hold}>
+          {visible.map((l, i) => (
+            <li key={`${l.start}-${i}`} aria-current={i === current ? 'true' : undefined} className="flex gap-2">
               {track.live ? <span className="shrink-0 whitespace-nowrap opacity-70">{formatTime(l.start)}</span> : (
                 <button className="link shrink-0 self-start whitespace-nowrap" onClick={() => usePlayer.getState().play(track, Math.floor(l.start))}>{formatTime(l.start)}</button>
               )}
