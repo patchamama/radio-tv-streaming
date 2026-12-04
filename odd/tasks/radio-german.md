@@ -70,6 +70,7 @@ Static web app to listen/watch information in German (plus en-GB, en-US, es-ES, 
 - S66: "en el caso de mostrarse la mediatek ademas de la opción de mostrar la misma en un tab nuevo, debe de aparecer el play para reproducirlo en la app si eso funciona y es posible." (T46)
 - S67: "pon el icono de historial que permita al pulsar en este, ver lo que se ha visto cada día organizado por la hora en que se vio." (T47)
 - S68: "permitir que el card que se está reproduciendo se pueda ampliar al tamaño de la pantalla sin maximizar directamente, se ponga de tamaño normal o minimizar." (T48)
+- S69: "en modo escritorio, al poner un video, si el mismo se ubica en modo botton el player, se ve mucho más grande que el tamaño exitente en el bottom, por otro lado, en modo escritorio la linea que separa el player y el apartado de cards debe de ser una linea movible. También debe de aparecer aquí un botón que permita cambiar el tamaño del apartado del player a maximizado, minimizado y normal que debe de aparecer en la parte superior derecha" (T49)
 - S9: app version shown in the frontend banner and matching git tag `vX.Y.Z`; no `.claude/` in commits; no AI co-author.
 
 ## Tasks
@@ -111,10 +112,11 @@ Static web app to listen/watch information in German (plus en-GB, en-US, es-ES, 
 | T43 | v2.2.0 interface follows the system language | S62 | inline | done (tag v2.2.0) |
 | T44 | v2.3.0 video index with jumps | S64 | inline | done (tag v2.3.0) |
 | T45 | v2.3.0 YouTube playback bar with time and subtitles | S65 | inline | done (tag v2.3.0) |
-| T46 | v2.4.0 play media library programmes in the app | S66 | inline | open |
-| T47 | v2.4.0 history by day and hour | S67 | inline | open |
+| T46 | v2.4.0 play media library programmes in the app | S66 | inline | done (tag v2.4.0) |
+| T47 | v2.4.0 history by day and hour | S67 | inline | done (tag v2.4.0) |
 | T44b | v2.3.0 chapter titles without the entry length | S64 | inline | done (tag v2.3.0) |
-| T48 | v2.4.0 playing video large, normal or minimized | S68 | inline | open |
+| T48 | v2.4.0 playing video large, normal or minimized | S68 | inline | done (tag v2.4.0) |
+| T49 | v2.4.0 video height in a bottom player, movable line, player size buttons | S69 | inline | done (tag v2.4.0) |
 | T1 | v0.1.0 skeleton, i18n, banner, catalog, live radio, player | S1,S3,S9 | inline | done 31e3826 (RED/GREEN, v0.1.0) |
 | T2 | v0.2.0 aggregator, news, podcasts, filters | S1,S3,S4 | inline | done (tag v0.2.0) |
 | T3 | v0.3.0 live TV, YouTube views, unified search | S1,S8 | inline | done 469d73f (tag v0.3.0) |
@@ -158,3 +160,4 @@ Static web app to listen/watch information in German (plus en-GB, en-US, es-ES, 
 - L30: S63-S64 logged. Private video lists get their index from update.py in their repository.
 - L31: S65-S67 logged. The YouTube player is followed and steered with its messages, without loading its scripts. Probe: ARTE (www.arte.tv/embeds) and RTVE (secure-embed.rtve.es) embeds play in a frame.
 - L32: S68 logged. Verified in Chromium on 2.3.0: index jumps, bar, time, pause, subtitle selector on a video with 49 subtitle tracks; none offered on videos without subtitles.
+- L33: S69 logged. Verified in Chromium: bottom video 199x112, larger as the line is dragged; maximize 1152x648; minimize keeps playing; ARTE and RTVE play in the app; large and floating video over the page; history by day and hour. The build merged translate and transform into a zero move that held a large video inside its card: rules kept apart.

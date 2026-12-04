@@ -1,4 +1,7 @@
 import { useQuery } from '@tanstack/react-query'
+import { useState } from 'react'
+import { FrameVideo } from '../../shared/components/FrameVideo'
+import { useHistory } from '../../shared/history/store'
 import { ArticleLink } from '../../shared/components/ArticleLink'
 import { NowBadge, usePlayingCard } from '../../shared/components/NowBadge'
 import { PlayButton } from '../../shared/components/PlayButton'
@@ -6,7 +9,7 @@ import { formatWhen } from '../../shared/format'
 import { usePrefs, useT } from '../../shared/i18n/prefs'
 import { FavoriteButton } from '../../shared/library/FavoriteButton'
 import { usePlayer } from '../../shared/player/store'
-import type { Source } from '../../shared/types'
+import type { Source, Track } from '../../shared/types'
 import { programDetail, type Program } from './providers'
 
 export function ProgramCard({ program, source }: { program: Program; source: Source }) {
@@ -17,11 +20,20 @@ export function ProgramCard({ program, source }: { program: Program; source: Sou
   const video = detail.data?.video
   const track = video ? { id: program.id, title: program.title, subtitle: source.name, url: video, live: false, video: true, link: program.link, logo: program.cover } : null
   const playing = usePlayingCard(video)
+  const [open, setOpen] = useState(false)
+  const page: Track = { id: program.id, title: program.title, subtitle: source.name, url: program.link, live: false, page: true, logo: program.cover }
+  const embed = track ? undefined : program.embed
+  const openEmbed = () => {
+    usePlayer.getState().stop()
+    useHistory.getState().see({ track: page, embed })
+    setOpen(true)
+  }
   return (
     <li className={`card relative flex flex-col overflow-hidden${playing.className}`} aria-current={playing.current}>
       {playing.on && <NowBadge />}
-      <FavoriteButton track={track ?? { id: program.id, title: program.title, subtitle: source.name, url: program.link, live: false, page: true, logo: program.cover }} corner />
-      {program.cover && (
+      <FavoriteButton track={track ?? page} corner />
+      {open && embed && <FrameVideo src={embed} title={program.title} onClose={() => setOpen(false)} />}
+      {program.cover && !open && (
         <img src={program.cover} alt="" loading="lazy" referrerPolicy="no-referrer" className="mb-2 aspect-video w-full rounded object-cover"
           onError={(e) => (e.currentTarget.hidden = true)} />
       )}
@@ -31,6 +43,7 @@ export function ProgramCard({ program, source }: { program: Program; source: Sou
       {description && <p className="mt-1 line-clamp-4 text-sm" title={description}>{description}</p>}
       <div className="mt-auto flex flex-wrap items-center gap-3 pt-3">
         {track && <PlayButton label={`${t('watch')} ${program.title}`} onClick={() => usePlayer.getState().play(track)} />}
+        {embed && !open && <PlayButton label={`${t('watch')} ${program.title}`} onClick={openEmbed} />}
         <ArticleLink href={program.link} title={program.title} />
       </div>
     </li>

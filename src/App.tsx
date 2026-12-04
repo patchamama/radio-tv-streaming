@@ -10,6 +10,8 @@ import { AudiobooksPage } from './features/audiobooks/AudiobooksPage'
 import { LibraryPage } from './features/library/LibraryPage'
 import { MediathekPage } from './features/mediathek/MediathekPage'
 import { LivePage } from './features/live/LivePage'
+import { HistoryPage } from './features/history/HistoryPage'
+import { recordPlayback } from './shared/history/store'
 import { available } from './shared/catalog/available'
 import { useCatalog } from './shared/catalog/useCatalog'
 import type { SourceKind } from './shared/types'
@@ -24,7 +26,7 @@ import { NewsTicker } from './shared/components/NewsTicker'
 import { MenuLine } from './shared/components/MenuLine'
 import { UpdateButton } from './shared/components/UpdateButton'
 import { useFilterPanel } from './shared/components/filter-panel'
-import { PAGE_CLASS } from './shared/player/layout'
+import { pageClass } from './shared/player/layout'
 import { PlayerBar } from './shared/player/PlayerBar'
 import { usePlayer } from './shared/player/store'
 import { applyTheme } from './shared/theme'
@@ -42,11 +44,12 @@ const PAGES = {
   library: () => <LibraryPage />,
   settings: () => <SettingsPage />,
   mediathek: () => <MediathekPage />,
+  history: () => <HistoryPage />,
 } as const
 type Page = keyof typeof PAGES
 
 // Search and settings live as icons at the top right.
-const NAV = ['all', 'radio', 'tv', 'news', 'podcast', 'youtube', 'audiobooks', 'library'] as const
+const NAV = ['all', 'radio', 'tv', 'news', 'podcast', 'youtube', 'audiobooks', 'library', 'history'] as const
 
 // Audiobooks and the library have content of their own, whatever the catalog holds.
 const CHANNELS = ['radio', 'tv', 'news', 'podcast', 'youtube'] as const
@@ -80,6 +83,7 @@ function Shell() {
     (p) =>
       p === page || !catalog || !(CHANNELS as readonly string[]).includes(p) || kinds.has(p as SourceKind),
   )
+  useEffect(() => recordPlayback(), [])
   useEffect(() => {
     const onHash = () => {
       setPage(fromHash())
@@ -92,7 +96,7 @@ function Shell() {
   useEffect(() => {
     document.documentElement.lang = lang
   }, [lang])
-  const { palette, mode, playerPosition } = usePrefs()
+  const { palette, mode, playerPosition, playerPanel } = usePrefs()
   useEffect(() => {
     applyTheme(palette, mode)
     const media = window.matchMedia?.('(prefers-color-scheme: dark)')
@@ -102,7 +106,7 @@ function Shell() {
   }, [palette, mode])
   const View = PAGES[page]
   return (
-    <div className={`min-h-screen ${playing ? PAGE_CLASS[playerPosition] : 'pb-4'}`}>
+    <div className={`min-h-screen ${playing ? pageClass(playerPosition, playerPanel) : 'pb-4'}`}>
       <a
         className="skip"
         href="#content"

@@ -63,7 +63,7 @@ const POLICY = [
   "img-src 'self' https: data: blob:",
   "media-src 'self' https: blob: data:",
   "connect-src 'self' https: blob: data:",
-  'frame-src https://www.youtube-nocookie.com https://open.spotify.com https://sdk.scdn.co',
+  'frame-src https://www.youtube-nocookie.com https://www.arte.tv https://secure-embed.rtve.es https://open.spotify.com https://sdk.scdn.co',
   "object-src 'none'",
   "base-uri 'self'",
   "form-action 'self'",

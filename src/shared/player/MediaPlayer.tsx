@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
+import { Sizeable } from '../components/Sizeable'
 import { useT } from '../i18n/prefs'
 import { offlineUrl } from '../offline/downloads'
 import type { Track } from '../types'
@@ -98,13 +99,12 @@ export function MediaPlayer({ track }: { track: Track }) {
   }, [seekTo])
 
   const Element = track.video ? 'video' : 'audio'
-  return (
-    <>
+  const element = (
       <Element
         ref={ref}
         controls
         playsInline
-        className={track.video ? 'aspect-video w-full max-w-sm rounded bg-black xl:max-w-none' : 'h-12 w-full max-w-md'}
+        className={track.video ? 'aspect-video w-full rounded bg-black' : 'h-12 w-full max-w-md'}
         onError={() => (noCors === track.url ? setFailed(track.url) : setNoCors(track.url))}
         onLoadedMetadata={(e) => {
           const resume = usePlayer.getState().seekTo ?? usePlayer.getState().positions[track.id]
@@ -127,6 +127,10 @@ export function MediaPlayer({ track }: { track: Track }) {
           }
         }}
       />
+  )
+  return (
+    <>
+      {track.video ? <Sizeable title={track.title} className="w-full max-w-sm xl:max-w-none">{element}</Sizeable> : element}
       {failed === track.url && <p role="alert" className="w-full text-sm text-red-600">{t('playError')}</p>}
     </>
   )

@@ -1,4 +1,4 @@
-import { useState, type ReactNode } from 'react'
+import { useEffect, useState, type ReactNode } from 'react'
 import { Icon } from '../components/Icon'
 import { LiveNow } from '../components/LiveNow'
 import { Logo } from '../components/Logo'
@@ -12,6 +12,8 @@ import type { Track } from '../types'
 import { isSpotifyUri } from '../spotify-play'
 import { PLAYER_CLASS } from './layout'
 import { MediaPlayer } from './MediaPlayer'
+import { PanelSize } from './PanelSize'
+import { ResizeLine } from './ResizeLine'
 import { SpotifyPlayer } from './SpotifyPlayer'
 import { usePlayer } from './store'
 
@@ -20,27 +22,44 @@ export function PlayerBar({ tools, below }: { tools?: (track: Track) => ReactNod
   const { track, rate, setRate, stop, autoplay } = usePlayer()
   const [expanded, setExpanded] = useState(false)
   const position = usePrefs((s) => s.playerPosition)
+  const panel = usePrefs((s) => s.playerPanel)
+  const sizes = usePrefs((s) => s.playerSizes)
+  // The panel and the room the page leaves for it read the same two variables.
+  useEffect(() => {
+    const root = document.documentElement.style
+    for (const [name, value] of [['--player-w', sizes.w], ['--player-h', sizes.h]] as const) {
+      if (value) root.setProperty(name, `${value}px`)
+      else root.removeProperty(name)
+    }
+  }, [sizes])
 
   if (!track) return null
   const spotify = isSpotifyUri(track.url)
+  const side = position === 'left' || position === 'right'
+  const sized = side ? '' : sizes.h ? 'panel-sized' : ''
   return (
     <section
       aria-label={t('player')}
-      className={`safe-bottom fixed inset-x-0 bottom-0 z-10 max-h-[60vh] overflow-y-auto border-t border-slate-300 bg-white p-3 dark:border-slate-700 dark:bg-slate-900 ${PLAYER_CLASS[position]}`}
+      className={`safe-bottom fixed inset-x-0 bottom-0 z-10 flex max-h-[60vh] flex-col border-t border-slate-300 bg-white dark:border-slate-700 dark:bg-slate-900 panel-${panel} ${panel === 'normal' ? `${PLAYER_CLASS[position]} ${side ? 'panel-side' : 'panel-flat'} ${sized}` : ''}`}
     >
-      <div className={`mx-auto flex max-w-6xl flex-wrap items-center gap-3 ${position === 'left' || position === 'right' ? 'md:content-start' : ''}`}>
+      {panel === 'normal' && <ResizeLine position={position} />}
+      <div className="panel-body min-h-0 flex-1 overflow-y-auto p-3">
+      <div className="mx-auto max-w-6xl">
+        <PanelSize />
+      </div>
+      <div className={`panel-row mx-auto flex max-w-6xl flex-wrap items-center gap-3 ${side ? 'md:content-start' : ''}`}>
         {track.logo && <Logo src={track.logo} name={track.title} />}
-        <div className="min-w-0 flex-1">
+        <div className="panel-keep min-w-0 flex-1">
           <p className="font-semibold"><Marquee text={track.title} /></p>
           {track.live && <LiveNow guide={track.nowPlaying} />}
           <p className="truncate text-sm opacity-70">{[!track.live && track.subtitle, !autoplay && t('resume')].filter(Boolean).join(' — ')}</p>
         </div>
-        {spotify ? <SpotifyPlayer key={track.url} track={track} /> : <MediaPlayer track={track} />}
+        <div className="panel-media contents">{spotify ? <SpotifyPlayer key={track.url} track={track} /> : <MediaPlayer track={track} />}</div>
         <FavoriteButton track={track} />
         <button className="btn" aria-expanded={expanded} aria-controls="player-options" onClick={() => setExpanded(!expanded)}>
           <Labeled icon={<span className={`inline-block ${expanded ? 'rotate-180' : ''}`}><Icon name="more" /></span>} text={t('options')} />
         </button>
-        <button className="btn" onClick={stop}>{t('close')}</button>
+        <button className="panel-keep btn" onClick={stop}>{t('close')}</button>
         {below?.(track)}
         {/* Hidden rather than unmounted, so a running transcription survives folding. */}
         <div id="player-options" className={`w-full flex-wrap items-center gap-3 ${expanded ? 'flex' : 'hidden'}`}>
@@ -58,6 +77,7 @@ export function PlayerBar({ tools, below }: { tools?: (track: Track) => ReactNod
           {!track.live && <BookmarkForm key={track.id} track={track} />}
           {!spotify && tools?.(track)}
         </div>
+      </div>
       </div>
     </section>
   )

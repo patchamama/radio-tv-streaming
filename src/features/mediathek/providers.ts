@@ -12,6 +12,8 @@ export interface Program {
   link: string
   /** Where the description and the video of this programme are asked for. */
   detail?: string
+  /** A player of the publisher that can be shown inside the app. */
+  embed?: string
 }
 
 export interface Section {
@@ -112,6 +114,8 @@ const arteSections = (language: string): Section[] =>
               cover: secure(t.mainImage?.url?.replace('__SIZE__', '400x225')),
               duration: t.durationLabel ?? undefined,
               link: secure(t.url) ?? `https://www.arte.tv${t.url?.startsWith('/') ? t.url : `/${language}/`}`,
+              // Single programmes have a player; collections only have a page.
+              embed: /^\d{6}-\d{3}-[AF]$/.test(t.programId!) ? `https://www.arte.tv/embeds/${language}/${t.programId}?autoplay=true` : undefined,
             }),
           ),
       ).slice(0, 48)
@@ -148,6 +152,7 @@ const rtveSections = (): Section[] =>
           date: rtveDate(v.publicationDate),
           duration: Number(v.duration) ? formatTime(Number(v.duration) / 1000) : undefined,
           link: secure(v.htmlUrl) ?? 'https://www.rtve.es/play/',
+          embed: /^\d+$/.test(String(v.id)) ? `https://secure-embed.rtve.es/drmn/embed/video/${v.id}` : undefined,
         }),
       )
     },

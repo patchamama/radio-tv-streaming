@@ -1,7 +1,7 @@
 import { create } from 'zustand'
 import { persist } from 'zustand/middleware'
 import type { ModelId } from '../models'
-import type { PlayerPosition } from '../player/layout'
+import type { PlayerPosition, PanelState } from '../player/layout'
 import type { Mode, Palette } from '../theme'
 import type { Edition } from '../types'
 import { LANGS, messages, type Lang, type MessageKey } from './messages'
@@ -33,6 +33,9 @@ interface Prefs {
   model: ModelId
   display: Display
   playerPosition: PlayerPosition
+  playerPanel: PanelState
+  /** Width of a side player and height of a top or bottom one, once the person moved the line. */
+  playerSizes: { w?: number; h?: number }
   /** Language of the sources shown; empty for all of them. */
   edition: Edition | ''
   /** The header menu wraps over several lines; folded, it is one sliding line. */
@@ -48,7 +51,7 @@ interface Prefs {
 
 export const usePrefs = create<Prefs>()(
   persist(
-    (set) => ({ lang: systemLanguage(), langChosen: false, model: 'base', display: 'auto', playerPosition: 'right', edition: 'de', menuExpanded: true, ticker: true, tickerSpeed: 'normal', setPlayerPosition: (playerPosition) => set({ playerPosition }), setDisplay: (display) => set({ display }), palette: 'grape', mode: 'system', setTheme: (theme) => set(theme), setLang: (lang) => set({ lang, langChosen: true }), setModel: (model) => set({ model }) }),
+    (set) => ({ lang: systemLanguage(), langChosen: false, model: 'base', display: 'auto', playerPosition: 'right', playerPanel: 'normal', playerSizes: {}, edition: 'de', menuExpanded: true, ticker: true, tickerSpeed: 'normal', setPlayerPosition: (playerPosition) => set({ playerPosition }), setDisplay: (display) => set({ display }), palette: 'grape', mode: 'system', setTheme: (theme) => set(theme), setLang: (lang) => set({ lang, langChosen: true }), setModel: (model) => set({ model }) }),
     {
       name: 'rg-prefs',
       version: 3,

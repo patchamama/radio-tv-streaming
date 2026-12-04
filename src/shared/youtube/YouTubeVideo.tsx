@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import { formatTime } from '../format'
 import { useT } from '../i18n/prefs'
 import { Icon } from '../components/Icon'
+import { Sizeable } from '../components/Sizeable'
 import { useYouTube } from './useYouTube'
 
 interface Props {
@@ -10,10 +11,11 @@ interface Props {
   /** Where to play from; a new value moves the video there. */
   seek?: { time: number } | null
   onTime?: (time: number) => void
+  onClose?: () => void
 }
 
 /** An embedded video with its own bar: play or pause, position, time and subtitles. */
-export function YouTubeVideo({ videoId, title, seek, onTime }: Props) {
+export function YouTubeVideo({ videoId, title, seek, onTime, onClose }: Props) {
   const t = useT()
   const frame = useRef<HTMLIFrameElement>(null)
   const { state, command, listen, ready } = useYouTube(frame)
@@ -54,7 +56,7 @@ export function YouTubeVideo({ videoId, title, seek, onTime }: Props) {
 
   const query = `autoplay=1&enablejsapi=1&origin=${encodeURIComponent(window.location.origin)}${address === undefined ? '' : `&start=${address}`}`
   return (
-    <div className="mb-2">
+    <Sizeable title={title} className="mb-2" onClose={onClose}>
       <iframe
         ref={frame}
         onLoad={listen}
@@ -65,7 +67,7 @@ export function YouTubeVideo({ videoId, title, seek, onTime }: Props) {
         referrerPolicy="strict-origin-when-cross-origin"
       />
       {state.duration > 0 && (
-        <div className="mt-1 flex flex-wrap items-center gap-2 text-sm">
+        <div className="video-bar mt-1 flex flex-wrap items-center gap-2 text-sm">
           <button type="button" className="icon-action" aria-label={t(state.playing ? 'pause' : 'play')} title={t(state.playing ? 'pause' : 'play')} onClick={() => command(state.playing ? 'pauseVideo' : 'playVideo')}>
             <Icon name={state.playing ? 'pause' : 'play'} />
           </button>
@@ -84,6 +86,6 @@ export function YouTubeVideo({ videoId, title, seek, onTime }: Props) {
           )}
         </div>
       )}
-    </div>
+    </Sizeable>
   )
 }

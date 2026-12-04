@@ -1,4 +1,5 @@
 import { useId, useState } from 'react'
+import { useHistory } from '../history/store'
 import { formatWhen } from '../format'
 import { useT, usePrefs } from '../i18n/prefs'
 import { FavoriteButton } from '../library/FavoriteButton'
@@ -38,6 +39,7 @@ export function ItemCard({ item, sourceName, logo }: { item: FeedItem; sourceNam
   ].filter(Boolean)
   const playVideo = () => {
     usePlayer.getState().stop()
+    if (!embed) useHistory.getState().see({ track: favorite, videoId: item.videoId })
     setEmbed(true)
   }
   return (
@@ -45,7 +47,7 @@ export function ItemCard({ item, sourceName, logo }: { item: FeedItem; sourceNam
       {playing.on && <NowBadge />}
       {favorite.url && <FavoriteButton track={favorite} corner />}
       {embed ? (
-        <YouTubeVideo videoId={item.videoId!} title={item.title} seek={seek} onTime={setTime} />
+        <YouTubeVideo videoId={item.videoId!} title={item.title} seek={seek} onTime={setTime} onClose={() => { setEmbed(false); setSeek(null); setTime(null) }} />
       ) : (
         item.image && (
           <img src={item.image} alt="" loading="lazy" referrerPolicy="no-referrer" className="mb-2 aspect-video w-full rounded object-cover"

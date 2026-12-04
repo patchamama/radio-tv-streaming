@@ -98,3 +98,38 @@ body {
   .ticker-strip { animation: none; }
   .ticker-copy, .ticker-pause { display: none; }
 }
+
+/* A playing video keeps its place, fills the window or floats in a corner. Only styles change, so it never restarts. */
+.size-tools { @apply mb-1 flex justify-end gap-1; }
+.size-button { @apply flex h-8 w-8 cursor-pointer items-center justify-center rounded-full border border-slate-300 hover:border-accent hover:text-accent-text dark:border-slate-700; }
+.sizeable.size-large { @apply fixed inset-0 m-0 flex max-w-none flex-col justify-center overflow-y-auto bg-white p-3 text-slate-900 dark:bg-slate-950 dark:text-slate-100; z-index: 60; padding-top: max(0.75rem, env(safe-area-inset-top)); }
+.size-large > .size-body { width: 100%; max-width: max(18rem, calc((100dvh - 12rem) * 16 / 9)); margin-inline: auto; }
+.sizeable.size-mini { @apply fixed right-2 m-0 rounded-lg border border-slate-300 bg-white p-1 shadow-2xl dark:border-slate-700 dark:bg-slate-900; z-index: 40; bottom: calc(9rem + env(safe-area-inset-bottom)); width: 14rem; }
+.size-mini .video-bar { display: none; }
+/* A card that lifts or blurs would hold a fixed video inside itself. */
+.card:has(.size-large, .size-mini) { transition: none; backdrop-filter: none; overflow: visible; animation: none; }
+/* Kept apart: written together with "transform", the build turns it into a zero move, which still holds the video inside. */
+.cards .card:has(.size-large, .size-mini), li.card:has(.size-large, .size-mini):hover { translate: none; }
+section:has(.size-large) { z-index: 60; }
+
+/* The player panel: its room can be changed on wide screens, and it can cover the window or shrink to a strip. */
+:root { --player-w: 20rem; }
+@media (min-width: 80rem) { :root { --player-w: 26rem; } }
+.resize-line { display: none; }
+.panel-max { top: 0; max-height: none; z-index: 50; padding-top: env(safe-area-inset-top); }
+.panel-max .panel-media video, .panel-max .panel-media .sizeable { max-width: 100%; width: 100%; }
+.panel-max .panel-media video { max-height: calc(100dvh - 15rem); }
+.panel-min .panel-body { padding-block: 0.25rem; }
+.panel-min .panel-row > :not(.panel-keep) { display: none; }
+.panel-min .panel-media { display: none; }
+@media (min-width: 48rem) {
+  .resize-line { @apply absolute z-20 block touch-none bg-slate-300 hover:bg-accent focus-visible:bg-accent dark:bg-slate-700; }
+  .resize-left { top: 0; bottom: 0; right: -3px; width: 6px; cursor: col-resize; }
+  .resize-right { top: 0; bottom: 0; left: -3px; width: 6px; cursor: col-resize; }
+  .resize-bottom { left: 0; right: 0; top: -3px; height: 6px; cursor: row-resize; }
+  .resize-top { left: 0; right: 0; bottom: -3px; height: 6px; cursor: row-resize; }
+  /* In a flat player the video takes the height of the panel, not the width of the page. */
+  .panel-flat.panel-sized { height: var(--player-h); max-height: 85vh; }
+  .panel-flat .panel-media .sizeable.size-normal { width: auto; max-width: 100%; }
+  .panel-flat .panel-media .size-normal video { width: auto; max-width: 100%; height: clamp(6rem, calc(var(--player-h, 15rem) - 8rem), 70vh); }
+}

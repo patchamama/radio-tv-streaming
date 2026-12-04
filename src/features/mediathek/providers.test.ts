@@ -52,10 +52,21 @@ it('reads RTVE programmes as plain text', async () => {
   answers['programas/1631/videos'] = { page: { items: [{ id: '9', longTitle: 'Informe', description: '<p>Un <b>reportaje</b> m&aacute;s</p>', imageSEO: 'https://img.test/r.png', htmlUrl: 'https://www.rtve.es/v/9/', publicationDate: '28-11-2026 21:45:00', duration: '61000' }] } }
   const sections = await listSections({ type: 'rtve', key: 'es' })
   expect(await sections[0].load()).toEqual([
-    { id: 'rtve:9', title: 'Informe', description: 'Un reportaje más', cover: 'https://img.test/r.png', date: '2026-11-28T21:45:00', duration: '1:01', link: 'https://www.rtve.es/v/9/' },
+    { id: 'rtve:9', title: 'Informe', description: 'Un reportaje más', cover: 'https://img.test/r.png', date: '2026-11-28T21:45:00', duration: '1:01', link: 'https://www.rtve.es/v/9/', embed: 'https://secure-embed.rtve.es/drmn/embed/video/9' },
   ])
 })
 
 it('rejects a key that could change the address asked', async () => {
   await expect(listSections({ type: 'ard', key: '../x' })).rejects.toThrow()
+})
+
+it('offers a player of ARTE and RTVE for what can be embedded', async () => {
+  vi.stubGlobal('fetch', vi.fn(async (url: string) => new Response(JSON.stringify(String(url).includes('arte')
+    ? { zones: [{ content: { data: [{ programId: '120441-000-A', title: 'Film' }, { programId: 'RC-014035', title: 'Series' }] } }] }
+    : { page: { items: [{ id: '17335744', title: 'Informe' }] } }))))
+  const [arte] = await listSections({ type: 'arte', key: 'de' })
+  expect((await arte.load()).map((p) => p.embed)).toEqual(['https://www.arte.tv/embeds/de/120441-000-A?autoplay=true', undefined])
+  const [rtve] = await listSections({ type: 'rtve', key: 'es' })
+  expect((await rtve.load())[0].embed).toBe('https://secure-embed.rtve.es/drmn/embed/video/17335744')
+  vi.unstubAllGlobals()
 })

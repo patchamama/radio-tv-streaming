@@ -1,5 +1,6 @@
 import { useQuery } from '@tanstack/react-query'
 import { useState } from 'react'
+import { useHistory } from '../history/store'
 import { archiveFiles } from '../archive'
 import { ItemCard } from './ItemCard'
 import { parseFeed } from '../feeds/parse'
@@ -50,13 +51,18 @@ export function ResultCard({ result: r }: { result: Result }) {
       <p className="text-sm opacity-70">{meta.join(' — ')}</p>
       {r.summary && <p className="mt-1 line-clamp-3 text-sm">{r.summary}</p>}
       {embed && r.videoId && (
-        <div className="mt-2"><YouTubeVideo videoId={r.videoId} title={r.title} /></div>
+        <div className="mt-2"><YouTubeVideo videoId={r.videoId} title={r.title} onClose={() => setEmbed(false)} /></div>
       )}
       {embed && r.embedUrl && <iframe className="mt-2 h-40 w-full rounded" title={r.title} allow="autoplay; encrypted-media" src={r.embedUrl} />}
       <div className="mt-2 flex flex-wrap items-center gap-3">
         {r.track && <PlayButton label={`${t('play')} ${r.title}`} onClick={() => play(r.track!)} />}
         {(r.videoId || (r.embedUrl && !r.track)) && !embed && (
-          <PlayButton label={`${t('play')} ${r.title}`} onClick={() => { usePlayer.getState().stop(); setEmbed(true) }} />
+          <PlayButton label={`${t('play')} ${r.title}`} onClick={() => {
+            usePlayer.getState().stop()
+            if (r.videoId) useHistory.getState().see({ track: favorite, videoId: r.videoId })
+            else useHistory.getState().see({ track: favorite, embed: r.embedUrl })
+            setEmbed(true)
+          }} />
         )}
         {(r.feedUrl || r.archiveId) && (
           <button className="btn" aria-expanded={open} onClick={() => setOpen(!open)}>{t('episodes')}</button>

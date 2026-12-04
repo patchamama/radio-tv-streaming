@@ -2,6 +2,17 @@ export const LANGS = ['es', 'en', 'de'] as const
 export type Lang = (typeof LANGS)[number]
 
 const es = {
+  resizePlayer: "Cambiar tamaño del reproductor",
+  playerMax: "Maximizar reproductor",
+  playerNormal: "Reproductor normal",
+  playerMin: "Minimizar reproductor",
+  "nav.history": "Historial",
+  noHistory: "Todavía no has visto ni escuchado nada.",
+  clearHistory: "Borrar historial",
+  confirmClear: "Sí, borrarlo",
+  sizeLarge: "Ampliar",
+  sizeNormal: "Tamaño normal",
+  sizeMini: "Minimizar",
   subtitles: "Subtítulos",
   subtitlesOff: "Desactivados",
   playHere: "Reproducir aquí",
@@ -221,6 +232,17 @@ const es = {
 export type MessageKey = keyof typeof es
 
 const en: typeof es = {
+  resizePlayer: "Resize player",
+  playerMax: "Maximize player",
+  playerNormal: "Normal player",
+  playerMin: "Minimize player",
+  "nav.history": "History",
+  noHistory: "Nothing watched or listened to yet.",
+  clearHistory: "Clear history",
+  confirmClear: "Yes, delete it",
+  sizeLarge: "Large",
+  sizeNormal: "Normal size",
+  sizeMini: "Minimize",
   subtitles: "Subtitles",
   subtitlesOff: "Off",
   playHere: "Play here",
@@ -438,6 +460,17 @@ const en: typeof es = {
 }
 
 const de: typeof es = {
+  resizePlayer: "Playergröße ändern",
+  playerMax: "Player maximieren",
+  playerNormal: "Normaler Player",
+  playerMin: "Player minimieren",
+  "nav.history": "Verlauf",
+  noHistory: "Noch nichts angesehen oder angehört.",
+  clearHistory: "Verlauf löschen",
+  confirmClear: "Ja, löschen",
+  sizeLarge: "Vergrößern",
+  sizeNormal: "Normale Größe",
+  sizeMini: "Minimieren",
   subtitles: "Untertitel",
   subtitlesOff: "Aus",
   playHere: "Hier abspielen",

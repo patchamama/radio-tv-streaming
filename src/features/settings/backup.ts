@@ -20,6 +20,7 @@ const ALLOWED = {
   palette: Object.keys(PALETTES),
   mode: MODES,
   playerPosition: POSITIONS,
+  playerPanel: ['normal', 'max', 'min'],
   menuExpanded: [true, false],
   ticker: [true, false],
   tickerSpeed: TICKER_SPEEDS,

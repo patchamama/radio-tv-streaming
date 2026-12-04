@@ -86,6 +86,10 @@ The Android and iPhone packages open the published web app. The desktop apps bun
 - Media libraries of the television channels (phoenix, tagesschau24, ARTE, RTVE, DW documentaries) as cards with cover and description
 - The interface opens in the language of the system until another one is chosen
 - Videos whose description has times show an index; choosing an entry plays from there
+- phoenix, tagesschau24, ARTE and RTVE programmes play inside the app, and still open in a new tab
+- A playing video can fill the window, return to its size, float in a corner or be closed
+- On wide screens the line between the player and the cards can be moved, and the player maximized, restored or minimized
+- History of what was watched and listened to, by day and hour
 - YouTube videos have a playback bar with the time, and a subtitle selector when the video has subtitles
 - Levels, categories and channel icons appear only when something is behind them
 - Installers for macOS, Windows, Linux, Android and iPhone with every release
@@ -150,6 +154,7 @@ Every push to `main` runs the tests and publishes the site to GitHub Pages: http
 | Add and share source repositories by QR code, video lists, entry counts | 2.2.0 | Done |
 | Video index from the description, with jumps to each time | 2.3.0 | Done |
 | Playback bar with time and subtitles for YouTube videos | 2.3.0 | Done |
+| ARTE and RTVE playback in the app, history, video sizes, resizable player | 2.4.0 | Done |
 
 ## Pending
 
