@@ -1,4 +1,5 @@
 import { isNight, nightTrack } from '../../shared/alarm/night'
+import { askNotices } from '../../shared/alarm/notice'
 import { soonest, useAlarm, type Alarm } from '../../shared/alarm/store'
 import { usePlayer } from '../../shared/player/store'
 import { useTimeLeft } from '../../shared/alarm/time-left'
@@ -68,6 +69,7 @@ function NightMode() {
   const start = () => {
     const at = first === null ? '' : ` — ${new Date(first).toLocaleTimeString(lang, { hour: '2-digit', minute: '2-digit' })}`
     usePlayer.getState().play(nightTrack(`${t('nightMode')}${at}`), 0)
+    askNotices()
   }
   return (
     <div className="mt-4">

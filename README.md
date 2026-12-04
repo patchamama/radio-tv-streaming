@@ -78,6 +78,7 @@ The Android and iPhone packages open the published web app. The desktop apps bun
   - Saved recordings have their own colour, play with the text in step, and are listed with the offline copies
 - Lists load more by themselves when their end comes near
 - Night mode: silence played until the alarm hour, so it can sound with the phone locked
+- An interrupted night mode is retried at once, warns with a notification that leads back to the app, and ignores pause buttons of headsets and of the locked screen
 - Scheduled recordings: a station or channel saved with its transcript at a time of the day, once or daily, for 15 minutes to 4 hours; night mode keeps the app awake until it is saved and written
 - Headlines in motion show their full title: as a note above the mouse, or in a small window on a phone
 - Das Erste and ZDF with their media libraries
@@ -219,6 +220,7 @@ Every push to `main` runs the tests and publishes the site to GitHub Pages: http
 | Running timer while something is being saved with its transcript | 2.31.0 | Done |
 | Settings for the longest recording and the transcription model | 2.32.0 | Done |
 | Recordings with transcript scheduled at a time of the day | 2.33.0 | Done |
+| Night mode resumes after an interruption and warns with a notification | 2.34.0 | Done |
 
 ## Pending
 

@@ -96,8 +96,13 @@ export function MediaPlayer({ track }: { track: Track }) {
         next: next && (() => usePlayer.getState().play(next)),
         previous: previous && (() => usePlayer.getState().play(previous)),
         play: () => void ref.current?.play()?.catch(() => {}),
-        pause: () => ref.current?.pause(),
-        stop,
+        // Night mode must not end by a headset or a stray touch on the locked screen: only from the app.
+        pause: () => {
+          if (!isNight(track.url)) ref.current?.pause()
+        },
+        stop: () => {
+          if (!isNight(track.url)) stop()
+        },
         seekBy: (seconds) => {
           if (ref.current) ref.current.currentTime = Math.max(0, ref.current.currentTime + seconds)
         },

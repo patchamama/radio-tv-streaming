@@ -1,10 +1,11 @@
-import { useEffect } from 'react'
+import { useEffect, useRef } from 'react'
 import { useT } from '../i18n/prefs'
 import { isLocalMusic } from '../music/local'
 import { playerElement } from '../player/element'
 import { usePlayer } from '../player/store'
 import { isBusy, useRecordings } from '../recording/store'
 import { isNight } from './night'
+import { clearNotice, notify } from './notice'
 import { soonest, useAlarm } from './store'
 
 const EVERY = 5000
@@ -12,6 +13,18 @@ const EVERY = 5000
 const repeat = (loop: boolean) => {
   if (playerElement.current) playerElement.current.loop = loop
 }
+
+/** A call or another app may have stopped the silence: without it there is no night mode. */
+const insist = () => {
+  const el = playerElement.current
+  if (isNight(usePlayer.getState().track?.url) && el?.paused) void el.play()?.catch(() => {})
+}
+
+/** Tried at once, while the app is surely still awake; calmer when it is cut again right away. */
+const AT_ONCE = [0, 300, 1000]
+const AGAIN = [1000]
+/** Silence still cut after this long is worth a warning. */
+const WARN = 1500
 
 interface Lock {
   release: () => Promise<void>
@@ -26,6 +39,26 @@ export function AlarmWatch() {
   const waiting = useAlarm((s) => soonest(s.alarms) !== null || s.starting > 0)
   const busy = useRecordings(isBusy)
   const interrupted = usePlayer((s) => isNight(s.track?.url) && !s.sounding)
+  const cutTitle = t('nightCut')
+  const cutBody = t('nightCutBody')
+  // Only a silence that had begun can be cut: starting it is not an interruption.
+  const begun = useRef(false)
+  const lastCut = useRef(0)
+  useEffect(() => {
+    if (!night || !interrupted) {
+      begun.current = night
+      void clearNotice().catch(() => {})
+      return
+    }
+    if (!begun.current) return
+    const delays = Date.now() - lastCut.current > 2000 ? AT_ONCE : AGAIN
+    lastCut.current = Date.now()
+    const timers = delays.map((ms) => setTimeout(insist, ms))
+    timers.push(setTimeout(() => {
+      if (playerElement.current?.paused) void notify(cutTitle, cutBody).catch(() => {})
+    }, WARN))
+    return () => timers.forEach(clearTimeout)
+  }, [night, interrupted, cutTitle, cutBody])
   // With nothing left to wait for or to write, the silence would only drain the battery.
   useEffect(() => {
     if (night && !waiting && !busy) usePlayer.getState().stop()
@@ -33,11 +66,6 @@ export function AlarmWatch() {
 
   useEffect(() => {
     const look = () => useAlarm.getState().tick(Date.now())
-    /** A call or another app may have stopped the silence: without it there is no night mode. */
-    const insist = () => {
-      const el = playerElement.current
-      if (isNight(usePlayer.getState().track?.url) && el?.paused) void el.play()?.catch(() => {})
-    }
     const check = () => (look(), insist())
     look()
     const timer = setInterval(check, EVERY)

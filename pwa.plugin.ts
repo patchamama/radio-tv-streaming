@@ -1,12 +1,19 @@
 import { existsSync, readdirSync, readFileSync } from 'node:fs'
 import type { Plugin } from 'vite'
 import { webClip } from './packaging/ios/webclip'
+import { openFromNotice } from './src/shared/alarm/notice-click'
 import { strategy } from './src/shared/offline/strategy'
 
 const worker = (cache: string, files: string[]) => `
 const CACHE = ${JSON.stringify(cache)}
 const FILES = ${JSON.stringify(files)}
 const strategy = ${strategy.toString()}
+const openFromNotice = ${openFromNotice.toString()}
+
+self.addEventListener('notificationclick', (event) => {
+  event.notification.close()
+  event.waitUntil(openFromNotice(self.clients, self.registration.scope))
+})
 
 self.addEventListener('install', (event) => {
   event.waitUntil(caches.open(CACHE).then((c) => c.addAll(FILES.map((f) => new Request(f, { cache: 'reload' })))).then(() => self.skipWaiting()))
