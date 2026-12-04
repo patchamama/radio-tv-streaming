@@ -1,0 +1,40 @@
+{
+  "name": "radio-tv-streaming-desktop",
+  "productName": "Radio TV Streaming",
+  "version": "0.0.0",
+  "description": "Radio, TV, podcasts, news, videos and audiobooks in German, English and Spanish.",
+  "author": "patchamama",
+  "license": "MIT",
+  "homepage": "https://github.com/patchamama/radio-tv-streaming",
+  "main": "main.cjs",
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder --publish never"
+  },
+  "devDependencies": {
+    "electron": "45.6.1",
+    "electron-builder": "26.18.0"
+  },
+  "build": {
+    "appId": "com.github.patchamama.radiotv",
+    "directories": { "output": "release" },
+    "files": ["main.cjs", "server.cjs", "site/**"],
+    "mac": {
+      "target": [{ "target": "dmg", "arch": ["arm64", "x64"] }],
+      "identity": "-",
+      "hardenedRuntime": false,
+      "category": "public.app-category.news",
+      "artifactName": "radio-tv-streaming-${version}-macos-${arch}.${ext}",
+      "extendInfo": { "NSMicrophoneUsageDescription": "Used only when you ask for a transcription from the microphone." }
+    },
+    "win": { "target": ["nsis", "portable"] },
+    "nsis": { "artifactName": "radio-tv-streaming-${version}-windows-setup.${ext}" },
+    "portable": { "artifactName": "radio-tv-streaming-${version}-windows-portable.${ext}" },
+    "linux": {
+      "target": ["AppImage", "deb"],
+      "category": "AudioVideo",
+      "maintainer": "patchamama <patchamama@users.noreply.github.com>",
+      "artifactName": "radio-tv-streaming-${version}-linux-${arch}.${ext}"
+    }
+  }
+}

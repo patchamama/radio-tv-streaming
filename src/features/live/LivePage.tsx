@@ -18,7 +18,7 @@ export function LivePage({ kind }: { kind: Extract<SourceKind, 'radio' | 'tv'> }
   useRandomPick(list, (source) => play(sourceTrack(source)))
   return (
     <>
-      <Filters value={filter} onChange={setFilter} />
+      <Filters kinds={[kind]} value={filter} onChange={setFilter} />
       <Status loading={catalog.isLoading} error={catalog.isError} empty={list.length === 0} />
       <ul className="cards">
         {list.map((s) => (

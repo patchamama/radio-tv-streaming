@@ -7,3 +7,8 @@ coverage/
 public/data/feeds/
 .DS_Store
 .playwright-mcp/
+packaging/desktop/site/
+packaging/desktop/release/
+packaging/android/.gradle/
+packaging/android/build/
+packaging/android/app/build/

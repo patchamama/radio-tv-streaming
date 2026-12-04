@@ -51,6 +51,14 @@ Static web app to listen/watch information in German (plus en-GB, en-US, es-ES, 
 - S47: "no me sale opciòn que permite mostrar en 2 lineas todas las opciones" (T28)
 - S48: "mientras se escuchan noticias, deseo que las principales noticias se muestren bajo la card de reproduccion en dos líneas por defecto en texto mobil pero en settings se puede elegir si se muestra esta linea de información o no y la velocidad." (T33)
 - S49: "crear releases también con cada actualización" (T34)
+- S50: "y también paquete para macosx, linux, windows, android y iphone en los releases (en mobiles pwa paquetes que se pueden instalar). Actualizar el readme y pon lindo la parte de reproducir ahora en el deploy con algún gif animado si es posible para escuchar algo live o algo así." (T35)
+- S51: "pon color por defecto Traube" (T36)
+- S52: "el niveau debe de mostrarse si solamente existe algún elemento definido en ese nivel sino que no se muestre, asi mismo los iconos de canales deben de mostrarse si hay algún elemento en este, si esta vacio que no se muestre." (T37)
+- S53: "prueba opción de abrir con safari desde el setting la app" (T29)
+- S54: "crea version 2.0 con lo existente" (T35-T37)
+- S55: "es posible si el teléfono tiene un device o receptor de radio que se use este e incorporarlo a la app, que funcione con android o iphone y que pueda sintonizar estaciones de radio?" (question, answered: no browser API)
+- S56: "y a la última pregunta, en un pwa no es posible acceder al radio?" (question, answered: no; only an external USB receiver through WebUSB)
+- S57: "cada vez que se acceda a settings que se chequee la version actual de la app." (T38)
 - S9: app version shown in the frontend banner and matching git tag `vX.Y.Z`; no `.claude/` in commits; no AI co-author.
 
 ## Tasks
@@ -81,6 +89,10 @@ Static web app to listen/watch information in German (plus en-GB, en-US, es-ES, 
 | T32 | v1.9.0 update button | S46 | inline | done (tag v1.9.0) |
 | T33 | v1.10.0 moving headlines under the player | S48 | inline | done (tag v1.10.0) |
 | T34 | v1.10.0 release per version tag | S49 | inline | done (tag v1.10.0) |
+| T35 | v2.0.0 packages per system, README with animation | S50, S54 | inline | done (tag v2.0.0) |
+| T36 | v2.0.0 grape colors by default | S51 | inline | done (tag v2.0.0) |
+| T37 | v2.0.0 hide empty levels, categories and channel icons; readable settings headings | S52 | inline | done (tag v2.0.0) |
+| T38 | v2.0.0 version check on opening settings | S57 | inline | done (tag v2.0.0) |
 | T1 | v0.1.0 skeleton, i18n, banner, catalog, live radio, player | S1,S3,S9 | inline | done 31e3826 (RED/GREEN, v0.1.0) |
 | T2 | v0.2.0 aggregator, news, podcasts, filters | S1,S3,S4 | inline | done (tag v0.2.0) |
 | T3 | v0.3.0 live TV, YouTube views, unified search | S1,S8 | inline | done 469d73f (tag v0.3.0) |
@@ -116,3 +128,5 @@ Static web app to listen/watch information in German (plus en-GB, en-US, es-ES, 
 - L22: S44-S45 logged. Two sources are the same when kind and address match (scheme, case and trailing slash ignored); an own source also hides a default with the same address.
 - L23: S46-S47 logged. S47: 1.8.0 was not yet published when asked. S46: builds emit version.json, checked on load, on return to the tab and every 15 minutes; copies older than 1.9.0 have no button.
 - L24: S48-S49 logged. Assumptions: "texto mobil" read as moving text; headlines show while anything plays, in the language of the playing source. Releases are created by CI from 1.10.0 on; earlier tags have none.
+- L25: S50-S55 logged. Packages: Electron for desktop, Trusted Web Activity for Android (debug signed), unsigned web clip profile for iOS (no signed IPA without an Apple developer account). The x-safari-https address opened Safari on Settings in an iOS 18.2 simulator. Colors: the former default is migrated to grape.
+- L26: S56-S57 logged.

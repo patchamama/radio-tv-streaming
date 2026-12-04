@@ -11,12 +11,13 @@ import { BackupSection } from './BackupSection'
 import { ShareSection } from './ShareSection'
 import { SourcesSection } from './SourcesSection'
 import { ThemeSection } from './ThemeSection'
+import { VersionSection } from './VersionSection'
 import { VaultSection } from './VaultSection'
 
 function Block({ title, icon, children }: { title: string; icon: IconName; children: ReactNode }) {
   return (
     <section className="mb-8">
-      <h3 className="mb-2 text-lg font-semibold"><Labeled icon={<Icon name={icon} />} text={title} /></h3>
+      <h3 className="mb-2 text-lg font-semibold"><Labeled icon={<Icon name={icon} />} text={title} always /></h3>
       {children}
     </section>
   )
@@ -28,6 +29,7 @@ export function SettingsPage() {
   const { playerPosition, setPlayerPosition } = usePrefs()
   return (
     <>
+      <Block icon="data" title={t('version')}><VersionSection /></Block>
       <Block icon="web" title={t('language')}><LanguageMenu /></Block>
       <Block icon="phone" title={t('installApp')}><InstallSection /></Block>
       <Block icon="data" title={t('data')}><BackupSection /></Block>

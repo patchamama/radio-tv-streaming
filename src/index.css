@@ -9,16 +9,16 @@
 }
 
 /* Each palette: button color (white text passes AA), gradient partner and link color per mode. */
-:root, :root[data-palette='ocean'] { --accent: #1d4ed8; --accent-2: #0e7490; --accent-text: #1e40af; }
+:root[data-palette='ocean'] { --accent: #1d4ed8; --accent-2: #0e7490; --accent-text: #1e40af; }
 :root[data-palette='forest'] { --accent: #15803d; --accent-2: #0f766e; --accent-text: #166534; }
 :root[data-palette='sunset'] { --accent: #c2410c; --accent-2: #be123c; --accent-text: #9a3412; }
-:root[data-palette='grape'] { --accent: #7e22ce; --accent-2: #4338ca; --accent-text: #6b21a8; }
+:root, :root[data-palette='grape'] { --accent: #7e22ce; --accent-2: #4338ca; --accent-text: #6b21a8; }
 :root[data-palette='rose'] { --accent: #be185d; --accent-2: #9333ea; --accent-text: #9d174d; }
 :root[data-palette='graphite'] { --accent: #334155; --accent-2: #0f172a; --accent-text: #334155; }
-:root.dark, :root.dark[data-palette='ocean'] { --accent-text: #93c5fd; }
+:root.dark[data-palette='ocean'] { --accent-text: #93c5fd; }
 :root.dark[data-palette='forest'] { --accent-text: #86efac; }
 :root.dark[data-palette='sunset'] { --accent-text: #fdba74; }
-:root.dark[data-palette='grape'] { --accent-text: #d8b4fe; }
+:root.dark, :root.dark[data-palette='grape'] { --accent-text: #d8b4fe; }
 :root.dark[data-palette='rose'] { --accent-text: #f9a8d4; }
 :root.dark[data-palette='graphite'] { --accent-text: #cbd5e1; }
 

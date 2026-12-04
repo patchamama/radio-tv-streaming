@@ -1,5 +1,6 @@
-import { existsSync, readdirSync } from 'node:fs'
+import { existsSync, readdirSync, readFileSync } from 'node:fs'
 import type { Plugin } from 'vite'
+import { webClip } from './packaging/ios/webclip'
 import { strategy } from './src/shared/offline/strategy'
 
 const worker = (cache: string, files: string[]) => `
@@ -45,6 +46,8 @@ export function pwa(version: string): Plugin {
       const feeds = existsSync('public/data/feeds') ? readdirSync('public/data/feeds').map((f) => `data/feeds/${f}`) : []
       const files = ['./', 'index.html', 'manifest.webmanifest', 'icon-192.png', 'data/sources.json', ...feeds, ...assets]
       const cache = `rg-shell-${version}-${Date.now()}`
+      const profile = webClip({ url: 'https://patchamama.github.io/radio-tv-streaming/', label: 'Radio TV', icon: readFileSync('public/icon-180.png') })
+      this.emitFile({ type: 'asset', fileName: 'radio-tv-streaming.mobileconfig', source: profile })
       this.emitFile({ type: 'asset', fileName: 'version.json', source: JSON.stringify({ version }) })
       this.emitFile({ type: 'asset', fileName: 'sw.js', source: worker(cache, [...new Set(files)]) })
     },

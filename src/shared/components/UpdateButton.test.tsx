@@ -2,13 +2,17 @@ import { render, screen, waitFor } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { usePrefs } from '../i18n/prefs'
 import { applyUpdate, isNewer } from '../update'
+import { useUpdate } from '../update-store'
 import { UpdateButton } from './UpdateButton'
 
 vi.mock('../update', async (original) => ({ ...(await original<typeof import('../update')>()), applyUpdate: vi.fn(async () => {}) }))
 
 const published = (version: string) => vi.stubGlobal('fetch', vi.fn(async () => new Response(JSON.stringify({ version }))))
 
-beforeEach(() => usePrefs.setState({ lang: 'es' }))
+beforeEach(() => {
+  usePrefs.setState({ lang: 'es' })
+  useUpdate.setState({ next: null, state: 'idle' })
+})
 afterEach(() => vi.unstubAllGlobals())
 
 it('compares versions number by number', () => {

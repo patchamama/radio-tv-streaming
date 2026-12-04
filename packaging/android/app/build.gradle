@@ -1,0 +1,20 @@
+plugins { id 'com.android.application' }
+
+def appVersion = (findProperty('appVersion') ?: '0.0.1') as String
+def (major, minor, patch) = appVersion.tokenize('.')*.toInteger()
+
+android {
+    namespace 'com.github.patchamama.radiotv'
+    compileSdk 36
+    defaultConfig {
+        applicationId 'com.github.patchamama.radiotv'
+        minSdk 23
+        targetSdk 35
+        versionCode major * 10000 + minor * 100 + patch
+        versionName appVersion
+    }
+}
+
+dependencies {
+    implementation 'com.google.androidbrowserhelper:androidbrowserhelper:2.8.0'
+}

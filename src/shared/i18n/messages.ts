@@ -2,6 +2,11 @@ export const LANGS = ['es', 'en', 'de'] as const
 export type Lang = (typeof LANGS)[number]
 
 const es = {
+  version: "Versión",
+  checkingVersion: "Comprobando…",
+  versionUnknown: "No se pudo comprobar la versión.",
+  upToDate: "Tienes la última versión.",
+  checkAgain: "Comprobar de nuevo",
   headlines: "Titulares",
   showHeadlines: "Mostrar titulares bajo el reproductor",
   headlinesSpeed: "Velocidad de los titulares",
@@ -196,6 +201,11 @@ const es = {
 export type MessageKey = keyof typeof es
 
 const en: typeof es = {
+  version: "Version",
+  checkingVersion: "Checking…",
+  versionUnknown: "The version could not be checked.",
+  upToDate: "You have the latest version.",
+  checkAgain: "Check again",
   headlines: "Headlines",
   showHeadlines: "Show headlines under the player",
   headlinesSpeed: "Speed of the headlines",
@@ -388,6 +398,11 @@ const en: typeof es = {
 }
 
 const de: typeof es = {
+  version: "Version",
+  checkingVersion: "Prüfen…",
+  versionUnknown: "Die Version konnte nicht geprüft werden.",
+  upToDate: "Du hast die neueste Version.",
+  checkAgain: "Erneut prüfen",
   headlines: "Schlagzeilen",
   showHeadlines: "Schlagzeilen unter dem Player zeigen",
   headlinesSpeed: "Tempo der Schlagzeilen",

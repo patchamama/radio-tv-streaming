@@ -1,6 +1,7 @@
 import { useQuery } from '@tanstack/react-query'
 import { useState } from 'react'
 import { archiveSearch } from '../../shared/archive'
+import { available } from '../../shared/catalog/available'
 import { filterSources } from '../../shared/catalog/filter'
 import { useCatalog } from '../../shared/catalog/useCatalog'
 import { FilterPanel } from '../../shared/components/FilterPanel'
@@ -9,7 +10,7 @@ import { SourceCard } from '../../shared/components/SourceCard'
 import { Status } from '../../shared/components/Status'
 import { REGIONS } from '../../shared/editions'
 import { usePrefs, useT } from '../../shared/i18n/prefs'
-import { LEVELS, type Edition, type Level } from '../../shared/types'
+import { type Edition, type Level } from '../../shared/types'
 
 const LANGUAGES: { edition: Edition; name: string }[] = [
   { edition: 'de', name: 'Deutsch' },
@@ -40,10 +41,13 @@ export function AudiobooksPage() {
       ),
   })
   const sameLanguage = (e: Edition) => e.slice(0, 2) === edition.slice(0, 2)
-  const sites = filterSources(catalog.data ?? [], { kinds: ['audiobook'], level }).filter((s) => sameLanguage(s.edition))
+  const { levels } = available((catalog.data ?? []).filter((s) => sameLanguage(s.edition)), { kinds: ['audiobook'] })
+  // A level left over from another language is ignored.
+  const chosen = levels.includes(level as Level) ? level : ''
+  const sites = filterSources(catalog.data ?? [], { kinds: ['audiobook'], level: chosen }).filter((s) => sameLanguage(s.edition))
   return (
     <>
-      <FilterPanel active={[edition, genre && t(`genre.${genre}` as 'genre.fiction'), level, text]}>
+      <FilterPanel active={[edition, genre && t(`genre.${genre}` as 'genre.fiction'), chosen, text]}>
         <select className="field" aria-label={t('audioLanguage')} value={edition} onChange={(e) => setEdition(e.target.value as Edition)}>
           {LANGUAGES.map((l) => <option key={l.edition} value={l.edition}>{l.name}</option>)}
         </select>
@@ -51,10 +55,12 @@ export function AudiobooksPage() {
           <option value="">{t('all')}</option>
           {GENRES.map((g) => <option key={g} value={g}>{t(`genre.${g}` as 'genre.fiction')}</option>)}
         </select>
-        <select className="field" aria-label={t('level')} value={level} onChange={(e) => setLevel(e.target.value as Level | '')}>
-          <option value="">{t('level')}: {t('all')}</option>
-          {LEVELS.map((l) => <option key={l}>{l}</option>)}
-        </select>
+        {levels.length > 0 && (
+          <select className="field" aria-label={t('level')} value={chosen} onChange={(e) => setLevel(e.target.value as Level | '')}>
+            <option value="">{t('level')}: {t('all')}</option>
+            {levels.map((l) => <option key={l}>{l}</option>)}
+          </select>
+        )}
         <input className="field" type="search" aria-label={t('search')} placeholder={t('search')} value={text} onChange={(e) => setText(e.target.value)} />
       </FilterPanel>
       {sites.length > 0 && (
@@ -62,7 +68,7 @@ export function AudiobooksPage() {
           {sites.map((s) => <SourceCard key={s.id} source={s} />)}
         </ul>
       )}
-      {!level && (
+      {!chosen && (
         <>
           <h2 className="mb-2 text-lg font-semibold">LibriVox</h2>
           <Status loading={books.isLoading} error={books.isError} empty={books.data?.length === 0} />

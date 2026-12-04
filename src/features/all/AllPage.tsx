@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { available } from '../../shared/catalog/available'
 import { filterSources } from '../../shared/catalog/filter'
 import { sourceTrack } from '../../shared/catalog/source-track'
 import { useSourceFilter } from '../../shared/catalog/useSourceFilter'
@@ -29,6 +30,7 @@ export function AllPage() {
   const play = usePlayer((s) => s.play)
   const matching = filterSources(catalog.data ?? [], { ...filter, kinds: kind ? [kind] : undefined })
   const list = only ? matching.filter((s) => s.id === only.id) : matching
+  const present = available(catalog.data ?? [], { edition: filter.edition }).kinds
   useRandomPick(matching, (source) => {
     setOnly(source)
     if (source.kind === 'radio' || source.kind === 'tv') play(sourceTrack(source))
@@ -39,12 +41,12 @@ export function AllPage() {
   for (const item of feeds.items) if (!latest.has(item.sourceId)) latest.set(item.sourceId, item)
   return (
     <>
-      <Filters value={filter} onChange={(f) => { setFilter(f); setOnly(null) }} activeBefore={kind ? t(`nav.${section(kind)}`) : undefined}
+      <Filters kinds={kind ? [kind] : undefined} value={filter} onChange={(f) => { setFilter(f); setOnly(null) }} activeBefore={kind ? t(`nav.${section(kind)}`) : undefined}
         before={
           <Chips label={t('kind')} value={kind} onChange={(v) => { setKind(v as SourceKind | ''); setOnly(null) }}
             options={[
               { value: '', text: t('allTypes'), icon: <Icon name="all" size={18} />, always: true },
-              ...KINDS.map((k) => ({ value: k, text: t(`nav.${section(k)}`), icon: <Icon name={section(k)} size={18} /> })),
+              ...KINDS.filter((k) => k === kind || present.has(k)).map((k) => ({ value: k, text: t(`nav.${section(k)}`), icon: <Icon name={section(k)} size={18} /> })),
             ]} />
         } />
       {only && <OnlyChip name={only.name} onClear={() => setOnly(null)} />}

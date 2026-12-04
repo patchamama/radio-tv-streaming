@@ -38,14 +38,16 @@ interface Prefs {
 
 export const usePrefs = create<Prefs>()(
   persist(
-    (set) => ({ lang: detected(), model: 'base', display: 'auto', playerPosition: 'right', edition: 'de', menuExpanded: true, ticker: true, tickerSpeed: 'normal', setPlayerPosition: (playerPosition) => set({ playerPosition }), setDisplay: (display) => set({ display }), palette: 'ocean', mode: 'system', setTheme: (theme) => set(theme), setLang: (lang) => set({ lang }), setModel: (model) => set({ model }) }),
+    (set) => ({ lang: detected(), model: 'base', display: 'auto', playerPosition: 'right', edition: 'de', menuExpanded: true, ticker: true, tickerSpeed: 'normal', setPlayerPosition: (playerPosition) => set({ playerPosition }), setDisplay: (display) => set({ display }), palette: 'grape', mode: 'system', setTheme: (theme) => set(theme), setLang: (lang) => set({ lang }), setModel: (model) => set({ model }) }),
     {
       name: 'rg-prefs',
-      version: 1,
-      // 'both' used to be the default: it becomes automatic.
-      migrate: (stored) => {
-        const prefs = stored as Prefs
-        return prefs.display === 'both' ? { ...prefs, display: 'auto' as const } : prefs
+      version: 2,
+      // Former defaults move to the current ones; anything the user chose differently stays.
+      migrate: (stored, version) => {
+        const prefs = { ...(stored as Prefs) }
+        if (version < 1 && prefs.display === 'both') prefs.display = 'auto'
+        if (prefs.palette === 'ocean') prefs.palette = 'grape'
+        return prefs
       },
     },
   ),

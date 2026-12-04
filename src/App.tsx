@@ -8,6 +8,9 @@ import { SearchPage } from './features/search/SearchPage'
 import { AudiobooksPage } from './features/audiobooks/AudiobooksPage'
 import { LibraryPage } from './features/library/LibraryPage'
 import { LivePage } from './features/live/LivePage'
+import { available } from './shared/catalog/available'
+import { useCatalog } from './shared/catalog/useCatalog'
+import type { SourceKind } from './shared/types'
 import type { MessageKey } from './shared/i18n/messages'
 import { usePrefs, useT } from './shared/i18n/prefs'
 import { OfflineNotice } from './shared/offline/OfflineNotice'
@@ -42,6 +45,9 @@ type Page = keyof typeof PAGES
 // Search and settings live as icons at the top right.
 const NAV = ['all', 'radio', 'tv', 'news', 'podcast', 'youtube', 'audiobooks', 'library'] as const
 
+// Audiobooks and the library have content of their own, whatever the catalog holds.
+const CHANNELS = ['radio', 'tv', 'news', 'podcast', 'youtube'] as const
+
 const FILTERED: Page[] = ['all', 'radio', 'tv', 'news', 'podcast', 'youtube', 'audiobooks']
 const isPanel = (page: Page) => page === 'search' || page === 'settings'
 
@@ -61,6 +67,14 @@ function Shell() {
   const filters = useFilterPanel()
   const pickRandom = useRandom((s) => s.pick)
   const menuExpanded = usePrefs((s) => s.menuExpanded)
+  const edition = usePrefs((s) => s.edition)
+  const catalog = useCatalog().data
+  const kinds = available(catalog ?? [], { edition }).kinds
+  // A section without channels in this language is left out, unless it is the one open.
+  const sections = NAV.filter(
+    (p) =>
+      p === page || !catalog || !(CHANNELS as readonly string[]).includes(p) || kinds.has(p as SourceKind),
+  )
   useEffect(() => {
     const onHash = () => setPage(fromHash())
     window.addEventListener('hashchange', onHash)
@@ -116,7 +130,7 @@ function Shell() {
               className={`flex items-center gap-1 ${menuExpanded ? 'menu-open w-full flex-wrap' : 'w-max min-w-full'}`}
             >
               <nav className="contents">
-                {NAV.map((p) => (
+                {sections.map((p) => (
                   <a key={p} href={`#${p}`} aria-current={p === page ? 'page' : undefined} className="tab">
                     <Labeled icon={<Icon name={p} />} text={t(`nav.${p}`)} />
                   </a>

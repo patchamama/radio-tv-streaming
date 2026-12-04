@@ -2,7 +2,31 @@
 
 Listen to and watch information in German, British and American English, and Spanish (Spain, Mexico, Cuba).
 
-**Open it:** https://patchamama.github.io/radio-tv-streaming/
+<p align="center">
+  <a href="https://patchamama.github.io/radio-tv-streaming/#radio">
+    <img src="docs/listen.gif" width="320" alt="A live radio station playing, with headlines moving under the player">
+  </a>
+</p>
+
+<p align="center">
+  <a href="https://patchamama.github.io/radio-tv-streaming/#radio"><img src="https://img.shields.io/badge/%E2%96%B6_Listen_live-now-7e22ce?style=for-the-badge" alt="Listen live now"></a>
+  <a href="https://patchamama.github.io/radio-tv-streaming/#tv"><img src="https://img.shields.io/badge/Watch_TV-live-4338ca?style=for-the-badge" alt="Watch live TV"></a>
+  <a href="https://github.com/patchamama/radio-tv-streaming/releases/latest"><img src="https://img.shields.io/badge/Download-apps-0f766e?style=for-the-badge" alt="Download the apps"></a>
+</p>
+
+## Download
+
+Open [the web app](https://patchamama.github.io/radio-tv-streaming/), or take a package from the [latest release](https://github.com/patchamama/radio-tv-streaming/releases/latest):
+
+| System | Package |
+|---|---|
+| macOS | `.dmg` for Apple silicon or Intel (not notarized: allow it in Privacy & Security) |
+| Windows | setup or portable `.exe` (not signed: SmartScreen asks first) |
+| Linux | `.AppImage` or `.deb` |
+| Android | `.apk` (debug signed; remove the former version before installing a new one) |
+| iPhone and iPad | [home screen profile](https://patchamama.github.io/radio-tv-streaming/radio-tv-streaming.mobileconfig), opened in Safari, then Settings > Profile Downloaded |
+
+The Android and iPhone packages open the published web app. The desktop apps bundle it and take the latest feeds when online.
 
 ![License: MIT](https://img.shields.io/badge/License-MIT-green)
 ![React](https://img.shields.io/badge/React-19-61DAFB?logo=react&logoColor=black)
@@ -56,6 +80,9 @@ Listen to and watch information in German, British and American English, and Spa
 - Random channel button that chooses within the source language and the filters in force
 - Source language selector in the header; interface language in Settings
 - On phones, sections show icons only by default; the header menu can be unfolded (default) or folded into one line that slides sideways; filter chips always slide, with arrows pointing to hidden options
+- Opening the settings checks the published version
+- Levels, categories and channel icons appear only when something is behind them
+- Installers for macOS, Windows, Linux, Android and iPhone with every release
 - The latest headlines in the language of what is playing move on two lines under the player (switch and speed in settings)
 - An "Update!" button appears beside the version when a newer one is published
 - The card of what is playing is highlighted and labelled
@@ -112,11 +139,15 @@ Every push to `main` runs the tests and publishes the site to GitHub Pages: http
 | Playing card highlighted, import that never duplicates, button to unfold the menu over two lines or fold it into one, unfolded by default; add-to-phone button with steps for Android and iPhone, and reopening in Safari from other iPhone browsers | 1.8.0 | Done |
 | "Update!" button beside the version when a newer one is published | 1.9.0 | Done |
 | Moving headlines under the player; a GitHub release for every version | 1.10.0 | Done |
+| Version 2: installers for five systems, grape colors by default, empty choices hidden | 2.0.0 | Done |
 
 ## Pending
 
 - [ ] Play a Spotify episode with a real Premium account (the player is only tested against a simulated Spotify)
 - [ ] On air titles for more radios: most streams reject the browser request for their metadata
+- [ ] FM tuning with an external USB receiver (RTL-SDR) through WebUSB; the phone's own FM chip is not reachable from the web
+- [ ] Sign and notarize the desktop packages; a stable signing key for Android
+- [ ] Verify the Android address bar disappears (needs assetlinks.json at the domain root)
 - [ ] Check on a real iPhone that "Open in Safari" works: it relies on an address scheme Apple does not document
 - [ ] Test installation, offline use and transcription on real iPhone, iPad and Safari on macOS
 - [ ] Run `build.bat` on Windows and `build.sh` on Linux

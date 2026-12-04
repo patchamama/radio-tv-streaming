@@ -29,7 +29,7 @@ export function FeedPage({ kind }: { kind: Extract<SourceKind, 'news' | 'podcast
   const byId = new Map(sources.map((s) => [s.id, s]))
   return (
     <>
-      <Filters value={filter} onChange={(f) => { setFilter(f); setOnly(null); setShown(PAGE) }} />
+      <Filters kinds={[kind]} value={filter} onChange={(f) => { setFilter(f); setOnly(null); setShown(PAGE) }} />
       {only && <OnlyChip name={only.name} onClear={() => setOnly(null)} />}
       <Status loading={catalog.isLoading || feeds.loading} error={catalog.isError} empty={!feeds.loading && items.length === 0} />
       <ul className="cards">
