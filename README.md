@@ -68,6 +68,15 @@ The Android and iPhone packages open the published web app. The desktop apps bun
   - Simultaneous: captures the sound the player is producing, live or on demand
   - Going back live: touch the time of a line; television jumps back inside the window of the channel, radio replays the sound kept since transcription started (last ten minutes)
   - Following the last line can be switched off; the text ends where the player ends
+  - The model is downloaded once and kept; it stays ready in memory for a while after use
+  - Phones use the graphics processor with lighter weights, and fall back to the processor if that closed the page
+- Saving with transcript, from any card whose audio has an address of its own (radio, television, episodes, files)
+  - Broadcasts are saved for up to one hour and can be played after three minutes while saving goes on
+  - Pausing, going back or closing a broadcast being transcribed goes on saving it in the background
+  - Saved recordings have their own colour, play with the text in step, and are listed with the offline copies
+- Lists load more by themselves when their end comes near
+- Headlines in motion show their full title: as a note above the mouse, or in a small window on a phone
+- Das Erste and ZDF with their media libraries
   - Complete file: downloads the audio and transcribes it with a progress bar while playback continues
 - Audiobooks from LibriVox by language and genre, plus links to other audiobook sites and graded readers
 - News and episode cards with source, picture, summary, date and a play button where audio or video exists
@@ -201,6 +210,7 @@ Every push to `main` runs the tests and publishes the site to GitHub Pages: http
 | Official page when a channel fails; German DW channel offered through its videos | 2.26.0 | Done |
 | Going back in live transcripts, on television and radio | 2.27.0 | Done |
 | Option to follow the last line; even cards; fresh start and no empty sections on language change | 2.28.0 | Done |
+| Saving audio with its transcript; automatic paging; headline notes; Das Erste and ZDF; the speech model kept ready | 2.29.0 | Done |
 
 ## Pending
 
@@ -229,6 +239,10 @@ Every push to `main` runs the tests and publishes the site to GitHub Pages: http
 - [ ] Transcription of HLS streams without using the microphone
 
 ## Known limitations
+
+- Saving with transcript goes on only while the app is open. A web app cannot keep recording once the system suspends it, which phones do when it is hidden and silent; a service worker cannot do this work either.
+- Web players (YouTube, Spotify, embedded pages), stations that forbid copying and locked channels cannot be saved.
+- Single files of containers such as MP4 or M4A can be saved up to 60 MB.
 
 - Capturing the player or reading a file needs a source that allows CORS; otherwise use the microphone input.
 - Safari and iOS capture player audio differently from Chrome and still need testing on real devices.

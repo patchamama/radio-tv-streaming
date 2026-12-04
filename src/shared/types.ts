@@ -15,7 +15,7 @@ export interface NowPlaying {
 
 /** Where a channel publishes what can be watched on demand. */
 export interface Library {
-  type: 'ard' | 'arte' | 'rtve' | 'feed' | 'list'
+  type: 'ard' | 'arte' | 'rtve' | 'mvw' | 'feed' | 'list'
   key: string
 }
 

@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { playerElement } from '../../shared/player/element'
+import { playerElement } from '../player/element'
 import type { Line } from './session'
 
 /** How often the transcript looks for the next word. */

@@ -21,7 +21,7 @@ export function ProgramCard({ program, source }: { program: Program; source: Sou
   const lang = usePrefs((s) => s.lang)
   const detail = useQuery({ queryKey: ['program', program.detail], queryFn: () => programDetail(program.detail!), enabled: !!program.detail, staleTime: 30 * 60_000, retry: false })
   const description = program.description ?? detail.data?.description
-  const video = detail.data?.video
+  const video = program.video ?? detail.data?.video
   const track = video ? { id: program.id, title: program.title, subtitle: source.name, url: video, live: false, video: true, link: program.link, logo: program.cover } : null
   const playing = usePlayingCard(video)
   const [open, setOpen] = useState(false)

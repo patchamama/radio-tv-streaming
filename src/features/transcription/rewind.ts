@@ -1,4 +1,4 @@
-import type { Chunk } from './session'
+import type { Chunk } from '../../shared/speech/session'
 
 const RATE = 16_000
 /** Minutes of sound kept to go back to: about 19 MB. */

@@ -194,6 +194,29 @@
   "logo": "https://www.imer.mx/horizonte/wp-content/uploads/sites/15/favicon_horizonte2022_32.png"
  },
  {
+    "id": "ard-tv",
+    "name": "ARD Das Erste",
+    "kind": "tv",
+    "edition": "de",
+    "category": "news",
+    "url": "https://daserste-live.ard-mcdn.de/daserste/live/hls/de/master.m3u8",
+    "homepage": "https://www.ardmediathek.de/daserste",
+    "cors": true,
+    "nowPlaying": { "type": "ard", "key": "daserste" },
+    "library": { "type": "ard", "key": "daserste" }
+  },
+  {
+    "id": "zdf-tv",
+    "name": "ZDF",
+    "kind": "tv",
+    "edition": "de",
+    "category": "news",
+    "url": "https://zdf-hls-15.akamaized.net/hls/live/2016498/de/veryhigh/master.m3u8",
+    "homepage": "https://www.zdf.de/",
+    "cors": true,
+    "library": { "type": "mvw", "key": "ZDF" }
+  },
+  {
   "id": "tagesschau24",
   "name": "tagesschau24",
   "kind": "tv",

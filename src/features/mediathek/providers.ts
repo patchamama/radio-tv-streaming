@@ -14,6 +14,8 @@ export interface Program {
   detail?: string
   /** A player of the publisher that can be shown inside the app. */
   embed?: string
+  /** The video, where the list already says it. */
+  video?: string
 }
 
 export interface Section {
@@ -158,11 +160,56 @@ const rtveSections = (): Section[] =>
     },
   }))
 
+const MVW = 'https://mediathekviewweb.de/api/query'
+/** Series offered for a station that only MediathekView lists. */
+const SERIES: Record<string, string[]> = {
+  ZDF: ['heute-show', 'ZDF Magazin Royale', 'Terra X', 'heute journal', 'Die Anstalt', 'Markus Lanz', 'logo!'],
+}
+/** The same programme again for blind or deaf viewers. */
+const VERSION = /Audiodeskription|Gebärdensprache|Hörfassung/
+
+interface MvwShow {
+  topic: string
+  title: string
+  timestamp: number
+  duration: number
+  url_website: string
+  url_video: string
+}
+
+async function mvwPrograms(station: string, topic?: string): Promise<Program[]> {
+  const queries = [{ fields: ['channel'], query: station }, ...(topic ? [{ fields: ['topic'], query: topic }] : [])]
+  const response = await fetch(MVW, { method: 'POST', headers: { 'content-type': 'text/plain' }, body: JSON.stringify({ queries, sortBy: 'timestamp', sortOrder: 'desc', future: false, offset: 0, size: 60 }) })
+  if (!response.ok) throw new Error(`HTTP ${response.status}`)
+  const data = (await response.json()) as { result: { results: MvwShow[] } }
+  return unique(
+    data.result.results
+      .filter((s) => secure(s.url_video) && !VERSION.test(s.title))
+      .map((s) =>
+        compact({
+          id: `mvw:${s.url_video}`,
+          title: s.title,
+          subtitle: s.topic,
+          date: s.timestamp ? new Date(s.timestamp * 1000).toISOString() : undefined,
+          duration: s.duration ? formatTime(s.duration) : undefined,
+          link: secure(s.url_website) ?? s.url_video,
+          video: s.url_video,
+        }),
+      ),
+  )
+}
+
+const mvwSections = (station: string): Section[] => [
+  { id: 'new', title: 'Neu', load: () => mvwPrograms(station) },
+  ...(SERIES[station] ?? []).map((topic) => ({ id: topic, title: topic, load: () => mvwPrograms(station, topic) })),
+]
+
 export async function listSections(library: Library): Promise<Section[]> {
   // The key becomes part of an address, and custom sources are not trusted.
   if (!/^[a-z0-9-]+$/i.test(library.key)) throw new Error('Unknown library')
   if (library.type === 'ard') return ardSections(library.key)
   if (library.type === 'arte') return arteSections(library.key)
   if (library.type === 'rtve') return rtveSections()
+  if (library.type === 'mvw') return mvwSections(library.key)
   return []
 }

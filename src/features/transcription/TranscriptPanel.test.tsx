@@ -1,12 +1,15 @@
-import { render, screen } from '@testing-library/react'
+import { act, render, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { usePrefs } from '../../shared/i18n/prefs'
 import { playerElement } from '../../shared/player/element'
+import { usePlayer } from '../../shared/player/store'
+import { useRecordings } from '../../shared/recording/store'
 import { TranscriptPanel } from './TranscriptPanel'
 
 const close = vi.fn()
 let said = 'Guten Morgen'
-vi.mock('./engine', () => ({
+vi.mock('../../shared/speech/engine', () => ({
+  modelKept: async () => true,
   createEngine: () => ({ load: async () => 'wasm', recognize: async () => said, recognizeTimed: async () => [{ start: 1, end: 2, text: 'Alles' }], close }),
 }))
 vi.mock('./full', async (original) => ({ ...(await original<object>()), downloadAudio: async () => new Uint8Array(1) }))
@@ -20,7 +23,7 @@ vi.mock('./player-tap', () => ({
     yield* heard
   },
 }))
-vi.mock('./sources', () => ({
+vi.mock('../../shared/speech/sources', () => ({
   streamChunks: async function* () {
     yield { audio: new Float32Array([0.5]), start: 0, end: 10 }
   },
@@ -159,4 +162,19 @@ it('follows the last line only while that is chosen', async () => {
   await screen.findByText('Guten Morgen', {}, { timeout: 3000 })
   expect(scrolled).not.toHaveBeenCalled()
   usePrefs.setState({ followTranscript: true })
+})
+
+it('goes on saving a broadcast with its text when it is paused', async () => {
+  usePrefs.setState({ lang: 'en', model: 'tiny' })
+  const start = vi.fn(() => 'r1')
+  const real = useRecordings.getState().start
+  useRecordings.setState({ start })
+  const track = { id: 'dlf', title: 'Dlf', url: 'https://radio.test/live.mp3', live: true }
+  usePlayer.setState({ track, sounding: true })
+  render(<TranscriptPanel track={track} />)
+  await userEvent.click(screen.getByRole('button', { name: 'Transcribe' }))
+  expect(start).not.toHaveBeenCalled()
+  act(() => usePlayer.setState({ sounding: false }))
+  expect(start).toHaveBeenCalledWith(track, 'de')
+  useRecordings.setState({ start: real })
 })

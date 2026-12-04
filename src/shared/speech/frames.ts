@@ -58,6 +58,8 @@ export function parseFrames(b: Uint8Array): { frames: Frame[]; consumed: number 
   return { frames, consumed: i }
 }
 
+const TAG_LIMIT = 20_000_000
+
 export interface Segment {
   bytes: Uint8Array<ArrayBuffer>
   start: number
@@ -99,8 +101,10 @@ export async function* segments(source: AsyncIterable<Uint8Array>, seconds: numb
       time = end
     }
     scanned += chunk.length
-    if (!found && scanned > 256_000) throw new Error('Unsupported audio format')
     pending = pending.slice(consumed)
+    // A tag still arriving, such as one with a large cover picture, is no sign of an unknown format.
+    const tagged = pending[0] === 0x49 && pending[1] === 0x44 && pending[2] === 0x33 && scanned < TAG_LIMIT
+    if (!found && !tagged && scanned > 256_000) throw new Error('Unsupported audio format')
   }
   if (parts.length) yield { bytes: concat(parts), start, end: time }
 }

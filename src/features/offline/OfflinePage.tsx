@@ -12,11 +12,14 @@ import { usePrefs, useT } from '../../shared/i18n/prefs'
 import { DownloadButton } from '../../shared/offline/DownloadButton'
 import { isPinned, KEEP, useSaved, type Saved } from '../../shared/offline/saved'
 import { usePlayer } from '../../shared/player/store'
+import { useRecordings } from '../../shared/recording/store'
+import { Recordings } from './Recordings'
 
 export function OfflinePage() {
   const t = useT()
   const items = useSaved((s) => s.items)
   const auto = useSaved((s) => s.auto)
+  const recorded = useRecordings((s) => Object.keys(s.items).length > 0)
   useEffect(() => {
     void useSaved.getState().check()
   }, [])
@@ -33,7 +36,8 @@ export function OfflinePage() {
         <input type="checkbox" checked={auto} onChange={(e) => useSaved.setState({ auto: e.target.checked })} />
         {t('autoSave').replace('{count}', String(KEEP))}
       </label>
-      {!list.length && <p className="opacity-70">{t('nothingSaved')}</p>}
+      <Recordings />
+      {!list.length && !recorded && <p className="opacity-70">{t('nothingSaved')}</p>}
       {groups.filter((g) => g.list.length > 0).map((group) => (
         <section key={group.title} className="mb-4">
           <h3 className="mb-2 font-semibold">{group.title} ({group.list.length})</h3>

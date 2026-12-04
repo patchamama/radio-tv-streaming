@@ -3,6 +3,8 @@ import { Sizeable } from '../components/Sizeable'
 import { useT } from '../i18n/prefs'
 import { isLocalMusic } from '../music/local'
 import { offlineUrl } from '../offline/downloads'
+import { isRecording } from '../recording/files'
+import { playOn } from '../recording/grow'
 import type { Track } from '../types'
 import { playerElement, playerToggle } from './element'
 import { bindMediaSession, setPlaying, updatePosition } from './media-session'
@@ -131,8 +133,12 @@ export function MediaPlayer({ track }: { track: Track }) {
   }, [rate, track])
 
   useEffect(() => {
-    if (seekTo !== null && ref.current && ref.current.readyState > 0) ref.current.currentTime = seekTo
-  }, [seekTo])
+    const el = ref.current
+    if (seekTo === null || !el || el.readyState === 0) return
+    // A line written after this playback of a growing recording started lies beyond what was loaded.
+    if (isRecording(track.url) && seekTo > el.duration) void playOn(el, track.url, seekTo, () => usePlayer.getState().track?.url === track.url)
+    else el.currentTime = seekTo
+  }, [seekTo, track])
 
   const Element = track.video ? 'video' : 'audio'
   const element = (
@@ -156,8 +162,12 @@ export function MediaPlayer({ track }: { track: Track }) {
           usePlayer.setState({ sounding: false })
           if (e.currentTarget.currentTime > 0) savePosition(track, Math.floor(e.currentTarget.currentTime))
         }}
-        onEnded={() => {
+        onEnded={(e) => {
           usePlayer.setState({ sounding: false })
+          if (isRecording(track.url)) {
+            const el = e.currentTarget
+            return void playOn(el, track.url, el.currentTime, () => ref.current === el && usePlayer.getState().track?.url === track.url)
+          }
           savePosition(track, 0)
           // A folder of music goes on by itself.
           if (isLocalMusic(track.url) && next) usePlayer.getState().play(next)

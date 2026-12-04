@@ -1,0 +1,68 @@
+import { useState } from 'react'
+import { Icon } from '../../shared/components/Icon'
+import { Logo } from '../../shared/components/Logo'
+import { Marquee } from '../../shared/components/Marquee'
+import { NowBadge, usePlayingCard } from '../../shared/components/NowBadge'
+import { PlayButton } from '../../shared/components/PlayButton'
+import { formatTime, formatWhen } from '../../shared/format'
+import { usePrefs, useT } from '../../shared/i18n/prefs'
+import { usePlayer } from '../../shared/player/store'
+import { recordingState, SavedTranscript } from '../../shared/recording/SavedTranscript'
+import { isPlayable, recordingTrack, useRecordings, type Recording } from '../../shared/recording/store'
+
+export function Recordings() {
+  const t = useT()
+  const items = useRecordings((s) => s.items)
+  const list = Object.values(items).sort((a, b) => b.at - a.at)
+  if (!list.length) return null
+  return (
+    <section className="mb-4">
+      <h3 className="mb-1 font-semibold">{t('savedTexts')} ({list.length})</h3>
+      <p className="mb-2 text-sm opacity-70">{t('recordHelp')}</p>
+      <ul className="cards">
+        {list.map((r) => <RecordingCard key={r.id} recording={r} />)}
+      </ul>
+    </section>
+  )
+}
+
+function RecordingCard({ recording: r }: { recording: Recording }) {
+  const t = useT()
+  const lang = usePrefs((s) => s.lang)
+  const track = recordingTrack(r)
+  const playing = usePlayingCard(track.url)
+  const [open, setOpen] = useState(false)
+  const ready = isPlayable(r)
+  const model = useRecordings((s) => s.model)
+  return (
+    <li className={`card relative${playing.className}`} aria-current={playing.current} data-recorded={ready || undefined}>
+      {playing.on && <NowBadge />}
+      <div className="flex items-center gap-3">
+        <Logo src={track.logo} name={track.title} />
+        <div className="min-w-0 flex-1">
+          <h4 className="font-semibold"><Marquee text={track.title} /></h4>
+          <p className="truncate text-sm opacity-70">{formatWhen(new Date(r.at).toISOString(), lang)} — {formatTime(r.seconds)}</p>
+          <p className="text-sm">{t(recordingState(r))}{!ready && ` — ${t('playableLater')}`}</p>
+          {r.text === 'on' && model && <p className="text-sm">{t(model.download ? 'downloadingModel' : 'loadingModel')} {model.percent}%</p>}
+        </div>
+      </div>
+      <div className="mt-2 flex flex-wrap items-center gap-3">
+        {ready && <PlayButton label={`${t('playSaved')}: ${track.title}`} name={track.title} url={track.url} onClick={() => usePlayer.getState().play(track)} />}
+        {r.capture === 'on' && (
+          <button type="button" data-recording className="icon-action is-recording" aria-label={`${t('stopSaving')}: ${track.title}`} title={t('stopSaving')} onClick={() => useRecordings.getState().stop(r.id)}>
+            <Icon name="stopSave" />
+          </button>
+        )}
+        <button type="button" className="btn" aria-expanded={open} onClick={() => setOpen(!open)}>{t('showText')}</button>
+        <button type="button" className="icon-action" aria-label={`${t('deleteRecording')}: ${track.title}`} title={t('deleteRecording')}
+          onClick={() => {
+            if (usePlayer.getState().track?.url === track.url) usePlayer.getState().stop()
+            void useRecordings.getState().remove(r.id)
+          }}>
+          <Icon name="trash" />
+        </button>
+      </div>
+      {open && <div className="mt-2"><SavedTranscript id={r.id} /></div>}
+    </li>
+  )
+}

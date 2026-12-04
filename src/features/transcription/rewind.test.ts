@@ -1,5 +1,5 @@
 import { canSeek, createRecorder, fresh, liveEdge, toWav } from './rewind'
-import type { Chunk } from './session'
+import type { Chunk } from '../../shared/speech/session'
 
 const chunk = (start: number, end: number, value = 0.5): Chunk => ({ start, end, audio: new Float32Array(16_000 * (end - start)).fill(value) })
 const media = (...ranges: [number, number][]) => ({ seekable: { length: ranges.length, start: (i: number) => ranges[i][0], end: (i: number) => ranges[i][1] } }) as unknown as HTMLMediaElement

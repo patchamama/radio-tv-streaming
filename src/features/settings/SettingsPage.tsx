@@ -6,6 +6,7 @@ import { soonest, useAlarm } from '../../shared/alarm/store'
 import { useTimeLeft } from '../../shared/alarm/time-left'
 import { usePrefs, useT } from '../../shared/i18n/prefs'
 import { MODELS, type ModelId } from '../../shared/models'
+import { GPU_TRIAL } from '../../shared/speech/engine'
 import { AddSource } from './AddSource'
 import { AlarmSection } from './AlarmSection'
 import { RefreshSources } from './RefreshSources'
@@ -34,7 +35,7 @@ export function SettingsPage() {
   const { model, setModel } = usePrefs()
   const left = useTimeLeft()
   const first = useAlarm((s) => soonest(s.alarms))
-  const { playerPosition, setPlayerPosition, playerInCard, showEmpty } = usePrefs()
+  const { playerPosition, setPlayerPosition, playerInCard, showEmpty, gpu } = usePrefs()
   return (
     <>
       <Block icon="data" title={t('version')}><VersionSection /></Block>
@@ -73,6 +74,14 @@ export function SettingsPage() {
             <option key={id} value={id}>{m.label} — {m.mb[0]} MB (CPU) / {m.mb[1]} MB (GPU)</option>
           ))}
         </select>
+        <label className="mt-2 flex items-center gap-2 text-sm">
+          <input type="checkbox" checked={gpu} onChange={(e) => {
+            // Switching it on again gives a device another chance.
+            localStorage.removeItem(GPU_TRIAL)
+            usePrefs.setState({ gpu: e.target.checked })
+          }} />
+          {t('useGpu')}
+        </label>
       </Block>
     </>
   )

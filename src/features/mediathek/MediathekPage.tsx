@@ -1,3 +1,4 @@
+import { LoadMore } from '../../shared/components/LoadMore'
 import { useQuery, useQueryClient } from '@tanstack/react-query'
 import { useState, useSyncExternalStore, type ReactNode } from 'react'
 import { useCatalog } from '../../shared/catalog/useCatalog'
@@ -93,7 +94,7 @@ function Programs({ source, title }: { source: Source; title: Title }) {
       <ul className="cards">
         {programs.data?.slice(0, shown).map((p) => <ProgramCard key={p.id} program={p} source={source} />)}
       </ul>
-      {(programs.data?.length ?? 0) > shown && <button className="btn mt-4" onClick={() => setShown(shown + PAGE)}>{t('more')}</button>}
+      {(programs.data?.length ?? 0) > shown && <LoadMore onMore={() => setShown(shown + PAGE)} />}
     </>
   )
 }

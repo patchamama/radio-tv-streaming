@@ -111,6 +111,13 @@ Static web app to listen/watch information in German (plus en-GB, en-US, es-ES, 
 - S107: "Arregla que el scroll automáticamente muestre la última línea si se erige una opción de que se active solamente" (T83)
 - S108: "En el caso de cards que se muestran con otros cards que tienen imágenes y otras no, los que no tienen instead que pongan una imagen vacía y así que haya uniformidad en los cards" (T84)
 - S109: "Si se cambia de idioma de los streamings o canales, que se refresque todo y por defecto los canales que no tienen contenidos que no se muestren en el menú" (T85)
+- S110: "en el caso de que se vaya atrás en un streaming con transcripción o se pare el mismo, deseo que en el background se siga reproduciendo y guardando el audio y así que me permita ir generando la transcripción sincronizada para después escuchada y de eso quizás se puede encargar con multitasking el worker del pwa" (T86)
+- S111: "que se pueda elegir con un botón que se haga esa tarea en cualquier streaming o elemento que tenga audio con acción de guardar audio con transcripción y que la misma se guarde en el caché [...] en el caso de streamings que se guarde hasta una hora y si ya empezó a guardarse y existe más de 3 mins guardados, que se pueda reproducir en lo que se sigue guardando y transcribiendo [...] si un card ya tiene algun streaming guardado con transcripción, que aparezca un icono de reproducción del mismo, pero también que haya siempre un icono de a partir de ese momento empezar a guardar otra transcripción [...] en la parte de caché se verían grabados con un color específico los cards de los streamings con transcripción guardados" (T86)
+- S112: "Asegurate que se use eficientemente el gpu de los iphone y mac para las transcripciones y en androids si existe y está implementado también con los modelos existentes" (T87)
+- S113: "la paginación debe de ser automática, así si se detecta que estamos al final de la pantalla y hay más información o cards que mostrar que se cargue solo." (T88)
+- S114: "si el modelo se descarga una vez, no hay que volverlo a descargar cada vez que se elije transcribir, pues se está haciendo eso y el modelo debe de quedar persistente." (T89)
+- S115: "si se pone el mouse encima de alguna de las noticias que se están mostrando en movimiento, al pararse el movimiento deseo que se muestre la noticia (título) como una nota encima del mouse y en el teléfono que se muestre en una ventanita el título de la noticia y si se pulsa en este, que se abra la noticia." (T90)
+- S116: "agrega a la sección de TV, ARD y ZDF con su acceso a la mediathek." (T91)
 - S9: app version shown in the frontend banner and matching git tag `vX.Y.Z`; no `.claude/` in commits; no AI co-author.
 
 ## Tasks
@@ -193,6 +200,12 @@ Static web app to listen/watch information in German (plus en-GB, en-US, es-ES, 
 | T83 | v2.28.0 follow the last line, optional, list fits the player | S107 | inline | done (tag v2.28.0) |
 | T84 | v2.28.0 empty pictures beside real ones | S108 | inline | done (tag v2.28.0) |
 | T85 | v2.28.0 fresh start on language change, empty sections hidden by default | S109 | inline | done (tag v2.28.0) |
+| T86 | v2.29.0 saving with transcript | S110, S111 | inline | done (tag v2.29.0) |
+| T87 | v2.29.0 graphics processor on phones with fallback | S112 | inline | done (tag v2.29.0) |
+| T88 | v2.29.0 automatic paging | S113 | inline | done (tag v2.29.0) |
+| T89 | v2.29.0 model kept and ready | S114 | inline | done (tag v2.29.0) |
+| T90 | v2.29.0 headline note and window | S115 | inline | done (tag v2.29.0) |
+| T91 | v2.29.0 Das Erste and ZDF | S116 | inline | done (tag v2.29.0) |
 | T1 | v0.1.0 skeleton, i18n, banner, catalog, live radio, player | S1,S3,S9 | inline | done 31e3826 (RED/GREEN, v0.1.0) |
 | T2 | v0.2.0 aggregator, news, podcasts, filters | S1,S3,S4 | inline | done (tag v0.2.0) |
 | T3 | v0.3.0 live TV, YouTube views, unified search | S1,S8 | inline | done 469d73f (tag v0.3.0) |
@@ -266,3 +279,5 @@ Static web app to listen/watch information in German (plus en-GB, en-US, es-ES, 
 - L60: dwamdstream106 answers the master list but every quality is 404; DW announced in March 2023 the end of its German linear TV (teltarif.de). No German live address found; dwstream101 speaks English. Assumption: 'asegurate que de este' = the German DW must stay available, so it stays in the German TV list with its YouTube videos (yt-dwde). Verified in Chromium: card, videos list, official page link on a forced failure.
 - L61: S106. Chrome's native HLS gives no seekable range for live, so live television uses hls.js outside Apple browsers (falls back to native on fatal error). Radio keeps 16 kHz mono of the last 10 minutes and replays it with the live player muted. Verified in Chromium with DLF (replay, transcription continued, auto return) and DW Español (video jumped back inside a 30 min window and returned). Safari and phones not verified.
 - L62: S107-S109 logged. Assumptions: following the last line is a checkbox that starts on; the last line was hidden because the list ran below the player when a picture stood above. Language means the language of the sources (flag menu); the player keeps sounding. A setting can bring empty sections back. Verified in Chromium: DW Espanol on phone, small phone and side player keeps the last line visible and stops when unchecked; podcasts show 17 empty pictures beside 13 real ones; es-CU hides TV, podcasts and videos.
+- L63: S110-S112 logged (original request verbatim in the specs). Assumptions: the page does the recording (a service worker is stopped by the browser, so the PWA worker cannot); the speech model runs in its dedicated worker. 'Se pare' covers pausing and closing the player while transcribing. Language comes from the source.
+- L64: S113-S116 logged while implementing. Model download checked in Chromium: after a complete download a reload makes no request to the model servers; losses came from stopping mid download and the cache loading looked like a download. Verified: radio, ZDF, 3sat and episode recordings with German text; playback in step; background saving on pause; ARD and ZDF live and libraries; headline note and touch window; paging on news and audiobooks; Android user agent with q4 encoder gives text like the Mac one. Not verified: real iPhone, Android or Safari.

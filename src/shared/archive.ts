@@ -9,8 +9,8 @@ export interface ArchiveDoc {
   mediatype?: string
 }
 
-export async function archiveSearch(query: string, rows = 30): Promise<ArchiveDoc[]> {
-  const params = new URLSearchParams({ q: query, rows: String(rows), output: 'json' })
+export async function archiveSearch(query: string, rows = 30, page = 1): Promise<ArchiveDoc[]> {
+  const params = new URLSearchParams({ q: query, rows: String(rows), page: String(page), output: 'json' })
   for (const f of ['identifier', 'title', 'creator', 'date', 'downloads', 'mediatype']) params.append('fl[]', f)
   params.append('sort[]', 'downloads desc')
   const data = await fetchJson<{ response: { docs: ArchiveDoc[] } }>(`https://archive.org/advancedsearch.php?${params}`)

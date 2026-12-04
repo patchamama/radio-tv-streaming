@@ -1,5 +1,5 @@
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
-import { render, screen } from '@testing-library/react'
+import { act, fireEvent, render, screen, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { usePrefs } from '../i18n/prefs'
 import { NewsTicker } from './NewsTicker'
@@ -65,4 +65,32 @@ it('shows nothing and loads nothing when switched off', () => {
   const { container } = show()
   expect(container).toBeEmptyDOMElement()
   expect(fetch).not.toHaveBeenCalled()
+})
+
+const pointer = (element: Element, type: string, pointerType: string, init: object = {}) =>
+  act(() => {
+    const event = new MouseEvent(type, { bubbles: true, cancelable: true, ...init })
+    Object.defineProperty(event, 'pointerType', { value: pointerType })
+    element.dispatchEvent(event)
+  })
+
+it('shows the whole headline as a note above the mouse resting on it', async () => {
+  show()
+  const link = await screen.findByRole('link', { name: 'Zweite Meldung' })
+  pointer(link, 'pointerover', 'mouse', { clientX: 200, clientY: 500 })
+  expect(screen.getByRole('tooltip')).toHaveTextContent('Zweite Meldung')
+  pointer(link, 'pointerout', 'mouse')
+  expect(screen.queryByRole('tooltip')).not.toBeInTheDocument()
+})
+
+it('on a phone shows the touched headline in a small window, where touching it opens the article', async () => {
+  show()
+  const link = await screen.findByRole('link', { name: 'Zweite Meldung' })
+  pointer(link, 'pointerdown', 'touch')
+  const opened = fireEvent.click(link)
+  expect(opened).toBe(false)
+  const window_ = screen.getByRole('dialog', { name: 'Headlines' })
+  expect(within(window_).getByRole('link', { name: 'Zweite Meldung' })).toHaveAttribute('href', 'https://x.test/n-de/2')
+  await userEvent.click(within(window_).getByRole('button', { name: 'Close' }))
+  expect(screen.queryByRole('dialog')).not.toBeInTheDocument()
 })

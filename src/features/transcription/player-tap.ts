@@ -1,5 +1,5 @@
 import { createSplitter, resample } from './pcm'
-import type { Chunk } from './session'
+import type { Chunk } from '../../shared/speech/session'
 
 const RATE = 16_000
 const BACKLOG = 4

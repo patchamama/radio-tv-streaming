@@ -70,3 +70,22 @@ it('offers a player of ARTE and RTVE for what can be embedded', async () => {
   expect((await rtve.load())[0].embed).toBe('https://secure-embed.rtve.es/drmn/embed/video/17335744')
   vi.unstubAllGlobals()
 })
+
+it('reads the ZDF library from MediathekView: the newest and its best known series, without special versions', async () => {
+  const show = (title: string, n: number) => ({ topic: 'heute-show', title, timestamp: 1795815000, duration: 125, url_website: 'https://www.zdf.de/video/x', url_video: `https://v.test/${n}.mp4` })
+  answers['mediathekviewweb.de/api/query'] = { result: { results: [show('Black Friday', 1), show('Black Friday (Gebärdensprache)', 2), show('Black Friday - Audiodeskription', 3)] } }
+  const sections = await listSections({ type: 'mvw', key: 'ZDF' })
+  expect(sections.map((s) => s.title)).toContain('heute-show')
+  expect(await sections[0].load()).toEqual([
+    { id: 'mvw:https://v.test/1.mp4', title: 'Black Friday', subtitle: 'heute-show', date: new Date(1795815000_000).toISOString(), duration: '2:05', link: 'https://www.zdf.de/video/x', video: 'https://v.test/1.mp4' },
+  ])
+  await sections[1].load()
+  expect(JSON.parse(String(vi.mocked(fetch).mock.calls.at(-1)![1]!.body)).queries).toHaveLength(2)
+})
+
+it('offers Das Erste and ZDF among the German channels, each with its library', async () => {
+  const sources = (await import('../../../public/data/sources.json')).default as { id: string; kind: string; edition: string; library?: { type: string } }[]
+  const find = (id: string) => sources.find((s) => s.id === id)
+  expect(find('ard-tv')).toMatchObject({ kind: 'tv', edition: 'de', library: { type: 'ard' } })
+  expect(find('zdf-tv')).toMatchObject({ kind: 'tv', edition: 'de', library: { type: 'mvw' } })
+})

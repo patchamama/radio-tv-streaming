@@ -1,7 +1,7 @@
 import { pipeline, type AutomaticSpeechRecognitionPipeline } from '@huggingface/transformers'
 
 export type Request =
-  | { type: 'load'; id: number; repo: string; gpu: boolean }
+  | { type: 'load'; id: number; repo: string; gpu: boolean; compact?: boolean }
   | { type: 'run'; id: number; audio: Float32Array; language: string; timestamps?: boolean }
 
 export type Reply =
@@ -13,27 +13,33 @@ let recognizer: AutomaticSpeechRecognitionPipeline | null = null
 
 const post = (reply: Reply) => self.postMessage(reply)
 
-async function load(id: number, repo: string, gpu: boolean): Promise<'webgpu' | 'wasm'> {
+async function load(id: number, repo: string, gpu: boolean, compact: boolean): Promise<'webgpu' | 'wasm'> {
   const device = gpu ? 'webgpu' : 'wasm'
   try {
     recognizer = (await pipeline('automatic-speech-recognition', repo, {
       device,
-      dtype: gpu ? { encoder_model: 'fp32', decoder_model_merged: 'q4' } : 'q8',
+      dtype: gpu ? { encoder_model: compact ? 'q4' : 'fp32', decoder_model_merged: 'q4' } : 'q8',
       progress_callback: (p: { status: string; progress?: number }) => {
         if (p.status === 'progress') post({ type: 'progress', id, percent: Math.round(p.progress ?? 0) })
       },
     })) as AutomaticSpeechRecognitionPipeline
     return device
   } catch (error) {
-    if (gpu) return load(id, repo, false)
+    if (gpu) return load(id, repo, false, compact)
     throw error
   }
 }
 
-self.onmessage = async ({ data }: MessageEvent<Request>) => {
+/** One thing at a time: a model cannot work on two requests, and a former user may have left one running. */
+let queue = Promise.resolve()
+self.onmessage = ({ data }: MessageEvent<Request>) => {
+  queue = queue.then(() => handle(data))
+}
+
+async function handle(data: Request) {
   try {
     if (data.type === 'load') {
-      post({ type: 'done', id: data.id, value: await load(data.id, data.repo, data.gpu) })
+      post({ type: 'done', id: data.id, value: await load(data.id, data.repo, data.gpu, !!data.compact) })
       return
     }
     const output = await recognizer!(data.audio, { language: data.language, task: 'transcribe', return_timestamps: !!data.timestamps })

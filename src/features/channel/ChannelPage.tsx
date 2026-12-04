@@ -1,3 +1,4 @@
+import { LoadMore } from '../../shared/components/LoadMore'
 import { useQuery } from '@tanstack/react-query'
 import { useState, useSyncExternalStore } from 'react'
 import { useCatalog } from '../../shared/catalog/useCatalog'
@@ -43,7 +44,7 @@ function Channel({ source, t }: { source: Source; t: ReturnType<typeof useT> }) 
       <ul className="cards">
         {items.slice(0, shown).map((i) => <ItemCard key={i.id} channel="here" item={i} sourceName={source.name} logo={source.logo} />)}
       </ul>
-      {items.length > shown && <button className="btn mt-4" onClick={() => setShown(shown + PAGE)}>{t('more')}</button>}
+      {items.length > shown && <LoadMore onMore={() => setShown(shown + PAGE)} />}
     </>
   )
 }

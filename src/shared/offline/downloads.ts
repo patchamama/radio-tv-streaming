@@ -1,4 +1,5 @@
 import { isLocalMusic, MUSIC_CACHE } from '../music/local'
+import { isRecording, recordedSound, recordingId } from '../recording/files'
 
 const CACHE = 'rg-downloads'
 
@@ -22,8 +23,17 @@ export async function isDownloaded(url: string): Promise<boolean> {
 }
 
 export async function offlineUrl(url: string): Promise<string | null> {
+  if (isRecording(url)) return recordingUrl(url)
   const res = await (await store(url))?.match(url)
   return res ? URL.createObjectURL(await res.blob()) : null
+}
+
+/** Kept recordings are put together from their parts; their list says what they are made of. */
+async function recordingUrl(url: string) {
+  const id = recordingId(url)
+  const kept = (JSON.parse(localStorage.getItem('rg-recordings') ?? '{}') as { state?: { items?: Record<string, { type: string; starts: number[] }> } }).state?.items?.[id]
+  const sound = kept && (await recordedSound(id, kept.type, kept.starts.length))
+  return sound ? URL.createObjectURL(sound) : null
 }
 
 export async function removeDownload(url: string): Promise<void> {

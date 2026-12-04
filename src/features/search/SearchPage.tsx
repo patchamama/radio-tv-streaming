@@ -1,3 +1,4 @@
+import { LoadMore } from '../../shared/components/LoadMore'
 import { useQueries } from '@tanstack/react-query'
 import { useState, type FormEvent } from 'react'
 import { filterSources, normalize } from '../../shared/catalog/filter'
@@ -76,7 +77,7 @@ export function SearchPage() {
           </p>
         )}
       </form>
-      {query && <LocalResults query={query} edition={edition} />}
+      {query && <LocalResults key={`${query}:${edition}`} query={query} edition={edition} />}
       {query && jobs.map(({ provider, account }, i) => (
         <Section key={`${provider}:${account?.id ?? ''}`} title={[t(`provider.${provider}`), account?.label].filter(Boolean).join(' — ')}
           loading={results[i].isLoading} error={results[i].isError} results={results[i].data} />
@@ -105,7 +106,9 @@ function LocalResults({ query, edition }: { query: string; edition: Edition }) {
   const feeds = useFeeds(inEdition.filter((s) => ['news', 'podcast', 'youtube'].includes(s.kind) && !s.external))
   const needle = normalize(query)
   const sources = inEdition.filter((s) => normalize(s.name).includes(needle))
-  const items = feeds.items.filter((i) => normalize(`${i.title} ${i.summary}`).includes(needle)).slice(0, 30)
+  const [shown, setShown] = useState(30)
+  const matching = feeds.items.filter((i) => normalize(`${i.title} ${i.summary}`).includes(needle))
+  const items = matching.slice(0, shown)
   if (!sources.length && !items.length) return null
   return (
     <section className="mb-6">
@@ -118,6 +121,7 @@ function LocalResults({ query, edition }: { query: string; edition: Edition }) {
         ))}
         {items.map((i) => <ItemCard key={i.id} channel={inEdition.find((s) => s.id === i.sourceId)?.kind === 'podcast' ? 'open' : undefined} item={i} sourceName={inEdition.find((s) => s.id === i.sourceId)?.name ?? i.sourceId} />)}
       </ul>
+      {matching.length > shown && <LoadMore onMore={() => setShown(shown + 30)} />}
     </section>
   )
 }

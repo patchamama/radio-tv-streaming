@@ -52,3 +52,20 @@ describe('segments', () => {
     })()).rejects.toThrow('Unsupported')
   })
 })
+
+it('reads past a large cover picture in front of the sound', async () => {
+  const cover = 600_000
+  const tag = new Uint8Array(10 + cover)
+  tag.set([0x49, 0x44, 0x33, 3, 0, 0, (cover >> 21) & 0x7f, (cover >> 14) & 0x7f, (cover >> 7) & 0x7f, cover & 0x7f])
+  const sound = new Uint8Array(417 * 50)
+  for (let i = 0; i < 50; i++) sound.set([0xff, 0xfb, 0x90, 0x00], i * 417)
+  const file = new Uint8Array(tag.length + sound.length)
+  file.set(tag)
+  file.set(sound, tag.length)
+  async function* arriving() {
+    for (let at = 0; at < file.length; at += 65_536) yield file.subarray(at, at + 65_536)
+  }
+  let bytes = 0
+  for await (const part of segments(arriving(), 29, 0)) bytes += part.bytes.length
+  expect(bytes).toBe(sound.length)
+})

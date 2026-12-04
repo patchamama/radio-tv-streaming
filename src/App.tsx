@@ -5,6 +5,9 @@ import { FeedPage } from './features/news/FeedPage'
 import { takeSourceFromAddress } from './features/settings/add-source'
 import { SettingsPage } from './features/settings/SettingsPage'
 import { TranscriptPanel } from './features/transcription/TranscriptPanel'
+import { isRecording, recordingId } from './shared/recording/files'
+import { SavedTranscript } from './shared/recording/SavedTranscript'
+import { useRecordings } from './shared/recording/store'
 import { SearchPage } from './features/search/SearchPage'
 import { AudiobooksPage } from './features/audiobooks/AudiobooksPage'
 import { LibraryPage } from './features/library/LibraryPage'
@@ -107,6 +110,7 @@ function Shell() {
   const sounding = usePlayer((s) => sectionOf(s.track, catalog ?? [], s.origin))
   const kinds = available(catalog ?? [], { edition }).kinds
   // A section without channels in this language is left out, unless it is the one open.
+  const saving = useRecordings((r) => Object.values(r.items).some((i) => i.capture === 'on'))
   const showEmpty = usePrefs((s) => s.showEmpty)
   const hasContent = (p: string) => !catalog || !(CHANNELS as readonly string[]).includes(p) || kinds.has(p as SourceKind)
   const sections = NAV.filter((p) => p === page || showEmpty || hasContent(p))
@@ -240,6 +244,9 @@ function Shell() {
                   >
                     <Icon name={p} size={22} />
                     {p === sounding && <PlayingMark />}
+                    {p === 'offline' && saving && (
+                      <sup className="record-mark" aria-hidden="true" />
+                    )}
                     {p === 'settings' && armed && (
                       <sup className="alarm-mark" aria-hidden="true"><Icon name="alarm" size={11} /></sup>
                     )}
@@ -258,7 +265,7 @@ function Shell() {
       </main>
       <PlayerBar
         below={(track) => <NewsTicker track={track} />}
-        tools={(track) => <TranscriptPanel key={track.url} track={track} />}
+        tools={(track) => (isRecording(track.url) ? <SavedTranscript key={track.url} id={recordingId(track.url)} /> : <TranscriptPanel key={track.url} track={track} />)}
       />
     </div>
   )

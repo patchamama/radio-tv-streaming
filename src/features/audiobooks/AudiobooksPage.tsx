@@ -1,10 +1,11 @@
-import { useQuery } from '@tanstack/react-query'
+import { useInfiniteQuery } from '@tanstack/react-query'
 import { useState } from 'react'
 import { archiveSearch } from '../../shared/archive'
 import { available } from '../../shared/catalog/available'
 import { filterSources } from '../../shared/catalog/filter'
 import { useCatalog } from '../../shared/catalog/useCatalog'
 import { FilterPanel } from '../../shared/components/FilterPanel'
+import { LoadMore } from '../../shared/components/LoadMore'
 import { ResultCard } from '../../shared/components/ResultCard'
 import { SourceCard } from '../../shared/components/SourceCard'
 import { Status } from '../../shared/components/Status'
@@ -17,6 +18,7 @@ const LANGUAGES: { edition: Edition; name: string }[] = [
   { edition: 'en-GB', name: 'English' },
   { edition: 'es-ES', name: 'Español' },
 ]
+const PAGE = 40
 const GENRES = ['fiction', 'children', 'poetry', 'history', 'philosophy', 'mystery']
 
 export function AudiobooksPage() {
@@ -30,16 +32,20 @@ export function AudiobooksPage() {
   const [level, setLevel] = useState<Level | ''>('')
   const [text, setText] = useState('')
   const terms = text.replace(/[^\p{L}\p{N} ]/gu, ' ').trim()
-  const books = useQuery({
+  const books = useInfiniteQuery({
     queryKey: ['audiobooks', edition, genre, terms],
-    queryFn: () =>
+    initialPageParam: 1,
+    getNextPageParam: (last, pages) => (last.length === PAGE ? pages.length + 1 : undefined),
+    queryFn: ({ pageParam }: { pageParam: number }) =>
       archiveSearch(
         [`collection:librivoxaudio`, `language:(${REGIONS[edition].archive.join(' OR ')})`, genre && `subject:(${genre})`, terms && `(${terms})`]
           .filter(Boolean)
           .join(' AND '),
-        40,
+        PAGE,
+        pageParam,
       ),
   })
+  const found = books.data?.pages.flat()
   const sameLanguage = (e: Edition) => e.slice(0, 2) === edition.slice(0, 2)
   const { levels } = available((catalog.data ?? []).filter((s) => sameLanguage(s.edition)), { kinds: ['audiobook'] })
   // A level left over from another language is ignored.
@@ -71,15 +77,17 @@ export function AudiobooksPage() {
       {!chosen && (
         <>
           <h2 className="mb-2 text-lg font-semibold">LibriVox</h2>
-          <Status loading={books.isLoading} error={books.isError} empty={books.data?.length === 0} />
+          <Status loading={books.isLoading} error={books.isError && !found} empty={found?.length === 0} />
           <ul className="cards">
-            {books.data?.map((d) => (
+            {found?.map((d) => (
               <ResultCard key={d.identifier} result={{
                 id: `ia:${d.identifier}`, title: d.title, subtitle: [d.creator].flat().filter(Boolean).join(', '),
                 plays: d.downloads, archiveId: d.identifier, link: `https://archive.org/details/${encodeURIComponent(d.identifier)}`,
               }} />
             ))}
           </ul>
+          {books.hasNextPage && !books.isFetchNextPageError && <LoadMore busy={books.isFetchingNextPage} onMore={() => void books.fetchNextPage()} />}
+          {books.isFetchNextPageError && <button className="btn mt-4" onClick={() => void books.fetchNextPage()}>{t('more')}</button>}
         </>
       )}
     </>

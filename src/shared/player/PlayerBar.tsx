@@ -10,6 +10,7 @@ import { usePrefs, useT } from '../i18n/prefs'
 import { BookmarkForm } from '../library/BookmarkForm'
 import { FavoriteButton } from '../library/FavoriteButton'
 import { DownloadButton } from '../offline/DownloadButton'
+import { isRecording } from '../recording/files'
 import type { Track } from '../types'
 import { isSpotifyUri } from '../spotify-play'
 import { PLAYER_CLASS } from './layout'
@@ -89,9 +90,9 @@ export function PlayerBar({ tools, below }: { tools?: (track: Track) => ReactNod
               </select>
             </label>
           )}
-          {!track.live && !spotify && <DownloadButton key={track.url} track={track} />}
+          {!spotify && <DownloadButton key={`keep:${track.url}`} track={track} />}
           {!track.live && <BookmarkForm key={track.id} track={track} />}
-          <ShareButton key={`share:${track.url}`} item={sharedTrack(track)} />
+          {!isRecording(track.url) && <ShareButton key={`share:${track.url}`} item={sharedTrack(track)} />}
           {!spotify && tools?.(track)}
         </div>
       </div>

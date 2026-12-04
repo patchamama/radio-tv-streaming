@@ -4,16 +4,18 @@ import { usePrefs, useT } from '../../shared/i18n/prefs'
 import { MODELS } from '../../shared/models'
 import { playerElement } from '../../shared/player/element'
 import { usePlayer } from '../../shared/player/store'
+import { canRecord } from '../../shared/recording/capture'
+import { useRecordings } from '../../shared/recording/store'
 import type { Track } from '../../shared/types'
-import { createEngine } from './engine'
-import { fitInPlayer } from './fit'
-import { currentLine, shownLines, useHeardLine, useWordFlow } from './reveal'
+import { createEngine, modelKept } from '../../shared/speech/engine'
+import { fitInPlayer } from '../../shared/speech/fit'
+import { currentLine, shownLines, useHeardLine, useWordFlow } from '../../shared/speech/reveal'
 import { useRewind } from './useRewind'
 import { downloadAudio, transcribeAll } from './full'
 import { canCapture, playerChunks } from './player-tap'
-import { transcribe, type Chunk, type Line } from './session'
+import { transcribe, type Chunk, type Line } from '../../shared/speech/session'
 import { withFallback } from './fallback'
-import { audioDuration, fileChunks, microphoneChunks, streamChunks } from './sources'
+import { audioDuration, fileChunks, microphoneChunks, streamChunks } from '../../shared/speech/sources'
 
 const LANGUAGES = ['de', 'en', 'es']
 const NONE: Line[] = []
@@ -34,6 +36,26 @@ export function TranscriptPanel({ track }: { track: Track }) {
   const list = useRef<HTMLOListElement>(null)
 
   useEffect(() => () => stop.current(), [])
+  // Pausing, going back or closing a broadcast being written down loses what is sent meanwhile:
+  // from then on it is saved with its text over a connection of its own.
+  const keeping = running && track.live && canRecord(track)
+  const sounding = usePlayer((s) => s.sounding && s.track?.url === track.url)
+  const heardBefore = useRef(false)
+  const spoken = useRef(language)
+  const carryOn = useRef<(() => void) | null>(null)
+  useEffect(() => {
+    spoken.current = language
+    carryOn.current = keeping ? () => void useRecordings.getState().start(track, spoken.current) : null
+  })
+  useEffect(() => {
+    if (heardBefore.current && !sounding) carryOn.current?.()
+    heardBefore.current = sounding
+  }, [sounding])
+  useEffect(() => () => {
+    // Only when the player lets go of the track: stopping the transcription says to stop.
+    if (usePlayer.getState().track?.url !== track.url) carryOn.current?.()
+  }, [track.url])
+  const kept = useRecordings((s) => Object.values(s.items).find((r) => r.capture === 'on' && r.track.url === track.url))
   // Live capture and the microphone deliver words after they were heard: nothing to wait for.
   const count = useWordFlow(whole ? NONE : lines, !track.live && input !== 'microphone')
   const back = useRewind(track)
@@ -68,8 +90,11 @@ export function TranscriptPanel({ track }: { track: Track }) {
     setWhole(false)
     back.forget()
     try {
-      setStatus(t('loadingModel'))
-      const device = await engine.load(MODELS[model].repo, (p) => setStatus(`${t('loadingModel')} ${p}%`))
+      // The same figures mean something else when nothing is downloaded: say which it is.
+      const kept = await modelKept(MODELS[model].repo)
+      const loading = t(kept ? 'loadingModel' : 'downloadingModel')
+      setStatus(loading)
+      const device = await engine.load(MODELS[model].repo, (p) => setStatus(`${loading} ${p}%`))
       if (abort.signal.aborted) return
       setStatus(`${MODELS[model].label} — ${device === 'webgpu' ? 'GPU' : 'CPU'}`)
       if (mode === 'full' && !track.live) {
@@ -170,6 +195,7 @@ export function TranscriptPanel({ track }: { track: Track }) {
         {back.where && <button className="btn-primary" onClick={back.live}>{t('backToLive')}</button>}
         <p role="status" className="text-sm opacity-70">{back.lost ? t('notKept') : status}</p>
       </div>
+      {kept && <p role="status" className="mt-1 text-sm">{t('savingBackground')} — {formatTime(kept.seconds)}</p>}
       {progress !== null && (
         <div className="mt-2 flex items-center gap-2 text-sm">
           <progress className="h-2 flex-1" max={1} value={progress} aria-label={status} />
@@ -180,7 +206,11 @@ export function TranscriptPanel({ track }: { track: Track }) {
         <ol ref={list} aria-live="polite" aria-relevant="additions" className="transcript">
           {visible.map((l, i) => (
             <li key={`${l.start}-${i}`} aria-current={i === current ? 'true' : undefined} className="flex gap-2">
-              <button className="link shrink-0 self-start whitespace-nowrap" onClick={() => (track.live ? back.to(l.start) : usePlayer.getState().play(track, Math.floor(l.start)))}>{formatTime(l.start)}</button>
+              <button className="link shrink-0 self-start whitespace-nowrap" onClick={() => {
+                if (!track.live) return usePlayer.getState().play(track, Math.floor(l.start))
+                carryOn.current?.()
+                back.to(l.start)
+              }}>{formatTime(l.start)}</button>
               <span lang={language}>{l.text}</span>
             </li>
           ))}

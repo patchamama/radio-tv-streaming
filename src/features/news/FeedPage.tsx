@@ -1,3 +1,4 @@
+import { LoadMore } from '../../shared/components/LoadMore'
 import { useState } from 'react'
 import { filterSources, normalize } from '../../shared/catalog/filter'
 import { useSourceFilter } from '../../shared/catalog/useSourceFilter'
@@ -7,14 +8,12 @@ import { ItemCard } from '../../shared/components/ItemCard'
 import { OnlyChip } from '../../shared/components/OnlyChip'
 import { Status } from '../../shared/components/Status'
 import { useFeeds } from '../../shared/feeds/useFeeds'
-import { useT } from '../../shared/i18n/prefs'
 import { useRandomPick } from '../../shared/random'
 import type { Source, SourceKind } from '../../shared/types'
 
 const PAGE = 30
 
 export function FeedPage({ kind }: { kind: Extract<SourceKind, 'news' | 'podcast' | 'youtube'> }) {
-  const t = useT()
   const catalog = useCatalog()
   const [filter, setFilter] = useSourceFilter()
   const [only, setOnly] = useState<Source | null>(null)
@@ -37,7 +36,7 @@ export function FeedPage({ kind }: { kind: Extract<SourceKind, 'news' | 'podcast
           <ItemCard key={i.id} channel={kind === 'podcast' ? 'open' : undefined} item={i} sourceName={byId.get(i.sourceId)?.name ?? i.sourceId} logo={byId.get(i.sourceId)?.logo} />
         ))}
       </ul>
-      {items.length > shown && <button className="btn mt-4" onClick={() => setShown(shown + PAGE)}>{t('more')}</button>}
+      {items.length > shown && <LoadMore onMore={() => setShown(shown + PAGE)} />}
     </>
   )
 }

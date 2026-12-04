@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import { playerElement } from '../../shared/player/element'
 import type { Track } from '../../shared/types'
 import { canSeek, createRecorder, fresh, liveEdge, toWav } from './rewind'
-import type { Chunk } from './session'
+import type { Chunk } from '../../shared/speech/session'
 
 /** Silences the live player while something earlier sounds; answers how to give the sound back. */
 function hush() {

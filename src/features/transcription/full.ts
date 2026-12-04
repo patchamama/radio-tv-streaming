@@ -1,4 +1,4 @@
-import type { Chunk, Line } from './session'
+import type { Chunk, Line } from '../../shared/speech/session'
 
 /** Downloads the whole file into memory, reporting progress from 0 to 1 when the size is known. */
 export async function downloadAudio(url: string, signal: AbortSignal, onProgress: (p: number) => void): Promise<Uint8Array<ArrayBuffer>> {
