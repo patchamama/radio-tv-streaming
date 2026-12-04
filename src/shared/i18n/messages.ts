@@ -2,6 +2,12 @@ export const LANGS = ['es', 'en', 'de'] as const
 export type Lang = (typeof LANGS)[number]
 
 const es = {
+  syncText: "Retrasar el sonido para que el texto vaya al día",
+  delayed: "Sonido retrasado {seconds} s; si el texto llega tarde, se alarga solo",
+  waitingText: "Esperando al texto…",
+  nightPlugged: "Activar el modo noche solo al conectar el teléfono a la corriente",
+  nightPluggedNote: "Con una alarma activa y sin nada sonando, entra tras 30 segundos sin tocar la aplicación o al bloquear la pantalla. Al desconectar el cargador, sale.",
+  nightPluggedUnknown: "Este navegador no dice si el teléfono está cargando (es el caso del iPhone): aquí el modo noche de la alarma se activa con su botón.",
   nightCut: "El modo noche está interrumpido",
   nightCutBody: "Toca para volver a la aplicación y retomarlo.",
   scheduledRecordings: "Grabaciones programadas",
@@ -346,6 +352,12 @@ const es = {
 export type MessageKey = keyof typeof es
 
 const en: typeof es = {
+  syncText: "Delay the sound so the text keeps up",
+  delayed: "Sound delayed {seconds} s; it grows by itself if the text arrives late",
+  waitingText: "Waiting for the text…",
+  nightPlugged: "Start night mode by itself when the phone is plugged in",
+  nightPluggedNote: "With an alarm on and nothing sounding, it starts after 30 seconds untouched or once the screen is locked. Unplugging ends it.",
+  nightPluggedUnknown: "This browser does not tell whether it is charging (iPhone does not): start night mode for an alarm with its button.",
   nightCut: "Night mode is interrupted",
   nightCutBody: "Tap to return to the app and resume it.",
   scheduledRecordings: "Scheduled recordings",
@@ -688,6 +700,12 @@ const en: typeof es = {
 }
 
 const de: typeof es = {
+  syncText: "Ton verzögern, damit der Text Schritt hält",
+  delayed: "Ton um {seconds} s verzögert; wächst selbst, wenn der Text zu spät kommt",
+  waitingText: "Warten auf den Text…",
+  nightPlugged: "Nachtmodus selbst starten, wenn das Telefon am Strom hängt",
+  nightPluggedNote: "Mit aktivem Wecker und ohne Ton startet er nach 30 Sekunden ohne Berührung oder beim Sperren. Trennen vom Strom beendet ihn.",
+  nightPluggedUnknown: "Dieser Browser verrät nicht, ob geladen wird (etwa auf dem iPhone): den Nachtmodus für den Wecker mit der Taste starten.",
   nightCut: "Nachtmodus unterbrochen",
   nightCutBody: "Tippen, um zur App zurückzukehren und fortzusetzen.",
   scheduledRecordings: "Geplante Aufnahmen",

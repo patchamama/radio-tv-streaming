@@ -1,3 +1,4 @@
+import { tellsCharging } from '../../shared/alarm/charging'
 import { isNight, nightTrack } from '../../shared/alarm/night'
 import { askNotices } from '../../shared/alarm/notice'
 import { soonest, useAlarm, type Alarm } from '../../shared/alarm/store'
@@ -65,6 +66,7 @@ function NightMode() {
   const left = useTimeLeft()
   const first = useAlarm((s) => soonest(s.alarms))
   const busy = useRecordings(isBusy)
+  const autoCharging = useAlarm((s) => s.autoCharging)
   const on = usePlayer((s) => isNight(s.track?.url))
   const start = () => {
     const at = first === null ? '' : ` — ${new Date(first).toLocaleTimeString(lang, { hour: '2-digit', minute: '2-digit' })}`
@@ -78,6 +80,11 @@ function NightMode() {
       </button>
       {on && first !== null && <p role="status" className="mt-1 text-sm font-semibold">{t('nightOn')}{left(first)}</p>}
       <p className="mt-1 text-sm opacity-70">{t('nightHelp')}</p>
+      <label className="mt-2 flex items-center gap-2">
+        <input type="checkbox" checked={autoCharging} onChange={(e) => useAlarm.setState({ autoCharging: e.target.checked })} />
+        {t('nightPlugged')}
+      </label>
+      <p className="mt-1 text-sm opacity-70">{t(tellsCharging() ? 'nightPluggedNote' : 'nightPluggedUnknown')}</p>
     </div>
   )
 }

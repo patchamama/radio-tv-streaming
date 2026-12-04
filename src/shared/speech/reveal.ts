@@ -48,16 +48,16 @@ export function shownLines(lines: Line[], count: number): Line[] {
 export const currentLine = (lines: Line[], now: number) => lines.findLastIndex((l) => l.start <= now + AHEAD)
 
 /** Where the player is, when it is playing or has played something. */
-const playing = () => {
+const playing = (lag = 0) => {
   const el = playerElement.current
-  return el && (!el.paused || el.currentTime > 0) ? el.currentTime : null
+  return el && (!el.paused || el.currentTime > 0) ? el.currentTime - lag : null
 }
 
 /**
  * Lets the transcript come out word by word. With `follow`, words wait for playback to reach them;
  * otherwise (live sound, whose lines arrive after being heard) they come as they are recognized.
  */
-export function useWordFlow(lines: Line[], follow: boolean): number {
+export function useWordFlow(lines: Line[], follow: boolean, lag = 0): number {
   const [count, setCount] = useState(0)
   const shown = useRef({ count: 0, at: 0 })
   useEffect(() => {
@@ -67,7 +67,7 @@ export function useWordFlow(lines: Line[], follow: boolean): number {
     }
     const step = () => {
       const state = shown.current
-      const waiting = dueWords(lines, follow ? playing() : null) - state.count
+      const waiting = dueWords(lines, follow ? playing(lag) : null) - state.count
       if (waiting <= 0 || Date.now() - state.at < pace(waiting)) return
       state.count++
       state.at = Date.now()
@@ -76,7 +76,7 @@ export function useWordFlow(lines: Line[], follow: boolean): number {
     step()
     const timer = setInterval(step, TICK)
     return () => clearInterval(timer)
-  }, [lines, follow])
+  }, [lines, follow, lag])
   return lines.length ? count : 0
 }
 

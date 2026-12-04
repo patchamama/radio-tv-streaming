@@ -42,6 +42,8 @@ interface AlarmState {
   ringing: Track | null
   /** Whether to ask the device to keep the screen on while waiting. */
   awake: boolean
+  /** Whether night mode starts by itself for a waiting alarm while the phone is plugged in. */
+  autoCharging: boolean
   /** Scheduled recordings that are due and about to begin. */
   starting: number
   /** An alarm, or a scheduled recording when told for how long. */
@@ -82,6 +84,7 @@ export const useAlarm = create<AlarmState>()(
       ringing: null,
       awake: true,
       starting: 0,
+      autoCharging: true,
       // A recording kept for every day would fill the device unnoticed, so it is made once unless asked.
       add: (minutes) => set((s) => ({ alarms: [...s.alarms, { id: crypto.randomUUID(), time: '07:00', track: null, enabled: false, repeat: !minutes, next: null, ...(minutes && { minutes }) }] })),
       change: (id, change) =>
@@ -121,7 +124,7 @@ export const useAlarm = create<AlarmState>()(
         const alarms = old.station ? [{ id: 'first', time: old.time, track: old.station, enabled: old.enabled, repeat: true, next: old.next }] : []
         return { alarms, awake: old.awake } as AlarmState
       },
-      partialize: (s) => ({ alarms: s.alarms, awake: s.awake }),
+      partialize: (s) => ({ alarms: s.alarms, awake: s.awake, autoCharging: s.autoCharging }),
     },
   ),
 )

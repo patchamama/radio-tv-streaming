@@ -11,6 +11,8 @@ import type { Track } from '../../shared/types'
 import { createEngine, modelKept } from '../../shared/speech/engine'
 import { fitInPlayer } from '../../shared/speech/fit'
 import { currentLine, shownLines, useHeardLine, useWordFlow } from '../../shared/speech/reveal'
+import { createDelay, nextDelay, SHORTEST, type Delay } from './delay'
+import { holdForText } from './hold'
 import { useRewind } from './useRewind'
 import { downloadAudio, transcribeAll } from './full'
 import { canCapture, playerChunks } from './player-tap'
@@ -35,6 +37,13 @@ export function TranscriptPanel({ track }: { track: Track }) {
   const [whole, setWhole] = useState(false)
   const stop = useRef<() => void>(() => {})
   const list = useRef<HTMLOListElement>(null)
+  const sync = usePrefs((s) => s.syncText)
+  /** Sound and text can be kept together where the player is what is transcribed; a picture cannot be delayed with it. */
+  const syncable = !track.video && input === 'player' && (track.live || mode === 'live')
+  const delay = useRef<Delay>(null)
+  /** Seconds the sound is playing late; null when it is not. */
+  const [late, setLate] = useState<number | null>(null)
+  const [held, setHeld] = useState(false)
 
   useEffect(() => () => stop.current(), [])
   // Pausing, going back or closing a broadcast being written down loses what is sent meanwhile:
@@ -58,8 +67,11 @@ export function TranscriptPanel({ track }: { track: Track }) {
   }, [track.url])
   const kept = useRecordings((s) => Object.values(s.items).find((r) => r.capture === 'on' && r.track.url === track.url))
   // Live capture and the microphone deliver words after they were heard: nothing to wait for.
-  const count = useWordFlow(whole ? NONE : lines, !track.live && input !== 'microphone')
+  const count = useWordFlow(whole ? NONE : lines, late !== null || (!track.live && input !== 'microphone'), late ?? 0)
   const back = useRewind(track)
+  useEffect(() => {
+    delay.current?.quiet(back.where === 'replay')
+  }, [back.where, late])
   const heard = useHeardLine(lines, whole || back.where === 'video')
   const visible = whole ? lines : shownLines(lines, count)
   const current = back.where === 'replay' ? currentLine(visible, back.at) : whole || back.where === 'video' ? heard : visible.length - 1
@@ -84,6 +96,7 @@ export function TranscriptPanel({ track }: { track: Track }) {
       setRunning(false)
       setStatus('')
       setProgress(null)
+      setHeld(false)
     }
     const position = () => (track.live ? null : usePlayer.getState().time)
     setRunning(true)
@@ -120,28 +133,50 @@ export function TranscriptPanel({ track }: { track: Track }) {
         setStatus(t('transcriptReady'))
         return
       }
+      const element = playerElement.current
+      const synced = sync && syncable
+      delay.current = synced && track.live ? createDelay(Math.max(SHORTEST, usePrefs.getState().syncDelay), setLate) : null
+      let hold: ReturnType<typeof holdForText> | null = null
+      const keepPace = (line: Line) => {
+        const now = delay.current?.seconds
+        if (now == null || !element) return
+        const longer = nextDelay(now, element.currentTime - now - line.start)
+        if (longer === now) return
+        delay.current!.set(longer)
+        usePrefs.setState({ syncDelay: longer })
+      }
       const run = (chunks: AsyncIterable<Chunk>, at: () => number | null) =>
         transcribe(track.live ? back.keep(chunks, input === 'microphone') : chunks, {
           recognize: (audio) => engine.recognize(audio, language),
           position: at,
           signal: abort.signal,
-          onLine: (line) => setLines((all) => [...all, line]),
+          onLine: (line) => {
+            keepPace(line)
+            setLines((all) => [...all, line])
+          },
+          onUpTo: (seconds) => hold?.upTo(seconds),
         })
       if (input === 'microphone') return await run(microphoneChunks(position, abort.signal), position)
-      const element = playerElement.current
       // Live capture is already in step with playback, so nothing is skipped or held back.
       const fromPlayer = element
         ? () => {
             back.timedBy(true)
-            return run(playerChunks(element, abort.signal), () => null)
+            hold?.done()
+            return run(playerChunks(element, abort.signal, delay.current ?? undefined), () => null)
           }
         : null
       const direct = () => {
         back.timedBy(false)
-        return run(streamChunks(track.url, position() ?? 0, abort.signal), position)
+        // A recording is read ahead of what sounds: it only has to wait for its text.
+        if (synced && !track.live && element) hold = holdForText(element, abort.signal, setHeld)
+        return run(streamChunks(track.url, position() ?? 0, abort.signal), position).then(() => hold?.done(), (error) => {
+          hold?.done()
+          throw error
+        })
       }
       // Where the player cannot be captured (Safari), reading the address is the way that works.
-      const order = input === 'stream' || !(element && canCapture(element)) ? [direct, fromPlayer] : [fromPlayer, direct]
+      const ahead = synced && !track.live
+      const order = input === 'stream' || ahead || !(element && canCapture(element)) ? [direct, fromPlayer] : [fromPlayer, direct]
       await withFallback(order.filter((a) => a !== null), () => abort.signal.aborted, () => setStatus(t('tapFallback')))
     } catch (error) {
       if (!abort.signal.aborted) {
@@ -186,6 +221,14 @@ export function TranscriptPanel({ track }: { track: Track }) {
             </select>)}
           </>
         )}
+        {!running && syncable && (
+          <label className="flex items-center gap-2 text-sm">
+            <input type="checkbox" checked={sync} onChange={(e) => usePrefs.setState({ syncText: e.target.checked })} />
+            {t('syncText')}
+          </label>
+        )}
+        {late !== null && <p role="status" className="text-sm font-semibold">{t('delayed').replace('{seconds}', String(late))}</p>}
+        {held && <p role="status" className="text-sm font-semibold">{t('waitingText')}</p>}
         {lines.length > 0 && <button className="btn" onClick={save}>{t('export')}</button>}
         {(running || lines.length > 0) && (
           <label className="flex items-center gap-2 text-sm">

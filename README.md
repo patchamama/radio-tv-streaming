@@ -78,6 +78,9 @@ The Android and iPhone packages open the published web app. The desktop apps bun
   - Pausing, going back or closing a broadcast being transcribed goes on saving it in the background
   - Saved recordings have their own colour, play with the text in step, and are listed with the offline copies
 - Beside a wide player, a narrow page lays out its menu as on a phone
+- While transcribing, the sound is delayed so the text arrives in time, and the delay grows by itself until it keeps up; recordings wait for their text instead
+- Night mode starts by itself for a waiting alarm only while the phone is plugged in (can be switched off)
+- Favourite programmes of ARTE and RTVE play inside the app
 - Lists load more by themselves when their end comes near
 - Night mode: silence played until the alarm hour, so it can sound with the phone locked
 - An interrupted night mode is retried at once, warns with a notification that leads back to the app, and ignores pause buttons of headsets and of the locked screen
@@ -225,6 +228,7 @@ Every push to `main` runs the tests and publishes the site to GitHub Pages: http
 | Night mode resumes after an interruption and warns with a notification | 2.34.0 | Done |
 | Night mode starts by itself while recording in silence | 2.35.0 | Done |
 | The menu follows the room it has, also beside a wide player | 2.36.0 | Done |
+| Delayed sound so the transcript keeps up; night mode for alarms only when plugged in; play for saved ARTE and RTVE programmes | 2.37.0 | Done |
 
 ## Pending
 
@@ -254,6 +258,7 @@ Every push to `main` runs the tests and publishes the site to GitHub Pages: http
 
 ## Known limitations
 
+- The delay works where the sound of the player can be copied: not for television pictures, nor for addresses that refuse it. Detecting the charger needs the Battery Status API, which Safari and Firefox lack.
 - Alarms and scheduled recordings need the app open. Night mode keeps it awake behind a locked screen by playing silence, which is not guaranteed: a call, another audio app or the system may stop it, and it uses battery.
 - Saving with transcript goes on only while the app is open. A web app cannot keep recording once the system suspends it, which phones do when it is hidden and silent; a service worker cannot do this work either.
 - Web players (YouTube, Spotify, embedded pages), stations that forbid copying and locked channels cannot be saved.

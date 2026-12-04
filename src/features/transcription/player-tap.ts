@@ -1,5 +1,6 @@
 import { createSplitter, resample } from './pcm'
 import type { Chunk } from '../../shared/speech/session'
+import type { Delay } from './delay'
 
 const RATE = 16_000
 const BACKLOG = 4
@@ -23,7 +24,7 @@ async function wake(context: AudioContext) {
   return context.state !== 'suspended'
 }
 
-async function connect(element: Capturable): Promise<{ context: AudioContext; node: AudioNode; release: () => void }> {
+async function connect(element: Capturable): Promise<{ context: AudioContext; node: AudioNode; rerouted: boolean; release: () => void }> {
   // Without CORS the browser hands out silence, and rerouting the element would mute it.
   if (element.dataset.cors !== 'yes') throw new TapError('The player audio cannot be read for this source')
   const capture = element.captureStream ?? element.mozCaptureStream
@@ -33,7 +34,7 @@ async function connect(element: Capturable): Promise<{ context: AudioContext; no
     const context = new AudioContext()
     await context.resume()
     const node = context.createMediaStreamSource(new MediaStream(tracks))
-    return { context, node, release: () => void context.close() }
+    return { context, node, rerouted: false, release: () => void context.close() }
   }
   // Safari: reroute the element through Web Audio and keep it audible.
   let source = elementSources.get(element)
@@ -49,12 +50,16 @@ async function connect(element: Capturable): Promise<{ context: AudioContext; no
     elementSources.set(element, source)
   }
   const { context, node } = source
-  return { context, node, release: () => {} }
+  return { context, node, rerouted: true, release: () => {} }
 }
 
 /** Transcribes exactly what the player is producing, so text and sound stay together. */
-export async function* playerChunks(element: HTMLMediaElement, signal: AbortSignal): AsyncGenerator<Chunk> {
-  const { context, node, release } = await connect(element)
+export async function* playerChunks(element: HTMLMediaElement, signal: AbortSignal, delay?: Delay): AsyncGenerator<Chunk> {
+  const { context, node, rerouted, release } = await connect(element)
+  // The delayed sound ends with this tap, however it ends.
+  const over = new AbortController()
+  signal.addEventListener('abort', () => over.abort(), { once: true })
+  delay?.attach(context, node, element, over.signal, rerouted)
   const split = createSplitter(context.sampleRate, 4, 9)
   const queue: Chunk[] = []
   let wake: () => void = () => {}
@@ -95,6 +100,7 @@ export async function* playerChunks(element: HTMLMediaElement, signal: AbortSign
     }
   } finally {
     signal.removeEventListener('abort', onAbort)
+    over.abort()
     processor.onaudioprocess = null
     node.disconnect(processor)
     processor.disconnect()
