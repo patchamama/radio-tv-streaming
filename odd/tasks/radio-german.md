@@ -89,6 +89,7 @@ Static web app to listen/watch information in German (plus en-GB, en-US, es-ES, 
 - S85: "Agrada en canal de música salsa, forro y zug selecciones" (T66)
 - S86: "Pon por defecto que doble toque en pantalla es reproducir próximo elemento del canal activo" (T67)
 - S87: "Eso último si pantalla está bloqueada mostrar opción de próxima elemento" (T68)
+- S88: "El audio o elemento que se esté reproduciendo, si se cambia de menú, debe de permanecer el menú de alguna forma marcado con un subrayado o icono pequeño de play que indique donde se está reproduciendo" (T69)
 - S9: app version shown in the frontend banner and matching git tag `vX.Y.Z`; no `.claude/` in commits; no AI co-author.
 
 ## Tasks
@@ -154,6 +155,7 @@ Static web app to listen/watch information in German (plus en-GB, en-US, es-ES, 
 | T66 | v2.13.0 salsa, forró and zouk stations | S85 | inline | done (tag v2.13.0) |
 | T67 | v2.14.0 double tap plays the next entry of the active channel, by default | S86 | inline | done (tag v2.14.0) |
 | T68 | v2.15.0 next element on the locked screen | S87 | inline | done (tag v2.15.0) |
+| T69 | v2.16.0 menu entry marked where something plays | S88 | inline | done (tag v2.16.0) |
 | T1 | v0.1.0 skeleton, i18n, banner, catalog, live radio, player | S1,S3,S9 | inline | done 31e3826 (RED/GREEN, v0.1.0) |
 | T2 | v0.2.0 aggregator, news, podcasts, filters | S1,S3,S4 | inline | done (tag v0.2.0) |
 | T3 | v0.3.0 live TV, YouTube views, unified search | S1,S8 | inline | done 469d73f (tag v0.3.0) |
@@ -213,3 +215,4 @@ Static web app to listen/watch information in German (plus en-GB, en-US, es-ES, 
 - L46: S84, S85 logged. Assumptions: "muestra" = scroll and outline without playing; "ese canal" = channel of the touched card; no further entry opens the channel page; cards without a channel (radio, TV) show the next card; "zug" read as zouk. Stations checked with curl (audio type and CORS).
 - L47: S86 logged; replaces the default of S84. "Canal activo" = channel of what is in the player; next = the following entry of its list (newest first, so the older one). Without a channel (radio, TV, nothing playing) the next card plays.
 - L48: S87 logged. Done with the Media Session next/previous actions. When there is a neighbour, the jump handlers are released so phones show next/previous (assumption about iOS behaviour, not tried on a device). Live radio and TV move among stations of the same kind and language.
+- L49: S88 logged. Section = kind of the source of the track; otherwise the page where it was chosen. Marked while loaded in the player, also when paused. Videos embedded in a card stop on leaving the page, so they are not marked.

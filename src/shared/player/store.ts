@@ -10,6 +10,8 @@ interface PlayerState {
   /** False for a track restored from a previous visit: it waits for the listener. */
   autoplay: boolean
   time: number
+  /** Page on which the track was chosen. */
+  origin: string
   play: (track: Track, at?: number) => void
   stop: () => void
   setRate: (rate: number) => void
@@ -26,8 +28,13 @@ export const usePlayer = create<PlayerState>()(
       seekTo: null,
       autoplay: false,
       time: 0,
+      origin: '',
       play: (track, at) =>
-        set((s) => ({ track: s.track?.url === track.url ? s.track : track, seekTo: at ?? null, time: at ?? 0, autoplay: true })),
+        set((s) => {
+          const same = s.track?.url === track.url
+          const page = typeof window === 'undefined' ? '' : window.location.hash.slice(1).split('/')[0] || 'radio'
+          return { track: same ? s.track : track, seekTo: at ?? null, time: at ?? 0, autoplay: true, origin: same ? s.origin : page }
+        }),
       stop: () => set({ track: null }),
       setRate: (rate) => set({ rate }),
       setTime: (time) => set({ time }),
@@ -35,6 +42,6 @@ export const usePlayer = create<PlayerState>()(
         if (!track.live) set((s) => ({ positions: { ...s.positions, [track.id]: seconds } }))
       },
     }),
-    { name: 'rg-player', partialize: (s) => ({ track: s.track, positions: s.positions, rate: s.rate }) },
+    { name: 'rg-player', partialize: (s) => ({ track: s.track, positions: s.positions, rate: s.rate, origin: s.origin }) },
   ),
 )

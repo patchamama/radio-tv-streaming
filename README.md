@@ -55,6 +55,7 @@ The Android and iPhone packages open the published web app. The desktop apps bun
 - What is played is kept automatically (the last 10, up to 300 MB each); pinned copies stay until removed
 - Every podcast episode opens its channel with up to 500 episodes
 - Programmable gestures in the settings: swipe left, swipe right and double tap or double click can change section, play the next or previous channel, episode or story, pause, jump or pick at random (by default swipes change section and a double tap plays the next entry of the channel being heard)
+- The menu marks, with a line and a play sign, the section whose content is in the player
 - Locked screen and headset buttons move to the next or previous episode of the channel, or station while listening live
 - Radio alarm in the settings: opens a station every day at the chosen time while the app stays open
 - Transcription in the browser with a selectable Whisper model, on the GPU through WebGPU when available; audio never leaves the device
@@ -178,6 +179,7 @@ Every push to `main` runs the tests and publishes the site to GitHub Pages: http
 | Double tap shows the next entry of the channel by default; salsa, forró and zouk stations | 2.13.0 | Done |
 | Double tap plays the next entry of the active channel by default | 2.14.0 | Done |
 | Next and previous buttons on the locked screen | 2.15.0 | Done |
+| Menu entry marked where something is playing | 2.16.0 | Done |
 
 ## Pending
 

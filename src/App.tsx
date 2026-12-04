@@ -36,6 +36,8 @@ import { UpdateButton } from './shared/components/UpdateButton'
 import { useFilterPanel } from './shared/components/filter-panel'
 import { pageClass } from './shared/player/layout'
 import { useFollowTrack } from './shared/player/neighbours'
+import { PlayingMark } from './shared/player/PlayingMark'
+import { sectionOf } from './shared/player/section'
 import { PlayerBar } from './shared/player/PlayerBar'
 import { usePlayer } from './shared/player/store'
 import { applyTheme } from './shared/theme'
@@ -90,6 +92,7 @@ function Shell() {
   const edition = usePrefs((s) => s.edition)
   const catalog = useCatalog().data
   useFollowTrack(catalog)
+  const sounding = usePlayer((s) => sectionOf(s.track, catalog ?? [], s.origin))
   const kinds = available(catalog ?? [], { edition }).kinds
   // A section without channels in this language is left out, unless it is the one open.
   const sections = NAV.filter(
@@ -169,8 +172,9 @@ function Shell() {
             >
               <nav className="contents">
                 {sections.map((p) => (
-                  <a key={p} href={`#${p}`} aria-current={p === page ? 'page' : undefined} className="tab">
+                  <a key={p} href={`#${p}`} aria-current={p === page ? 'page' : undefined} className="tab" data-playing={p === sounding || undefined} aria-description={p === sounding ? t('playing') : undefined}>
                     <Labeled icon={<Icon name={p} />} text={t(`nav.${p}`)} />
+                    {p === sounding && <PlayingMark />}
                   </a>
                 ))}
               </nav>
@@ -205,11 +209,14 @@ function Shell() {
                     key={p}
                     href={`#${p === page ? previous : p}`}
                     aria-current={p === page ? 'page' : undefined}
+                    data-playing={p === sounding || undefined}
+                    aria-description={p === sounding ? t('playing') : undefined}
                     aria-label={t(p === 'offline' ? 'offlineListening' : `nav.${p}`)}
                     title={t(p === 'offline' ? 'offlineListening' : `nav.${p}`)}
                     className={`top-button shrink-0${p === 'offline' && !online ? ' is-offline' : ''}`}
                   >
                     <Icon name={p} size={22} />
+                    {p === sounding && <PlayingMark />}
                   </a>
                 ))}
               </div>
