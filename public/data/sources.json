@@ -195,6 +195,10 @@
   "nowPlaying": {
    "type": "ard",
    "key": "tagesschau24"
+  },
+  "library": {
+   "type": "ard",
+   "key": "tagesschau24"
   }
  },
  {
@@ -208,6 +212,10 @@
   "cors": true,
   "logo": "https://www.phoenix.de/apple-touch-icon-precomposed.png",
   "nowPlaying": {
+   "type": "ard",
+   "key": "phoenix"
+  },
+  "library": {
    "type": "ard",
    "key": "phoenix"
   }
@@ -225,6 +233,10 @@
   "nowPlaying": {
    "type": "ard",
    "key": "arte"
+  },
+  "library": {
+   "type": "arte",
+   "key": "de"
   }
  },
  {
@@ -236,7 +248,11 @@
   "url": "https://dwamdstream106.akamaized.net/hls/live/2017965/dwstream106/index.m3u8",
   "homepage": "https://www.dw.com/de/",
   "cors": true,
-  "logo": "https://www.dw.com/images/icons/favicon-180x180.png"
+  "logo": "https://www.dw.com/images/icons/favicon-180x180.png",
+  "library": {
+   "type": "feed",
+   "key": "yt-dw-doku"
+  }
  },
  {
   "id": "dw-en",
@@ -247,7 +263,11 @@
   "url": "https://dwamdstream102.akamaized.net/hls/live/2015525/dwstream102/index.m3u8",
   "homepage": "https://www.dw.com/en/top-stories/s-9097",
   "cors": true,
-  "logo": "https://www.dw.com/images/icons/favicon-180x180.png"
+  "logo": "https://www.dw.com/images/icons/favicon-180x180.png",
+  "library": {
+   "type": "feed",
+   "key": "yt-dw-documentary"
+  }
  },
  {
   "id": "dw-es",
@@ -258,7 +278,11 @@
   "url": "https://dwamdstream104.akamaized.net/hls/live/2015530/dwstream104/index.m3u8",
   "homepage": "https://www.dw.com/es/",
   "cors": true,
-  "logo": "https://www.dw.com/images/icons/favicon-180x180.png"
+  "logo": "https://www.dw.com/images/icons/favicon-180x180.png",
+  "library": {
+   "type": "feed",
+   "key": "yt-dw-documental"
+  }
  },
  {
   "id": "rtve-24h",
@@ -269,7 +293,11 @@
   "url": "https://ztnr.rtve.es/ztnr/1694255.m3u8",
   "homepage": "https://www.rtve.es/play/videos/directo/canales-lineales/24h/",
   "cors": true,
-  "logo": "https://www.rtve.es/favicon.ico"
+  "logo": "https://www.rtve.es/favicon.ico",
+  "library": {
+   "type": "rtve",
+   "key": "es"
+  }
  },
  {
   "id": "tagesschau-rss",
@@ -915,5 +943,38 @@
   "external": true,
   "cors": false,
   "logo": "https://descargacultura.unam.mx/resources/img/favicon.ico"
+ },
+ {
+  "id": "yt-dw-doku",
+  "name": "DW Doku",
+  "kind": "youtube",
+  "edition": "de",
+  "category": "documentary",
+  "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCH1kA4LQsyjKeW0mPLOAdGQ",
+  "homepage": "https://www.youtube.com/channel/UCH1kA4LQsyjKeW0mPLOAdGQ",
+  "cors": false,
+  "logo": "https://www.dw.com/images/icons/favicon-180x180.png"
+ },
+ {
+  "id": "yt-dw-documentary",
+  "name": "DW Documentary",
+  "kind": "youtube",
+  "edition": "en-GB",
+  "category": "documentary",
+  "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCW39zufHfsuGgpLviKh297Q",
+  "homepage": "https://www.youtube.com/channel/UCW39zufHfsuGgpLviKh297Q",
+  "cors": false,
+  "logo": "https://www.dw.com/images/icons/favicon-180x180.png"
+ },
+ {
+  "id": "yt-dw-documental",
+  "name": "DW Documental",
+  "kind": "youtube",
+  "edition": "es-ES",
+  "category": "documentary",
+  "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCQ1GpKa15ulyoQuxz7H4rng",
+  "homepage": "https://www.youtube.com/channel/UCQ1GpKa15ulyoQuxz7H4rng",
+  "cors": false,
+  "logo": "https://www.dw.com/images/icons/favicon-180x180.png"
  }
 ]

@@ -7,6 +7,7 @@ import { TranscriptPanel } from './features/transcription/TranscriptPanel'
 import { SearchPage } from './features/search/SearchPage'
 import { AudiobooksPage } from './features/audiobooks/AudiobooksPage'
 import { LibraryPage } from './features/library/LibraryPage'
+import { MediathekPage } from './features/mediathek/MediathekPage'
 import { LivePage } from './features/live/LivePage'
 import { available } from './shared/catalog/available'
 import { useCatalog } from './shared/catalog/useCatalog'
@@ -39,6 +40,7 @@ const PAGES = {
   search: () => <SearchPage />,
   library: () => <LibraryPage />,
   settings: () => <SettingsPage />,
+  mediathek: () => <MediathekPage />,
 } as const
 type Page = keyof typeof PAGES
 
@@ -52,7 +54,7 @@ const FILTERED: Page[] = ['all', 'radio', 'tv', 'news', 'podcast', 'youtube', 'a
 const isPanel = (page: Page) => page === 'search' || page === 'settings'
 
 const fromHash = (): Page => {
-  const page = window.location.hash.slice(1)
+  const page = window.location.hash.slice(1).split('/')[0]
   return page in PAGES ? (page as Page) : 'radio'
 }
 
@@ -61,9 +63,10 @@ function Shell() {
   const lang = usePrefs((s) => s.lang)
   const playing = usePlayer((s) => !!s.track)
   const [page, setPage] = useState(fromHash)
-  // The section to return to when search or settings are closed with their own icon.
-  const [previous, setPrevious] = useState<Page>(() => (isPanel(fromHash()) ? 'radio' : fromHash()))
-  if (!isPanel(page) && page !== previous) setPrevious(page)
+  // The address to return to when search or settings are closed with their own icon.
+  const [previous, setPrevious] = useState(() =>
+    isPanel(fromHash()) ? 'radio' : window.location.hash.slice(1) || 'radio',
+  )
   const filters = useFilterPanel()
   const pickRandom = useRandom((s) => s.pick)
   const menuExpanded = usePrefs((s) => s.menuExpanded)
@@ -76,7 +79,10 @@ function Shell() {
       p === page || !catalog || !(CHANNELS as readonly string[]).includes(p) || kinds.has(p as SourceKind),
   )
   useEffect(() => {
-    const onHash = () => setPage(fromHash())
+    const onHash = () => {
+      setPage(fromHash())
+      if (!isPanel(fromHash())) setPrevious(window.location.hash.slice(1) || 'radio')
+    }
     window.addEventListener('hashchange', onHash)
     void handleSpotifyRedirect()
     return () => window.removeEventListener('hashchange', onHash)

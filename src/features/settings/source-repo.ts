@@ -15,13 +15,19 @@ const isGuide = (v: unknown) => {
   return !!g && among(['ard', 'orf', 'wdr'], g.type) && typeof g.key === 'string' && /^[a-z0-9-]+$/i.test(g.key)
 }
 
+const isLibrary = (v: unknown) => {
+  if (v === undefined) return true
+  const l = v as { type?: unknown; key?: unknown } | null
+  return !!l && among(['ard', 'arte', 'rtve', 'feed'], l.type) && typeof l.key === 'string' && /^[a-z0-9-]+$/i.test(l.key)
+}
+
 function isSource(value: unknown): value is Source {
   const s = value as Record<string, unknown> | null
   return (
     !!s && typeof s === 'object' && !s.deleted &&
     typeof s.id === 'string' && typeof s.name === 'string' &&
     among(KINDS, s.kind) && among(EDITIONS, s.edition) && among(CATEGORIES, s.category) &&
-    web(s.url) && web(s.homepage) && optionalWeb(s.logo) && isGuide(s.nowPlaying) &&
+    web(s.url) && web(s.homepage) && optionalWeb(s.logo) && isGuide(s.nowPlaying) && isLibrary(s.library) &&
     (s.levels === undefined || (Array.isArray(s.levels) && s.levels.every((l) => among(LEVELS, l))))
   )
 }

@@ -2,6 +2,9 @@ export const LANGS = ['es', 'en', 'de'] as const
 export type Lang = (typeof LANGS)[number]
 
 const es = {
+  "nav.mediathek": "Mediateca",
+  mediathek: "Mediateca",
+  sections: "Secciones",
   version: "Versión",
   checkingVersion: "Comprobando…",
   versionUnknown: "No se pudo comprobar la versión.",
@@ -201,6 +204,9 @@ const es = {
 export type MessageKey = keyof typeof es
 
 const en: typeof es = {
+  "nav.mediathek": "Media library",
+  mediathek: "Media library",
+  sections: "Sections",
   version: "Version",
   checkingVersion: "Checking…",
   versionUnknown: "The version could not be checked.",
@@ -398,6 +404,9 @@ const en: typeof es = {
 }
 
 const de: typeof es = {
+  "nav.mediathek": "Mediathek",
+  mediathek: "Mediathek",
+  sections: "Rubriken",
   version: "Version",
   checkingVersion: "Prüfen…",
   versionUnknown: "Die Version konnte nicht geprüft werden.",

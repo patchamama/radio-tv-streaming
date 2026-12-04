@@ -59,6 +59,8 @@ Static web app to listen/watch information in German (plus en-GB, en-US, es-ES, 
 - S55: "es posible si el teléfono tiene un device o receptor de radio que se use este e incorporarlo a la app, que funcione con android o iphone y que pueda sintonizar estaciones de radio?" (question, answered: no browser API)
 - S56: "y a la última pregunta, en un pwa no es posible acceder al radio?" (question, answered: no; only an external USB receiver through WebUSB)
 - S57: "cada vez que se acceda a settings que se chequee la version actual de la app." (T38)
+- S58: "es posible entonces acceder desde android con USB RTL-SDR si se conecta en el teléfono, existen estos dispositivos para usb c?" (question, answered: yes through WebUSB; not implemented)
+- S59: "me gustaría que en el caso de los canales de televisión que tienen mediatek, como arte, que se ponga un icono que permita ver las opciones que hay en la mediateck de ese canal, mostrando en cards los titulos, con cover y descripción de los docmentales u otros programas disponibles." (T39)
 - S9: app version shown in the frontend banner and matching git tag `vX.Y.Z`; no `.claude/` in commits; no AI co-author.
 
 ## Tasks
@@ -93,6 +95,7 @@ Static web app to listen/watch information in German (plus en-GB, en-US, es-ES, 
 | T36 | v2.0.0 grape colors by default | S51 | inline | done (tag v2.0.0) |
 | T37 | v2.0.0 hide empty levels, categories and channel icons; readable settings headings | S52 | inline | done (tag v2.0.0) |
 | T38 | v2.0.0 version check on opening settings | S57 | inline | done (tag v2.0.0) |
+| T39 | v2.1.0 media libraries of television channels | S59 | inline | done (tag v2.1.0) |
 | T1 | v0.1.0 skeleton, i18n, banner, catalog, live radio, player | S1,S3,S9 | inline | done 31e3826 (RED/GREEN, v0.1.0) |
 | T2 | v0.2.0 aggregator, news, podcasts, filters | S1,S3,S4 | inline | done (tag v0.2.0) |
 | T3 | v0.3.0 live TV, YouTube views, unified search | S1,S8 | inline | done 469d73f (tag v0.3.0) |
@@ -130,3 +133,4 @@ Static web app to listen/watch information in German (plus en-GB, en-US, es-ES, 
 - L24: S48-S49 logged. Assumptions: "texto mobil" read as moving text; headlines show while anything plays, in the language of the playing source. Releases are created by CI from 1.10.0 on; earlier tags have none.
 - L25: S50-S55 logged. Packages: Electron for desktop, Trusted Web Activity for Android (debug signed), unsigned web clip profile for iOS (no signed IPA without an Apple developer account). The x-safari-https address opened Safari on Settings in an iOS 18.2 simulator. Colors: the former default is migrated to grape.
 - L26: S56-S57 logged.
+- L27: S58-S59 logged. Browser-readable libraries: ARD page-gateway (phoenix, tagesschau24), ARTE emac pages, RTVE programme lists; DW through its documentary video channels. ARTE and RTVE programmes open on their site (their player address cannot be read from the browser).

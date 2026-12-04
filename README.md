@@ -81,6 +81,7 @@ The Android and iPhone packages open the published web app. The desktop apps bun
 - Source language selector in the header; interface language in Settings
 - On phones, sections show icons only by default; the header menu can be unfolded (default) or folded into one line that slides sideways; filter chips always slide, with arrows pointing to hidden options
 - Opening the settings checks the published version
+- Media libraries of the television channels (phoenix, tagesschau24, ARTE, RTVE, DW documentaries) as cards with cover and description
 - Levels, categories and channel icons appear only when something is behind them
 - Installers for macOS, Windows, Linux, Android and iPhone with every release
 - The latest headlines in the language of what is playing move on two lines under the player (switch and speed in settings)
@@ -140,12 +141,14 @@ Every push to `main` runs the tests and publishes the site to GitHub Pages: http
 | "Update!" button beside the version when a newer one is published | 1.9.0 | Done |
 | Moving headlines under the player; a GitHub release for every version | 1.10.0 | Done |
 | Version 2: installers for five systems, grape colors by default, empty choices hidden | 2.0.0 | Done |
+| Media libraries of the television channels | 2.1.0 | Done |
 
 ## Pending
 
 - [ ] Play a Spotify episode with a real Premium account (the player is only tested against a simulated Spotify)
 - [ ] On air titles for more radios: most streams reject the browser request for their metadata
 - [ ] FM tuning with an external USB receiver (RTL-SDR) through WebUSB; the phone's own FM chip is not reachable from the web
+- [ ] Play ARTE and RTVE programmes inside the app (today they open on their own site)
 - [ ] Sign and notarize the desktop packages; a stable signing key for Android
 - [ ] Verify the Android address bar disappears (needs assetlinks.json at the domain root)
 - [ ] Check on a real iPhone that "Open in Safari" works: it relies on an address scheme Apple does not document

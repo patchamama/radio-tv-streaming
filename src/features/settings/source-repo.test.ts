@@ -30,3 +30,9 @@ it('adds sources from several repositories without replacing the existing ones',
   expect(merged.map((s) => s.id)).toEqual(['a', 'x', 'y'])
   expect(merged[0].name).toBe('A')
 })
+
+it('keeps a media library only with a known provider and a plain key', () => {
+  const tv = { id: 't', name: 'T', kind: 'tv', edition: 'de', category: 'news', url: 'https://x.test/', homepage: 'https://x.test/' }
+  expect(parseSources([{ ...tv, library: { type: 'ard', key: 'phoenix' } }])).toHaveLength(1)
+  expect(parseSources([{ ...tv, library: { type: 'ard', key: '../x' } }, { ...tv, library: { type: 'web', key: 'a' } }])).toHaveLength(0)
+})

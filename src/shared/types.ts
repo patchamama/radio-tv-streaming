@@ -13,6 +13,12 @@ export interface NowPlaying {
   key: string
 }
 
+/** Where a channel publishes what can be watched on demand. */
+export interface Library {
+  type: 'ard' | 'arte' | 'rtve' | 'feed'
+  key: string
+}
+
 export interface Source {
   id: string
   name: string
@@ -23,6 +29,7 @@ export interface Source {
   homepage: string
   logo?: string
   nowPlaying?: NowPlaying
+  library?: Library
   levels?: Level[]
   cors?: boolean
   external?: boolean
