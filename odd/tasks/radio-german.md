@@ -102,6 +102,7 @@ Static web app to listen/watch information in German (plus en-GB, en-US, es-ES, 
 - S98: "Pon el settings en tiempo que falta para la alarma entre paréntesis" (T77)
 - S99: "Si hay alguna alarma activa poner junto al icono de settings en superíndice un icono de alarma" (T77)
 - S100: "Y que se puedan poner varias alarmas y activarlas, borrarlas o desactivarlas" (T77)
+- S101: "Pon el card de mi música minimizado si no hay música seleccionada y pon esta al final de los cards" (T79)
 - S9: app version shown in the frontend banner and matching git tag `vX.Y.Z`; no `.claude/` in commits; no AI co-author.
 
 ## Tasks
@@ -177,6 +178,7 @@ Static web app to listen/watch information in German (plus en-GB, en-US, es-ES, 
 | T76 | v2.23.0 side player as before; page leaves the real height of the player | S94, S95 | inline | done (tag v2.23.0) |
 | T77 | v2.24.0 several alarms, keep or ring once, time left, mark on settings | S96, S98-S100 | inline | done (tag v2.24.0) |
 | T78 | v2.24.0 music of the device and as alarm sound | S97 | inline | done (tag v2.24.0) |
+| T79 | v2.24.1 my music folded while empty, at the end | S101 | inline | done (tag v2.24.1) |
 | T1 | v0.1.0 skeleton, i18n, banner, catalog, live radio, player | S1,S3,S9 | inline | done 31e3826 (RED/GREEN, v0.1.0) |
 | T2 | v0.2.0 aggregator, news, podcasts, filters | S1,S3,S4 | inline | done (tag v0.2.0) |
 | T3 | v0.3.0 live TV, YouTube views, unified search | S1,S8 | inline | done 469d73f (tag v0.3.0) |
@@ -245,3 +247,4 @@ Static web app to listen/watch information in German (plus en-GB, en-US, es-ES, 
 - L55: S94 logged. Baseline at 1280x800: top 199x112, right 391x220. Assumption: video left with texts right applies to the flat panels (top and bottom); a side panel is narrow, so there the video goes first at full width and the panel starts wider. Sizes chosen by the person win. Audio unchanged.
 - L56: S95 logged. It corrects S94: the large viewer is only for top and bottom; the wider side panel of 2.22.0 is removed. The fixed bottom padding (16rem) was shorter than a phone player with video (479px of 844): the player now publishes its height in --player-room. Verified in Chromium: rewriting that variable (and the in-card slot) removed it for an instant and the browser pulled the page up; both now replace the value.
 - L57: S96-S100 logged. Assumption: 'se deja permanecer' = after ringing the alarm stays on for the next days (default) or switches off. A web app cannot keep access to a folder, so songs are copied into browser storage ('rg-music'). The card is on the radio page, with no category or the music one. Verified in Chromium with two generated WAV files: opened, kept after reload, next song by itself, one-off alarm rang and switched off. A song used as alarm repeats until the message is answered.
+- L58: S101 logged. 'No music selected' read as no music opened yet; the card can still be unfolded or folded by hand.

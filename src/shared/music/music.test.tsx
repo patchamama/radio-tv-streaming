@@ -50,6 +50,25 @@ it('opens files of the device from the radio page, keeps them and plays the firs
   expect(canDownload(usePlayer.getState().track!)).toBe(false)
 })
 
+it('stays folded after the stations while there is no music, and opens with it', async () => {
+  vi.stubGlobal('fetch', vi.fn(async (url: string) => Response.json(String(url).endsWith('sources.json')
+    ? [{ id: 'one', name: 'one', kind: 'radio', edition: 'de', category: 'news', url: 'https://x.test/one.mp3', homepage: 'https://x.test' }]
+    : { items: [] })))
+  render(<App />)
+  await screen.findByRole('button', { name: 'Listen to one' })
+  const card = screen.getByRole('region', { name: 'My music' })
+  const fold = card.querySelector('details')!
+  expect(fold).not.toHaveAttribute('open')
+  expect(document.querySelector('main ul.cards')!.compareDocumentPosition(card) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy()
+  await act(() => useMusic.getState().add([file('a.mp3')]))
+  expect(fold).toHaveAttribute('open')
+  const title = () => screen.getByText('My music (1)', { selector: 'summary' })
+  await userEvent.click(title())
+  expect(fold).not.toHaveAttribute('open')
+  await userEvent.click(title())
+  expect(fold).toHaveAttribute('open')
+})
+
 it('offers to open a whole folder and does not copy a song twice', async () => {
   render(<App />)
   const folder = screen.getByLabelText('Open a music folder')

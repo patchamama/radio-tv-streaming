@@ -10,6 +10,9 @@ export function MyMusicCard() {
   const t = useT()
   const { songs, add, remove } = useMusic()
   const [state, setState] = useState<'' | 'busy' | 'failed' | 'none'>('')
+  // Folded while there is no music, unless the person decides otherwise.
+  const [chosen, setChosen] = useState<boolean | null>(null)
+  const unfolded = chosen ?? songs.length > 0
   const open = async (input: HTMLInputElement) => {
     const files = [...(input.files ?? [])]
     // The same choice made again must count too.
@@ -31,18 +34,25 @@ export function MyMusicCard() {
     </label>
   )
   return (
-    <section className="card mb-3" aria-label={t('myMusic')}>
-      <h3 className="font-semibold">{t('myMusic')}</h3>
-      <div className="mt-2 flex flex-wrap gap-2">
-        {picker(t('openMusicFiles'), false)}
-        {picker(t('openMusicFolder'), true)}
-      </div>
-      <p className="mt-1 text-sm opacity-70">{t('myMusicHelp')}</p>
-      {state && <p role="status" className="mt-1 text-sm font-semibold">{t(state === 'busy' ? 'musicCopying' : state === 'none' ? 'musicNone' : 'musicFull')}</p>}
-      {songs.length > 0 && (
-        <details className="mt-2" open>
-          <summary className="cursor-pointer text-sm font-semibold">{t('songs')} ({songs.length})</summary>
-          <ul className="mt-2 max-h-72 space-y-2 overflow-y-auto">
+    <section className="card mt-3" aria-label={t('myMusic')}>
+      <details open={unfolded}>
+        <summary
+          className="cursor-pointer font-semibold"
+          onClick={(e) => {
+            e.preventDefault()
+            setChosen(!unfolded)
+          }}
+        >
+          {t('myMusic')}{songs.length > 0 && ` (${songs.length})`}
+        </summary>
+        <div className="mt-2 flex flex-wrap gap-2">
+          {picker(t('openMusicFiles'), false)}
+          {picker(t('openMusicFolder'), true)}
+        </div>
+        <p className="mt-1 text-sm opacity-70">{t('myMusicHelp')}</p>
+        {state && <p role="status" className="mt-1 text-sm font-semibold">{t(state === 'busy' ? 'musicCopying' : state === 'none' ? 'musicNone' : 'musicFull')}</p>}
+        {songs.length > 0 && (
+          <ul aria-label={t('songs')} className="mt-2 max-h-72 space-y-2 overflow-y-auto">
             {songs.map((song) => {
               const track = songTrack(song)
               return (
@@ -56,8 +66,8 @@ export function MyMusicCard() {
               )
             })}
           </ul>
-        </details>
-      )}
+        )}
+      </details>
     </section>
   )
 }
