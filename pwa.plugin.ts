@@ -8,7 +8,7 @@ const FILES = ${JSON.stringify(files)}
 const strategy = ${strategy.toString()}
 
 self.addEventListener('install', (event) => {
-  event.waitUntil(caches.open(CACHE).then((c) => c.addAll(FILES)).then(() => self.skipWaiting()))
+  event.waitUntil(caches.open(CACHE).then((c) => c.addAll(FILES.map((f) => new Request(f, { cache: 'reload' })))).then(() => self.skipWaiting()))
 })
 self.addEventListener('activate', (event) => {
   event.waitUntil(caches.keys()
@@ -45,6 +45,7 @@ export function pwa(version: string): Plugin {
       const feeds = existsSync('public/data/feeds') ? readdirSync('public/data/feeds').map((f) => `data/feeds/${f}`) : []
       const files = ['./', 'index.html', 'manifest.webmanifest', 'icon-192.png', 'data/sources.json', ...feeds, ...assets]
       const cache = `rg-shell-${version}-${Date.now()}`
+      this.emitFile({ type: 'asset', fileName: 'version.json', source: JSON.stringify({ version }) })
       this.emitFile({ type: 'asset', fileName: 'sw.js', source: worker(cache, [...new Set(files)]) })
     },
   }

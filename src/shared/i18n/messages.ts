@@ -2,6 +2,7 @@ export const LANGS = ['es', 'en', 'de'] as const
 export type Lang = (typeof LANGS)[number]
 
 const es = {
+  updateTo: "Actualizar a",
   playing: "Reproduciendo",
   importAll: "Importar datos y fuentes",
   importedNew: "fuentes nuevas",
@@ -188,6 +189,7 @@ const es = {
 export type MessageKey = keyof typeof es
 
 const en: typeof es = {
+  updateTo: "Update to",
   playing: "Playing",
   importAll: "Import data and sources",
   importedNew: "new sources",
@@ -372,6 +374,7 @@ const en: typeof es = {
 }
 
 const de: typeof es = {
+  updateTo: "Aktualisieren auf",
   playing: "Läuft",
   importAll: "Daten und Quellen importieren",
   importedNew: "neue Quellen",

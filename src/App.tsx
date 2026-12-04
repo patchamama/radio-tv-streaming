@@ -16,6 +16,7 @@ import { Labeled } from './shared/components/Labeled'
 import { EditionMenu } from './shared/components/EditionMenu'
 import { useRandom } from './shared/random'
 import { MenuLine } from './shared/components/MenuLine'
+import { UpdateButton } from './shared/components/UpdateButton'
 import { useFilterPanel } from './shared/components/filter-panel'
 import { PAGE_CLASS } from './shared/player/layout'
 import { PlayerBar } from './shared/player/PlayerBar'
@@ -97,6 +98,7 @@ function Shell() {
             <span className="rounded-full bg-black/25 px-2 py-0.5 text-xs font-medium">
               v{__APP_VERSION__}
             </span>
+            <UpdateButton />
           </h1>
           <button
             type="button"
