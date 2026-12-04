@@ -13,7 +13,9 @@ import { LivePage } from './features/live/LivePage'
 import { ChannelPage } from './features/channel/ChannelPage'
 import { watchAutoSave } from './shared/offline/saved'
 import { AlarmWatch } from './shared/alarm/AlarmWatch'
-import { useSwipe } from './shared/components/useSwipe'
+import { runAction } from './shared/gestures/actions'
+import { useGestures } from './shared/gestures/store'
+import { useGestureEvents } from './shared/gestures/useGestureEvents'
 import { OfflinePage } from './features/offline/OfflinePage'
 import { useOnline } from './shared/offline/online'
 import { HistoryPage } from './features/history/HistoryPage'
@@ -94,14 +96,15 @@ function Shell() {
   )
   // Which side the new section comes from after a swipe.
   const [slide, setSlide] = useState('')
-  const swipeArea = useSwipe<HTMLElement>((step) => {
+  const goSection = (step: 1 | -1) => {
     const at = (sections as readonly string[]).indexOf(page)
     const next = at < 0 ? undefined : sections[at + step]
     if (!next) return
     setSlide(step > 0 ? 'from-right' : 'from-left')
     window.location.hash = next
     window.scrollTo?.({ top: 0 })
-  })
+  }
+  const gestureArea = useGestureEvents<HTMLElement>((gesture, area) => runAction(useGestures.getState()[gesture], area, goSection))
   useEffect(() => recordPlayback(), [])
   useEffect(() => watchAutoSave(), [])
   useEffect(() => {
@@ -212,7 +215,7 @@ function Shell() {
           </MenuLine>
         </div>
       </header>
-      <main ref={swipeArea} id="content" tabIndex={-1} className="swipe-area mx-auto w-full max-w-[110rem] p-4">
+      <main ref={gestureArea} id="content" tabIndex={-1} className="swipe-area mx-auto w-full max-w-[110rem] p-4">
         <h2 className="sr-only">{t(`nav.${page}` as MessageKey)}</h2>
         <div key={page} className={slide} onAnimationEnd={() => setSlide('')}>
           <View />

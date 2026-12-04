@@ -154,3 +154,7 @@ section:has(.size-large) { z-index: 60; }
 @keyframes from-right { from { transform: translateX(3rem); opacity: 0.3; } }
 @keyframes from-left { from { transform: translateX(-3rem); opacity: 0.3; } }
 @media (prefers-reduced-motion: reduce) { .from-right, .from-left { animation: none; } }
+
+/* Gestures: a double tap must not zoom the page, and the card reached by one is outlined. */
+.swipe-area { touch-action: manipulation; }
+.cards li[data-here] { @apply ring-2 ring-accent; }

@@ -7,6 +7,7 @@ import { MODELS, type ModelId } from '../../shared/models'
 import { AddSource } from './AddSource'
 import { AlarmSection } from './AlarmSection'
 import { RefreshSources } from './RefreshSources'
+import { GestureSection } from './GestureSection'
 import { InstallSection } from './InstallSection'
 import { TickerSection } from './TickerSection'
 import { POSITIONS, type PlayerPosition } from '../../shared/player/layout'
@@ -35,6 +36,7 @@ export function SettingsPage() {
       <Block icon="data" title={t('version')}><VersionSection /></Block>
       <Block icon="refresh" title={t('sourcesTitle')}><RefreshSources /></Block>
       <Block icon="alarm" title={t('alarm')}><AlarmSection /></Block>
+      <Block icon="gesture" title={t('gestures')}><GestureSection /></Block>
       <Block icon="web" title={t('language')}><LanguageMenu /></Block>
       <Block icon="phone" title={t('installApp')}><InstallSection /></Block>
       <Block icon="plus" title={t('addByQr')}><AddSource /></Block>

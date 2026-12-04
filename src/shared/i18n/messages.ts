@@ -2,6 +2,20 @@ export const LANGS = ['es', 'en', 'de'] as const
 export type Lang = (typeof LANGS)[number]
 
 const es = {
+  gestures: "Gestos",
+  "gesture.swipeLeft": "Deslizar a la izquierda",
+  "gesture.swipeRight": "Deslizar a la derecha",
+  "gesture.doubleTap": "Doble toque o doble clic",
+  "action.none": "Nada",
+  "action.section-next": "Sección siguiente del menú",
+  "action.section-prev": "Sección anterior del menú",
+  "action.item-next": "Siguiente canal, episodio o noticia",
+  "action.item-prev": "Anterior canal, episodio o noticia",
+  "action.play-pause": "Reproducir o pausar",
+  "action.forward": "Avanzar 30 segundos",
+  "action.back": "Retroceder 15 segundos",
+  "action.random": "Elegir al azar",
+  gesturesHelp: "Los gestos actúan sobre la zona de contenido. «Siguiente» sigue el orden de las cards: reproduce el canal o episodio, y en las noticias se mueve a la siguiente.",
   alarm: "Alarma",
   alarmTime: "Hora de la alarma",
   alarmStation: "Emisora de la alarma",
@@ -260,6 +274,20 @@ const es = {
 export type MessageKey = keyof typeof es
 
 const en: typeof es = {
+  gestures: "Gestures",
+  "gesture.swipeLeft": "Swipe left",
+  "gesture.swipeRight": "Swipe right",
+  "gesture.doubleTap": "Double tap or double click",
+  "action.none": "Nothing",
+  "action.section-next": "Next menu section",
+  "action.section-prev": "Previous menu section",
+  "action.item-next": "Next channel, episode or story",
+  "action.item-prev": "Previous channel, episode or story",
+  "action.play-pause": "Play or pause",
+  "action.forward": "Forward 30 seconds",
+  "action.back": "Back 15 seconds",
+  "action.random": "Pick at random",
+  gesturesHelp: "Gestures work on the content area. \"Next\" follows the order of the cards: it plays the channel or episode, and in the news it moves to the following story.",
   alarm: "Alarm",
   alarmTime: "Alarm time",
   alarmStation: "Alarm station",
@@ -516,6 +544,20 @@ const en: typeof es = {
 }
 
 const de: typeof es = {
+  gestures: "Gesten",
+  "gesture.swipeLeft": "Nach links wischen",
+  "gesture.swipeRight": "Nach rechts wischen",
+  "gesture.doubleTap": "Doppeltippen oder Doppelklick",
+  "action.none": "Nichts",
+  "action.section-next": "Nächster Menübereich",
+  "action.section-prev": "Voriger Menübereich",
+  "action.item-next": "Nächster Sender, Folge oder Meldung",
+  "action.item-prev": "Voriger Sender, Folge oder Meldung",
+  "action.play-pause": "Abspielen oder anhalten",
+  "action.forward": "30 Sekunden vor",
+  "action.back": "15 Sekunden zurück",
+  "action.random": "Zufällig wählen",
+  gesturesHelp: "Gesten wirken im Inhaltsbereich. „Weiter“ folgt der Reihenfolge der Karten: Sender oder Folge werden abgespielt, bei Nachrichten geht es zur nächsten Meldung.",
   alarm: "Wecker",
   alarmTime: "Weckzeit",
   alarmStation: "Wecksender",
