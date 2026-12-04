@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { Sizeable } from '../components/Sizeable'
 import { useT } from '../i18n/prefs'
+import { isLocalMusic } from '../music/local'
 import { offlineUrl } from '../offline/downloads'
 import type { Track } from '../types'
 import { playerElement, playerToggle } from './element'
@@ -144,6 +145,8 @@ export function MediaPlayer({ track }: { track: Track }) {
         onEnded={() => {
           usePlayer.setState({ sounding: false })
           savePosition(track, 0)
+          // A folder of music goes on by itself.
+          if (isLocalMusic(track.url) && next) usePlayer.getState().play(next)
         }}
         onTimeUpdate={(e) => {
           const el = e.currentTarget

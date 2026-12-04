@@ -38,6 +38,7 @@ import { MenuLine } from './shared/components/MenuLine'
 import { UpdateButton } from './shared/components/UpdateButton'
 import { useFilterPanel } from './shared/components/filter-panel'
 import { pageClass } from './shared/player/layout'
+import { useAlarm } from './shared/alarm/store'
 import { useCardSlot } from './shared/player/slot'
 import { useFollowTrack } from './shared/player/neighbours'
 import { PlayingMark } from './shared/player/PlayingMark'
@@ -99,6 +100,7 @@ function Shell() {
   const edition = usePrefs((s) => s.edition)
   const catalog = useCatalog().data
   useFollowTrack(catalog)
+  const armed = useAlarm((s) => s.alarms.some((a) => a.enabled))
   useEffect(() => {
     knownSources.current = catalog ?? []
   })
@@ -221,13 +223,16 @@ function Shell() {
                     href={`#${p === page ? previous : p}`}
                     aria-current={p === page ? 'page' : undefined}
                     data-playing={p === sounding || undefined}
-                    aria-description={p === sounding ? t('playing') : undefined}
+                    aria-description={p === sounding ? t('playing') : p === 'settings' && armed ? t('alarmActive') : undefined}
                     aria-label={t(p === 'offline' ? 'offlineListening' : `nav.${p}`)}
                     title={t(p === 'offline' ? 'offlineListening' : `nav.${p}`)}
                     className={`top-button shrink-0${p === 'offline' && !online ? ' is-offline' : ''}`}
                   >
                     <Icon name={p} size={22} />
                     {p === sounding && <PlayingMark />}
+                    {p === 'settings' && armed && (
+                      <sup className="alarm-mark" aria-hidden="true"><Icon name="alarm" size={11} /></sup>
+                    )}
                   </a>
                 ))}
               </div>

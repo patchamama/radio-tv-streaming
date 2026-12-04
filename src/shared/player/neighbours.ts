@@ -4,6 +4,8 @@ import { filterSources } from '../catalog/filter'
 import { sourceTrack } from '../catalog/source-track'
 import { channelEntries } from '../feeds/channel'
 import { usePrefs } from '../i18n/prefs'
+import { isLocalMusic } from '../music/local'
+import { songTrack, useMusic } from '../music/store'
 import type { Edition, FeedItem, Source, Track } from '../types'
 import { usePlayer } from './store'
 
@@ -25,6 +27,11 @@ export async function neighboursOf(track: Track, sources: Source[], edition: Edi
     if (at < 0 || list.length < 2) return null
     const around = (step: number) => sourceTrack(list[(at + step + list.length) % list.length])
     return { next: around(1), previous: around(-1) }
+  }
+  if (isLocalMusic(track.url)) {
+    const songs = useMusic.getState().songs.map(songTrack)
+    const at = songs.findIndex((s) => s.url === track.url)
+    return at < 0 ? null : { next: songs[at + 1], previous: songs[at - 1] }
   }
   const source = track.channel ? sources.find((s) => s.id === track.channel) : undefined
   if (!source) return null

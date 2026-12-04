@@ -1,3 +1,4 @@
+import { MyMusicCard } from './MyMusicCard'
 import { filterSources } from '../../shared/catalog/filter'
 import { sourceTrack } from '../../shared/catalog/source-track'
 import { useSourceFilter } from '../../shared/catalog/useSourceFilter'
@@ -19,6 +20,7 @@ export function LivePage({ kind }: { kind: Extract<SourceKind, 'radio' | 'tv'> }
   return (
     <>
       <Filters kinds={[kind]} value={filter} onChange={setFilter} />
+      {kind === 'radio' && (!filter.category || filter.category === 'music') && <MyMusicCard />}
       <Status loading={catalog.isLoading} error={catalog.isError} empty={list.length === 0} />
       <ul className="cards">
         {list.map((s) => (

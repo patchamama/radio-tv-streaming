@@ -1,5 +1,6 @@
 import { create } from 'zustand'
 import { persist } from 'zustand/middleware'
+import { isLocalMusic } from '../music/local'
 import { usePlayer } from '../player/store'
 import { isSpotifyUri } from '../spotify-play'
 import type { Track } from '../types'
@@ -8,7 +9,7 @@ import { useOnline } from './online'
 
 /** A single file can be kept; live streams, playlists of segments and web pages cannot. */
 export const canDownload = (track: Track) =>
-  !track.live && !track.page && !isSpotifyUri(track.url) && /^https?:\/\//i.test(track.url) && !track.url.split('?')[0].endsWith('.m3u8')
+  !track.live && !track.page && !isSpotifyUri(track.url) && !isLocalMusic(track.url) && /^https?:\/\//i.test(track.url) && !track.url.split('?')[0].endsWith('.m3u8')
 
 /** Automatic copies kept; older ones make room. Pinned ones are never removed. */
 export const KEEP = 10

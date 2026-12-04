@@ -1,6 +1,8 @@
+import { isLocalMusic, MUSIC_CACHE } from '../music/local'
+
 const CACHE = 'rg-downloads'
 
-const store = () => (typeof caches === 'undefined' ? null : caches.open(CACHE))
+const store = (url = '') => (typeof caches === 'undefined' ? null : caches.open(isLocalMusic(url) ? MUSIC_CACHE : CACHE))
 
 export async function download(url: string, maxBytes = Infinity): Promise<void> {
   const cache = await store()
@@ -20,7 +22,7 @@ export async function isDownloaded(url: string): Promise<boolean> {
 }
 
 export async function offlineUrl(url: string): Promise<string | null> {
-  const res = await (await store())?.match(url)
+  const res = await (await store(url))?.match(url)
   return res ? URL.createObjectURL(await res.blob()) : null
 }
 

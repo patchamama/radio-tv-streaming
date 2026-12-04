@@ -185,3 +185,7 @@ section:has(.size-large) { z-index: 60; }
 /* A player laid over its card: the card must stay still under it. */
 li.card:has([data-player-slot]), li.card:has([data-player-slot]):hover { translate: none; animation: none; transition: none; }
 .panel-inline .panel-body { padding: 0.5rem; overflow: visible; }
+
+/* A small clock on the settings icon while an alarm is waiting. */
+.banner .top-button:has(.alarm-mark) { position: relative; }
+.alarm-mark { position: absolute; right: -0.15rem; top: -0.15rem; display: grid; width: 1.1rem; height: 1.1rem; place-items: center; border-radius: 9999px; background: #fcd34d; color: #451a03; line-height: 1; pointer-events: none; }

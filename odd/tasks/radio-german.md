@@ -97,6 +97,11 @@ Static web app to listen/watch information in German (plus en-GB, en-US, es-ES, 
 - S93: "También agregar opción de mostrar directamente en el card seleccionado el player y no como un player aparte y poner eso en el settings" (T74)
 - S94: "Arregla que si el reproductor muestra top o right, que el visor en vídeo se vea completamente en el área con el height maximizado ocupando todo el espacio posible a la izquierda disponible y pon los textos y controles de este a la derecha, revisa y prueba esta opción para que se vea bien pues ahora aparece muy pequeño el visor en vídeos pero en audios puede quedarse como está" (T75)
 - S95: "En top o botom\nCorrección, no right , solo en arriba y abajo al mostrarse el player\nEn el tel al ponerse el player en tamaño normal, los cards últimos no salen visibles en el contenido mostrado y hay que minimizarlo si se desea abrir un card de los últimos" (T76)
+- S96: "Al activar una alarma pone si se deja permanecer como opción o no" (T77)
+- S97: "Agrega que se pueda abrir en el teléfono una carpeta con música o un archivo y reproducir, agregando un card que permita hacer eso en música y que se pueda seleccionar una de esas canciones en la alarma" (T78)
+- S98: "Pon el settings en tiempo que falta para la alarma entre paréntesis" (T77)
+- S99: "Si hay alguna alarma activa poner junto al icono de settings en superíndice un icono de alarma" (T77)
+- S100: "Y que se puedan poner varias alarmas y activarlas, borrarlas o desactivarlas" (T77)
 - S9: app version shown in the frontend banner and matching git tag `vX.Y.Z`; no `.claude/` in commits; no AI co-author.
 
 ## Tasks
@@ -170,6 +175,8 @@ Static web app to listen/watch information in German (plus en-GB, en-US, es-ES, 
 | T74 | v2.21.0 optional player inside the playing card | S93 | inline | done (tag v2.21.0) |
 | T75 | v2.22.0 large video viewer in the player panel | S94 | inline | done (tag v2.22.0) |
 | T76 | v2.23.0 side player as before; page leaves the real height of the player | S94, S95 | inline | done (tag v2.23.0) |
+| T77 | v2.24.0 several alarms, keep or ring once, time left, mark on settings | S96, S98-S100 | inline | done (tag v2.24.0) |
+| T78 | v2.24.0 music of the device and as alarm sound | S97 | inline | done (tag v2.24.0) |
 | T1 | v0.1.0 skeleton, i18n, banner, catalog, live radio, player | S1,S3,S9 | inline | done 31e3826 (RED/GREEN, v0.1.0) |
 | T2 | v0.2.0 aggregator, news, podcasts, filters | S1,S3,S4 | inline | done (tag v0.2.0) |
 | T3 | v0.3.0 live TV, YouTube views, unified search | S1,S8 | inline | done 469d73f (tag v0.3.0) |
@@ -237,3 +244,4 @@ Static web app to listen/watch information in German (plus en-GB, en-US, es-ES, 
 - L54: S93 logged. Off by default. The player is laid over room kept by the card, never moved in the page, so nothing restarts. Without the card on screen (another page, filtered out) it appears apart as before; maximized and minimized work as before.
 - L55: S94 logged. Baseline at 1280x800: top 199x112, right 391x220. Assumption: video left with texts right applies to the flat panels (top and bottom); a side panel is narrow, so there the video goes first at full width and the panel starts wider. Sizes chosen by the person win. Audio unchanged.
 - L56: S95 logged. It corrects S94: the large viewer is only for top and bottom; the wider side panel of 2.22.0 is removed. The fixed bottom padding (16rem) was shorter than a phone player with video (479px of 844): the player now publishes its height in --player-room. Verified in Chromium: rewriting that variable (and the in-card slot) removed it for an instant and the browser pulled the page up; both now replace the value.
+- L57: S96-S100 logged. Assumption: 'se deja permanecer' = after ringing the alarm stays on for the next days (default) or switches off. A web app cannot keep access to a folder, so songs are copied into browser storage ('rg-music'). The card is on the radio page, with no category or the music one. Verified in Chromium with two generated WAV files: opened, kept after reload, next song by itself, one-off alarm rang and switched off. A song used as alarm repeats until the message is answered.

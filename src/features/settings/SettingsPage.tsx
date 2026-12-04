@@ -2,6 +2,8 @@ import type { ReactNode } from 'react'
 import { Icon, type IconName } from '../../shared/components/Icon'
 import { LanguageMenu } from '../../shared/components/LanguageMenu'
 import { Labeled } from '../../shared/components/Labeled'
+import { soonest, useAlarm } from '../../shared/alarm/store'
+import { useTimeLeft } from '../../shared/alarm/time-left'
 import { usePrefs, useT } from '../../shared/i18n/prefs'
 import { MODELS, type ModelId } from '../../shared/models'
 import { AddSource } from './AddSource'
@@ -30,12 +32,14 @@ function Block({ title, icon, children }: { title: string; icon: IconName; child
 export function SettingsPage() {
   const t = useT()
   const { model, setModel } = usePrefs()
+  const left = useTimeLeft()
+  const first = useAlarm((s) => soonest(s.alarms))
   const { playerPosition, setPlayerPosition, playerInCard } = usePrefs()
   return (
     <>
       <Block icon="data" title={t('version')}><VersionSection /></Block>
       <Block icon="refresh" title={t('sourcesTitle')}><RefreshSources /></Block>
-      <Block icon="alarm" title={t('alarm')}><AlarmSection /></Block>
+      <Block icon="alarm" title={`${t('alarm')}${left(first)}`}><AlarmSection /></Block>
       <Block icon="gesture" title={t('gestures')}><GestureSection /></Block>
       <Block icon="web" title={t('language')}><LanguageMenu /></Block>
       <Block icon="phone" title={t('installApp')}><InstallSection /></Block>

@@ -59,6 +59,8 @@ The Android and iPhone packages open the published web app. The desktop apps bun
 - On tablets and desktops the player can be moved from itself; the button of the playing card pauses and resumes it, with turning rings while it sounds
 - When the player sits above or below the page, videos take its full height on the left, with texts and controls on the right
 - Optionally (Settings) the player is shown inside the playing card instead of apart
+- Several alarms, each repeating or ringing once, with a station or a song of the device; time left shown in Settings and a clock on its icon
+- My music: files or a folder of the device are copied into the app and played from the radio page
 - The menu marks, with a line and a play sign, the section whose content is in the player
 - Locked screen and headset buttons move to the next or previous episode of the channel, or station while listening live
 - Radio alarm in the settings: opens a station every day at the chosen time while the app stays open
@@ -191,6 +193,7 @@ Every push to `main` runs the tests and publishes the site to GitHub Pages: http
 | Optional player inside the playing card | 2.21.0 | Done |
 | Large video viewer on tablets and desktops | 2.22.0 | Done |
 | Large viewer only above or below; last cards reachable under the player | 2.23.0 | Done |
+| Several alarms, music of the device, time left and alarm mark | 2.24.0 | Done |
 
 ## Pending
 

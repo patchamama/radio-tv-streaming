@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { Icon } from '../components/Icon'
 import { useT } from '../i18n/prefs'
+import { isLocalMusic } from '../music/local'
 import { shareUrl, type Shared } from './link'
 import { knownSources, withSource } from './origin'
 
@@ -21,6 +22,8 @@ export function ShareButton({ item }: { item: Shared }) {
       if ((error as Error).name !== 'AbortError') setDone('failed')
     }
   }
+  // Music of this device exists nowhere else.
+  if (item.url && isLocalMusic(item.url)) return null
   const text = t(done === 'copied' ? 'linkCopied' : 'share')
   return (
     <>

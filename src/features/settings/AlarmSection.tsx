@@ -1,40 +1,86 @@
-import { useAlarm } from '../../shared/alarm/store'
+import { useAlarm, type Alarm } from '../../shared/alarm/store'
+import { useTimeLeft } from '../../shared/alarm/time-left'
 import { sourceTrack } from '../../shared/catalog/source-track'
 import { useCatalog } from '../../shared/catalog/useCatalog'
+import { Icon } from '../../shared/components/Icon'
 import { formatWhen } from '../../shared/format'
 import { usePrefs, useT } from '../../shared/i18n/prefs'
+import { songTrack, useMusic } from '../../shared/music/store'
+import type { Track } from '../../shared/types'
 
 export function AlarmSection() {
   const t = useT()
-  const lang = usePrefs((s) => s.lang)
+  const { alarms, awake, add } = useAlarm()
   const edition = usePrefs((s) => s.edition)
-  const { enabled, time, station, next, awake, program } = useAlarm()
   const radios = (useCatalog().data ?? []).filter((s) => s.kind === 'radio')
   // The stations of the language being used come first.
   radios.sort((a, b) => Number(b.edition === edition) - Number(a.edition === edition) || a.name.localeCompare(b.name))
+  const stations = radios.map((s) => ({ track: sourceTrack(s), text: `${s.name} (${s.category === 'music' ? t('cat.music') : s.edition})` }))
+  const songs = useMusic((s) => s.songs).map(songTrack)
   return (
     <>
+      <ul className="mb-3 space-y-3">
+        {alarms.map((alarm, i) => (
+          <AlarmRow key={alarm.id} alarm={alarm} number={i + 1} stations={stations} songs={songs} />
+        ))}
+      </ul>
       <div className="flex flex-wrap items-center gap-3">
-        <input type="time" className="field" aria-label={t('alarmTime')} value={time} onChange={(e) => program({ time: e.target.value })} />
-        <select className="field" aria-label={t('alarmStation')} value={station?.id ?? ''} onChange={(e) => {
-          const chosen = radios.find((s) => s.id === e.target.value)
-          program({ station: chosen ? sourceTrack(chosen) : null })
-        }}>
-          <option value="">{t('chooseStation')}</option>
-          {station && !radios.some((s) => s.id === station.id) && <option value={station.id}>{station.title}</option>}
-          {radios.map((s) => <option key={s.id} value={s.id}>{s.name} ({s.category === 'music' ? t('cat.music') : s.edition})</option>)}
-        </select>
-        <label className="flex items-center gap-2">
-          <input type="checkbox" checked={enabled} disabled={!station || !time} onChange={(e) => program({ enabled: e.target.checked })} />
-          {t('alarmOn')}
-        </label>
+        <button type="button" className="btn-primary" onClick={add}>{t('addAlarm')}</button>
         <label className="flex items-center gap-2">
           <input type="checkbox" checked={awake} onChange={(e) => useAlarm.setState({ awake: e.target.checked })} />
           {t('keepAwake')}
         </label>
       </div>
-      {enabled && next !== null && <p role="status" className="mt-2 text-sm font-semibold">{t('nextAlarm')}: {formatWhen(new Date(next).toISOString(), lang)}</p>}
       <p className="mt-1 text-sm opacity-70">{t('alarmHelp')}</p>
     </>
+  )
+}
+
+interface RowProps {
+  alarm: Alarm
+  number: number
+  stations: { track: Track; text: string }[]
+  songs: Track[]
+}
+
+function AlarmRow({ alarm, number, stations, songs }: RowProps) {
+  const t = useT()
+  const lang = usePrefs((s) => s.lang)
+  const left = useTimeLeft()
+  const { change, remove } = useAlarm()
+  const { id, time, track, enabled, repeat, next } = alarm
+  const choices = [...stations.map((s) => s.track), ...songs]
+  // Something chosen earlier stays selected even if it left the lists.
+  const gone = track && !choices.some((c) => c.id === track.id)
+  return (
+    <li>
+      <div role="group" aria-label={`${t('alarm')} ${number}`} className="card flex flex-wrap items-center gap-3">
+        <input type="time" className="field" aria-label={t('alarmTime')} value={time} onChange={(e) => change(id, { time: e.target.value })} />
+        <select className="field min-w-0 max-w-full" aria-label={t('alarmSound')} value={track?.id ?? ''} onChange={(e) => change(id, { track: choices.find((c) => c.id === e.target.value) ?? null })}>
+          <option value="">{t('chooseSound')}</option>
+          {gone && <option value={track.id}>{track.title}</option>}
+          {songs.length > 0 && (
+            <optgroup label={t('myMusic')}>
+              {songs.map((s) => <option key={s.id} value={s.id}>{s.title}</option>)}
+            </optgroup>
+          )}
+          <optgroup label={t('nav.radio')}>
+            {stations.map((s) => <option key={s.track.id} value={s.track.id}>{s.text}</option>)}
+          </optgroup>
+        </select>
+        <label className="flex items-center gap-2">
+          <input type="checkbox" checked={enabled} disabled={!track || !time} onChange={(e) => change(id, { enabled: e.target.checked })} />
+          {t('alarmOn')}
+        </label>
+        <label className="flex items-center gap-2">
+          <input type="checkbox" checked={repeat} onChange={(e) => change(id, { repeat: e.target.checked })} />
+          {t('alarmRepeat')}
+        </label>
+        <button type="button" className="icon-action" aria-label={t('deleteAlarm')} title={t('deleteAlarm')} onClick={() => remove(id)}>
+          <Icon name="trash" />
+        </button>
+        {enabled && next !== null && <p role="status" className="w-full text-sm font-semibold">{t('nextAlarm')}: {formatWhen(new Date(next).toISOString(), lang)}{left(next)}</p>}
+      </div>
+    </li>
   )
 }
