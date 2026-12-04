@@ -34,13 +34,22 @@ export function MediaPlayer({ track }: { track: Track }) {
     const start = () => {
       if (usePlayer.getState().autoplay) void el.play()?.catch(() => {})
     }
-    if (isHls(track.url) && !el.canPlayType('application/vnd.apple.mpegurl')) {
+    const native = !!el.canPlayType('application/vnd.apple.mpegurl')
+    // Only Apple's own player lets live television go back; elsewhere that takes hls.js, which needs CORS.
+    const rewindable = !!track.video && !!track.live && withCors && !/Apple/.test(navigator.vendor) && 'MediaSource' in window
+    if (isHls(track.url) && (!native || rewindable)) {
       void import('hls.js').then(({ default: Hls }) => {
         if (cancelled) return
+        if (native && !Hls.isSupported()) {
+          el.src = track.url
+          return start()
+        }
         const hls = new Hls()
         // Unlike the native player, this one reports a broken stream here and not on the element.
         hls.on(Hls.Events.ERROR, (_, data) => {
-          if (data.fatal) setFailed(track.url)
+          if (!data.fatal) return
+          if (native && withCors) setNoCors(track.url)
+          else setFailed(track.url)
         })
         hls.loadSource(track.url)
         hls.attachMedia(el)

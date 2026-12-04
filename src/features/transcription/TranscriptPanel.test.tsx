@@ -11,12 +11,13 @@ vi.mock('./engine', () => ({
 }))
 vi.mock('./full', async (original) => ({ ...(await original<object>()), downloadAudio: async () => new Uint8Array(1) }))
 const tapped = vi.fn()
+let heard: { audio: Float32Array; start: number; end: number }[] = []
 vi.mock('./player-tap', () => ({
   TapError: class extends Error {},
   canCapture: (element: object) => 'captureStream' in element,
   playerChunks: async function* () {
     tapped()
-    yield* []
+    yield* heard
   },
 }))
 vi.mock('./sources', () => ({
@@ -93,4 +94,51 @@ it('puts the choices away while it is writing, leaving the room to the text', as
   expect(screen.queryByRole('combobox')).not.toBeInTheDocument()
   await userEvent.click(screen.getByRole('button', { name: 'Stop transcription' }))
   expect(screen.getAllByRole('combobox')).toHaveLength(3)
+})
+
+const radio = { id: 'r', title: 'R', url: 'https://x.test/live.mp3', live: true }
+
+it('goes back in a live radio by replaying what was kept, and returns to the live sound', async () => {
+  usePrefs.setState({ lang: 'en', model: 'tiny' })
+  const played = vi.spyOn(HTMLMediaElement.prototype, 'play').mockResolvedValue()
+  vi.spyOn(HTMLMediaElement.prototype, 'pause').mockImplementation(() => {})
+  URL.createObjectURL = vi.fn(() => 'blob:back')
+  URL.revokeObjectURL = vi.fn()
+  const live = document.createElement('audio')
+  playerElement.current = live
+  render(<TranscriptPanel track={radio} />)
+  await userEvent.click(screen.getByRole('button', { name: 'Transcribe' }))
+  await screen.findByText('Guten Morgen')
+  expect(screen.queryByRole('button', { name: 'Back to live' })).not.toBeInTheDocument()
+  await userEvent.click(screen.getByRole('button', { name: '0:00' }))
+  expect(URL.createObjectURL).toHaveBeenCalled()
+  expect(played).toHaveBeenCalled()
+  expect(live.muted).toBe(true)
+  await userEvent.click(screen.getByRole('button', { name: 'Back to live' }))
+  expect(live.muted).toBe(false)
+  expect(URL.revokeObjectURL).toHaveBeenCalledWith('blob:back')
+  expect(screen.queryByRole('button', { name: 'Back to live' })).not.toBeInTheDocument()
+  playerElement.current = null
+  vi.restoreAllMocks()
+})
+
+it('goes back in live television inside the window the channel offers', async () => {
+  usePrefs.setState({ lang: 'en', model: 'tiny' })
+  vi.spyOn(HTMLMediaElement.prototype, 'play').mockResolvedValue()
+  const video = document.createElement('video')
+  Object.defineProperty(video, 'currentTime', { value: 95, writable: true })
+  Object.defineProperty(video, 'seekable', { value: { length: 1, start: () => 0, end: () => 100 } })
+  Object.assign(video, { captureStream: () => ({}) })
+  playerElement.current = video
+  heard = [{ audio: new Float32Array([0.5]), start: 60, end: 70 }]
+  render(<TranscriptPanel track={{ ...radio, video: true }} />)
+  await userEvent.click(screen.getByRole('button', { name: 'Transcribe' }))
+  await userEvent.click(await screen.findByRole('button', { name: '1:00' }))
+  expect(video.currentTime).toBe(60)
+  expect(video.muted).toBe(false)
+  await userEvent.click(screen.getByRole('button', { name: 'Back to live' }))
+  expect(video.currentTime).toBe(97)
+  heard = []
+  playerElement.current = null
+  vi.restoreAllMocks()
 })

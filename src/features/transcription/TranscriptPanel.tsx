@@ -6,7 +6,8 @@ import { playerElement } from '../../shared/player/element'
 import { usePlayer } from '../../shared/player/store'
 import type { Track } from '../../shared/types'
 import { createEngine } from './engine'
-import { shownLines, useHeardLine, useWordFlow } from './reveal'
+import { currentLine, shownLines, useHeardLine, useWordFlow } from './reveal'
+import { useRewind } from './useRewind'
 import { downloadAudio, transcribeAll } from './full'
 import { canCapture, playerChunks } from './player-tap'
 import { transcribe, type Chunk, type Line } from './session'
@@ -35,9 +36,10 @@ export function TranscriptPanel({ track }: { track: Track }) {
   useEffect(() => () => stop.current(), [])
   // Live capture and the microphone deliver words after they were heard: nothing to wait for.
   const count = useWordFlow(whole ? NONE : lines, !track.live && input !== 'microphone')
-  const heard = useHeardLine(lines, whole)
+  const back = useRewind(track)
+  const heard = useHeardLine(lines, whole || back.where === 'video')
   const visible = whole ? lines : shownLines(lines, count)
-  const current = whole ? heard : visible.length - 1
+  const current = back.where === 'replay' ? currentLine(visible, back.at) : whole || back.where === 'video' ? heard : visible.length - 1
   /** Until when the reader's own scrolling is respected. */
   const reading = useRef(0)
   const hold = () => (reading.current = Date.now() + HOLD)
@@ -63,6 +65,7 @@ export function TranscriptPanel({ track }: { track: Track }) {
     setLines([])
     setWhole(false)
     reading.current = 0
+    back.forget()
     try {
       setStatus(t('loadingModel'))
       const device = await engine.load(MODELS[model].repo, (p) => setStatus(`${t('loadingModel')} ${p}%`))
@@ -91,7 +94,7 @@ export function TranscriptPanel({ track }: { track: Track }) {
         return
       }
       const run = (chunks: AsyncIterable<Chunk>, at: () => number | null) =>
-        transcribe(chunks, {
+        transcribe(track.live ? back.keep(chunks, input === 'microphone') : chunks, {
           recognize: (audio) => engine.recognize(audio, language),
           position: at,
           signal: abort.signal,
@@ -100,8 +103,16 @@ export function TranscriptPanel({ track }: { track: Track }) {
       if (input === 'microphone') return await run(microphoneChunks(position, abort.signal), position)
       const element = playerElement.current
       // Live capture is already in step with playback, so nothing is skipped or held back.
-      const fromPlayer = element ? () => run(playerChunks(element, abort.signal), () => null) : null
-      const direct = () => run(streamChunks(track.url, position() ?? 0, abort.signal), position)
+      const fromPlayer = element
+        ? () => {
+            back.timedBy(true)
+            return run(playerChunks(element, abort.signal), () => null)
+          }
+        : null
+      const direct = () => {
+        back.timedBy(false)
+        return run(streamChunks(track.url, position() ?? 0, abort.signal), position)
+      }
       // Where the player cannot be captured (Safari), reading the address is the way that works.
       const order = input === 'stream' || !(element && canCapture(element)) ? [direct, fromPlayer] : [fromPlayer, direct]
       await withFallback(order.filter((a) => a !== null), () => abort.signal.aborted, () => setStatus(t('tapFallback')))
@@ -149,7 +160,8 @@ export function TranscriptPanel({ track }: { track: Track }) {
           </>
         )}
         {lines.length > 0 && <button className="btn" onClick={save}>{t('export')}</button>}
-        <p role="status" className="text-sm opacity-70">{status}</p>
+        {back.where && <button className="btn-primary" onClick={back.live}>{t('backToLive')}</button>}
+        <p role="status" className="text-sm opacity-70">{back.lost ? t('notKept') : status}</p>
       </div>
       {progress !== null && (
         <div className="mt-2 flex items-center gap-2 text-sm">
@@ -161,9 +173,7 @@ export function TranscriptPanel({ track }: { track: Track }) {
         <ol ref={list} aria-live="polite" aria-relevant="additions" className="transcript" onWheel={hold} onTouchMove={hold} onPointerDown={hold}>
           {visible.map((l, i) => (
             <li key={`${l.start}-${i}`} aria-current={i === current ? 'true' : undefined} className="flex gap-2">
-              {track.live ? <span className="shrink-0 whitespace-nowrap opacity-70">{formatTime(l.start)}</span> : (
-                <button className="link shrink-0 self-start whitespace-nowrap" onClick={() => usePlayer.getState().play(track, Math.floor(l.start))}>{formatTime(l.start)}</button>
-              )}
+              <button className="link shrink-0 self-start whitespace-nowrap" onClick={() => (track.live ? back.to(l.start) : usePlayer.getState().play(track, Math.floor(l.start)))}>{formatTime(l.start)}</button>
               <span lang={language}>{l.text}</span>
             </li>
           ))}

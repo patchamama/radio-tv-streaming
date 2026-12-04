@@ -66,6 +66,7 @@ The Android and iPhone packages open the published web app. The desktop apps bun
 - Radio alarm in the settings: opens a station every day at the chosen time while the app stays open
 - Transcription in the browser with a selectable Whisper model, on the GPU through WebGPU when available; audio never leaves the device
   - Simultaneous: captures the sound the player is producing, live or on demand
+  - Going back live: touch the time of a line; television jumps back inside the window of the channel, radio replays the sound kept since transcription started (last ten minutes)
   - Complete file: downloads the audio and transcribes it with a progress bar while playback continues
 - Audiobooks from LibriVox by language and genre, plus links to other audiobook sites and graded readers
 - News and episode cards with source, picture, summary, date and a play button where audio or video exists
@@ -197,6 +198,7 @@ Every push to `main` runs the tests and publishes the site to GitHub Pages: http
 | My music folded while empty, after the stations | 2.24.1 | Done |
 | Transcript word by word, following the current line; fewer scroll bars in the player | 2.25.0 | Done |
 | Official page when a channel fails; German DW channel offered through its videos | 2.26.0 | Done |
+| Going back in live transcripts, on television and radio | 2.27.0 | Done |
 
 ## Pending
 

@@ -2,6 +2,8 @@ export const LANGS = ['es', 'en', 'de'] as const
 export type Lang = (typeof LANGS)[number]
 
 const es = {
+  backToLive: "Volver al directo",
+  notKept: "Ese momento ya no está disponible",
   noSignal: "Sin señal en vivo: este canal ya no se emite",
   watchVideos: "Ver sus videos",
   officialPage: "Abrir la página oficial",
@@ -302,6 +304,8 @@ const es = {
 export type MessageKey = keyof typeof es
 
 const en: typeof es = {
+  backToLive: "Back to live",
+  notKept: "That moment is no longer available",
   noSignal: "No live signal: this channel is no longer broadcast",
   watchVideos: "Watch its videos",
   officialPage: "Open the official page",
@@ -600,6 +604,8 @@ const en: typeof es = {
 }
 
 const de: typeof es = {
+  backToLive: "Zurück zum Livesignal",
+  notKept: "Dieser Moment ist nicht mehr verfügbar",
   noSignal: "Kein Livesignal: Dieser Sender wird nicht mehr ausgestrahlt",
   watchVideos: "Videos ansehen",
   officialPage: "Offizielle Seite öffnen",
