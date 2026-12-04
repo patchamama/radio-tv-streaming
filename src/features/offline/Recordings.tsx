@@ -14,12 +14,15 @@ import { isPlayable, recordingTrack, useRecordings, type Recording } from '../..
 export function Recordings() {
   const t = useT()
   const items = useRecordings((s) => s.items)
+  const minutes = usePrefs((s) => s.recordMinutes)
   const list = Object.values(items).sort((a, b) => b.at - a.at)
   if (!list.length) return null
   return (
     <section className="mb-4">
       <h3 className="mb-1 font-semibold">{t('savedTexts')} ({list.length})</h3>
-      <p className="mb-2 text-sm opacity-70">{t('recordHelp')}</p>
+      <p className="mb-2 text-sm opacity-70">
+        {t('recordHelp').replace('{minutes}', String(minutes))} <a className="link" href="#settings">{t('transcription')}</a>
+      </p>
       <ul className="cards">
         {list.map((r) => <RecordingCard key={r.id} recording={r} />)}
       </ul>

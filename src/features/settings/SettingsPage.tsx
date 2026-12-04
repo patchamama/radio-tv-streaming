@@ -5,8 +5,6 @@ import { Labeled } from '../../shared/components/Labeled'
 import { soonest, useAlarm } from '../../shared/alarm/store'
 import { useTimeLeft } from '../../shared/alarm/time-left'
 import { usePrefs, useT } from '../../shared/i18n/prefs'
-import { MODELS, type ModelId } from '../../shared/models'
-import { GPU_TRIAL } from '../../shared/speech/engine'
 import { AddSource } from './AddSource'
 import { AlarmSection } from './AlarmSection'
 import { RefreshSources } from './RefreshSources'
@@ -19,6 +17,7 @@ import { ShareSection } from './ShareSection'
 import { SourcesSection } from './SourcesSection'
 import { ThemeSection } from './ThemeSection'
 import { VersionSection } from './VersionSection'
+import { TranscriptionSection } from './TranscriptionSection'
 import { VaultSection } from './VaultSection'
 
 function Block({ title, icon, children }: { title: string; icon: IconName; children: ReactNode }) {
@@ -32,10 +31,9 @@ function Block({ title, icon, children }: { title: string; icon: IconName; child
 
 export function SettingsPage() {
   const t = useT()
-  const { model, setModel } = usePrefs()
   const left = useTimeLeft()
   const first = useAlarm((s) => soonest(s.alarms))
-  const { playerPosition, setPlayerPosition, playerInCard, showEmpty, gpu } = usePrefs()
+  const { playerPosition, setPlayerPosition, playerInCard, showEmpty } = usePrefs()
   return (
     <>
       <Block icon="data" title={t('version')}><VersionSection /></Block>
@@ -68,21 +66,7 @@ export function SettingsPage() {
       <Block icon="phone" title={t('openOnPhone')}><ShareSection /></Block>
       <Block icon="key" title={t('accounts')}><VaultSection /></Block>
       <Block icon="plus" title={t('customSources')}><SourcesSection /></Block>
-      <Block icon="text" title={t('transcription')}>
-        <select className="field" aria-label={t('model')} value={model} onChange={(e) => setModel(e.target.value as ModelId)}>
-          {Object.entries(MODELS).map(([id, m]) => (
-            <option key={id} value={id}>{m.label} — {m.mb[0]} MB (CPU) / {m.mb[1]} MB (GPU)</option>
-          ))}
-        </select>
-        <label className="mt-2 flex items-center gap-2 text-sm">
-          <input type="checkbox" checked={gpu} onChange={(e) => {
-            // Switching it on again gives a device another chance.
-            localStorage.removeItem(GPU_TRIAL)
-            usePrefs.setState({ gpu: e.target.checked })
-          }} />
-          {t('useGpu')}
-        </label>
-      </Block>
+      <Block icon="text" title={t('transcription')}><TranscriptionSection /></Block>
     </>
   )
 }

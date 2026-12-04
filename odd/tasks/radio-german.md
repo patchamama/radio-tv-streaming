@@ -120,6 +120,8 @@ Static web app to listen/watch information in German (plus en-GB, en-US, es-ES, 
 - S116: "agrega a la sección de TV, ARD y ZDF con su acceso a la mediathek." (T91)
 - S117: "se puede pasar la alarma al worker y así se asegura uno que funcione aunque el teléfono esté bloqueado?" answered no; accepted alternative: "me gusta mucho la idea del modo noche, hazlo." (T92)
 - S118: "Cuando esté en modo guardar y transcribir, deseo que aparezca un timer con el tiempo que se está grabando" (T93)
+- S119: "En la parte de caché, debe de ir actualizándose el tiempo que lleva grabando" (T93; already met by 2.31.0, checked in Chromium)
+- S120: "Y pon en settings que se defina el tiempo máximo de grabación y por defecto una hora, más el modelo a usar para la transcripción" (T94)
 - S9: app version shown in the frontend banner and matching git tag `vX.Y.Z`; no `.claude/` in commits; no AI co-author.
 
 ## Tasks
@@ -210,6 +212,7 @@ Static web app to listen/watch information in German (plus en-GB, en-US, es-ES, 
 | T91 | v2.29.0 Das Erste and ZDF | S116 | inline | done (tag v2.29.0) |
 | T92 | v2.30.0 night mode | S117 | inline | done (tag v2.30.0) |
 | T93 | v2.31.0 recording timer | S118 | inline | done (tag v2.31.0) |
+| T94 | v2.32.0 recording length and model in settings | S120 | inline | done (tag v2.32.0) |
 | T1 | v0.1.0 skeleton, i18n, banner, catalog, live radio, player | S1,S3,S9 | inline | done 31e3826 (RED/GREEN, v0.1.0) |
 | T2 | v0.2.0 aggregator, news, podcasts, filters | S1,S3,S4 | inline | done (tag v0.2.0) |
 | T3 | v0.3.0 live TV, YouTube views, unified search | S1,S8 | inline | done 469d73f (tag v0.3.0) |
@@ -287,3 +290,5 @@ Static web app to listen/watch information in German (plus en-GB, en-US, es-ES, 
 - L64: S113-S116 logged while implementing. Model download checked in Chromium: after a complete download a reload makes no request to the model servers; losses came from stopping mid download and the cache loading looked like a download. Verified: radio, ZDF, 3sat and episode recordings with German text; playback in step; background saving on pause; ARD and ZDF live and libraries; headline note and touch window; paging on news and audiobooks; Android user agent with q4 encoder gives text like the Mac one. Not verified: real iPhone, Android or Safari.
 - L65: S117 logged. A faint noise loops in the player element, which the alarm then reuses; the clock is also checked on the sound's own time reports, and an interruption is retried and announced. Verified in Chromium with an alarm 25 s ahead (silence, interruption, resume, change to Deutschlandfunk). Not verified with a locked phone: only the user's device can tell.
 - L66: S118 logged. Timer on the card, in the player and in the offline list; a broadcast counts with the clock, a file the sound already saved. Verified in Chromium (0:03, 0:08, 0:12).
+- L67: S119 logged. Offline list timer seen advancing (0:01, 0:07, 0:37); the site still served 2.30.0 when asked.
+- L68: S120 logged. Settings, Transcription: model (live and saved) and longest broadcast recording, 15 min to 4 h, 60 min by default; each recording keeps the limit it started with. Verified in Chromium (default 60, 120 kept after reload, recording limit 7200 s).

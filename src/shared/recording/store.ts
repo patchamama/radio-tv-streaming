@@ -10,8 +10,10 @@ import { capture } from './capture'
 import { getLines, getPiece, putLines, putPiece, RECORDING_ADDRESS, removeFiles } from './files'
 import { keepAwake } from './wake'
 
-/** A broadcast is saved for at most this long. */
+/** A broadcast is saved for at most this long, unless chosen otherwise in the settings. */
 export const LIVE_LIMIT = 3600
+/** The lengths offered there, in minutes. */
+export const RECORD_MINUTES = [15, 30, 60, 120, 180, 240]
 /** A broadcast still being saved can be played once this much of it is kept. */
 export const PLAYABLE = 180
 
@@ -31,6 +33,8 @@ export interface Recording {
   text: 'on' | 'done' | 'paused' | 'failed'
   /** Parts already written down. */
   written: number
+  /** Seconds after which a broadcast stops being saved; absent in older recordings. */
+  limit?: number
 }
 
 export const isPlayable = (r: Recording) => r.starts.length > 0 && (r.capture !== 'on' || r.seconds >= PLAYABLE)
@@ -161,14 +165,14 @@ export const useRecordings = create<State>()(
         lines: {},
         failed: {},
         model: null,
-        start: (track, language, limit = LIVE_LIMIT) => {
+        start: (track, language, limit = usePrefs.getState().recordMinutes * 60) => {
           const going = Object.values(get().items).find((r) => r.capture === 'on' && r.track.url === track.url)
           if (going) return going.id
           const id = `${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 7)}`
           const abort = new AbortController()
           running.set(id, abort)
           set((s) => ({
-            items: { ...s.items, [id]: { id, track, at: Date.now(), language, seconds: 0, starts: [], type: 'audio/mpeg', capture: 'on', text: 'on', written: 0 } },
+            items: { ...s.items, [id]: { id, track, at: Date.now(), language, seconds: 0, starts: [], type: 'audio/mpeg', capture: 'on', text: 'on', written: 0, limit } },
             failed: { ...s.failed, [track.url]: false },
           }))
           void save(id, abort, limit)

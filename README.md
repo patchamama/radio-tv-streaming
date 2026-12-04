@@ -72,7 +72,8 @@ The Android and iPhone packages open the published web app. The desktop apps bun
   - Phones use the graphics processor with lighter weights, and fall back to the processor if that closed the page
 - Saving with transcript, from any card whose audio has an address of its own (radio, television, episodes, files)
   - A running timer shows how long is being recorded
-  - Broadcasts are saved for up to one hour and can be played after three minutes while saving goes on
+  - Broadcasts are saved for up to one hour by default (15 minutes to 4 hours, chosen in the settings, next to the transcription model)
+  - A recording can be played after three minutes while saving goes on
   - Pausing, going back or closing a broadcast being transcribed goes on saving it in the background
   - Saved recordings have their own colour, play with the text in step, and are listed with the offline copies
 - Lists load more by themselves when their end comes near
@@ -215,6 +216,7 @@ Every push to `main` runs the tests and publishes the site to GitHub Pages: http
 | Saving audio with its transcript; automatic paging; headline notes; Das Erste and ZDF; the speech model kept ready | 2.29.0 | Done |
 | Night mode, so the alarm can sound with the phone locked | 2.30.0 | Done |
 | Running timer while something is being saved with its transcript | 2.31.0 | Done |
+| Settings for the longest recording and the transcription model | 2.32.0 | Done |
 
 ## Pending
 

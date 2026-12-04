@@ -2,6 +2,9 @@ export const LANGS = ['es', 'en', 'de'] as const
 export type Lang = (typeof LANGS)[number]
 
 const es = {
+  modelNote: "Vale para transcribir en vivo y para lo que se guarda. Uno mayor entiende mejor, pero es más lento y ocupa más. Cada modelo se descarga una sola vez.",
+  recordLongest: "Tiempo máximo de grabación de una transmisión",
+  recordLongestNote: "Se aplica a las grabaciones que empiecen desde ahora. Una hora ocupa unos 60 MB.",
   recordingTime: "Tiempo grabado",
   nightMode: "Modo noche",
   startNight: "Activar modo noche",
@@ -26,7 +29,7 @@ const es = {
   deleteRecording: "Borrar grabación",
   showText: "Texto",
   playableLater: "se puede escuchar a partir de 3 minutos",
-  recordHelp: "Sigue guardando mientras la aplicación esté abierta. En el teléfono, el sistema puede detenerla si queda oculta y sin sonido. Las transmisiones se guardan hasta una hora.",
+  recordHelp: "Sigue guardando mientras la aplicación esté abierta. En el teléfono, el sistema puede detenerla si queda oculta y sin sonido. Las transmisiones se guardan hasta {minutes} minutos.",
   useGpu: "Usar el procesador gráfico para transcribir",
   showEmpty: "Mostrar secciones sin contenido",
   followLast: "Seguir la última línea",
@@ -332,6 +335,9 @@ const es = {
 export type MessageKey = keyof typeof es
 
 const en: typeof es = {
+  modelNote: "Used for live transcripts and for what is saved. A larger one understands better but is slower and takes more room. Each model is downloaded only once.",
+  recordLongest: "Longest recording of a broadcast",
+  recordLongestNote: "Applies to recordings started from now on. One hour takes about 60 MB.",
   recordingTime: "Time recorded",
   nightMode: "Night mode",
   startNight: "Start night mode",
@@ -356,7 +362,7 @@ const en: typeof es = {
   deleteRecording: "Delete recording",
   showText: "Text",
   playableLater: "can be played from 3 minutes on",
-  recordHelp: "Saving goes on while the app is open. A phone may stop it when it is hidden and silent. Broadcasts are saved for up to one hour.",
+  recordHelp: "Saving goes on while the app is open. A phone may stop it when it is hidden and silent. Broadcasts are saved for up to {minutes} minutes.",
   useGpu: "Use the graphics processor to transcribe",
   showEmpty: "Show sections without content",
   followLast: "Follow the last line",
@@ -660,6 +666,9 @@ const en: typeof es = {
 }
 
 const de: typeof es = {
+  modelNote: "Gilt für Live-Transkripte und für Gespeichertes. Ein größeres versteht besser, ist aber langsamer und braucht mehr Platz. Jedes Modell wird nur einmal geladen.",
+  recordLongest: "Längste Aufnahme einer Sendung",
+  recordLongestNote: "Gilt für ab jetzt gestartete Aufnahmen. Eine Stunde belegt etwa 60 MB.",
   recordingTime: "Aufnahmezeit",
   nightMode: "Nachtmodus",
   startNight: "Nachtmodus starten",
@@ -684,7 +693,7 @@ const de: typeof es = {
   deleteRecording: "Aufnahme löschen",
   showText: "Text",
   playableLater: "ab 3 Minuten abspielbar",
-  recordHelp: "Gespeichert wird, solange die App offen ist. Ein Telefon kann sie anhalten, wenn sie verdeckt und stumm ist. Sendungen werden bis zu einer Stunde gespeichert.",
+  recordHelp: "Gespeichert wird, solange die App offen ist. Ein Telefon kann sie anhalten, wenn sie verdeckt und stumm ist. Sendungen werden bis zu {minutes} Minuten gespeichert.",
   useGpu: "Grafikprozessor zum Transkribieren nutzen",
   showEmpty: "Bereiche ohne Inhalt anzeigen",
   followLast: "Der letzten Zeile folgen",

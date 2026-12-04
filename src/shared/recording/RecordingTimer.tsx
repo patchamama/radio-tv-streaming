@@ -15,7 +15,7 @@ export function RecordingTimer({ recording: r }: { recording: Recording }) {
     const tick = setInterval(() => setNow(Date.now()), 1000)
     return () => clearInterval(tick)
   }, [r.track.live])
-  const seconds = r.track.live ? Math.min(LIVE_LIMIT, Math.max(r.seconds, (now - r.at) / 1000)) : r.seconds
+  const seconds = r.track.live ? Math.min(r.limit ?? LIVE_LIMIT, Math.max(r.seconds, (now - r.at) / 1000)) : r.seconds
   return (
     // Not announced by screen readers every second: it is read when looked for.
     <span role="timer" aria-live="off" aria-label={t('recordingTime')} className="recording-timer">
