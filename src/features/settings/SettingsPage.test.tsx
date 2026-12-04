@@ -1,6 +1,7 @@
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
 import { render, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
+import { useSubscriptions } from '../../shared/catalog/subscriptions'
 import { usePrefs } from '../../shared/i18n/prefs'
 import { alive, useLibrary } from '../../shared/library/store'
 import { useSecrets } from '../../shared/secrets'
@@ -42,3 +43,11 @@ it('stores accounts encrypted and keeps them locked after locking', async () => 
   await userEvent.click(screen.getByRole('button', { name: 'Lock' }))
   expect(screen.queryByRole('button', { name: 'Sync now' })).not.toBeInTheDocument()
 }, 20_000)
+
+it('drops the lists of the repositories when the vault is deleted', async () => {
+  localStorage.setItem('rg-vault', '{}')
+  useSubscriptions.setState({ repos: { old: [] } })
+  renderPage()
+  await userEvent.click(screen.getByRole('button', { name: 'Delete vault' }))
+  expect(useSubscriptions.getState().repos).toEqual({})
+})

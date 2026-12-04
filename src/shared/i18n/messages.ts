@@ -2,6 +2,7 @@ export const LANGS = ['es', 'en', 'de'] as const
 export type Lang = (typeof LANGS)[number]
 
 const es = {
+  reposSkipped: "Los repositorios no se actualizaron: la bóveda está bloqueada.",
   sourcesTitle: "Fuentes",
   updateSources: "Actualizar fuentes",
   sourcesUpdated: "Fuentes actualizadas",
@@ -238,6 +239,7 @@ const es = {
 export type MessageKey = keyof typeof es
 
 const en: typeof es = {
+  reposSkipped: "The repositories were not updated: the vault is locked.",
   sourcesTitle: "Sources",
   updateSources: "Update sources",
   sourcesUpdated: "Sources updated",
@@ -472,6 +474,7 @@ const en: typeof es = {
 }
 
 const de: typeof es = {
+  reposSkipped: "Die Repositorys wurden nicht aktualisiert: Der Tresor ist gesperrt.",
   sourcesTitle: "Quellen",
   updateSources: "Quellen aktualisieren",
   sourcesUpdated: "Quellen aktualisiert",

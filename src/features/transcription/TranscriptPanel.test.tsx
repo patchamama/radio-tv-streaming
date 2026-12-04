@@ -1,6 +1,7 @@
 import { render, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { usePrefs } from '../../shared/i18n/prefs'
+import { playerElement } from '../../shared/player/element'
 import { TranscriptPanel } from './TranscriptPanel'
 
 const close = vi.fn()
@@ -8,9 +9,14 @@ vi.mock('./engine', () => ({
   createEngine: () => ({ load: async () => 'wasm', recognize: async () => 'Guten Morgen', recognizeTimed: async () => [{ start: 1, end: 2, text: 'Alles' }], close }),
 }))
 vi.mock('./full', async (original) => ({ ...(await original<object>()), downloadAudio: async () => new Uint8Array(1) }))
+const tapped = vi.fn()
 vi.mock('./player-tap', () => ({
   TapError: class extends Error {},
-  playerChunks: async function* () {},
+  canCapture: (element: object) => 'captureStream' in element,
+  playerChunks: async function* () {
+    tapped()
+    yield* []
+  },
 }))
 vi.mock('./sources', () => ({
   streamChunks: async function* () {
@@ -39,4 +45,15 @@ it('transcribes the whole file and shows it when ready', async () => {
   await userEvent.click(screen.getByRole('button', { name: 'Transcribe' }))
   expect(await screen.findByText('Alles')).toBeInTheDocument()
   expect(screen.getByText('Transcript ready')).toBeInTheDocument()
+})
+
+it('reads the address first where the browser cannot capture the player, as Safari', async () => {
+  usePrefs.setState({ lang: 'en', model: 'tiny' })
+  playerElement.current = document.createElement('audio')
+  tapped.mockClear()
+  render(<TranscriptPanel track={{ id: 'a', title: 'A', url: 'https://x.test/a.mp3', live: false }} />)
+  await userEvent.click(screen.getByRole('button', { name: 'Transcribe' }))
+  expect(await screen.findByText('Guten Morgen')).toBeInTheDocument()
+  expect(tapped).not.toHaveBeenCalled()
+  playerElement.current = null
 })

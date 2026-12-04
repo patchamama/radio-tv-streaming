@@ -7,7 +7,7 @@ import { usePlayer } from '../../shared/player/store'
 import type { Track } from '../../shared/types'
 import { createEngine } from './engine'
 import { downloadAudio, transcribeAll } from './full'
-import { playerChunks } from './player-tap'
+import { canCapture, playerChunks } from './player-tap'
 import { transcribe, type Chunk, type Line } from './session'
 import { withFallback } from './fallback'
 import { audioDuration, fileChunks, microphoneChunks, streamChunks } from './sources'
@@ -83,7 +83,8 @@ export function TranscriptPanel({ track }: { track: Track }) {
       // Live capture is already in step with playback, so nothing is skipped or held back.
       const fromPlayer = element ? () => run(playerChunks(element, abort.signal), () => null) : null
       const direct = () => run(streamChunks(track.url, position() ?? 0, abort.signal), position)
-      const order = input === 'stream' ? [direct, fromPlayer] : [fromPlayer, direct]
+      // Where the player cannot be captured (Safari), reading the address is the way that works.
+      const order = input === 'stream' || !(element && canCapture(element)) ? [direct, fromPlayer] : [fromPlayer, direct]
       await withFallback(order.filter((a) => a !== null), () => abort.signal.aborted, () => setStatus(t('tapFallback')))
     } catch (error) {
       if (!abort.signal.aborted) {

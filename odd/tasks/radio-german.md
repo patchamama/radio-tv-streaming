@@ -74,6 +74,7 @@ Static web app to listen/watch information in German (plus en-GB, en-US, es-ES, 
 - S70: "si se maximiza un video de youtube, no se muestra más los subtitulos, por otro lado, en videos de youtube debe de mostrarse el icono de youtube" (T50)
 - S71: "al reproducirse un medio, debe de registrarse cada cierto tiempo, ejemplo, 10 segundos en el historial la última posición y si se pulsa en el historial en ese video, revisa que se empiece a reproducir a partir de la última posición." (T51)
 - S72: "agregar botón u oopción de actualizar que permita actualizar fuentes en la app existentes, lo que permita descargar nuevamente las fuentes." (T52)
+- S73: "Al actualizarse una fuente que contiene un listado de YouTube, el listado después no se actualiza en la app (playlist). También, en la app cuando se elige la transcripción, al descargar el modelo después al empezar la transcripción se va a otra pantalla y no funciona usando safari" (T53, T54)
 - S9: app version shown in the frontend banner and matching git tag `vX.Y.Z`; no `.claude/` in commits; no AI co-author.
 
 ## Tasks
@@ -123,6 +124,8 @@ Static web app to listen/watch information in German (plus en-GB, en-US, es-ES, 
 | T50 | v2.4.1 subtitles in large video; YouTube sign | S70 | inline | done (tag v2.5.0) |
 | T51 | v2.5.0 saved position in the history and continue from it | S71 | inline | done (tag v2.5.0) |
 | T52 | v2.6.0 update sources button in settings | S72 | inline | done (tag v2.6.0) |
+| T53 | v2.6.1 lists refreshed in the repository; stale lists of deleted accounts removed | S73 | inline | done (tag v2.6.1) |
+| T54 | v2.6.1 transcription in Safari | S73 | inline | done (tag v2.6.1) |
 | T1 | v0.1.0 skeleton, i18n, banner, catalog, live radio, player | S1,S3,S9 | inline | done 31e3826 (RED/GREEN, v0.1.0) |
 | T2 | v0.2.0 aggregator, news, podcasts, filters | S1,S3,S4 | inline | done (tag v0.2.0) |
 | T3 | v0.3.0 live TV, YouTube views, unified search | S1,S8 | inline | done 469d73f (tag v0.3.0) |
@@ -170,3 +173,4 @@ Static web app to listen/watch information in German (plus en-GB, en-US, es-ES, 
 - L34: S70 logged. Not reproduced in Chromium with the app's large size (subtitles stayed in 12 of 12 samples, selector visible at 1366x700, 390x844 and 844x390); YouTube full screen could not be engaged headless. Hardened: the large layout keeps bar and subtitles inside the window, and the chosen subtitles are asked for again after full screen or size changes. Awaiting the user's confirmation on their device.
 - L35: S71 logged. The player saves every 5 s and on pause; YouTube videos every 10 s, on pause and on closing. ARTE and RTVE frames do not tell their position. Within 15 s of the end counts as finished.
 - L36: S72 logged. Downloads sources.json and the feeds past the browser and worker copies, re-reads connected repositories (asking for the master password when locked) and refreshes open queries. The published feeds themselves are renewed by the scheduled aggregator.
+- L37: S73 logged. List: the private repository holds a snapshot made by update.py; it was behind YouTube (German-Buch 7, now 10) and was re-read and pushed. An automatic workflow for it was blocked by the permission classifier and is left for the user to decide. Safari: reproduced in WebKit 26 (desktop and iPhone profile): the default player capture hung after the model loaded because the audio context stays suspended; now the address is read first. The jump to another screen was not reproduced; likely cause (assumption) is Safari reloading the page for graphics memory, so iPhone and iPad use the processor. Not tried on a real iPhone.

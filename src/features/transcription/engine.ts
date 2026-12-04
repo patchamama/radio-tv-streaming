@@ -1,7 +1,12 @@
 import type { Line } from './session'
 import type { Reply, Request } from './worker'
 
+/** iPads present themselves as Macs with a touch screen. */
+const isAppleMobile = () => /iPhone|iPad|iPod/.test(navigator.userAgent) || (/Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints > 1)
+
 async function hasGpu() {
+  // On iPhone and iPad the memory the model takes on the graphics processor makes Safari reload the page.
+  if (isAppleMobile()) return false
   const gpu = (navigator as { gpu?: { requestAdapter: () => Promise<unknown> } }).gpu
   return !!(await gpu?.requestAdapter().catch(() => null))
 }

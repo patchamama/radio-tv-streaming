@@ -160,6 +160,7 @@ Every push to `main` runs the tests and publishes the site to GitHub Pages: http
 | YouTube sign; subtitles kept in large and full screen video | 2.5.0 | Done |
 | Saved positions in the history, continued when chosen | 2.5.0 | Done |
 | Update sources button | 2.6.0 | Done |
+| Transcription works in Safari; stale repository lists removed | 2.6.1 | Done |
 
 ## Pending
 

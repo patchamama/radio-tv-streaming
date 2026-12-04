@@ -86,3 +86,21 @@ it('names what could not be updated and keeps the sources it had', async () => {
   await update()
   expect(await screen.findByText(/could not be downloaded/)).toBeInTheDocument()
 })
+
+it('removes lists left behind by deleted accounts, which would hide the new ones', async () => {
+  await withRepo()
+  useSubscriptions.setState({ repos: { gone: [source('mine') as never], r: [source('mine') as never] } })
+  render(<App />)
+  repo = [source('mine'), source('another')]
+  await update()
+  await screen.findByText('Sources updated: 3')
+  expect(Object.keys(useSubscriptions.getState().repos)).toEqual(['r'])
+})
+
+it('says that locked repositories were left as they were', async () => {
+  await withRepo()
+  useSecrets.getState().lock()
+  render(<App />)
+  await update()
+  expect(await screen.findByText(/repositories were not updated/)).toBeInTheDocument()
+})

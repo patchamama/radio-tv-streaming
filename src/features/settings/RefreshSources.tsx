@@ -34,7 +34,13 @@ export function RefreshSources() {
       const catalog = await fetchJson<Source[]>(dataUrl('sources.json'), fresh)
       // A language without headlines must not stop the others.
       await Promise.allSettled(EDITIONS.map((edition) => fetchJson(dataUrl(`feeds/${edition}.json`), fresh)))
-      const repositories = (useSecrets.getState().accounts ?? []).filter((a) => a.platform === 'github' && a.fields.use === 'sources')
+      const accounts = useSecrets.getState().accounts
+      if (accounts) {
+        // A list whose account is gone is never read again and would hide a newer one.
+        const kept = new Set(accounts.map((a) => a.id))
+        for (const id of Object.keys(useSubscriptions.getState().repos)) if (!kept.has(id)) useSubscriptions.getState().drop(id)
+      } else if (subscribed) problems.push(t('reposSkipped'))
+      const repositories = (accounts ?? []).filter((a) => a.platform === 'github' && a.fields.use === 'sources')
       for (const account of repositories) {
         await loadRepo(account).catch((error: Error) => problems.push(`${account.label}: ${error.message}`))
       }

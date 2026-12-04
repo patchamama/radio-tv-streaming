@@ -52,7 +52,7 @@ export function VaultSection() {
       >
         <input className="field" type="password" autoComplete="current-password" minLength={8} required aria-label={t('masterPassword')} placeholder={t('masterPassword')} value={password} onChange={(e) => setPassword(e.target.value)} />
         <button className="btn-primary">{t('unlock')}</button>
-        {hasVault() && <button type="button" className="btn" onClick={() => { forget(); setMessage('') }}>{t('forget')}</button>}
+        {hasVault() && <button type="button" className="btn" onClick={() => { forget(); useSubscriptions.setState({ repos: {} }); setMessage('') }}>{t('forget')}</button>}
         <p role="status" className="w-full text-sm">{message}</p>
       </form>
     )

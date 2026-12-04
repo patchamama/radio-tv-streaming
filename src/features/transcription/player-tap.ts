@@ -12,7 +12,18 @@ export class TapError extends Error {}
 // A media element can only ever be connected to one MediaElementSource.
 const elementSources = new WeakMap<HTMLMediaElement, { context: AudioContext; node: MediaElementAudioSourceNode }>()
 
-function connect(element: Capturable): { context: AudioContext; node: AudioNode; release: () => void } {
+/** Whether the player's sound can be copied; Safari only allows rerouting it. */
+export const canCapture = (element: HTMLMediaElement) => !!((element as Capturable).captureStream ?? (element as Capturable).mozCaptureStream)
+
+/** Safari keeps a context made after the model loaded asleep, and its "resume" never answers. */
+async function wake(context: AudioContext) {
+  let timer: ReturnType<typeof setTimeout> | undefined
+  await Promise.race([context.resume().catch(() => {}), new Promise((done) => (timer = setTimeout(done, 2000)))])
+  clearTimeout(timer)
+  return context.state !== 'suspended'
+}
+
+async function connect(element: Capturable): Promise<{ context: AudioContext; node: AudioNode; release: () => void }> {
   // Without CORS the browser hands out silence, and rerouting the element would mute it.
   if (element.dataset.cors !== 'yes') throw new TapError('The player audio cannot be read for this source')
   const capture = element.captureStream ?? element.mozCaptureStream
@@ -20,6 +31,7 @@ function connect(element: Capturable): { context: AudioContext; node: AudioNode;
     const tracks = capture.call(element).getAudioTracks()
     if (!tracks.length) throw new TapError('No audio is playing yet')
     const context = new AudioContext()
+    await context.resume()
     const node = context.createMediaStreamSource(new MediaStream(tracks))
     return { context, node, release: () => void context.close() }
   }
@@ -27,6 +39,11 @@ function connect(element: Capturable): { context: AudioContext; node: AudioNode;
   let source = elementSources.get(element)
   if (!source) {
     const context = new AudioContext()
+    // Rerouting into a sleeping context would also silence the player.
+    if (!(await wake(context))) {
+      void context.close()
+      throw new TapError('The browser does not let the player audio be read')
+    }
     source = { context, node: context.createMediaElementSource(element) }
     source.node.connect(context.destination)
     elementSources.set(element, source)
@@ -37,8 +54,7 @@ function connect(element: Capturable): { context: AudioContext; node: AudioNode;
 
 /** Transcribes exactly what the player is producing, so text and sound stay together. */
 export async function* playerChunks(element: HTMLMediaElement, signal: AbortSignal): AsyncGenerator<Chunk> {
-  const { context, node, release } = connect(element)
-  await context.resume()
+  const { context, node, release } = await connect(element)
   const split = createSplitter(context.sampleRate, 4, 9)
   const queue: Chunk[] = []
   let wake: () => void = () => {}
