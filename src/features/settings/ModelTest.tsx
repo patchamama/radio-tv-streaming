@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { usePrefs, useT } from '../../shared/i18n/prefs'
 import { MODELS, type ModelId } from '../../shared/models'
+import { Patience } from '../../shared/components/Patience'
 import { ProgressBar } from '../../shared/speech/ProgressBar'
 import { measure, recommended, takeSample, verdict, type Result } from './model-test'
 
@@ -53,6 +54,7 @@ export function ModelTest() {
               </div>
               {busy === id && <ProgressBar value={percent / 100} label={t('testing')} />}
               {busy === id && <p role="status">{t('testing')}</p>}
+              {busy === id && <Patience label={`${t('testing')} ${label}`} />}
               {failed === id && <p role="alert">{t('testFailed')}</p>}
               {result && (
                 <>

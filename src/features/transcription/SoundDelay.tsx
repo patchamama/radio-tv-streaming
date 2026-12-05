@@ -1,4 +1,5 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useState, type ReactNode } from 'react'
+import { Patience } from '../../shared/components/Patience'
 import { usePrefs, useT } from '../../shared/i18n/prefs'
 
 const MOST = 30
@@ -28,14 +29,21 @@ export function SoundStartsIn({ seconds }: { seconds: number }) {
     const timer = setInterval(() => setLeft((l) => Math.max(0, l - 1)), 1000)
     return () => clearInterval(timer)
   }, [])
-  return left > 0 ? <p className="hint">{t('preparingSound').replace('{seconds}', String(left))}</p> : null
+  if (left <= 0) return null
+  const text = t('preparingSound').replace('{seconds}', String(left))
+  return (
+    <>
+      <p className="hint">{text}</p>
+      <Patience label={text} />
+    </>
+  )
 }
 
 /**
  * The delay there is right now. `late` is how late the sound plays, and `lead` how long before its
  * sound the last line was there; negative when it came after.
  */
-export function DelayNow({ late, lead, picture }: { late: number | null; lead: number | null; picture?: boolean }) {
+export function DelayNow({ late, lead, picture, children }: { late: number | null; lead: number | null; picture?: boolean; children?: ReactNode }) {
   const t = useT()
   const text = lead === null ? null : Math.round(lead)
   return (
@@ -43,6 +51,7 @@ export function DelayNow({ late, lead, picture }: { late: number | null; lead: n
       {/* A held picture and its sound stay together: only the text has something to say. */}
       {!picture && <p role="status" className={late === null ? 'sync-chip' : 'sync-chip is-late'}>{late === null ? t('noDelay') : t('delayed').replace('{seconds}', String(late))}</p>}
       {text !== null && <p className={`sync-chip tabular-nums ${text < 0 ? 'is-behind' : 'is-ahead'}`}>{t(text < 0 ? 'textAfter' : 'textBefore').replace('{seconds}', String(Math.abs(text)))}</p>}
+      {children}
     </div>
   )
 }

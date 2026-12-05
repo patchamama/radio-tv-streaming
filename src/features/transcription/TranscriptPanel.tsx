@@ -1,5 +1,10 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { Icon } from '../../shared/components/Icon'
+import { Patience } from '../../shared/components/Patience'
+import { isFramed } from '../../shared/player/framed'
+import { useKeepWriting } from './keep'
+import { createHealth } from './health'
+import { Reserve } from './ReserveChip'
 import { formatTime } from '../../shared/format'
 import { createWatch, smallerModel } from '../../shared/speech/adapt'
 import { ProgressBar } from '../../shared/speech/ProgressBar'
@@ -36,8 +41,8 @@ const NONE: Line[] = []
 export function TranscriptPanel({ track }: { track: Track }) {
   const t = useT()
   const model = usePrefs((s) => s.model)
-  const [language, setLanguage] = useState('de')
-  const [input, setInput] = useState<'player' | 'stream' | 'microphone'>('player')
+  const [language, setLanguage] = useState(() => useKeepWriting.getState().language)
+  const [input, setInput] = useState(() => useKeepWriting.getState().input)
   const [mode, setMode] = useState<'live' | 'full'>('live')
   const [progress, setProgress] = useState<number | null>(null)
   const [running, setRunning] = useState(false)
@@ -70,6 +75,14 @@ export function TranscriptPanel({ track }: { track: Track }) {
   /** Seconds the sound is playing late; null when it is not. */
   const [late, setLate] = useState<number | null>(null)
   const [held, setHeld] = useState(false)
+  /** How far the text got, and the second being heard, to tell the reserve between them. */
+  const upTo = useRef<number>(null)
+  const heardAt = useRef<() => number | null>(() => null)
+  const ranOut = useRef(() => {})
+  const reserve = useCallback(() => {
+    const heard = heardAt.current()
+    return heard === null || upTo.current === null ? null : upTo.current - heard
+  }, [])
 
   useEffect(() => () => stop.current(), [])
   // Pausing, going back or closing a broadcast being written down loses what is sent meanwhile:
@@ -90,8 +103,13 @@ export function TranscriptPanel({ track }: { track: Track }) {
     heardBefore.current = sounding
   }, [sounding])
   useEffect(() => () => {
+    const next = usePlayer.getState().track
     // Only when the player lets go of the track: stopping the transcription says to stop.
-    if (usePlayer.getState().track?.url !== track.url) carryOn.current?.()
+    if (next?.url === track.url) return
+    // On another broadcast the writing goes on there; anything else ends it.
+    if (useKeepWriting.getState().wanted && next?.live && !isFramed(next)) return
+    if (useKeepWriting.getState().wanted) useKeepWriting.setState({ wanted: false })
+    carryOn.current?.()
   }, [track.url])
   const kept = useRecordings((s) => Object.values(s.items).find((r) => r.capture === 'on' && r.track.url === track.url))
   // Live capture and the microphone deliver words after they were heard: nothing to wait for.
@@ -145,6 +163,9 @@ export function TranscriptPanel({ track }: { track: Track }) {
       holding.current = waiting
       setHeld(waiting)
     }
+    useKeepWriting.setState({ wanted: track.live, language, input })
+    upTo.current = null
+    heardAt.current = () => null
     setRunning(true)
     setLines([])
     setLead(null)
@@ -214,8 +235,18 @@ export function TranscriptPanel({ track }: { track: Track }) {
         delay.current.set(longer + usePrefs.getState().syncExtra)
         usePrefs.setState({ syncDelay: longer })
       }
-      let using = model
+      heardAt.current = () => {
+        const own = relay.current?.heard()
+        if (own !== undefined) return own < 0 ? null : own
+        if (!element || input === 'microphone') return null
+        if (hold && (picture || !track.live)) return element.currentTime
+        return copying && delay.current?.seconds != null ? element.currentTime - delay.current.seconds : null
+      }
+      // The chosen model may have been changed on the way here, so it is read now.
+      let using = usePrefs.getState().model
       const tooSlow = createWatch()
+      const health = createHealth()
+      let swapping = false
       /** Waited for before each piece: the model may be changing. */
       let ready: Promise<unknown> = Promise.resolve()
       /**
@@ -223,6 +254,8 @@ export function TranscriptPanel({ track }: { track: Track }) {
        * on its graphics processor.
        */
       const lighten = (smaller: ModelId) => {
+        if (swapping) return
+        swapping = true
         const from = using
         const swap = (id: ModelId) => {
           engine.close()
@@ -243,15 +276,24 @@ export function TranscriptPanel({ track }: { track: Track }) {
             await swap(from)
             setStatus(MODELS[from].label)
           })
-          .finally(() => !abort.signal.aborted && setProgress(null))
+          .finally(() => {
+            swapping = false
+            if (!abort.signal.aborted) setProgress(null)
+          })
+      }
+      ranOut.current = () => {
+        const smaller = smallerModel(using)
+        if (!abort.signal.aborted && health.ranOut(Date.now()) && smaller) lighten(smaller)
       }
       const write = async (audio: Float32Array<ArrayBufferLike>) => {
         await ready
         if (abort.signal.aborted) return ''
         const from = performance.now()
         const text = await engine.recognize(audio, language)
+        const took = (performance.now() - from) / 1000
+        health.wrote(took, audio.length / 16_000)
         const smaller = smallerModel(using)
-        if (!abort.signal.aborted && tooSlow((performance.now() - from) / 1000, audio.length / 16_000) && smaller) lighten(smaller)
+        if (!abort.signal.aborted && tooSlow(took, audio.length / 16_000) && smaller) lighten(smaller)
         return text
       }
       const run = (chunks: AsyncIterable<Chunk>, at: () => number | null) =>
@@ -264,6 +306,7 @@ export function TranscriptPanel({ track }: { track: Track }) {
             setLines((all) => [...all, line])
           },
           onUpTo: (seconds) => {
+            upTo.current = seconds
             hold?.upTo(seconds)
             relay.current?.release(seconds)
           },
@@ -307,7 +350,8 @@ export function TranscriptPanel({ track }: { track: Track }) {
         const over = new AbortController()
         const end = () => over.abort()
         abort.signal.addEventListener('abort', end, { once: true })
-        if (synced && track.live && element && output) {
+        // Started without a press of a button, a browser may refuse the sound: then it is left alone.
+        if (synced && track.live && element && output && output.state !== 'suspended') {
           relay.current = createRelay(output, element, over.signal, usePrefs.getState().syncExtra, told('reading'))
           setWay('reading')
         }
@@ -338,10 +382,33 @@ export function TranscriptPanel({ track }: { track: Track }) {
         setProgress(null)
         engine.close()
         setRunning(false)
+        useKeepWriting.setState({ wanted: false })
         setStatus(t(input === 'microphone' ? 'micError' : 'transcribeError'))
       }
     }
   }
+
+  // Written on the station left behind: it goes on here as soon as this one sounds.
+  const resume = useRef(useKeepWriting.getState().wanted && track.live)
+  const begin = useRef(start)
+  useEffect(() => {
+    begin.current = start
+  })
+  useEffect(() => {
+    if (!resume.current || !sounding) return
+    const timer = setTimeout(() => {
+      resume.current = false
+      void begin.current()
+    })
+    return () => clearTimeout(timer)
+  }, [sounding])
+  const toggle = () => {
+    resume.current = false
+    if (!running) return void start()
+    useKeepWriting.setState({ wanted: false })
+    stop.current()
+  }
+  const waiting = !running ? null : progress !== null ? status : held ? t('waitingText') : way === 'reading' && late === null ? t('waitingSound') : null
 
   const open = running || lines.length > 0
   const bare = !settings
@@ -349,14 +416,19 @@ export function TranscriptPanel({ track }: { track: Track }) {
     <div className={`transcript-card w-full${bare ? ' transcript-bare' : ''}`}>
       <div className="transcript-controls">
         <div className="transcript-head">
-          <button className={running ? 'btn stop-button' : 'btn-primary start-button'} onClick={() => (running ? stop.current() : void start())}>
+          <button className={running ? 'btn stop-button' : 'btn-primary start-button'} onClick={toggle}>
             <Icon name={running ? 'stopSave' : 'text'} size={18} />
             {running ? t('stopTranscript') : t('transcribe')}
           </button>
           {back.where && <button className="btn-primary" onClick={back.live}>{t('backToLive')}</button>}
           <SettingsToggle />
         </div>
-        {running && (track.live || late !== null || lead !== null) && <DelayNow late={late} lead={lead} picture={timed} />}
+        {running && (track.live || late !== null || lead !== null) && (
+          <DelayNow late={late} lead={lead} picture={timed}>
+            <Reserve read={reserve} onOut={() => ranOut.current()} />
+          </DelayNow>
+        )}
+        {waiting && <Patience label={waiting} />}
         {running && way === 'copy' && first > 0 && <SoundStartsIn seconds={first} />}
         {running && way === 'reading' && late === null && <p role="status" className="hint">{t('waitingSound')}</p>}
         {held && <p role="status" className="hint">{t('waitingText')}</p>}

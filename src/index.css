@@ -315,3 +315,33 @@ section:has(#player-options.flex .transcript) .ticker { display: none; }
 .recording-timer::before { content: ''; width: 0.55rem; height: 0.55rem; border-radius: 9999px; background: #fff; animation: recording-blink 1.2s ease-in-out infinite; }
 @keyframes recording-blink { 50% { opacity: 0.25; } }
 @media (prefers-reduced-motion: reduce) { .recording-timer::before { animation: none; } }
+
+/* Text ready ahead of the sound: green with room to spare, amber when little is left, red when it ran out. */
+.sync-chip.reserve { display: inline-flex; flex-direction: column; gap: 0.2rem; }
+.reserve.is-good { --reserve: #16a34a; }
+.reserve.is-low { --reserve: #d97706; }
+.reserve.is-out { --reserve: #dc2626; }
+.sync-chip.reserve { border-color: var(--reserve); }
+.reserve-bar { display: block; height: 0.25rem; width: 100%; overflow: hidden; border-radius: 9999px; background: color-mix(in srgb, var(--reserve) 22%, transparent); }
+.reserve-bar > span { display: block; height: 100%; background: var(--reserve); transition: width 0.4s; }
+
+/* Company during a wait: in the middle of the screen, letting presses through everywhere but on its card. */
+.patience { position: fixed; inset: 0; z-index: 80; display: grid; place-items: center; padding: 1rem; pointer-events: none; }
+.patience-card { @apply relative flex max-w-xs flex-col items-center gap-1 rounded-3xl border border-slate-200 bg-white px-6 pb-4 pt-6 text-center text-slate-900 shadow-2xl dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100; pointer-events: auto; opacity: 0.97; }
+.patience-close { position: absolute; right: 0.5rem; top: 0.5rem; }
+.snail { max-width: 100%; height: auto; }
+.snail-body { animation: snail-crawl 2.4s ease-in-out infinite; }
+.snail-head { transform-origin: 158px 92px; animation: snail-nod 1.2s ease-in-out infinite; }
+.snail-eyes { animation: snail-look 3.6s ease-in-out infinite; }
+.snail-notes text { animation: snail-note 2.4s ease-out infinite; }
+.snail-notes text:nth-child(2) { animation-delay: 0.8s; }
+.snail-notes text:nth-child(3) { animation-delay: 1.6s; }
+.snail-trail { animation: snail-trail 1.2s linear infinite; }
+@keyframes snail-crawl { 50% { translate: 8px 0; } }
+@keyframes snail-nod { 50% { rotate: -6deg; } }
+@keyframes snail-look { 0%, 40%, 100% { translate: 0 0; } 50%, 90% { translate: -3px 0; } }
+@keyframes snail-note { from { opacity: 0; translate: 0 8px; } 30% { opacity: 1; } to { opacity: 0; translate: 6px -14px; } }
+@keyframes snail-trail { to { stroke-dashoffset: -14; } }
+@media (prefers-reduced-motion: reduce) { .snail * { animation: none !important; } .reserve-bar > span { transition: none; } }
+/* The reserve says most about what comes next: it stands first, in sight even where the row is swiped. */
+.sync-meter .reserve { order: -1; }

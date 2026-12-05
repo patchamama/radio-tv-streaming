@@ -2,6 +2,12 @@ export const LANGS = ['es', 'en', 'de'] as const
 export type Lang = (typeof LANGS)[number]
 
 const es = {
+  snail: "Un caracol con auriculares que espera con paciencia",
+  patienceNote: "Paciencia: el caracol va lo más rápido que puede.",
+  waitArt: "Mostrar un dibujo animado durante las esperas",
+  reserveGood: "Reserva de texto: {seconds} s, todo bien",
+  reserveLow: "Reserva de texto: {seconds} s, queda poco",
+  reserveOut: "Reserva de texto: {seconds} s, puede haber pausas",
   batteryLow: "Batería baja ({percent} %): se quitó el modo noche. Conecta el teléfono; bloqueado, la alarma puede no sonar.",
   nightSaveBattery: "Quitar el modo noche con la batería baja (20 % o menos)",
   battery: "Batería: {percent} %",
@@ -386,6 +392,12 @@ const es = {
 export type MessageKey = keyof typeof es
 
 const en: typeof es = {
+  snail: "A snail with headphones waiting patiently",
+  patienceNote: "Patience: the snail is going as fast as it can.",
+  waitArt: "Show an animated drawing while waiting",
+  reserveGood: "Text reserve: {seconds} s, all well",
+  reserveLow: "Text reserve: {seconds} s, running short",
+  reserveOut: "Text reserve: {seconds} s, may pause",
   batteryLow: "Battery low ({percent} %): night mode ended. Plug the phone in; locked, the alarm may not sound.",
   nightSaveBattery: "End night mode when the battery is low (20 % or less)",
   battery: "Battery: {percent} %",
@@ -768,6 +780,12 @@ const en: typeof es = {
 }
 
 const de: typeof es = {
+  snail: "Eine geduldig wartende Schnecke mit Kopfhörern",
+  patienceNote: "Geduld: Die Schnecke gibt schon alles.",
+  waitArt: "Beim Warten eine Animation zeigen",
+  reserveGood: "Textvorrat: {seconds} s, alles gut",
+  reserveLow: "Textvorrat: {seconds} s, wird knapp",
+  reserveOut: "Textvorrat: {seconds} s, Pausen möglich",
   batteryLow: "Akku schwach ({percent} %): Nachtmodus beendet. Telefon anschließen; gesperrt klingelt der Wecker vielleicht nicht.",
   nightSaveBattery: "Nachtmodus bei schwachem Akku beenden (20 % oder weniger)",
   battery: "Akku: {percent} %",
