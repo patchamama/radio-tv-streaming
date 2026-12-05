@@ -355,6 +355,7 @@ Every push to `main` runs the tests and publishes the site to GitHub Pages: http
 | All headlines window from the moving ticker | 2.61.0 | Done |
 | Vocabulary card sound: stop button, player waits, one card at a time | 2.62.0 | Done |
 | Vocabulary ZIP download with sound and subtitles | 2.63.0 | Done |
+| New vocabulary card design | 2.64.0 | Done |
 
 ## Pending
 

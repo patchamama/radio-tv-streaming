@@ -384,8 +384,6 @@ section:has(#player-options.flex .transcript) .ticker { display: none; }
 .vocabulary-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; margin-block: 0.5rem; }
 .transcript .picking [data-word] { cursor: pointer; text-decoration: underline dotted; text-underline-offset: 0.25em; }
 .transcript .picking [data-word]:hover { background: color-mix(in srgb, var(--accent) 25%, transparent); border-radius: 0.2rem; }
-.word-front { display: flex; width: 100%; cursor: pointer; flex-direction: column; align-items: center; gap: 0.25rem; padding-block: 0.75rem; text-align: center; }
-.word-card mark { background: color-mix(in srgb, var(--accent) 35%, transparent); color: inherit; border-radius: 0.2rem; }
 
 /* Word statistics. The colours of the slices were checked to be told apart, in light and in dark. */
 .word-stats { --viz-1: #257de0; --viz-2: #f47230; --viz-3: #00b894; --viz-4: #f2a600; --viz-5: #ee7fac; --viz-6: #008a17; --viz-7: #6a4ce2; --viz-rest: #9ca3af; }
@@ -409,8 +407,6 @@ section:has(#player-options.flex .transcript) .ticker { display: none; }
 .word-example .word[aria-current='true'] { background: var(--accent); color: #fff; border-radius: 0.2rem; }
 .stats-button.is-pointed { background: var(--accent); border-color: var(--accent); color: #fff; box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 35%, transparent); }
 
-.word-details dt { font-weight: 600; }
-.word-details dd { margin-bottom: 0.25rem; }
 
 .vocabulary-float { position: fixed; z-index: 60; max-width: 14rem; box-shadow: 0 6px 20px rgb(0 0 0 / 0.35); }
 .word-front:disabled { cursor: default; }
@@ -430,3 +426,28 @@ section:has(#player-options.flex .transcript) .ticker { display: none; }
 .headline-more { display: flex; flex-direction: column; gap: 0.6rem; padding: 0.35rem 0.35rem 0.9rem; }
 .headline-more img { max-height: 12rem; width: fit-content; max-width: 100%; border-radius: 0.5rem; }
 .dark .headlines-modal { background: #0f172a; color: #f1f5f9; }
+
+/* A vocabulary card reads like a dictionary entry: the word, what it means, where it was heard. */
+.word-card { position: relative; display: flex; flex-direction: column; overflow: hidden; padding-top: 1.1rem; }
+.word-card::before { content: ''; position: absolute; inset: 0 0 auto; height: 0.35rem; background: linear-gradient(90deg, var(--accent), var(--accent-2)); }
+.word-langs { display: flex; gap: 0.3rem; align-self: flex-start; font-size: 0.7rem; font-weight: 700; }
+.word-langs span { border-radius: 9999px; padding: 0.1rem 0.5rem; background: color-mix(in srgb, var(--accent) 14%, transparent); color: var(--accent-text); }
+.word-langs span + span { background: transparent; box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--accent) 45%, transparent); }
+.word-card .word-front { display: flex; flex-direction: column; align-items: center; gap: 0.25rem; width: 100%; padding-block: 0.75rem; text-align: center; }
+.word-head { font-family: Georgia, 'Times New Roman', serif; font-size: 2rem; line-height: 1.15; font-weight: 700; overflow-wrap: anywhere; }
+.word-meaning { font-size: 1.2rem; font-weight: 600; color: var(--accent-text); }
+.word-tap { font-size: 0.8rem; opacity: 0.6; }
+.word-part { margin: 0.9rem 0 0.35rem; font-size: 0.85rem; font-weight: 700; color: var(--accent-text); }
+.word-quote { border-left: 0.25rem solid var(--accent); border-radius: 0 0.75rem 0.75rem 0; padding: 0.65rem 0.75rem; background: color-mix(in srgb, var(--accent) 7%, transparent); line-height: 1.5; }
+.word-said { margin-top: 0.35rem; font-style: italic; opacity: 0.75; }
+.word-card mark { border-radius: 0.25rem; padding-inline: 0.15rem; background: color-mix(in srgb, var(--accent) 28%, transparent); color: inherit; font-weight: 700; }
+.word-chips { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+.word-chips li { border-radius: 9999px; padding: 0.25rem 0.75rem; background: color-mix(in srgb, var(--accent) 12%, transparent); font-weight: 600; }
+.word-chips li:first-child { background: var(--accent); color: #fff; }
+.word-examples { counter-reset: example; display: flex; flex-direction: column; gap: 0.6rem; }
+.word-examples li { counter-increment: example; position: relative; padding-left: 2rem; }
+.word-examples li::before { content: counter(example); position: absolute; left: 0; top: 0; display: grid; place-items: center; width: 1.4rem; height: 1.4rem; border-radius: 9999px; font-size: 0.75rem; font-weight: 700; background: color-mix(in srgb, var(--accent) 14%, transparent); color: var(--accent-text); }
+.word-edit { display: flex; align-items: center; gap: 0.5rem; margin-top: 1rem; }
+.word-foot { display: flex; align-items: center; justify-content: flex-end; gap: 0.6rem; margin-top: auto; padding-top: 0.75rem; }
+.word-card.is-open .word-foot { border-top: 1px solid color-mix(in srgb, var(--accent) 18%, transparent); margin-top: 0.9rem; }
+.cards:has(> .word-card) { align-items: start; }

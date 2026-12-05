@@ -25,57 +25,71 @@ export function WordCard({ entry: e, show, learning, open, onToggle }: { entry: 
   const model = useLlm((s) => s.kind)
   const [asking, setAsking] = useState(false)
   const refresh = t(model === 'off' ? 'translateAgain' : 'improveCard')
+  const languages = t('fromTo').replace('{from}', NAMES[e.lang] ?? e.lang).replace('{to}', NAMES[e.into] ?? e.into)
   return (
-    <li className="card word-card">
+    <li className={`card word-card${open ? ' is-open' : ''}`}>
+      <p className="word-langs" aria-label={languages} title={languages}>
+        <span>{e.lang.slice(0, 2).toUpperCase()}</span>
+        <span>{e.into.slice(0, 2).toUpperCase()}</span>
+      </p>
       <button type="button" className="word-front" aria-expanded={open} disabled={learning} onClick={onToggle}>
-        <span lang={front.lang} className="text-xl font-semibold">{front.text}</span>
-        {open && (
-          <span lang={front.lang === e.lang ? e.into : e.lang} className="opacity-80">{front.lang === e.lang ? (e.translation ?? (e.state === 'failed' ? t('translationMissing') : '…')) : e.word}</span>
+        <span lang={front.lang} className="word-head">{front.text}</span>
+        {open ? (
+          <span lang={front.lang === e.lang ? e.into : e.lang} className="word-meaning">{front.lang === e.lang ? (e.translation ?? (e.state === 'failed' ? t('translationMissing') : '…')) : e.word}</span>
+        ) : (
+          <span className="word-tap">{t('touchForMeaning')}</span>
         )}
       </button>
+      {open && <h3 className="word-part">{t('inThisSentence')}</h3>}
       {/* The sound is at hand on the card itself; unfolded, with its sentence. */}
-      {e.clip && <Clip entry={e} clip={e.clip} folded={!open} />}
+      <div className={open ? 'word-quote' : undefined}>
+        {e.clip && <Clip entry={e} clip={e.clip} folded={!open} />}
+        {open && !e.clip && <p lang={e.lang}><Marked line={e.line} word={e.word} /></p>}
+        {open && e.lineTranslation && <p lang={e.into} className="word-said">{e.lineTranslation}</p>}
+      </div>
       {open && (
-        <div className="mt-3 flex flex-col gap-2 text-sm">
-          <p className="opacity-70">{NAMES[e.lang] ?? e.lang} → {NAMES[e.into] ?? e.into}</p>
-          <label className="flex items-center gap-2">
+        <div className="flex flex-col text-sm">
+          {!e.clip && <p className="mt-1 opacity-70">{t('noSoundKept')}</p>}
+          {e.details && (
+            <>
+              <h3 className="word-part">{t('frequentTranslations')}</h3>
+              <ul aria-label={t('frequentTranslations')} className="word-chips" lang={e.into}>
+                {e.details.frequent.map((word, i) => <li key={i}>{word}</li>)}
+              </ul>
+              <h3 className="word-part">{t('inEnglish')}</h3>
+              <p lang="en" className="text-base">{e.details.english}</p>
+              {e.details.examples.length > 0 && (
+                <>
+                  <h3 className="word-part">{t('examples')}</h3>
+                  <ol aria-label={t('examples')} className="word-examples">
+                    {e.details.examples.map((example, i) => (
+                      <li key={i}>
+                        <span lang={e.lang} className="block"><Marked line={example.text} word={e.word} /></span>
+                        <span lang={e.into} className="word-said block">{example.translation}</span>
+                      </li>
+                    ))}
+                  </ol>
+                </>
+              )}
+            </>
+          )}
+          <label className="word-edit">
             <span>{t('translationLabel')}</span>
             <input key={e.translation} className="field min-w-0 flex-1" lang={e.into} defaultValue={e.translation ?? ''} onBlur={(event) => {
               const value = event.target.value.trim()
               if (value !== (e.translation ?? '')) useVocabulary.getState().change(e.id, { translation: value || undefined, state: 'done' })
             }} />
           </label>
-          {!e.clip && <p lang={e.lang} className="text-base"><Marked line={e.line} word={e.word} /></p>}
-          {e.lineTranslation && <p lang={e.into} className="italic opacity-80">{e.lineTranslation}</p>}
-          {!e.clip && <p className="opacity-70">{t('noSoundKept')}</p>}
-          {e.details && (
-            <>
-              <dl className="word-details">
-                <dt>{t('frequentTranslations')}</dt>
-                <dd lang={e.into}>{e.details.frequent.join(', ')}</dd>
-                <dt>{t('inEnglish')}</dt>
-                <dd lang="en">{e.details.english}</dd>
-              </dl>
-              {e.details.examples.length > 0 && (
-                <ol aria-label={t('examples')} className="list-decimal pl-5">
-                  {e.details.examples.map((example, i) => (
-                    <li key={i}>
-                      <span lang={e.lang} className="block"><Marked line={example.text} word={e.word} /></span>
-                      <span lang={e.into} className="block italic opacity-80">{example.translation}</span>
-                    </li>
-                  ))}
-                </ol>
-              )}
-            </>
-          )}
           {e.problem && <p role="status" className="hint">{e.problem === 'locked' ? t('vaultLocked') : `${t('modelFailed')}: ${e.problem}`}</p>}
-          <p className="opacity-70">
-            {e.source.url ? <a className="link" href={e.source.url} target="_blank" rel="noreferrer">{e.source.title}</a> : e.source.title}
-            {e.start !== undefined && ` · ${formatTime(e.start)}`} · {formatWhen(new Date(e.at).toISOString(), lang)}
-          </p>
         </div>
       )}
-      <div className="mt-2 flex flex-wrap items-center justify-end gap-3">
+      <div className="word-foot">
+        {open && (
+          <p className="min-w-0 flex-1 text-xs opacity-70">
+            {e.source.url ? <a className="link" href={e.source.url} target="_blank" rel="noreferrer">{e.source.title}</a> : e.source.title}
+            <span className="block">{[e.start === undefined ? '' : formatTime(e.start), formatWhen(new Date(e.at).toISOString(), lang)].filter(Boolean).join(', ')}</span>
+          </p>
+        )}
         <button type="button" className={`icon-action${asking ? ' is-working' : ''}`} disabled={asking} aria-label={`${refresh}: ${e.word}`} title={refresh} onClick={() => {
           setAsking(true)
           void (model === 'off' ? retry(e.id) : askModel(e.id)).finally(() => setAsking(false))

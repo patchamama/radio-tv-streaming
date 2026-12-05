@@ -2,6 +2,9 @@ export const LANGS = ['es', 'en', 'de'] as const
 export type Lang = (typeof LANGS)[number]
 
 const es = {
+  fromTo: "{from} a {to}",
+  touchForMeaning: "Toca para ver el significado",
+  inThisSentence: "En esta frase",
   zipNote: "Palabras, audios y subtítulos en un solo archivo",
   withoutSound: "{count} palabras van sin audio: no está en este navegador.",
   stopSound: "Detener el audio",
@@ -499,6 +502,9 @@ const es = {
 export type MessageKey = keyof typeof es
 
 const en: typeof es = {
+  fromTo: "{from} to {to}",
+  touchForMeaning: "Touch to see the meaning",
+  inThisSentence: "In this sentence",
   zipNote: "Words, sound and subtitles in one file",
   withoutSound: "{count} words go without their sound: it is not in this browser.",
   stopSound: "Stop the sound",
@@ -994,6 +1000,9 @@ const en: typeof es = {
 }
 
 const de: typeof es = {
+  fromTo: "{from} nach {to}",
+  touchForMeaning: "Antippen zeigt die Bedeutung",
+  inThisSentence: "In diesem Satz",
   zipNote: "Wörter, Ton und Untertitel in einer Datei",
   withoutSound: "{count} Wörter ohne Ton: er ist nicht in diesem Browser.",
   stopSound: "Ton anhalten",
