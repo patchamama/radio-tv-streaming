@@ -1,7 +1,7 @@
 import { usePrefs } from '../i18n/prefs'
 import type { Line, Word } from './session'
 import { intoLines } from './words'
-import { createVoices, labelWords, type Stretch, type Turn, type Voices } from './speakers'
+import { byTurns, createVoices, labelWords, type Stretch, type Turn, type Voices } from './speakers'
 import { tidy } from './tidy'
 import type { Reply, Request } from './worker'
 
@@ -178,8 +178,8 @@ export function createEngine() {
     if (!usePrefs.getState().speakers || !words.length) return words
     try {
       const found = JSON.parse(await ask((id) => ({ type: 'voices', id, audio: audio as Float32Array }))) as (Stretch & { vector: number[] })[]
-      const turns = found.flatMap(({ start, end, vector }): Turn[] => {
-        const speaker = voices.name(vector, end - start)
+      const turns = found.flatMap(({ start, end, vector, apart }): Turn[] => {
+        const speaker = voices.name(vector, end - start, apart)
         return speaker === undefined ? [] : [{ start, end, speaker }]
       })
       return labelWords(words, turns)
@@ -197,14 +197,14 @@ export function createEngine() {
       host.progress.add(told)
       return mine(host.device)
     },
-    async recognize(audio: Float32Array<ArrayBufferLike>, language: string) {
+    async recognize(audio: Float32Array<ArrayBufferLike>, language: string, voices = own) {
       const { text, words } = await hear(audio, language)
-      return words ? { text, words: await named(words, audio, own) } : { text }
+      return words ? { text, words: await named(words, audio, voices) } : { text }
     },
     /** The same, as lines with their own times: for sound that is written down in one go. */
     async recognizeTimed(audio: Float32Array<ArrayBufferLike>, language: string, voices = own): Promise<Line[]> {
       const { text, words, span } = await hear(audio, language)
-      if (words) return intoLines(await named(words, audio, voices))
+      if (words) return intoLines(await named(words, audio, voices)).flatMap((line) => byTurns(line))
       const [start, end] = span ?? [0, audio.length / 16_000]
       return text ? [{ start, end, text }] : []
     },

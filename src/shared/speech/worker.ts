@@ -61,10 +61,10 @@ async function voicesIn(audio: Float32Array) {
   const { logits } = await splitter(await split(audio))
   const processor = split as unknown as { post_process_speaker_diarization: (logits: Tensor, samples: number) => Segment[][] }
   const found = []
-  for (const { start, end } of stretches(processor.post_process_speaker_diarization(logits, audio.length)[0])) {
+  for (const { start, end, apart } of stretches(processor.post_process_speaker_diarization(logits, audio.length)[0])) {
     const output = await printer(await print(audio.slice(Math.floor(start * 16_000), Math.ceil(end * 16_000))))
     const [embedding] = Object.values(output) as Tensor[]
-    found.push({ start, end, vector: Array.from(embedding.data as Float32Array) })
+    found.push({ start, end, apart, vector: Array.from(embedding.data as Float32Array) })
   }
   return found
 }

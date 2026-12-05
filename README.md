@@ -116,7 +116,8 @@ Ideas, none of them built yet:
 
 ## Features
 
-- Speaker change detection on the device (pyannote segmentation 3.0 and WeSpeaker, about 8 MB): the transcript reads as a dialogue, alternating upright and italic type; on by default, can be switched off
+- Night mode shown in the banner beside the version while it is on
+- Speaker change detection on the device (pyannote segmentation 3.0 and WeSpeaker, about 8 MB): the transcript reads as a dialogue, each change of voice opening a paragraph with its own time; voices are upright, italic, bold and then coloured; on by default, can be switched off
 - Words added by hand from an empty card at the end of the vocabulary: looked up in the saved transcripts, saved with their sentence, sound and translation
 - Vocabulary download as one ZIP: JSON naming the files, CSV, the sound of each word and an .srt subtitle with the spoken word highlighted
 - Hearing a vocabulary card pauses the player until it ends, offers a stop button, and only one card sounds at a time
@@ -358,6 +359,7 @@ Every push to `main` runs the tests and publishes the site to GitHub Pages: http
 | New vocabulary card design | 2.64.0 | Done |
 | Words added by hand, found in saved transcripts | 2.65.0 | Done |
 | Speaker change detection and dialogue format | 2.66.0 | Done |
+| Paragraphs per voice within a block, styles for further voices, night mode in the banner | 2.67.0 | Done |
 
 ## Pending
 

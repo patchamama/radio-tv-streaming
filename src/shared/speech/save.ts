@@ -10,7 +10,7 @@ export function saveText(title: string, lines: Line[]) {
   /** In a dialogue each change of voice starts a line of its own with a dash. */
   const said = (l: Line, i: number) => {
     if (!before || !l.words?.length) return l.text
-    let last = before[i]
+    let last = before.before[i]
     return l.words.map((w, n) => {
       const turn = w.speaker !== undefined && w.speaker !== last
       last = w.speaker ?? last

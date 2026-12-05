@@ -41,6 +41,7 @@ import { useRewind } from './useRewind'
 import { downloadAudio, transcribeAll } from './full'
 import { canCapture, playerChunks } from './player-tap'
 import { addLine } from '../../shared/speech/repeats'
+import { createVoices, turnsOf } from '../../shared/speech/speakers'
 import { asHeard, transcribe, type Chunk, type Line } from '../../shared/speech/session'
 import { withFallback } from './fallback'
 import { audioDuration, fileChunks, microphoneChunks, streamChunks } from '../../shared/speech/sources'
@@ -173,6 +174,8 @@ export function TranscriptPanel({ track }: { track: Track }) {
   const start = async () => {
     const abort = new AbortController()
     let engine = createEngine()
+    /** Kept through a change of model, so that each voice keeps its number. */
+    const voices = createVoices()
     let translator: ReturnType<typeof createTranslator> | null = null
     // Made now, while the press of the button still allows it: Safari starts no sound later.
     const output = sync && syncable && track.live && !picture && window.AudioContext ? new AudioContext() : null
@@ -358,7 +361,7 @@ export function TranscriptPanel({ track }: { track: Track }) {
         await ready
         if (abort.signal.aborted) return ''
         const from = performance.now()
-        const text = await engine.recognize(audio, said)
+        const text = await engine.recognize(audio, said, voices)
         const took = (performance.now() - from) / 1000
         health.wrote(took, audio.length / 16_000)
         const smaller = smallerModel(using)
@@ -366,7 +369,11 @@ export function TranscriptPanel({ track }: { track: Track }) {
         if (!translator) return text
         // Translated before the line is handed on: held or delayed sound waits for both.
         const heard = asHeard(text)
-        return { ...heard, translation: await translated(heard.text) }
+        const turns = turnsOf(heard.words ?? [])
+        if (turns.length < 2) return { ...heard, translation: await translated(heard.text) }
+        const translations = []
+        for (const words of turns) translations.push(await translated(words.map((w) => w.text).join(' ')))
+        return { ...heard, translations }
       }
       const run = (chunks: AsyncIterable<Chunk>, at: () => number | null) =>
         transcribe(track.live ? back.keep(chunks, input === 'microphone') : chunks, {
@@ -578,7 +585,7 @@ export function TranscriptPanel({ track }: { track: Track }) {
                 carryOn.current?.()
                 back.to(l.start)
               }}>{formatTime(l.start)}</button>
-              <Spoken {...(dialogue && { before: dialogue[i] })} line={l} lang={language} word={spokenAt?.[0] === i ? spokenAt[1] : -1} ahead={!!spokenAt && i > spokenAt[0]} />
+              <Spoken {...(dialogue && { before: dialogue.before[i], order: dialogue.order })} line={l} lang={language} word={spokenAt?.[0] === i ? spokenAt[1] : -1} ahead={!!spokenAt && i > spokenAt[0]} />
             </li>
           ))}
         </ol>

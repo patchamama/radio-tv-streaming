@@ -455,5 +455,14 @@ section:has(#player-options.flex .transcript) .ticker { display: none; }
 .word-new .word-part { margin-top: 0.4rem; }
 .word-input { font-family: Georgia, 'Times New Roman', serif; font-size: 1.25rem; text-align: center; }
 
-/* In a dialogue every other voice is written in italics. */
-.voice-other { font-style: italic; }
+/* The voices of a dialogue: plain, italics, bold, and then colours. */
+.voice-2 { font-style: italic; }
+.voice-3 { font-weight: 700; }
+.voice-4 { color: #b45309; }
+.voice-5 { color: #0f766e; }
+.voice-6 { color: #be185d; }
+.voice-7 { color: #1d4ed8; }
+.dark .voice-4 { color: #fbbf24; }
+.dark .voice-5 { color: #5eead4; }
+.dark .voice-6 { color: #f9a8d4; }
+.dark .voice-7 { color: #93c5fd; }

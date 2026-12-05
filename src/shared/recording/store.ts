@@ -5,7 +5,7 @@ import { persist } from 'zustand/middleware'
 import { usePrefs } from '../i18n/prefs'
 import { MODELS } from '../models'
 import { createEngine, modelKept } from '../speech/engine'
-import { createVoices, type Voices } from '../speech/speakers'
+import { byTurns, createVoices, type Voices } from '../speech/speakers'
 import type { Line } from '../speech/session'
 import { fileChunks } from '../speech/sources'
 import type { Track } from '../types'
@@ -200,7 +200,8 @@ export const useRecordings = create<State>()(
         },
         load: async (id) => {
           if (get().lines[id]) return
-          const lines = withoutRepeats(await getLines(id).catch(() => []))
+          // Text written before voices parted their paragraphs is parted now.
+          const lines = withoutRepeats((await getLines(id).catch(() => [])).flatMap((line) => byTurns(line)))
           set((s) => (s.lines[id] ? s : { lines: { ...s.lines, [id]: lines } }))
         },
       }

@@ -34,7 +34,7 @@ const heard = async () => {
 it('tells the speaker of each word, live and written in one go', async () => {
   const { live, timed } = await heard()
   expect(live.words?.map((w) => w.speaker)).toEqual([0, 1])
-  expect(timed.flatMap((l) => l.words!.map((w) => w.speaker))).toEqual([0, 1])
+  expect(timed.map((l) => [l.text, l.start, l.words![0].speaker])).toEqual([['Hallo', 0, 0], ['Danke', 6, 1]])
 })
 
 it('asks nothing about voices when the setting is off', async () => {

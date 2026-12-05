@@ -84,7 +84,7 @@ export function SavedTranscript({ id }: { id: string }) {
                 usePrefs.setState({ followTranscript: false })
                 usePlayer.getState().play(recordingTrack(recording), Math.floor(l.start))
               }}>{formatTime(l.start)}</button>
-              <Spoken {...(dialogue && { before: dialogue[i] })} line={l} lang={recording.language} word={spokenAt?.[0] === i ? spokenAt[1] : -1} ahead={!!spokenAt && i > spokenAt[0]} />
+              <Spoken {...(dialogue && { before: dialogue.before[i], order: dialogue.order })} line={l} lang={recording.language} word={spokenAt?.[0] === i ? spokenAt[1] : -1} ahead={!!spokenAt && i > spokenAt[0]} />
             </li>
           ))}
         </ol>

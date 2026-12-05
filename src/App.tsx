@@ -17,6 +17,7 @@ import { MediathekPage } from './features/mediathek/MediathekPage'
 import { LivePage } from './features/live/LivePage'
 import { ChannelPage } from './features/channel/ChannelPage'
 import { watchAutoSave } from './shared/offline/saved'
+import { NightBadge } from './shared/alarm/NightBadge'
 import { AlarmWatch } from './shared/alarm/AlarmWatch'
 import { runAction } from './shared/gestures/actions'
 import { useGestures } from './shared/gestures/store'
@@ -197,6 +198,7 @@ function Shell() {
               <span className="rounded-full bg-black/25 px-2 py-0.5 text-xs font-medium">
                 v{__APP_VERSION__}
               </span>
+              <NightBadge />
               <UpdateButton />
             </h1>
             <button

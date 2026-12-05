@@ -1,4 +1,5 @@
 import { rememberSound } from './heard-sound'
+import { byTurns } from './speakers'
 export interface Chunk {
   audio: Float32Array<ArrayBufferLike>
   start: number
@@ -26,7 +27,7 @@ export interface Line {
 }
 
 /** What a model made of a piece of sound; the times of its words count from the start of the piece. */
-export type Heard = string | { text: string; words?: Word[]; translation?: string }
+export type Heard = string | { text: string; words?: Word[]; translation?: string; /** One for each voice, where several speak. */ translations?: (string | undefined)[] }
 
 export const asHeard = (heard: Heard): Exclude<Heard, string> => (typeof heard === 'string' ? { text: heard } : heard)
 
@@ -60,8 +61,10 @@ export async function transcribe(chunks: AsyncIterable<Chunk>, { recognize, posi
     const within = (at: number) => Math.min(end, start + at)
     if (text) {
       const line = { start, end, text, ...(heard.translation && { translation: heard.translation }), ...(heard.words && { words: heard.words.map((w) => ({ ...w, start: within(w.start), end: within(w.end) })) }) }
-      rememberSound(line, audio)
-      onLine(line)
+      for (const part of byTurns(line, heard.translations)) {
+        rememberSound(part, audio.subarray(Math.floor((part.start - start) * 16_000), Math.ceil((part.end - start) * 16_000)))
+        onLine(part)
+      }
     }
     onUpTo?.(end)
   }
