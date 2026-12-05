@@ -318,7 +318,7 @@ Static web app to listen/watch information in German (plus en-GB, en-US, es-ES, 
 | T133 | vocabulary kept in a GitHub repository | S176 | inline | done (tag v2.59.0); GitHub checked against a stand-in only |
 | T134 | one standard text conversion for every source | S177 | inline | done (tag v2.51.3) |
 | T135 | word statistics of saved transcripts with chart, audio examples and add to vocabulary | S178 | inline | done (tag v2.55.0) |
-| T136 | demo with animated GIF and audio, phone then desktop, a title card before each part, replacing the current animation | S179 | inline | pending (after T133) |
+| T136 | demo with animated GIF and audio, phone then desktop, a title card before each part, replacing the current animation | S179 | inline | done: docs/demo.gif and docs/demo.mp4 (recorded on 2.61.0) |
 | T137 | resume playback that stops by itself, respecting deliberate pauses | S180 | inline | done (tag v2.58.0); not tried on an iPad |
 | T1 | v0.1.0 skeleton, i18n, banner, catalog, live radio, player | S1,S3,S9 | inline | done 31e3826 (RED/GREEN, v0.1.0) |
 | T2 | v0.2.0 aggregator, news, podcasts, filters | S1,S3,S4 | inline | done (tag v0.2.0) |

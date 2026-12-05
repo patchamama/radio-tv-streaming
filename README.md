@@ -4,8 +4,12 @@ Listen to and watch information in German, British and American English, Spanish
 
 <p align="center">
   <a href="https://patchamama.github.io/radio-tv-streaming/#radio">
-    <img src="docs/listen.gif" width="320" alt="A live radio station playing, with headlines moving under the player">
+    <img src="docs/demo.gif" width="640" alt="Tour of the app on a phone and then on a desktop: live radio and all headlines, transcription, vocabulary cards, word statistics, news, television and settings, each part announced by a title card">
   </a>
+</p>
+
+<p align="center">
+  <a href="docs/demo.mp4">Watch the tour with narration (video, 1 min 40 s)</a>
 </p>
 
 <p align="center">
@@ -350,7 +354,6 @@ Every push to `main` runs the tests and publishes the site to GitHub Pages: http
 
 ## Pending
 
-- [ ] Demo video and animation of the current version, phone first and then desktop
 - [ ] Vocabulary download as a single package with the audio files and the references to them (today CSV and JSON carry text and word times only)
 - [ ] Confirm on a real iPad that playback stopped by the system resumes
 - [ ] Try the word cards with real OpenAI and Claude keys, and a local Ollama server
