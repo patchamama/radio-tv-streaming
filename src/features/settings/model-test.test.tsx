@@ -7,6 +7,7 @@ let now = 0
 const costs: Record<string, number> = { tiny: 2_000, base: 5_000, small: 40_000 }
 const heard: number[] = []
 let read = 0
+const says: Record<string, string> = {}
 vi.mock('../../shared/speech/engine', () => ({
   createEngine: () => {
     let name = ''
@@ -21,7 +22,7 @@ vi.mock('../../shared/speech/engine', () => ({
           heard.push(audio.length / 16_000)
           now += costs[name]
         } else now += 90_000
-        return `Text von ${name}`
+        return says[name] ?? `Text von ${name}`
       },
       close: () => {},
     }
@@ -37,6 +38,7 @@ vi.mock('../../shared/speech/sources', () => ({
 beforeEach(() => {
   now = read = 0
   heard.length = 0
+  for (const name of Object.keys(says)) delete says[name]
   usePrefs.setState({ lang: 'en', model: 'small' })
   vi.spyOn(performance, 'now').mockImplementation(() => now)
 })
@@ -56,4 +58,17 @@ it('has each model write the same sound, tells how fast it was and lets one be c
   expect(screen.getByText('Recommended for this device: Whisper base')).toBeInTheDocument()
   await userEvent.click(row('Whisper base').getByRole('button', { name: 'Use Whisper base' }))
   expect(usePrefs.getState().model).toBe('base')
+})
+
+it('tries every model by itself, showing how far it got, compares their text and chooses one', async () => {
+  usePrefs.setState({ model: 'tiny' })
+  says.base = 'Text von small'
+  render(<ModelTest />)
+  await userEvent.click(screen.getByRole('button', { name: 'Test all automatically' }))
+  expect(await screen.findByText(/Chosen for this device: Whisper base/)).toBeInTheDocument()
+  expect(heard).toEqual([20, 20, 20])
+  expect(usePrefs.getState().model).toBe('base')
+  // The largest model that ran is the yardstick of the others.
+  expect(row('Whisper small').getByText(/Text match: 100/)).toBeInTheDocument()
+  expect(row('Whisper tiny').getByText(/Text match: 67/)).toBeInTheDocument()
 })

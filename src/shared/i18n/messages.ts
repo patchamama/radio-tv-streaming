@@ -2,6 +2,13 @@ export const LANGS = ['es', 'en', 'de'] as const
 export type Lang = (typeof LANGS)[number]
 
 const es = {
+  keepScreen: "Mantener la pantalla encendida mientras suena",
+  keepScreenNote: "Durante una transcripción la pantalla queda siempre encendida. En iPad y iPhone hace falta iPadOS/iOS 16.4 o posterior; con la app instalada en la pantalla de inicio, 18.4. Si bloqueas el equipo con el botón, la web se detiene igual.",
+  testAll: "Probar todos automáticamente",
+  testingAll: "Probando {n} de {total}: {model}",
+  testChosen: "Elegido para este equipo: {model}",
+  testQuality: "Coincidencia del texto: {percent} %",
+  testQualityNote: "La coincidencia compara cada texto con el del modelo más grande probado: no existe un original escrito. Se elige el mejor texto entre los que van con margen; si uno más rápido queda casi igual, ese.",
   snail: "Un caracol con auriculares que espera con paciencia",
   patienceNote: "Paciencia: el caracol va lo más rápido que puede.",
   waitArt: "Mostrar un dibujo animado durante las esperas",
@@ -389,6 +396,13 @@ const es = {
 export type MessageKey = keyof typeof es
 
 const en: typeof es = {
+  keepScreen: "Keep the screen on while something plays",
+  keepScreenNote: "While transcribing the screen always stays on. iPad and iPhone need iPadOS/iOS 16.4 or later; 18.4 with the app installed on the home screen. Locking the device with its button still stops a web app.",
+  testAll: "Test all automatically",
+  testingAll: "Testing {n} of {total}: {model}",
+  testChosen: "Chosen for this device: {model}",
+  testQuality: "Text match: {percent}%",
+  testQualityNote: "The match compares each text with that of the largest model tried: there is no written original. The best text among the models with room to spare is chosen; a quicker one when it is hardly worse.",
   snail: "A snail with headphones waiting patiently",
   patienceNote: "Patience: the snail is going as fast as it can.",
   waitArt: "Show an animated drawing while waiting",
@@ -774,6 +788,13 @@ const en: typeof es = {
 }
 
 const de: typeof es = {
+  keepScreen: "Bildschirm beim Abspielen anlassen",
+  keepScreenNote: "Beim Transkribieren bleibt der Bildschirm immer an. iPad und iPhone brauchen iPadOS/iOS 16.4 oder neuer, als installierte App 18.4. Wird das Gerät per Taste gesperrt, hält die Web-App trotzdem an.",
+  testAll: "Alle automatisch testen",
+  testingAll: "Test {n} von {total}: {model}",
+  testChosen: "Für dieses Gerät gewählt: {model}",
+  testQuality: "Textübereinstimmung: {percent} %",
+  testQualityNote: "Die Übereinstimmung vergleicht jeden Text mit dem des größten getesteten Modells: ein Original gibt es nicht. Gewählt wird der beste Text unter den ausreichend schnellen Modellen; ein schnelleres, wenn es kaum schlechter ist.",
   snail: "Eine geduldig wartende Schnecke mit Kopfhörern",
   patienceNote: "Geduld: Die Schnecke gibt schon alles.",
   waitArt: "Beim Warten eine Animation zeigen",

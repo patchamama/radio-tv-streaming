@@ -9,7 +9,7 @@ const LANGUAGE = 'de'
 const RATE = 16_000
 const SECONDS = 20
 /** Times faster than the sound a model should be to follow a broadcast with room to spare, or at all. */
-const COMFORTABLE = 2
+export const COMFORTABLE = 2
 const ENOUGH = 1.25
 
 export interface Result {

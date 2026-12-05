@@ -52,6 +52,8 @@ interface Prefs {
   recordMinutes: number
   /** Whether the sound is held back while being transcribed, so that its text arrives in time. */
   syncText: boolean
+  /** The screen stays on while something sounds. */
+  keepScreen: boolean
   /** A drawing keeps company during waits. */
   waitArt: boolean
   /** Size of the letters of transcripts and subtitles. */
@@ -69,9 +71,12 @@ interface Prefs {
   setModel: (model: ModelId) => void
 }
 
+/** iPads and iPhones put the screen out soon and then stop a web app; iPads call themselves Macs with a touch screen. */
+const isTouchApple = () => /iPhone|iPad|iPod/.test(navigator.userAgent) || (/Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints > 1)
+
 export const usePrefs = create<Prefs>()(
   persist(
-    (set) => ({ lang: systemLanguage(), langChosen: false, model: 'base', display: 'auto', playerPosition: 'right', playerPanel: 'normal', playerInCard: false, playerSizes: {}, edition: 'de', menuExpanded: true, showEmpty: false, followTranscript: true, gpu: true, recordMinutes: 60, syncText: true, syncDelay: 10, waitArt: true, textZoom: 1, transcriptSettings: true, ticker: true, tickerSpeed: 'normal', setPlayerPosition: (playerPosition) => set({ playerPosition }), setDisplay: (display) => set({ display }), palette: 'grape', mode: 'system', setTheme: (theme) => set(theme), setLang: (lang) => set({ lang, langChosen: true }), setModel: (model) => set({ model }) }),
+    (set) => ({ lang: systemLanguage(), langChosen: false, model: 'base', display: 'auto', playerPosition: 'right', playerPanel: 'normal', playerInCard: false, playerSizes: {}, edition: 'de', menuExpanded: true, showEmpty: false, followTranscript: true, gpu: true, recordMinutes: 60, syncText: true, syncDelay: 10, waitArt: true, keepScreen: isTouchApple(), textZoom: 1, transcriptSettings: true, ticker: true, tickerSpeed: 'normal', setPlayerPosition: (playerPosition) => set({ playerPosition }), setDisplay: (display) => set({ display }), palette: 'grape', mode: 'system', setTheme: (theme) => set(theme), setLang: (lang) => set({ lang, langChosen: true }), setModel: (model) => set({ model }) }),
     {
       name: 'rg-prefs',
       version: 4,

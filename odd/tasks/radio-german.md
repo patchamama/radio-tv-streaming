@@ -164,6 +164,10 @@ Static web app to listen/watch information in German (plus en-GB, en-US, es-ES, 
 - S160: "actualiza readme con últimas funcionalidades e ideas, resaltando transcripciones, ideas de transcripciones, modelos usados, algoritmos usados, ideas para mantener la alarma." (T123)
 - S161: "revisa que la transcripción funcione en otros idiomas como inglés, español y portugués." (T124)
 - S162: "Agrega también unos canales de noticias y radio en portugués de portugal y de brasil y algunos podcast sobre cultura y música de brasil, así como de artes marciales. También agrega podcasts en inglés, alemán y castellano sobre artes marciales e historia de la música" (T124)
+- S163: "en el ipad, pasado un poco de tiempo la pantalla se apaga y se para la app, puedes corregir esto" (T120)
+- S164: "cuando se haga una actualización de la app, deseo que en el idioma de la app se muestren las mejoras insertadas desde la versión anterior existente en la app actual hasta la nueva instalada, y para ello deben de existir documentados los cambios hecho en cada version liberada" (T125)
+- S165: "poner en settings opción de mostrar historial de mejoras" (T125)
+- S166: "en update mejor mostrar la última versión disponible con un icono que muestre actualizar" (T125)
 - S9: app version shown in the frontend banner and matching git tag `vX.Y.Z`; no `.claude/` in commits; no AI co-author.
 
 ## Tasks
@@ -280,11 +284,12 @@ Static web app to listen/watch information in German (plus en-GB, en-US, es-ES, 
 | T117 | v2.44.0 player height with text, subtitle row, repeated text | S148-S149 | inline | done (tag v2.44.0) |
 | T118 | v2.45.0 waiting drawing, transcription kept across stations, coloured reserve | S150-S152 | inline | done (tag v2.45.0) |
 | T119 | v2.46.0 word timestamps and highlighted word | S153, S156-S157 | inline | done (tag v2.46.0) |
-| T120 | v2.47.0 automatic model test with progress | S154 | inline | pending |
+| T120 | v2.47.0 automatic model test with progress | S154, S163 | inline | done (tag v2.47.0) |
 | T121 | v2.48.0 translation under each line | S155 | inline | pending |
 | T122 | v2.49.0 download saved audio with .srt, VLC highlight and .mp4 with cover | S158-S159 | inline | pending |
 | T123 | README: features, transcription ideas, models, algorithms, alarm ideas (after v2.49.0) | S160 | inline | pending |
 | T124 | Portuguese editions, new news, radio and podcast sources, transcription in en, es, pt | S161-S162 | inline | pending |
+| T125 | v2.48.0 what is new after an update, with a change list per version | S164-S166 | inline | pending |
 | T1 | v0.1.0 skeleton, i18n, banner, catalog, live radio, player | S1,S3,S9 | inline | done 31e3826 (RED/GREEN, v0.1.0) |
 | T2 | v0.2.0 aggregator, news, podcasts, filters | S1,S3,S4 | inline | done (tag v0.2.0) |
 | T3 | v0.3.0 live TV, YouTube views, unified search | S1,S8 | inline | done 469d73f (tag v0.3.0) |
@@ -381,3 +386,8 @@ Static web app to listen/watch information in German (plus en-GB, en-US, es-ES, 
 - L83 (2026-12-05): "con esto último pedido del tiempo de transcripción con resaltado con colores del texto que se va diciendo, la opción de retraso extra del sonido se pudiera no tener en cuenta siendo automático"
 - L84 (2026-12-05): "en la transcripción con resaltado de palabra, de alguna forma hay que guardar esto en la transcripción para al verse el audio que se muestre correctamente el resaltado. También en los audios con transcripción guardados que aparecen en caché, agregar opción de descargar audio con transcripción y transcripción iría acompañada de formato .srt y formato de resaltado para vlc, y en ese caso me gustaría que se pueda descargar también un .mp4 poniendo de portada el favicon o imagen del canal con más calidad."
 - L85 (2026-12-05): "actualiza readme con últimas funcionalidades e ideas, resaltando transcripciones, ideas de transcripciones, modelos usados, algoritmos usados, ideas para mantener la alarma. también revisa que la transcripción funcione en otros idiomas como inglés, español y portugués. Agrega también unos canales de noticias y radio en portugués de portugal y de brasil y algunos podcast sobre cultura y música de brasil, así como de artes marciales. También agrega podcasts en inglés, alemán y castellano sobre artes marciales e historia de la música"
+- L86 (2026-12-05): "en el ipad, pasado un poco de tiempo la pantalla se apaga y se para la app, puedes corregir esto"
+- L87 (2026-12-05): "cuando se haga una actualización de la app, deseo que en el idioma de la app se muestren las mejoras insertadas desde la versión anterior existente en la app actual hasta la nueva instalada, y para ello deben de existir documentados los cambios hecho en cada version liberada"
+- L88 (2026-12-05): delivery order changed: 2.47.0 model test and screen, 2.48.0 what is new, 2.49.0 Portuguese and sources, then translation, downloads and README.
+- L89 (2026-12-05): "poner en settings opción de mostrar historial de mejoras"
+- L90 (2026-12-05): "en update mejor mostrar la última versión disponible con un icono que muestre actualizar"

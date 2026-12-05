@@ -6,7 +6,7 @@ import { ModelTest } from './ModelTest'
 
 export function TranscriptionSection() {
   const t = useT()
-  const { model, setModel, gpu, recordMinutes, waitArt } = usePrefs()
+  const { model, setModel, gpu, recordMinutes, waitArt, keepScreen } = usePrefs()
   return (
     <div className="flex flex-col items-start gap-3">
       <label className="flex flex-col gap-1 text-sm">
@@ -41,6 +41,11 @@ export function TranscriptionSection() {
         <input type="checkbox" checked={waitArt} onChange={(e) => usePrefs.setState({ waitArt: e.target.checked })} />
         {t('waitArt')}
       </label>
+      <label className="flex items-center gap-2 text-sm">
+        <input type="checkbox" checked={keepScreen} onChange={(e) => usePrefs.setState({ keepScreen: e.target.checked })} />
+        {t('keepScreen')}
+      </label>
+      <p className="text-sm opacity-70">{t('keepScreenNote')}</p>
     </div>
   )
 }

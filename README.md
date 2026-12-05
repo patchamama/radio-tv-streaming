@@ -242,9 +242,11 @@ Every push to `main` runs the tests and publishes the site to GitHub Pages: http
 | Player keeps its height while transcribing, subtitles on one line, repeated punctuation and words in transcripts become three dots | 2.44.0 | Done |
 | Drawing during waits (can be switched off), transcription follows when changing station, coloured text reserve | 2.45.0 | Done |
 | Word by word timing from the model, highlighted and saved with recordings; the sound margin is automatic | 2.46.0 | Done |
-| Automatic model test with progress and recommendation | 2.47.0 | Planned |
-| Translation under each transcript line | 2.48.0 | Planned |
-| Download saved audio with subtitles (.srt, VLC highlight) and as .mp4 with cover | 2.49.0 | Planned |
+| Automatic model test with progress, text comparison and choice; the screen stays on while transcribing (and while playing, if chosen) | 2.47.0 | Done |
+| What is new, shown after an update | 2.48.0 | Planned |
+| Portuguese sources and transcription, martial arts and music history podcasts | 2.49.0 | Planned |
+| Translation under each transcript line | 2.50.0 | Planned |
+| Download saved audio with subtitles (.srt, VLC highlight) and as .mp4 with cover | 2.51.0 | Planned |
 
 ## Pending
 

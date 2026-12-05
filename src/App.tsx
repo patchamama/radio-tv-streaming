@@ -6,6 +6,7 @@ import { FeedPage } from './features/news/FeedPage'
 import { takeSourceFromAddress } from './features/settings/add-source'
 import { SettingsPage } from './features/settings/SettingsPage'
 import { TranscriptPanel } from './features/transcription/TranscriptPanel'
+import { KeepScreen } from './shared/recording/KeepScreen'
 import { isRecording, recordingId } from './shared/recording/files'
 import { SavedTranscript } from './shared/recording/SavedTranscript'
 import { useRecordings } from './shared/recording/store'
@@ -270,6 +271,7 @@ function Shell() {
           <View key={(FILTERED as string[]).includes(page) ? `${page}:${edition}` : page} />
         </div>
       </main>
+      <KeepScreen />
       <PlayerBar
         below={(track) => <NewsTicker track={track} />}
         tools={(track) => (isRecording(track.url) ? <SavedTranscript key={track.url} id={recordingId(track.url)} /> : <TranscriptPanel key={track.url} track={track} />)}

@@ -15,6 +15,7 @@ import { playerElement } from '../../shared/player/element'
 import { useStreamAudio } from '../../shared/player/stream-audio'
 import { usePlayer } from '../../shared/player/store'
 import { canRecord } from '../../shared/recording/capture'
+import { useAwake } from '../../shared/recording/wake'
 import { RecordingTimer } from '../../shared/recording/RecordingTimer'
 import { useRecordings } from '../../shared/recording/store'
 import type { Track } from '../../shared/types'
@@ -86,6 +87,8 @@ export function TranscriptPanel({ track }: { track: Track }) {
   }, [track.live])
 
   useEffect(() => () => stop.current(), [])
+  // A screen that goes out stops the writing.
+  useAwake(running)
   // Pausing, going back or closing a broadcast being written down loses what is sent meanwhile:
   // from then on it is saved with its text over a connection of its own.
   const keeping = running && track.live && canRecord(track)
