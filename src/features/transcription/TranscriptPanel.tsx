@@ -5,6 +5,7 @@ import { Icon } from '../../shared/components/Icon'
 import { Patience } from '../../shared/components/Patience'
 import { isFramed } from '../../shared/player/framed'
 import { useKeepWriting } from './keep'
+import { spokenLanguage } from '../../shared/recording/language'
 import { createHealth } from './health'
 import { Reserve } from './ReserveChip'
 import { formatTime } from '../../shared/format'
@@ -40,13 +41,20 @@ import { transcribe, type Chunk, type Line } from '../../shared/speech/session'
 import { withFallback } from './fallback'
 import { audioDuration, fileChunks, microphoneChunks, streamChunks } from '../../shared/speech/sources'
 
-const LANGUAGES: [string, string][] = [['de', 'Deutsch'], ['en', 'English'], ['es', 'Español']]
+const LANGUAGES: [string, string][] = [['de', 'Deutsch'], ['en', 'English'], ['es', 'Español'], ['pt', 'Português']]
 const NONE: Line[] = []
 
 export function TranscriptPanel({ track }: { track: Track }) {
   const t = useT()
   const model = usePrefs((s) => s.model)
-  const [language, setLanguage] = useState(() => useKeepWriting.getState().language)
+  const [language, setLanguage] = useState(() => usePrefs.getState().edition.split('-')[0] || 'de')
+  /** Chosen by hand: then the language of the station is no longer asked. */
+  const chosen = useRef(false)
+  useEffect(() => {
+    let gone = false
+    void spokenLanguage(track).then((spoken) => !gone && !chosen.current && setLanguage(spoken))
+    return () => void (gone = true)
+  }, [track])
   const [input, setInput] = useState(() => useKeepWriting.getState().input)
   const [mode, setMode] = useState<'live' | 'full'>('live')
   const [progress, setProgress] = useState<number | null>(null)
@@ -177,7 +185,7 @@ export function TranscriptPanel({ track }: { track: Track }) {
       holding.current = waiting
       setHeld(waiting)
     }
-    useKeepWriting.setState({ wanted: track.live, language, input })
+    useKeepWriting.setState({ wanted: track.live, input })
     upTo.current = null
     heardAt.current = () => null
     setRunning(true)
@@ -186,6 +194,10 @@ export function TranscriptPanel({ track }: { track: Track }) {
     setWhole(false)
     back.forget()
     try {
+      const said = chosen.current ? language : await spokenLanguage(track)
+      if (abort.signal.aborted) return
+      setLanguage(said)
+      spoken.current = said
       // The same figures mean something else when nothing is downloaded: say which it is.
       const kept = await modelKept(MODELS[model].repo)
       const loading = t(kept ? 'loadingModel' : 'downloadingModel')
@@ -203,7 +215,7 @@ export function TranscriptPanel({ track }: { track: Track }) {
         setProgress(0)
         const result = await transcribeAll(fileChunks(data), {
           duration: audioDuration(data),
-          recognize: (audio) => engine.recognizeTimed(audio, language),
+          recognize: (audio) => engine.recognizeTimed(audio, said),
           signal: abort.signal,
           onProgress: setProgress,
         })
@@ -305,7 +317,7 @@ export function TranscriptPanel({ track }: { track: Track }) {
         await ready
         if (abort.signal.aborted) return ''
         const from = performance.now()
-        const text = await engine.recognize(audio, language)
+        const text = await engine.recognize(audio, said)
         const took = (performance.now() - from) / 1000
         health.wrote(took, audio.length / 16_000)
         const smaller = smallerModel(using)
@@ -468,7 +480,10 @@ export function TranscriptPanel({ track }: { track: Track }) {
             {!running && (
               <div className="picks">
                 <Pick label={t('model')} value={model} onChange={(v) => usePrefs.getState().setModel(v as ModelId)} options={Object.entries(MODELS).map(([id, m]) => [id, m.label])} />
-                <Pick label={t('audioLanguage')} value={language} onChange={setLanguage} options={LANGUAGES} />
+                <Pick label={t('audioLanguage')} value={language} onChange={(v) => {
+                  chosen.current = true
+                  setLanguage(v)
+                }} options={LANGUAGES} />
                 {!track.live && <Pick label={t('transcriptMode')} value={mode} onChange={(v) => setMode(v as typeof mode)} options={[['live', t('modeLive')], ['full', t('modeFull')]]} />}
                 {(track.live || mode === 'live') && <Pick label={t('audioInput')} value={input} onChange={(v) => setInput(v as typeof input)} options={[['player', t('inputPlayer')], ['stream', t('inputStream')], ['microphone', t('inputMic')]]} />}
               </div>

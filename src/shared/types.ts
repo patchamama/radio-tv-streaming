@@ -1,4 +1,4 @@
-export const EDITIONS = ['de', 'en-GB', 'en-US', 'es-ES', 'es-MX', 'es-CU'] as const
+export const EDITIONS = ['de', 'en-GB', 'en-US', 'es-ES', 'es-MX', 'es-CU', 'pt-PT', 'pt-BR'] as const
 export const LEVELS = ['A1', 'A2', 'B1', 'B2', 'C1', 'C2'] as const
 export const CATEGORIES = ['news', 'culture', 'documentary', 'youth', 'learning', 'music'] as const
 

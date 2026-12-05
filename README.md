@@ -1,6 +1,6 @@
 # Radio TV Streaming
 
-Listen to and watch information in German, British and American English, and Spanish (Spain, Mexico, Cuba).
+Listen to and watch information in German, British and American English, Spanish (Spain, Mexico, Cuba) and Portuguese (Portugal, Brazil).
 
 <p align="center">
   <a href="https://patchamama.github.io/radio-tv-streaming/#radio">
@@ -244,7 +244,7 @@ Every push to `main` runs the tests and publishes the site to GitHub Pages: http
 | Word by word timing from the model, highlighted and saved with recordings; the sound margin is automatic | 2.46.0 | Done |
 | Automatic model test with progress, text comparison and choice; the screen stays on while transcribing (and while playing, if chosen) | 2.47.0 | Done |
 | What is new after an update, change history in Settings, update icon with the latest version, transcribe button beside play | 2.48.0 | Done |
-| Portuguese sources and transcription, martial arts and music history podcasts | 2.49.0 | Planned |
+| Portuguese editions with radio, news and podcasts, martial arts and music history podcasts, transcript in the language of the station | 2.49.0 | Done |
 | Translation under each transcript line | 2.50.0 | Planned |
 | Download saved audio with subtitles (.srt, VLC highlight) and as .mp4 with cover | 2.51.0 | Planned |
 

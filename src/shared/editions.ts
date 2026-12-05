@@ -7,4 +7,6 @@ export const REGIONS: Record<Edition, { country: string; lang: string; archive: 
   'es-ES': { country: 'ES', lang: 'spanish', archive: ['Spanish', 'spa'] },
   'es-MX': { country: 'MX', lang: 'spanish', archive: ['Spanish', 'spa'] },
   'es-CU': { country: 'CU', lang: 'spanish', archive: ['Spanish', 'spa'] },
+  'pt-PT': { country: 'PT', lang: 'portuguese', archive: ['Portuguese', 'por'] },
+  'pt-BR': { country: 'BR', lang: 'portuguese', archive: ['Portuguese', 'por'] },
 }

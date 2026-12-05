@@ -194,29 +194,38 @@
   "logo": "https://www.imer.mx/horizonte/wp-content/uploads/sites/15/favicon_horizonte2022_32.png"
  },
  {
-    "id": "ard-tv",
-    "name": "ARD Das Erste",
-    "kind": "tv",
-    "edition": "de",
-    "category": "news",
-    "url": "https://daserste-live.ard-mcdn.de/daserste/live/hls/de/master.m3u8",
-    "homepage": "https://www.ardmediathek.de/daserste",
-    "cors": true,
-    "nowPlaying": { "type": "ard", "key": "daserste" },
-    "library": { "type": "ard", "key": "daserste" }
+  "id": "ard-tv",
+  "name": "ARD Das Erste",
+  "kind": "tv",
+  "edition": "de",
+  "category": "news",
+  "url": "https://daserste-live.ard-mcdn.de/daserste/live/hls/de/master.m3u8",
+  "homepage": "https://www.ardmediathek.de/daserste",
+  "cors": true,
+  "nowPlaying": {
+   "type": "ard",
+   "key": "daserste"
   },
-  {
-    "id": "zdf-tv",
-    "name": "ZDF",
-    "kind": "tv",
-    "edition": "de",
-    "category": "news",
-    "url": "https://zdf-hls-15.akamaized.net/hls/live/2016498/de/veryhigh/master.m3u8",
-    "homepage": "https://www.zdf.de/",
-    "cors": true,
-    "library": { "type": "mvw", "key": "ZDF" }
-  },
-  {
+  "library": {
+   "type": "ard",
+   "key": "daserste"
+  }
+ },
+ {
+  "id": "zdf-tv",
+  "name": "ZDF",
+  "kind": "tv",
+  "edition": "de",
+  "category": "news",
+  "url": "https://zdf-hls-15.akamaized.net/hls/live/2016498/de/veryhigh/master.m3u8",
+  "homepage": "https://www.zdf.de/",
+  "cors": true,
+  "library": {
+   "type": "mvw",
+   "key": "ZDF"
+  }
+ },
+ {
   "id": "tagesschau24",
   "name": "tagesschau24",
   "kind": "tv",
@@ -1135,5 +1144,332 @@
   "homepage": "https://www.youtube.com/channel/UCQ1GpKa15ulyoQuxz7H4rng",
   "cors": false,
   "logo": "https://www.dw.com/images/icons/favicon-180x180.png"
+ },
+ {
+  "id": "antena1",
+  "name": "RTP Antena 1",
+  "kind": "radio",
+  "edition": "pt-PT",
+  "category": "news",
+  "url": "https://radiocast.rtp.pt/antena180a.mp3",
+  "homepage": "https://www.rtp.pt/antena1/",
+  "cors": true,
+  "logo": "https://www.rtp.pt/favicon.ico"
+ },
+ {
+  "id": "antena2",
+  "name": "RTP Antena 2",
+  "kind": "radio",
+  "edition": "pt-PT",
+  "category": "culture",
+  "url": "https://radiocast.rtp.pt/antena280a.mp3",
+  "homepage": "https://www.rtp.pt/antena2/",
+  "cors": true,
+  "logo": "https://www.rtp.pt/favicon.ico"
+ },
+ {
+  "id": "antena3",
+  "name": "RTP Antena 3",
+  "kind": "radio",
+  "edition": "pt-PT",
+  "category": "youth",
+  "url": "https://radiocast.rtp.pt/antena380a.mp3",
+  "homepage": "https://www.rtp.pt/antena3/",
+  "cors": true,
+  "logo": "https://www.rtp.pt/favicon.ico"
+ },
+ {
+  "id": "tsf",
+  "name": "TSF Rádio Notícias",
+  "kind": "radio",
+  "edition": "pt-PT",
+  "category": "news",
+  "url": "https://tsfdirecto.tsf.pt/tsfdirecto.mp3",
+  "homepage": "https://www.tsf.pt/",
+  "cors": true
+ },
+ {
+  "id": "cbn-sp",
+  "name": "CBN São Paulo",
+  "kind": "radio",
+  "edition": "pt-BR",
+  "category": "news",
+  "url": "https://playerservices.streamtheworld.com/api/livestream-redirect/CBN_SPAAC.aac",
+  "homepage": "https://cbn.globo.com/",
+  "cors": true
+ },
+ {
+  "id": "bandnews-sp",
+  "name": "BandNews FM",
+  "kind": "radio",
+  "edition": "pt-BR",
+  "category": "news",
+  "url": "https://playerservices.streamtheworld.com/api/livestream-redirect/BANDNEWSFM_SPAAC_SC",
+  "homepage": "https://www.band.uol.com.br/bandnews-fm",
+  "cors": true
+ },
+ {
+  "id": "itatiaia",
+  "name": "Rádio Itatiaia",
+  "kind": "radio",
+  "edition": "pt-BR",
+  "category": "news",
+  "url": "https://8903.brasilstream.com.br/stream",
+  "homepage": "https://www.itatiaia.com.br/",
+  "cors": true,
+  "logo": "https://img.radios.com.br/radio/lg/radio14_1646746883.jpeg"
+ },
+ {
+  "id": "jbfm",
+  "name": "JB FM (MPB)",
+  "kind": "radio",
+  "edition": "pt-BR",
+  "category": "music",
+  "url": "https://playerservices.streamtheworld.com/api/livestream-redirect/JBFMAAC.aac",
+  "homepage": "https://jb.fm/",
+  "cors": true,
+  "logo": "https://img.radios.com.br/radio/lg/radio13654_1668607474.jpg"
+ },
+ {
+  "id": "rtp-noticias",
+  "name": "RTP Notícias",
+  "kind": "news",
+  "edition": "pt-PT",
+  "category": "news",
+  "url": "https://www.rtp.pt/noticias/rss",
+  "homepage": "https://www.rtp.pt/noticias/",
+  "cors": false,
+  "logo": "https://www.rtp.pt/favicon.ico"
+ },
+ {
+  "id": "publico",
+  "name": "Público",
+  "kind": "news",
+  "edition": "pt-PT",
+  "category": "news",
+  "url": "https://feeds.feedburner.com/PublicoRSS",
+  "homepage": "https://www.publico.pt/",
+  "cors": false,
+  "logo": "https://www.publico.pt/favicon.ico"
+ },
+ {
+  "id": "observador",
+  "name": "Observador",
+  "kind": "news",
+  "edition": "pt-PT",
+  "category": "news",
+  "url": "https://observador.pt/feed/",
+  "homepage": "https://observador.pt/",
+  "cors": false,
+  "logo": "https://observador.pt/favicon.ico"
+ },
+ {
+  "id": "agencia-brasil",
+  "name": "Agência Brasil",
+  "kind": "news",
+  "edition": "pt-BR",
+  "category": "news",
+  "url": "https://agenciabrasil.ebc.com.br/rss/ultimasnoticias/feed.xml",
+  "homepage": "https://agenciabrasil.ebc.com.br/",
+  "cors": true,
+  "logo": "https://agenciabrasil.ebc.com.br/favicon.ico"
+ },
+ {
+  "id": "g1",
+  "name": "g1",
+  "kind": "news",
+  "edition": "pt-BR",
+  "category": "news",
+  "url": "https://g1.globo.com/rss/g1/",
+  "homepage": "https://g1.globo.com/",
+  "cors": false,
+  "logo": "https://s2-g1.glbimg.com/9yYCBhtSsy23W0pNwYgEil7i_eM=/144x0/http://i.s3.glbimg.com/v1/AUTH_afd7a7aa13da4265ba6d93a18f8aa19e/pox/g1.png"
+ },
+ {
+  "id": "radio-novelo",
+  "name": "Rádio Novelo Apresenta",
+  "kind": "podcast",
+  "edition": "pt-BR",
+  "category": "culture",
+  "url": "https://feeds.megaphone.fm/NPP6869883964",
+  "homepage": "https://radionovelo.com.br/",
+  "cors": true,
+  "logo": "https://megaphone-images.spotifycdn.com/podcasts/51a3b172-614f-11ee-89f1-d3bff45e4456/image/b10cddb063c1317ddcd82035ea8c059e.png?ixlib=rails-4.3.1&max-w=3000&max-h=3000&fit=crop&auto=format,compress"
+ },
+ {
+  "id": "samba-minha-terra",
+  "name": "Samba da Minha Terra (Rádio Câmara)",
+  "kind": "podcast",
+  "edition": "pt-BR",
+  "category": "music",
+  "url": "https://www.camara.leg.br/radio/podcasts/397-samba-da-minha-terra/",
+  "homepage": "https://www.camara.leg.br/radio/",
+  "cors": false,
+  "logo": "https://www.camara.leg.br/midias/image/2026/06/programas-radio-2026-samba-da-minha-terra.png"
+ },
+ {
+  "id": "jiu-jitsu-cast",
+  "name": "Muito Mais Ação Jiu Jitsu Cast",
+  "kind": "podcast",
+  "edition": "pt-BR",
+  "category": "culture",
+  "url": "https://anchor.fm/s/14bf1968/podcast/rss",
+  "homepage": "https://anchor.fm/s/14bf1968",
+  "cors": true,
+  "logo": "https://d3t3ozftmdmh3i.cloudfront.net/staging/podcast_uploaded_nologo/3380682/d55e0844c1bc6b61.jpeg"
+ },
+ {
+  "id": "compositor-do-mes",
+  "name": "Compositor do mês (Antena 2)",
+  "kind": "podcast",
+  "edition": "pt-PT",
+  "category": "music",
+  "url": "https://www.omnycontent.com/d/playlist/f175b1e3-ecc7-4dc5-8307-b3aa008ffd8a/16d60bcb-94ac-428c-aca2-b40300f6b8de/f2201f96-761f-4aa8-9fed-b40300f6b8e5/podcast.rss",
+  "homepage": "https://www.rtp.pt/antena2/",
+  "cors": true,
+  "logo": "https://www.omnycontent.com/d/playlist/f175b1e3-ecc7-4dc5-8307-b3aa008ffd8a/16d60bcb-94ac-428c-aca2-b40300f6b8de/f2201f96-761f-4aa8-9fed-b40300f6b8e5/image.jpg?t=1772636303&size=Large"
+ },
+ {
+  "id": "voces-sabem-la",
+  "name": "Vocês Sabem Lá (Antena 3)",
+  "kind": "podcast",
+  "edition": "pt-PT",
+  "category": "music",
+  "url": "https://www.omnycontent.com/d/playlist/f175b1e3-ecc7-4dc5-8307-b3aa008ffd8a/3984122e-17e6-418e-9836-b40300f6ca97/50b97883-5465-4fa5-807c-b40300f6ca9f/podcast.rss",
+  "homepage": "https://www.rtp.pt/antena3/",
+  "cors": true,
+  "logo": "https://www.omnycontent.com/d/playlist/f175b1e3-ecc7-4dc5-8307-b3aa008ffd8a/3984122e-17e6-418e-9836-b40300f6ca97/50b97883-5465-4fa5-807c-b40300f6ca9f/image.jpg?t=1792403688&size=Large"
+ },
+ {
+  "id": "fight-happy-life",
+  "name": "Fight for a Happy Life (martial arts)",
+  "kind": "podcast",
+  "edition": "en-US",
+  "category": "culture",
+  "url": "https://www.senseiando.com/feed/podcast/",
+  "homepage": "https://www.senseiando.com/",
+  "cors": true,
+  "logo": "https://www.senseiando.com/wp-content/uploads/2020/10/FHL-2020-cover-3000.jpg"
+ },
+ {
+  "id": "martial-arts-studies",
+  "name": "Martial Arts Studies",
+  "kind": "podcast",
+  "edition": "en-GB",
+  "category": "culture",
+  "url": "https://feed.podbean.com/martialartsstudies/feed.xml",
+  "homepage": "https://martialartsstudies.podbean.com/",
+  "cors": true,
+  "logo": "https://pbcdn1.podbean.com/imglogo/image-logo/8248259/MAS_Podcast_Profile_Square_v2.png"
+ },
+ {
+  "id": "500-songs",
+  "name": "A History of Rock Music in 500 Songs",
+  "kind": "podcast",
+  "edition": "en-GB",
+  "category": "music",
+  "url": "https://500songs.com/feed/podcast/a-history-of-rock-music-in-500-songs/",
+  "homepage": "https://500songs.com/",
+  "cors": false,
+  "logo": "https://500songs.com/wp-content/uploads/2021/04/Logo.png"
+ },
+ {
+  "id": "music-history-project",
+  "name": "The Music History Project",
+  "kind": "podcast",
+  "edition": "en-US",
+  "category": "music",
+  "url": "https://feeds.soundcloud.com/users/soundcloud:users:309279840/sounds.rss",
+  "homepage": "https://soundcloud.com/themusichistoryproject",
+  "cors": false,
+  "logo": "https://i1.sndcdn.com/avatars-000316250543-iegyeb-original.jpg"
+ },
+ {
+  "id": "schwertgefluester",
+  "name": "Schwertgeflüster (Kampfkunst und Geschichte)",
+  "kind": "podcast",
+  "edition": "de",
+  "category": "culture",
+  "url": "https://feed.podbean.com/schwertgefluester/feed.xml",
+  "homepage": "https://schwertgefluester.podbean.com/",
+  "cors": true,
+  "logo": "https://pbcdn1.podbean.com/imglogo/image-logo/7397717/logo_2.jpg"
+ },
+ {
+  "id": "kampfkunst-alltag",
+  "name": "Kampfkunst im Alltag",
+  "kind": "podcast",
+  "edition": "de",
+  "category": "culture",
+  "url": "https://fm.martial-arts-center.de/feed.xml",
+  "homepage": "https://fm.martial-arts-center.de/",
+  "cors": false,
+  "logo": "https://fm.martial-arts-center.de/cover/cover.jpg"
+ },
+ {
+  "id": "zoom-musikgeschichte",
+  "name": "Zoom: Musikgeschichte (BR)",
+  "kind": "podcast",
+  "edition": "de",
+  "category": "music",
+  "url": "https://feeds.br.de/zoom-musikgeschichte-und-was-sonst-geschah/feed.xml",
+  "homepage": "https://www.br.de/",
+  "cors": false,
+  "logo": "https://img.br.de/2f09c430-a2d8-4314-a9d4-af6ebe17fb1a.jpeg?fm=jpg"
+ },
+ {
+  "id": "podcast-musikgeschichte",
+  "name": "Podcast Musikgeschichte",
+  "kind": "podcast",
+  "edition": "de",
+  "category": "music",
+  "url": "https://feeds.acast.com/public/shows/62cb1fa56cad700013f0b976",
+  "homepage": "https://shows.acast.com/62cb1fa56cad700013f0b976",
+  "cors": false,
+  "logo": "https://assets.pippa.io/shows/62cb1fa56cad700013f0b976/1777529358569-74bffa95-b34a-461d-b4fd-8c1b51a77236.jpeg"
+ },
+ {
+  "id": "budokan-veracruz",
+  "name": "Radio y Televisión Budokan (artes marciales)",
+  "kind": "podcast",
+  "edition": "es-MX",
+  "category": "culture",
+  "url": "https://anchor.fm/s/e3dc9630/podcast/rss",
+  "homepage": "https://anchor.fm/s/e3dc9630",
+  "cors": true,
+  "logo": "https://d3t3ozftmdmh3i.cloudfront.net/staging/podcast_uploaded_nologo/38128844/38128844-1713375435177-0603ad072bb13.jpg"
+ },
+ {
+  "id": "dragonz",
+  "name": "Dragonz: artes marciales",
+  "kind": "podcast",
+  "edition": "es-ES",
+  "category": "culture",
+  "url": "https://feeds.ivoox.com/feed_fg_f1426088_filtro_1.xml",
+  "homepage": "https://www.ivoox.com/",
+  "cors": false,
+  "logo": "https://static-1.ivoox.com/canales/8/6/1/1/6491568581168_XXL.jpg"
+ },
+ {
+  "id": "opus125",
+  "name": "Opus125: historias de la música clásica",
+  "kind": "podcast",
+  "edition": "es-ES",
+  "category": "music",
+  "url": "https://www.opus125.es/feed/itunes.rss",
+  "homepage": "https://www.opus125.es/",
+  "cors": false,
+  "logo": "https://www.opus125.es/Content/imagenes/itunes.png"
+ },
+ {
+  "id": "exploradores-ondas",
+  "name": "Exploradores de Ondas: historia de la música",
+  "kind": "podcast",
+  "edition": "es-ES",
+  "category": "music",
+  "url": "https://feeds.ivoox.com/feed_fg_f1905588_filtro_1.xml",
+  "homepage": "https://www.ivoox.com/",
+  "cors": false,
+  "logo": "https://static-2.ivoox.com/canales/9/a/3/5/9a3506c5ea95d51146eaa1d04b6f7db9_XXL.jpg"
  }
 ]

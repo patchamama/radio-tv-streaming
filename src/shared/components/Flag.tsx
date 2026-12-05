@@ -42,6 +42,21 @@ const FLAGS: Record<string, ReactNode> = {
       <circle cx="12" cy="8" r="2.2" fill="#8C6B2F" />
     </>
   ),
+  'pt-PT': (
+    <>
+      <rect width="24" height="16" fill="#DA291C" />
+      <rect width="9.6" height="16" fill="#046A38" />
+      <circle cx="9.6" cy="8" r="3.2" fill="#FFE900" />
+      <circle cx="9.6" cy="8" r="1.6" fill="#DA291C" />
+    </>
+  ),
+  'pt-BR': (
+    <>
+      <rect width="24" height="16" fill="#009C3B" />
+      <path d="M12 1.8 21.8 8 12 14.2 2.2 8z" fill="#FFDF00" />
+      <circle cx="12" cy="8" r="3.4" fill="#002776" />
+    </>
+  ),
   'es-CU': (
     <>
       {[0, 1, 2, 3, 4].map((i) => <rect key={i} y={i * 3.2} width="24" height="3.2" fill={i % 2 ? '#fff' : '#002A8F'} />)}
