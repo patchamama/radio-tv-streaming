@@ -2,7 +2,9 @@ import { act, render, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { usePrefs } from '../../shared/i18n/prefs'
 import { playerElement } from '../../shared/player/element'
+import { usePlayer } from '../../shared/player/store'
 import { createAudioFeed, useStreamAudio } from '../../shared/player/stream-audio'
+import { useRecordings } from '../../shared/recording/store'
 import { TranscriptPanel } from './TranscriptPanel'
 
 vi.mock('../../shared/speech/engine', () => ({
@@ -41,6 +43,22 @@ it('holds the picture until the text of what comes next is written, then lets bo
     await new Promise((r) => setTimeout(r, 600))
   })
   expect(paused).toBe(false)
+  await userEvent.click(screen.getByRole('button', { name: 'Stop transcription' }))
+})
+
+it('does not take its own waiting for a pause that asks to go on saving', async () => {
+  const start = vi.fn(() => '')
+  useRecordings.setState({ start })
+  usePlayer.setState({ track: tv, sounding: true })
+  element.pause = () => {
+    paused = true
+    queueMicrotask(() => usePlayer.setState({ sounding: false }))
+  }
+  render(<TranscriptPanel track={tv} />)
+  await userEvent.click(screen.getByRole('button', { name: 'Transcribe' }))
+  await act(() => new Promise((r) => setTimeout(r, 600)))
+  expect(paused).toBe(true)
+  expect(start).not.toHaveBeenCalled()
   await userEvent.click(screen.getByRole('button', { name: 'Stop transcription' }))
 })
 

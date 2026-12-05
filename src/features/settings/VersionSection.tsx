@@ -1,4 +1,5 @@
 import { useEffect } from 'react'
+import { Icon } from '../../shared/components/Icon'
 import { UpdateAction } from '../../shared/components/UpdateAction'
 import { useT } from '../../shared/i18n/prefs'
 import { useUpdate } from '../../shared/update-store'
@@ -17,7 +18,9 @@ export function VersionSection() {
         {state === 'checked' && !next && t('upToDate')}
       </span>
       {next && <UpdateAction version={next} />}
-      <button type="button" className="btn" disabled={state === 'checking'} onClick={() => void check()}>{t('checkAgain')}</button>
+      <button type="button" className={`icon-action${state === 'checking' ? ' is-busy' : ''}`} disabled={state === 'checking'} aria-label={t('checkAgain')} title={t('checkAgain')} onClick={() => void check()}>
+        {state === 'checking' ? <span className="spinner" aria-hidden="true" /> : <Icon name="refresh" />}
+      </button>
     </div>
   )
 }

@@ -12,14 +12,14 @@ beforeEach(() => {
 })
 afterEach(() => vi.restoreAllMocks())
 
-const options = () => within(document.getElementById('player-options')!)
+const options = () => within(document.querySelector<HTMLElement>('.toolbar')!)
 
 it('has a button to play and stop right before saving and sharing', async () => {
   render(<PlayerBar />)
   const button = options().getByRole('button', { name: 'Play' })
   const share = options().getByRole('button', { name: /Share/ })
   expect(button.compareDocumentPosition(share) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy()
-  expect(button).toBe(document.getElementById('player-options')!.querySelector('button'))
+  expect(button).toBe(document.querySelector('.toolbar button'))
   const toggle = (playerToggle.current = vi.fn())
   await userEvent.click(button, { pointerEventsCheck: 0 })
   expect(toggle).toHaveBeenCalled()

@@ -272,8 +272,7 @@ section:has(#player-options.flex .transcript) .ticker { display: none; }
 }
 .transcript-controls:empty { display: none; }
 /* With the settings folded away the text takes their room, also that of the other tools of the player. */
-#player-options:has(> .transcript-bare) > :not(.transcript-bare, .toolbar) { display: none; }
-#player-options:has(> .transcript-bare) > .toolbar > :not(.player-play) { display: none; }
+#player-options:has(> .transcript-bare) > :not(.transcript-bare) { display: none; }
 .transcript-bare .transcript { max-height: max(8rem, calc(82vh - 19rem)); }
 .panel-max .transcript-bare .transcript, .panel-side .transcript-bare .transcript { max-height: max(8rem, calc(100dvh - 20rem)); }
 .panel-flat .transcript-bare .transcript { max-height: max(6rem, calc(75vh - 16rem)); }

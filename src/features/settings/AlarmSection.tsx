@@ -1,4 +1,4 @@
-import { tellsCharging } from '../../shared/alarm/charging'
+import { tellsCharging, useBattery } from '../../shared/alarm/charging'
 import { isNight, nightTrack } from '../../shared/alarm/night'
 import { askNotices } from '../../shared/alarm/notice'
 import { soonest, useAlarm, type Alarm } from '../../shared/alarm/store'
@@ -67,6 +67,8 @@ function NightMode() {
   const first = useAlarm((s) => soonest(s.alarms))
   const busy = useRecordings(isBusy)
   const autoCharging = useAlarm((s) => s.autoCharging)
+  const saveBattery = useAlarm((s) => s.saveBattery)
+  const battery = useBattery()
   const on = usePlayer((s) => isNight(s.track?.url))
   const start = () => {
     const at = first === null ? '' : ` — ${new Date(first).toLocaleTimeString(lang, { hour: '2-digit', minute: '2-digit' })}`
@@ -85,6 +87,15 @@ function NightMode() {
         {t('nightPlugged')}
       </label>
       <p className="mt-1 text-sm opacity-70">{t(tellsCharging() ? 'nightPluggedNote' : 'nightPluggedUnknown')}</p>
+      {tellsCharging() && (
+        <>
+          <label className="mt-2 flex items-center gap-2">
+            <input type="checkbox" checked={saveBattery} onChange={(e) => useAlarm.setState({ saveBattery: e.target.checked })} />
+            {t('nightSaveBattery')}
+          </label>
+          {battery && <p className="mt-1 text-sm font-semibold">{t(battery.charging ? 'batteryCharging' : 'battery').replace('{percent}', String(Math.round(battery.level * 100)))}</p>}
+        </>
+      )}
     </div>
   )
 }

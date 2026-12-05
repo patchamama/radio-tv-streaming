@@ -85,24 +85,29 @@ export function PlayerBar({ tools, below }: { tools?: (track: Track) => ReactNod
         {below?.(track)}
         {!night && (
           <>
+        {/* The buttons of what is playing are always at hand; only the choices below fold away. */}
+        <div className="toolbar">
+          {!framed && panel !== 'min' && <PlayToggle className="player-play" />}
+          {!spotify && !framed && <DownloadButton key={`keep:${track.url}`} track={track} />}
+          {!isRecording(track.url) && <ShareButton key={`share:${track.url}`} item={sharedTrack(track)} />}
+        </div>
         {/* Hidden rather than unmounted, so a running transcription survives folding. */}
         <div id="player-options" className={`player-options w-full flex-wrap items-center gap-3 ${expanded ? 'flex' : 'hidden'}`}>
-          <div className="toolbar">
-          {!framed && panel !== 'min' && <PlayToggle className="player-play" />}
-          {!track.live && !spotify && !framed && (
-            <label className="text-sm">
-              {t('speed')}{' '}
-              <select className="field" value={rate} onChange={(e) => setRate(Number(e.target.value))}>
-                {[0.75, 0.9, 1, 1.25, 1.5, 2].map((r) => (
-                  <option key={r} value={r}>{r}×</option>
-                ))}
-              </select>
-            </label>
+          {!track.live && !framed && (
+            <div className="player-extras flex w-full flex-wrap items-center gap-2">
+              {!spotify && (
+                <label className="text-sm">
+                  {t('speed')}{' '}
+                  <select className="field" value={rate} onChange={(e) => setRate(Number(e.target.value))}>
+                    {[0.75, 0.9, 1, 1.25, 1.5, 2].map((r) => (
+                      <option key={r} value={r}>{r}×</option>
+                    ))}
+                  </select>
+                </label>
+              )}
+              <BookmarkForm key={track.id} track={track} />
+            </div>
           )}
-          {!spotify && !framed && <DownloadButton key={`keep:${track.url}`} track={track} />}
-          {!track.live && !framed && <BookmarkForm key={track.id} track={track} />}
-          {!isRecording(track.url) && <ShareButton key={`share:${track.url}`} item={sharedTrack(track)} />}
-          </div>
           {!spotify && !framed && tools?.(track)}
         </div>
           </>

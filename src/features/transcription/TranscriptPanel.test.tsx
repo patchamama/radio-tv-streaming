@@ -99,7 +99,7 @@ it('puts the choices away while it is writing, leaving the room to the text', as
   await screen.findByRole('button', { name: 'Stop transcription' })
   expect(screen.queryByRole('combobox')).not.toBeInTheDocument()
   await userEvent.click(screen.getByRole('button', { name: 'Stop transcription' }))
-  expect(screen.getAllByRole('combobox')).toHaveLength(3)
+  expect(screen.getAllByRole('combobox')).toHaveLength(4)
 })
 
 const radio = { id: 'r', title: 'R', url: 'https://x.test/live.mp3', live: true }
@@ -180,4 +180,16 @@ it('goes on saving a broadcast with its text when it is paused', async () => {
   act(() => usePlayer.setState({ sounding: false }))
   expect(start).toHaveBeenCalledWith(track, 'de')
   useRecordings.setState({ start: real })
+})
+
+it('lets the model be chosen here, and folds the choices away on demand, before writing too', async () => {
+  usePrefs.setState({ lang: 'en', model: 'tiny', transcriptSettings: true })
+  render(<TranscriptPanel track={{ id: 'a', title: 'A', url: 'https://x.test/a.mp3', live: false }} />)
+  await userEvent.selectOptions(screen.getByRole('combobox', { name: 'Transcription model' }), 'base')
+  expect(usePrefs.getState().model).toBe('base')
+  await userEvent.click(screen.getByRole('button', { name: 'Hide settings' }))
+  expect(screen.queryByRole('combobox')).not.toBeInTheDocument()
+  expect(screen.getByRole('button', { name: 'Transcribe' })).toBeInTheDocument()
+  await userEvent.click(screen.getByRole('button', { name: 'Show settings' }))
+  expect(screen.getByRole('combobox', { name: 'Audio language' })).toBeInTheDocument()
 })

@@ -2,6 +2,7 @@ import { usePrefs, useT } from '../../shared/i18n/prefs'
 import { MODELS, type ModelId } from '../../shared/models'
 import { lengthText, RECORD_MINUTES } from '../../shared/recording/store'
 import { GPU_TRIAL } from '../../shared/speech/engine'
+import { ModelTest } from './ModelTest'
 
 export function TranscriptionSection() {
   const t = useT()
@@ -16,7 +17,9 @@ export function TranscriptionSection() {
           ))}
         </select>
         <span className="opacity-70">{t('modelNote')}</span>
+        <span className="opacity-70">{t('adaptNote')}</span>
       </label>
+      <ModelTest />
       <label className="flex flex-col gap-1 text-sm">
         {t('recordLongest')}
         <select className="field self-start" aria-label={t('recordLongest')} value={recordMinutes} onChange={(e) => usePrefs.setState({ recordMinutes: Number(e.target.value) })}>

@@ -71,10 +71,10 @@ interface Prefs {
 
 export const usePrefs = create<Prefs>()(
   persist(
-    (set) => ({ lang: systemLanguage(), langChosen: false, model: 'base', display: 'auto', playerPosition: 'right', playerPanel: 'normal', playerInCard: false, playerSizes: {}, edition: 'de', menuExpanded: true, showEmpty: false, followTranscript: true, gpu: true, recordMinutes: 60, syncText: true, syncDelay: 10, syncExtra: 0, textZoom: 1, transcriptSettings: true, ticker: true, tickerSpeed: 'normal', setPlayerPosition: (playerPosition) => set({ playerPosition }), setDisplay: (display) => set({ display }), palette: 'grape', mode: 'system', setTheme: (theme) => set(theme), setLang: (lang) => set({ lang, langChosen: true }), setModel: (model) => set({ model }) }),
+    (set) => ({ lang: systemLanguage(), langChosen: false, model: 'base', display: 'auto', playerPosition: 'right', playerPanel: 'normal', playerInCard: false, playerSizes: {}, edition: 'de', menuExpanded: true, showEmpty: false, followTranscript: true, gpu: true, recordMinutes: 60, syncText: true, syncDelay: 10, syncExtra: 2, textZoom: 1, transcriptSettings: true, ticker: true, tickerSpeed: 'normal', setPlayerPosition: (playerPosition) => set({ playerPosition }), setDisplay: (display) => set({ display }), palette: 'grape', mode: 'system', setTheme: (theme) => set(theme), setLang: (lang) => set({ lang, langChosen: true }), setModel: (model) => set({ model }) }),
     {
       name: 'rg-prefs',
-      version: 3,
+      version: 4,
       // Former defaults move to the current ones; anything the user chose differently stays.
       migrate: (stored, version) => {
         const prefs = { ...(stored as Prefs) }
@@ -82,6 +82,7 @@ export const usePrefs = create<Prefs>()(
         if (version < 2 && prefs.palette === 'ocean') prefs.palette = 'grape'
         // Earlier versions stored the detected language too: only a different one was surely chosen.
         if (version < 3) prefs.langChosen = !!prefs.lang && prefs.lang !== systemLanguage()
+        if (version < 4 && !prefs.syncExtra) prefs.syncExtra = 2
         return prefs
       },
       merge: (stored, current) => {

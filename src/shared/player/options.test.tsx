@@ -10,7 +10,7 @@ beforeEach(() => {
   usePlayer.getState().play({ id: 'ep', title: 'Episode', url: 'https://x.test/e.mp3', live: false })
 })
 
-it('keeps speed, download, bookmarks and tools folded until asked for', async () => {
+it('keeps speed, bookmarks and tools folded until asked for', async () => {
   render(<PlayerBar tools={() => <p>extra tool</p>} />)
   const toggle = screen.getByRole('button', { name: 'Options' })
   const panel = document.getElementById(toggle.getAttribute('aria-controls')!)!
@@ -19,7 +19,12 @@ it('keeps speed, download, bookmarks and tools folded until asked for', async ()
   expect(panel).toHaveTextContent('extra tool')
   expect(panel).toContainElement(screen.getByLabelText('Note'))
   expect(panel).toContainElement(screen.getByLabelText(/Speed/))
-  expect(panel).toContainElement(screen.getByRole('button', { name: 'Download: Episode' }))
+  // The buttons of what is playing never fold away.
+  for (const name of ['Download: Episode', 'Share: Episode']) {
+    const button = screen.getByRole('button', { name })
+    expect(panel).not.toContainElement(button)
+    expect(button.closest('.hidden')).toBeNull()
+  }
   await userEvent.click(toggle)
   expect(panel).not.toHaveClass('hidden')
 })

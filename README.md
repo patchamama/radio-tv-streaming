@@ -238,6 +238,7 @@ Every push to `main` runs the tests and publishes the site to GitHub Pages: http
 | One-way model download progress bar, restyled player and transcript controls, headlines in alternating colors and lettering, light/dark button in the menu | 2.41.0 | Done |
 | Live television with transcript: the picture waits while the sound already loaded ahead of it is written down | 2.42.0 | Done |
 | Tests no longer leave a background save running, which could fail the scheduled build | 2.42.1 | Done |
+| Model test on the device, automatic change to a smaller model, low battery ends night mode, player buttons always visible, model choice in the player, sound 2 s after its text by default | 2.43.0 | Done |
 
 ## Pending
 
@@ -267,6 +268,7 @@ Every push to `main` runs the tests and publishes the site to GitHub Pages: http
 
 ## Known limitations
 
+- Battery level and charging are only told by some browsers (Chromium, Android); iPhone does not, so night mode cannot react there. A web app cannot wake or open itself.
 - Holding live television for its text works where the player uses hls.js (Chromium, Firefox, Android). Safari and iPhone play television natively, and there the text still arrives after the picture.
 - The delay works where the sound of the player can be copied: not for television pictures, nor for addresses that refuse it. Detecting the charger needs the Battery Status API, which Safari and Firefox lack.
 - Alarms and scheduled recordings need the app open. Night mode keeps it awake behind a locked screen by playing silence, which is not guaranteed: a call, another audio app or the system may stop it, and it uses battery.

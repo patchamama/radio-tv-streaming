@@ -111,7 +111,16 @@ export function AlarmWatch() {
     repeat(true)
     return () => repeat(false)
   }, [ringing, sounding])
+  const drained = useAlarm((s) => s.drained)
   if (!ringing) {
+    if (drained) {
+      return (
+        <div role="alert" className="toast">
+          <span>{drained}</span>
+          <button type="button" className="btn" onClick={() => useAlarm.setState({ drained: null })}>{t('close')}</button>
+        </div>
+      )
+    }
     if (!interrupted) return null
     return (
       <div role="status" className="toast">

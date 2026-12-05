@@ -27,3 +27,13 @@ it('says so when the version cannot be checked', async () => {
   render(<VersionSection />)
   expect(await screen.findByText('The version could not be checked.')).toBeInTheDocument()
 })
+
+it('asks again with a refresh icon, which still says what it does', async () => {
+  published(__APP_VERSION__)
+  render(<VersionSection />)
+  await screen.findByText('You have the latest version.')
+  const button = screen.getByRole('button', { name: 'Check again' })
+  expect(button).toHaveTextContent('')
+  expect(button.querySelector('svg')).not.toBeNull()
+  expect(button).toHaveAttribute('title', 'Check again')
+})

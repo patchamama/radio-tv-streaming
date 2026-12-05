@@ -28,7 +28,7 @@ vi.mock('../../shared/speech/sources', () => ({ streamChunks: async function* ()
 const live = { id: 'dlf', title: 'Dlf', url: 'https://radio.test/live.mp3', live: true }
 
 beforeEach(() => {
-  usePrefs.setState({ lang: 'en', model: 'tiny', syncText: true, syncDelay: 12 })
+  usePrefs.setState({ lang: 'en', model: 'tiny', syncText: true, syncDelay: 12, syncExtra: 0 })
   given = undefined
   const el = document.createElement('audio')
   Object.defineProperty(el, 'currentTime', { configurable: true, value: 100 })
@@ -112,7 +112,6 @@ it('folds the settings away while the transcript is shown, keeping the delay in 
   usePrefs.setState({ transcriptSettings: true })
   Object.defineProperty(playerElement.current!, 'currentTime', { configurable: true, value: 300 })
   render(<TranscriptPanel track={live} />)
-  expect(screen.queryByRole('button', { name: 'Hide settings' })).not.toBeInTheDocument()
   await userEvent.click(screen.getByRole('button', { name: 'Transcribe' }))
   await screen.findByRole('list')
   await userEvent.click(screen.getByRole('button', { name: 'Hide settings' }))

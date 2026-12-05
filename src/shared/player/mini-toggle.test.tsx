@@ -37,5 +37,5 @@ it('has it among the tools of the player when it is not minimized', () => {
   usePrefs.setState({ playerPanel: 'normal' })
   render(<PlayerBar />)
   expect(document.querySelectorAll('.panel-keep.icon-action')).toHaveLength(0)
-  expect(document.querySelector('.player-play')!.closest('#player-options')).not.toBeNull()
+  expect(document.querySelector('.player-play')!.closest('.toolbar')).not.toBeNull()
 })

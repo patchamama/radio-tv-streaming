@@ -1,10 +1,11 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { Icon } from '../../shared/components/Icon'
 import { formatTime } from '../../shared/format'
+import { createWatch, smallerModel } from '../../shared/speech/adapt'
 import { ProgressBar } from '../../shared/speech/ProgressBar'
 import { Pick } from './Pick'
 import { usePrefs, useT } from '../../shared/i18n/prefs'
-import { MODELS } from '../../shared/models'
+import { MODELS, type ModelId } from '../../shared/models'
 import { playerElement } from '../../shared/player/element'
 import { useStreamAudio } from '../../shared/player/stream-audio'
 import { usePlayer } from '../../shared/player/store'
@@ -76,6 +77,8 @@ export function TranscriptPanel({ track }: { track: Track }) {
   const keeping = running && track.live && canRecord(track)
   const sounding = usePlayer((s) => s.sounding && s.track?.url === track.url)
   const heardBefore = useRef(false)
+  /** Whether the player is stopped to wait for text, which is no pause of the listener. */
+  const holding = useRef(false)
   const spoken = useRef(language)
   const carryOn = useRef<(() => void) | null>(null)
   useEffect(() => {
@@ -83,7 +86,7 @@ export function TranscriptPanel({ track }: { track: Track }) {
     carryOn.current = keeping ? () => void useRecordings.getState().start(track, spoken.current) : null
   })
   useEffect(() => {
-    if (heardBefore.current && !sounding) carryOn.current?.()
+    if (heardBefore.current && !sounding && !holding.current) carryOn.current?.()
     heardBefore.current = sounding
   }, [sounding])
   useEffect(() => () => {
@@ -121,7 +124,7 @@ export function TranscriptPanel({ track }: { track: Track }) {
 
   const start = async () => {
     const abort = new AbortController()
-    const engine = createEngine()
+    let engine = createEngine()
     // Made now, while the press of the button still allows it: Safari starts no sound later.
     const output = sync && syncable && track.live && !picture && window.AudioContext ? new AudioContext() : null
     void output?.resume()
@@ -135,8 +138,13 @@ export function TranscriptPanel({ track }: { track: Track }) {
       setHeld(false)
       setLead(null)
       setTimed(false)
+      holding.current = false
     }
     const position = () => (track.live ? null : usePlayer.getState().time)
+    const wait = (waiting: boolean) => {
+      holding.current = waiting
+      setHeld(waiting)
+    }
     setRunning(true)
     setLines([])
     setLead(null)
@@ -206,9 +214,49 @@ export function TranscriptPanel({ track }: { track: Track }) {
         delay.current.set(longer + usePrefs.getState().syncExtra)
         usePrefs.setState({ syncDelay: longer })
       }
+      let using = model
+      const tooSlow = createWatch()
+      /** Waited for before each piece: the model may be changing. */
+      let ready: Promise<unknown> = Promise.resolve()
+      /**
+       * Changes to the next smaller model. The slow one is let go first: a phone has no room for both
+       * on its graphics processor.
+       */
+      const lighten = (smaller: ModelId) => {
+        const from = using
+        const swap = (id: ModelId) => {
+          engine.close()
+          engine = createEngine()
+          using = id
+          return engine.load(MODELS[id].repo, (p) => !abort.signal.aborted && setProgress(p / 100))
+        }
+        setStatus(t('loadingModel'))
+        ready = swap(smaller)
+          .then(() => {
+            if (abort.signal.aborted) return
+            setStatus(t('lighter').replace('{from}', MODELS[from].label).replace('{to}', MODELS[smaller].label))
+            usePrefs.getState().setModel(smaller)
+          })
+          .catch(async (error) => {
+            if (abort.signal.aborted) return
+            console.warn('The smaller model could not be loaded:', error)
+            await swap(from)
+            setStatus(MODELS[from].label)
+          })
+          .finally(() => !abort.signal.aborted && setProgress(null))
+      }
+      const write = async (audio: Float32Array<ArrayBufferLike>) => {
+        await ready
+        if (abort.signal.aborted) return ''
+        const from = performance.now()
+        const text = await engine.recognize(audio, language)
+        const smaller = smallerModel(using)
+        if (!abort.signal.aborted && tooSlow((performance.now() - from) / 1000, audio.length / 16_000) && smaller) lighten(smaller)
+        return text
+      }
       const run = (chunks: AsyncIterable<Chunk>, at: () => number | null) =>
         transcribe(track.live ? back.keep(chunks, input === 'microphone') : chunks, {
-          recognize: (audio) => engine.recognize(audio, language),
+          recognize: write,
           position: at,
           signal: abort.signal,
           onLine: (line) => {
@@ -226,7 +274,7 @@ export function TranscriptPanel({ track }: { track: Track }) {
         ? async () => {
             back.timedBy(true)
             copying = false
-            const waiting = holdForText(element, abort.signal, setHeld)
+            const waiting = holdForText(element, abort.signal, wait)
             hold = waiting
             setTimed(true)
             const at = () => element.currentTime
@@ -254,7 +302,7 @@ export function TranscriptPanel({ track }: { track: Track }) {
         back.timedBy(false)
         copying = false
         // A recording is read ahead of what sounds: it only has to wait for its text.
-        if (synced && !track.live && element) hold = holdForText(element, abort.signal, setHeld)
+        if (synced && !track.live && element) hold = holdForText(element, abort.signal, wait)
         const chunks = streamChunks(track.url, position() ?? 0, abort.signal)
         const over = new AbortController()
         const end = () => over.abort()
@@ -296,8 +344,7 @@ export function TranscriptPanel({ track }: { track: Track }) {
   }
 
   const open = running || lines.length > 0
-  /** Folded away only around a transcript: before it, they are what is needed. */
-  const bare = open && !settings
+  const bare = !settings
   return (
     <div className={`transcript-card w-full${bare ? ' transcript-bare' : ''}`}>
       <div className="transcript-controls">
@@ -307,7 +354,7 @@ export function TranscriptPanel({ track }: { track: Track }) {
             {running ? t('stopTranscript') : t('transcribe')}
           </button>
           {back.where && <button className="btn-primary" onClick={back.live}>{t('backToLive')}</button>}
-          {open && <SettingsToggle />}
+          <SettingsToggle />
         </div>
         {running && (track.live || late !== null || lead !== null) && <DelayNow late={late} lead={lead} picture={timed} />}
         {running && way === 'copy' && first > 0 && <SoundStartsIn seconds={first} />}
@@ -318,6 +365,7 @@ export function TranscriptPanel({ track }: { track: Track }) {
             {/* They cannot be changed while writing: the room is better used by the text. */}
             {!running && (
               <div className="picks">
+                <Pick label={t('model')} value={model} onChange={(v) => usePrefs.getState().setModel(v as ModelId)} options={Object.entries(MODELS).map(([id, m]) => [id, m.label])} />
                 <Pick label={t('audioLanguage')} value={language} onChange={setLanguage} options={LANGUAGES} />
                 {!track.live && <Pick label={t('transcriptMode')} value={mode} onChange={(v) => setMode(v as typeof mode)} options={[['live', t('modeLive')], ['full', t('modeFull')]]} />}
                 {(track.live || mode === 'live') && <Pick label={t('audioInput')} value={input} onChange={(v) => setInput(v as typeof input)} options={[['player', t('inputPlayer')], ['stream', t('inputStream')], ['microphone', t('inputMic')]]} />}
