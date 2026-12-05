@@ -118,6 +118,7 @@ Ideas, none of them built yet:
 
 ## Features
 
+- Hearing a vocabulary card pauses the player until it ends, offers a stop button, and only one card sounds at a time
 - All headlines window from the moving ticker: search, summary on unfold, keyboard navigation, link to the article
 - Vocabulary review and learn modes, sound with highlighted words on every card, one-card refresh and improve-all with a language model
 - Transcripts write a repeated line once and translate sentence by sentence
@@ -351,6 +352,7 @@ Every push to `main` runs the tests and publishes the site to GitHub Pages: http
 | Vocabulary and its sound saved in a GitHub repository | 2.59.0 | Done |
 | Review and learn modes, sound on every card, repeated lines once, labelled stop button | 2.60.0 | Done |
 | All headlines window from the moving ticker | 2.61.0 | Done |
+| Vocabulary card sound: stop button, player waits, one card at a time | 2.62.0 | Done |
 
 ## Pending
 
