@@ -237,6 +237,7 @@ Every push to `main` runs the tests and publishes the site to GitHub Pages: http
 | Synced sound also where the player cannot be copied, manual extra delay, delay on screen, text zoom, foldable transcript settings, play button, shared model | 2.40.0 | Done |
 | One-way model download progress bar, restyled player and transcript controls, headlines in alternating colors and lettering, light/dark button in the menu | 2.41.0 | Done |
 | Live television with transcript: the picture waits while the sound already loaded ahead of it is written down | 2.42.0 | Done |
+| Tests no longer leave a background save running, which could fail the scheduled build | 2.42.1 | Done |
 
 ## Pending
 

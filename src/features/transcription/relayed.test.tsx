@@ -2,6 +2,7 @@ import { render, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { usePrefs } from '../../shared/i18n/prefs'
 import { playerElement } from '../../shared/player/element'
+import { useRecordings } from '../../shared/recording/store'
 import { TranscriptPanel } from './TranscriptPanel'
 
 vi.mock('../../shared/speech/engine', () => ({
@@ -40,10 +41,15 @@ beforeEach(() => {
 afterEach(() => vi.unstubAllGlobals())
 
 it('plays a broadcast late from its own reading where the player cannot be copied', async () => {
-  render(<TranscriptPanel track={live} />)
+  const { unmount } = render(<TranscriptPanel track={live} />)
   await userEvent.click(screen.getByRole('button', { name: 'Transcribe' }))
   expect(await screen.findByText(/Sound paused until its text is ready/)).toBeInTheDocument()
   await vi.waitFor(() => expect(released).toEqual([10]))
   expect(pushed).toEqual([10])
   expect(playerElement.current!.muted).toBe(true)
+  // Closing a broadcast that is being written goes on saving it: stop first.
+  await userEvent.click(screen.getByRole('button', { name: 'Stop transcription' }))
+  unmount()
+  // Nothing may keep saving after the test: it would outlive its page.
+  expect(Object.values(useRecordings.getState().items)).toEqual([])
 })

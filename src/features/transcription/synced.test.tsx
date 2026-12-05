@@ -54,6 +54,7 @@ it('leaves the sound alone when not asked to delay it', async () => {
   await act(async () => {})
   expect(given).toBeUndefined()
   expect(playerElement.current!.muted).toBe(false)
+  await userEvent.click(screen.getByRole('button', { name: 'Stop transcription' }))
 })
 
 it('is not offered for a picture, which cannot be delayed with its sound', () => {

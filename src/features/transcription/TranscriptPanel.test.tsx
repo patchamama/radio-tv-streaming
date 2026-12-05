@@ -34,6 +34,9 @@ vi.mock('../../shared/speech/sources', () => ({
   },
 }))
 
+// Saving in the background would outlive these tests and their page: only that it is asked for matters here.
+beforeEach(() => useRecordings.setState({ start: () => '' }))
+
 it('transcribes on demand and shows timed lines', async () => {
   usePrefs.setState({ lang: 'en', model: 'tiny' })
   render(<TranscriptPanel track={{ id: 'a', title: 'A', url: 'https://x.test/a.mp3', live: false }} />)
