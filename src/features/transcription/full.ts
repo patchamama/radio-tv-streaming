@@ -1,3 +1,4 @@
+import { withoutRepeats } from '../../shared/speech/repeats'
 import { rememberSound } from '../../shared/speech/heard-sound'
 import type { Chunk, Line } from '../../shared/speech/session'
 import { shift } from '../../shared/speech/words'
@@ -47,5 +48,5 @@ export async function transcribeAll(chunks: AsyncIterable<Chunk>, { duration, re
     }
     if (duration > 0) onProgress(Math.min(1, end / duration))
   }
-  return lines
+  return withoutRepeats(lines)
 }

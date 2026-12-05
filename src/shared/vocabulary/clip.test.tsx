@@ -57,7 +57,7 @@ it('keeps the piece of sound the word was said in, with the times of its words',
 it('plays it from the card with the word being said highlighted, and downloads it', async () => {
   await pick()
   render(<VocabularyPage />)
-  await userEvent.click(screen.getByRole('button', { name: /Haus/ }))
+  await userEvent.click(screen.getByRole('button', { name: /^Haus/ }))
   await userEvent.click(screen.getByRole('button', { name: 'Hear it: Haus' }))
   await vi.waitFor(() => expect(document.querySelector('[aria-current="true"]')).toHaveTextContent('Haus'))
   await userEvent.click(screen.getByRole('button', { name: 'Download the sound: Haus' }))

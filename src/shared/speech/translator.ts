@@ -1,3 +1,4 @@
+import { sentences } from './sentences'
 import { tidy } from './tidy'
 import { route } from './translate-route'
 import type { Reply, Request } from './translate-worker'
@@ -33,7 +34,12 @@ export function createTranslator(from: string, to: string) {
       worker.onerror = (e) => fail(new Error(e.message || 'Worker failed'))
       await ask((id) => ({ type: 'load', id, steps }), progress)
     },
-    translate: async (text: string) => tidy(await ask((id) => ({ type: 'run', id, text }))),
+    // One sentence at a time: given several, the models may answer with only some of them.
+    async translate(text: string) {
+      const done: string[] = []
+      for (const sentence of sentences(text)) done.push(tidy(await ask((id) => ({ type: 'run', id, text: sentence }))))
+      return done.join(' ')
+    },
     close() {
       fail(new Error('closed'))
       worker?.terminate()

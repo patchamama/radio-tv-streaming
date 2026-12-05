@@ -9,7 +9,7 @@ import type { Entry } from '../../shared/vocabulary/store'
 import { cleanWord } from '../../shared/vocabulary/words'
 
 /** The sentence as it was said: hear it again with the word being said highlighted. */
-export function Clip({ entry: e, clip }: { entry: Entry; clip: NonNullable<Entry['clip']> }) {
+export function Clip({ entry: e, clip, folded }: { entry: Entry; clip: NonNullable<Entry['clip']>; folded: boolean }) {
   const t = useT()
   const audio = useRef<HTMLAudioElement | null>(null)
   const [playing, setPlaying] = useState(false)
@@ -38,6 +38,7 @@ export function Clip({ entry: e, clip }: { entry: Entry; clip: NonNullable<Entry
     const el = audio.current
     playerElement.current?.pause()
     el.onended = () => setPlaying(false)
+    el.onpause = () => setPlaying(false)
     el.currentTime = 0
     setPlaying(true)
     await el.play().catch(() => setPlaying(false))
@@ -45,11 +46,12 @@ export function Clip({ entry: e, clip }: { entry: Entry; clip: NonNullable<Entry
 
   return (
     <div className="word-example">
-      <div className="flex items-start gap-2">
+      <div className={`flex items-start gap-2${folded && !playing ? ' justify-center' : ''}`}>
         <button type="button" className="icon-action shrink-0" aria-label={`${t('hearIt')}: ${e.word}`} title={t('hearIt')} onClick={() => void play()}><Icon name="play" /></button>
         <button type="button" className="icon-action shrink-0" aria-label={`${t('downloadSound')}: ${e.word}`} title={t('downloadSound')} onClick={() => void read().then((found) => found && saveFile(`${e.word.replace(/[^\p{L}\p{N} -]/gu, '')}.${extensionOf(clip.type)}`, found))}><Icon name="download" /></button>
-        <span lang={e.lang} className="min-w-0">
-          {clip.words
+        {/* Folded, the sentence shows only while it sounds: it would give the meaning away. */}
+        <span lang={e.lang} className="min-w-0" hidden={folded && !playing}>
+          {folded && !playing ? null : clip.words
             ? clip.words.map((w, i) => (
                 <span key={i}>{i > 0 && ' '}<span className="word" aria-current={playing && spoken?.[1] === i ? 'true' : undefined}>{cleanWord(w.text).toLowerCase() === e.word.toLowerCase() ? <mark>{w.text}</mark> : w.text}</span></span>
               ))

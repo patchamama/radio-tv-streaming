@@ -39,6 +39,7 @@ import { TextZoom, zoomStyle } from '../../shared/speech/TextZoom'
 import { useRewind } from './useRewind'
 import { downloadAudio, transcribeAll } from './full'
 import { canCapture, playerChunks } from './player-tap'
+import { addLine } from '../../shared/speech/repeats'
 import { asHeard, transcribe, type Chunk, type Line } from '../../shared/speech/session'
 import { withFallback } from './fallback'
 import { audioDuration, fileChunks, microphoneChunks, streamChunks } from '../../shared/speech/sources'
@@ -372,7 +373,7 @@ export function TranscriptPanel({ track }: { track: Track }) {
           signal: abort.signal,
           onLine: (line) => {
             keepPace(line)
-            setLines((all) => [...all, line])
+            setLines((all) => addLine(all, line))
           },
           onUpTo: (seconds) => {
             upTo.current = seconds
@@ -501,6 +502,12 @@ export function TranscriptPanel({ track }: { track: Track }) {
           ) : (
             <button className={running ? 'btn stop-button' : 'btn-primary start-button'} onClick={toggle}>
               <Icon name={running ? 'stopSave' : 'text'} size={18} />
+              {label}
+            </button>
+          )}
+          {bar.element && running && (
+            <button type="button" className="btn stop-button" onClick={toggle}>
+              <Icon name="stopSave" size={16} />
               {label}
             </button>
           )}

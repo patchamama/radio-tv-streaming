@@ -22,6 +22,7 @@ export function rememberSound(line: Line, audio: Float32Array<ArrayBufferLike>) 
 
 /** The sound of a line, also while only its first words are shown; null when it is no longer here. */
 export function soundOf(line: Line): Float32Array<ArrayBuffer> | null {
-  const found = kept.findLast((k) => k.start === line.start && k.text.startsWith(line.text))
+  // Times can be moved on the way to the screen; the same words are the same sound.
+  const found = kept.findLast((k) => k.start === line.start && k.text.startsWith(line.text)) ?? kept.findLast((k) => k.text === line.text)
   return found ? Float32Array.from(found.samples, (v) => v / 32767) : null
 }

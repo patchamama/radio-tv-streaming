@@ -411,3 +411,8 @@ section:has(#player-options.flex .transcript) .ticker { display: none; }
 
 .word-details dt { font-weight: 600; }
 .word-details dd { margin-bottom: 0.25rem; }
+
+.vocabulary-float { position: fixed; z-index: 60; max-width: 14rem; box-shadow: 0 6px 20px rgb(0 0 0 / 0.35); }
+.word-front:disabled { cursor: default; }
+.icon-action.is-working > svg { animation: spin 1s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }

@@ -18,20 +18,23 @@ function Marked({ line, word }: { line: string; word: string }): ReactNode {
 /** The text of a word in a language, and that language: the word itself or its translation. */
 const side = (e: Entry, language: string) => (language && e.into === language ? { text: e.translation ?? '…', lang: e.into } : { text: e.word, lang: e.lang })
 
-export function WordCard({ entry: e, show, open, onToggle }: { entry: Entry; show: string; open: boolean; onToggle: () => void }) {
+export function WordCard({ entry: e, show, learning, open, onToggle }: { entry: Entry; show: string; learning: boolean; open: boolean; onToggle: () => void }) {
   const t = useT()
   const lang = usePrefs((s) => s.lang)
   const front = side(e, show)
   const model = useLlm((s) => s.kind)
   const [asking, setAsking] = useState(false)
+  const refresh = t(model === 'off' ? 'translateAgain' : 'improveCard')
   return (
     <li className="card word-card">
-      <button type="button" className="word-front" aria-expanded={open} onClick={onToggle}>
+      <button type="button" className="word-front" aria-expanded={open} disabled={learning} onClick={onToggle}>
         <span lang={front.lang} className="text-xl font-semibold">{front.text}</span>
-        {(!show || open) && (
+        {open && (
           <span lang={front.lang === e.lang ? e.into : e.lang} className="opacity-80">{front.lang === e.lang ? (e.translation ?? (e.state === 'failed' ? t('translationMissing') : '…')) : e.word}</span>
         )}
       </button>
+      {/* The sound is at hand on the card itself; unfolded, with its sentence. */}
+      {e.clip && <Clip entry={e} clip={e.clip} folded={!open} />}
       {open && (
         <div className="mt-3 flex flex-col gap-2 text-sm">
           <p className="opacity-70">{NAMES[e.lang] ?? e.lang} → {NAMES[e.into] ?? e.into}</p>
@@ -42,9 +45,9 @@ export function WordCard({ entry: e, show, open, onToggle }: { entry: Entry; sho
               if (value !== (e.translation ?? '')) useVocabulary.getState().change(e.id, { translation: value || undefined, state: 'done' })
             }} />
           </label>
-          <p lang={e.lang} className="text-base"><Marked line={e.line} word={e.word} /></p>
+          {!e.clip && <p lang={e.lang} className="text-base"><Marked line={e.line} word={e.word} /></p>}
           {e.lineTranslation && <p lang={e.into} className="italic opacity-80">{e.lineTranslation}</p>}
-          {e.clip && <Clip entry={e} clip={e.clip} />}
+          {!e.clip && <p className="opacity-70">{t('noSoundKept')}</p>}
           {e.details && (
             <>
               <dl className="word-details">
@@ -70,18 +73,15 @@ export function WordCard({ entry: e, show, open, onToggle }: { entry: Entry; sho
             {e.source.url ? <a className="link" href={e.source.url} target="_blank" rel="noreferrer">{e.source.title}</a> : e.source.title}
             {e.start !== undefined && ` · ${formatTime(e.start)}`} · {formatWhen(new Date(e.at).toISOString(), lang)}
           </p>
-          <div className="flex flex-wrap items-center gap-3">
-            {model !== 'off' && (
-              <button type="button" className="btn" disabled={asking} onClick={() => {
-                setAsking(true)
-                void askModel(e.id).finally(() => setAsking(false))
-              }}>{asking ? '…' : t('askModel')}</button>
-            )}
-            {e.state === 'failed' && <button type="button" className="btn" onClick={() => void retry(e.id)}>{t('translateAgain')}</button>}
-            <button type="button" className="icon-action" aria-label={`${t('delete')}: ${e.word}`} title={t('delete')} onClick={() => useVocabulary.getState().remove(e.id)}><Icon name="trash" /></button>
-          </div>
         </div>
       )}
+      <div className="mt-2 flex flex-wrap items-center justify-end gap-3">
+        <button type="button" className={`icon-action${asking ? ' is-working' : ''}`} disabled={asking} aria-label={`${refresh}: ${e.word}`} title={refresh} onClick={() => {
+          setAsking(true)
+          void (model === 'off' ? retry(e.id) : askModel(e.id)).finally(() => setAsking(false))
+        }}><Icon name="refresh" /></button>
+        {open && <button type="button" className="icon-action" aria-label={`${t('delete')}: ${e.word}`} title={t('delete')} onClick={() => useVocabulary.getState().remove(e.id)}><Icon name="trash" /></button>}
+      </div>
     </li>
   )
 }

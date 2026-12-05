@@ -34,6 +34,8 @@ interface State {
   words: Collection<Entry>
   /** The two languages translated between. */
   pair: Pair
+  /** Reviewing hides what a word means until its card is chosen; learning shows every card unfolded. */
+  study: 'review' | 'learn'
   /** Keeps a word; heard again, its newer sentence is kept. Answers its id, or null for no word. */
   add: (found: Found) => string | null
   change: (id: string, patch: Partial<Entry>) => void
@@ -45,6 +47,7 @@ export const useVocabulary = create<State>()(
     (set, get) => ({
       words: {},
       pair: ['de', 'es'],
+      study: 'review',
       add: (found) => {
         const word = cleanWord(found.word)
         if (!word) return null

@@ -2,6 +2,15 @@ export const LANGS = ['es', 'en', 'de'] as const
 export type Lang = (typeof LANGS)[number]
 
 const es = {
+  stopImproving: "Detener",
+  studyMode: "Modo",
+  review: "Repasar",
+  learn: "Aprender",
+  asHeard: "La palabra oída",
+  noSoundKept: "Esta palabra se guardó sin su audio.",
+  improveCard: "Mejorar con el modelo de lenguaje",
+  improveAll: "Mejorar todas las fichas ({count})",
+  notImproved: "No se pudieron mejorar {count}",
   repository: "Repositorio",
   saveToRepo: "Guardar en el repositorio",
   saveAnyway: "Guardar de todos modos",
@@ -484,6 +493,15 @@ const es = {
 export type MessageKey = keyof typeof es
 
 const en: typeof es = {
+  stopImproving: "Stop",
+  studyMode: "Mode",
+  review: "Review",
+  learn: "Learn",
+  asHeard: "The word as heard",
+  noSoundKept: "This word was kept without its sound.",
+  improveCard: "Improve with the language model",
+  improveAll: "Improve all cards ({count})",
+  notImproved: "{count} could not be improved",
   repository: "Repository",
   saveToRepo: "Save to the repository",
   saveAnyway: "Save anyway",
@@ -964,6 +982,15 @@ const en: typeof es = {
 }
 
 const de: typeof es = {
+  stopImproving: "Stoppen",
+  studyMode: "Modus",
+  review: "Wiederholen",
+  learn: "Lernen",
+  asHeard: "Das gehörte Wort",
+  noSoundKept: "Dieses Wort wurde ohne Ton gespeichert.",
+  improveCard: "Mit dem Sprachmodell verbessern",
+  improveAll: "Alle Karten verbessern ({count})",
+  notImproved: "{count} konnten nicht verbessert werden",
   repository: "Repository",
   saveToRepo: "Im Repository speichern",
   saveAnyway: "Trotzdem speichern",

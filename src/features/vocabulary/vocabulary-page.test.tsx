@@ -14,24 +14,24 @@ const entry = (id: string, word: string, lang: string, into: string, translation
 beforeEach(() => {
   saved.length = 0
   usePrefs.setState({ lang: 'en' })
-  useVocabulary.setState({ pair: ['de', 'es'], words: { a: entry('a', 'Haus', 'de', 'es', 'casa'), b: entry('b', 'perro', 'es', 'de', 'Hund') } })
+  useVocabulary.setState({ study: 'review', pair: ['de', 'es'], words: { a: entry('a', 'Haus', 'de', 'es', 'casa'), b: entry('b', 'perro', 'es', 'de', 'Hund') } })
 })
 
 it('shows only one language for learning, and the whole card once chosen', async () => {
   render(<VocabularyPage />)
-  expect(screen.getByRole('button', { name: /Haus/ })).toHaveTextContent('casa')
+  expect(screen.getByRole('button', { name: /^Haus/ })).not.toHaveTextContent('casa')
   await userEvent.selectOptions(screen.getByLabelText('Show'), 'es')
-  expect(screen.getByRole('button', { name: /casa/ })).not.toHaveTextContent('Haus')
-  expect(screen.getByRole('button', { name: /perro/ })).not.toHaveTextContent('Hund')
-  await userEvent.click(screen.getByRole('button', { name: /casa/ }))
-  expect(screen.getByRole('button', { name: /casa/ })).toHaveTextContent('Haus')
+  expect(screen.getByRole('button', { name: /^casa/ })).not.toHaveTextContent('Haus')
+  expect(screen.getByRole('button', { name: /^perro/ })).not.toHaveTextContent('Hund')
+  await userEvent.click(screen.getByRole('button', { name: /^casa/ }))
+  expect(screen.getByRole('button', { name: /^casa/ })).toHaveTextContent('Haus')
   expect(screen.getByRole('link', { name: 'Dlf' })).toHaveAttribute('href', 'https://x.test/')
   expect(screen.getByText('Haus', { selector: 'mark' })).toBeInTheDocument()
 })
 
 it('lets a translation be corrected and a word be deleted', async () => {
   render(<VocabularyPage />)
-  await userEvent.click(screen.getByRole('button', { name: /Haus/ }))
+  await userEvent.click(screen.getByRole('button', { name: /^Haus/ }))
   const field = screen.getByRole('textbox', { name: 'Translation' })
   await userEvent.clear(field)
   await userEvent.type(field, 'hogar')

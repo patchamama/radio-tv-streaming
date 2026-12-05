@@ -9,11 +9,13 @@ import { LIVE_LIMIT, useRecordings } from './store'
 import { fakeCaches, mp3, streaming } from './test-support'
 
 const closed = vi.fn()
+let heard = 0
 vi.mock('../speech/engine', () => ({
   modelKept: async () => true,
   createEngine: () => ({
     load: async () => 'webgpu',
-    recognizeTimed: async () => [{ start: 1, end: 2, text: 'Guten Morgen' }],
+    // A different sentence each time: the same one twice in a row is written once.
+    recognizeTimed: async () => [{ start: 1, end: 2, text: heard++ ? `Guten Morgen ${heard}` : 'Guten Morgen' }],
     recognize: async () => '',
     close: closed,
   }),
@@ -32,6 +34,7 @@ let sound = mp3(60)
 let ends = false
 
 beforeEach(() => {
+  heard = 0
   sound = mp3(60)
   ends = false
   usePrefs.setState({ lang: 'en' })

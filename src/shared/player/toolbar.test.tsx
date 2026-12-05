@@ -17,7 +17,7 @@ it('offers to transcribe among the buttons that are always at hand, and opens th
   expect(screen.getByRole('button', { name: 'Options' })).toHaveAttribute('aria-expanded', 'false')
   await userEvent.click(buttons[0])
   expect(screen.getByRole('button', { name: 'Options' })).toHaveAttribute('aria-expanded', 'true')
-  const stop = screen.getByRole('button', { name: 'Stop transcription' })
-  expect(stop.closest('.toolbar')).not.toBeNull()
+  const stop = screen.getAllByRole('button', { name: 'Stop transcription' }).find((b) => b.closest('.toolbar'))!
+  expect(stop).toBeDefined()
   await userEvent.click(stop)
 })

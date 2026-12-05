@@ -21,12 +21,13 @@ it('transcribes every segment with absolute timestamps and progress', async () =
     yield { audio: new Float32Array([0.5]), start: 30, end: 60 }
   }
   const progress: number[] = []
+  const said = [' Hallo ', ' Tschüss ']
   const lines = await transcribeAll(chunks(), {
     duration: 60,
-    recognize: async () => [{ start: 2, end: 4, text: ' Hallo ' }],
+    recognize: async () => [{ start: 2, end: 4, text: said.shift()! }],
     signal: new AbortController().signal,
     onProgress: (p) => progress.push(p),
   })
-  expect(lines).toEqual([{ start: 2, end: 4, text: 'Hallo' }, { start: 32, end: 34, text: 'Hallo' }])
+  expect(lines).toEqual([{ start: 2, end: 4, text: 'Hallo' }, { start: 32, end: 34, text: 'Tschüss' }])
   expect(progress).toEqual([0.5, 1])
 })

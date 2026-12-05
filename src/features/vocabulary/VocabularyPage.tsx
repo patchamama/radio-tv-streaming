@@ -2,20 +2,24 @@ import { useEffect, useState } from 'react'
 import { normalize } from '../../shared/catalog/filter'
 import { useT } from '../../shared/i18n/prefs'
 import { alive } from '../../shared/library/store'
+import { useLlm } from '../../shared/llm/config'
 import { saveFile } from '../../shared/save-file'
 import { RepoSync } from '../../shared/vocabulary/RepoSync'
 import { useVocabulary } from '../../shared/vocabulary/store'
 import { translatePending, useTranslating } from '../../shared/vocabulary/translate'
 import { NAMES } from '../../shared/vocabulary/words'
 import { toCsv } from './export'
+import { ImproveAll } from './ImproveAll'
 import { WordCard } from './WordCard'
 
 export function VocabularyPage() {
   const t = useT()
   const words = useVocabulary((s) => s.words)
   const pair = useVocabulary((s) => s.pair)
+  const study = useVocabulary((s) => s.study)
+  const model = useLlm((s) => s.kind)
   const percent = useTranslating((s) => s.percent)
-  /** Language shown on the front of the cards, to learn from it; empty shows both. */
+  /** Language shown on the front of the cards while reviewing; empty is the word as heard. */
   const [show, setShow] = useState('')
   const [open, setOpen] = useState<string | null>(null)
   const [order, setOrder] = useState<Record<string, number> | null>(null)
@@ -30,13 +34,21 @@ export function VocabularyPage() {
   return (
     <>
       <div className="mb-3 flex flex-wrap items-center gap-3">
+        <span role="group" aria-label={t('studyMode')} className="flex gap-1">
+          {(['review', 'learn'] as const).map((mode) => (
+            <button key={mode} type="button" className={study === mode ? 'btn-primary' : 'btn'} aria-pressed={study === mode} onClick={() => {
+              useVocabulary.setState({ study: mode })
+              setOpen(null)
+            }}>{t(mode)}</button>
+          ))}
+        </span>
         <label className="flex items-center gap-2 text-sm">
           {t('showSide')}
           <select className="field" value={show} onChange={(e) => {
             setShow(e.target.value)
             setOpen(null)
           }}>
-            <option value="">{t('bothSides')}</option>
+            <option value="">{t('asHeard')}</option>
             {languages.map((l) => <option key={l} value={l}>{t('onlySide').replace('{language}', NAMES[l] ?? l)}</option>)}
           </select>
         </label>
@@ -51,12 +63,13 @@ export function VocabularyPage() {
           <button type="button" className="btn" onClick={() => download('vocabulary.json', JSON.stringify(entries, null, 1), 'application/json')}>JSON</button>
         </span>
       </div>
+      {model !== 'off' && entries.length > 0 && <ImproveAll ids={entries.map((e) => e.id)} />}
       {percent !== null && <p role="status" className="mb-2 text-sm">{t('loadingTranslator')} {percent}%</p>}
       <p className="mb-3 text-sm"><a className="link" href="#offline/stats">{t('statsLink')}</a></p>
       <div className="mb-3"><RepoSync /></div>
       {!entries.length && <p>{t('noWords')}</p>}
       <ul className="cards">
-        {listed.map((e) => <WordCard key={e.id} entry={e} show={show} open={open === e.id} onToggle={() => setOpen(open === e.id ? null : e.id)} />)}
+        {listed.map((e) => <WordCard key={e.id} entry={e} show={show} learning={study === 'learn'} open={study === 'learn' || open === e.id} onToggle={() => setOpen(open === e.id ? null : e.id)} />)}
       </ul>
     </>
   )

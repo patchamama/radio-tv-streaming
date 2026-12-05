@@ -1,3 +1,4 @@
+import { withoutRepeats } from '../speech/repeats'
 import { shift } from '../speech/words'
 import { create } from 'zustand'
 import { persist } from 'zustand/middleware'
@@ -149,7 +150,7 @@ export const useRecordings = create<State>()(
             }
             const now = get().items[next.id]
             if (!now || now.text !== 'on') continue
-            const all = [...before, ...added]
+            const all = withoutRepeats([...before, ...added])
             await putLines(next.id, all)
             set((s) => ({ lines: { ...s.lines, [next.id]: all } }))
             change(next.id, { written: now.written + 1, seconds: Math.max(now.seconds, from + end) })
@@ -194,7 +195,7 @@ export const useRecordings = create<State>()(
         },
         load: async (id) => {
           if (get().lines[id]) return
-          const lines = await getLines(id).catch(() => [])
+          const lines = withoutRepeats(await getLines(id).catch(() => []))
           set((s) => (s.lines[id] ? s : { lines: { ...s.lines, [id]: lines } }))
         },
       }

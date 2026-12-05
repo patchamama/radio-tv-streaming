@@ -3,6 +3,7 @@ import userEvent from '@testing-library/user-event'
 import { usePrefs } from '../../shared/i18n/prefs'
 import { playerElement } from '../../shared/player/element'
 import { usePlayer } from '../../shared/player/store'
+import { ToolbarSlot } from '../../shared/player/toolbar'
 import { useRecordings } from '../../shared/recording/store'
 import { TranscriptPanel } from './TranscriptPanel'
 
@@ -100,6 +101,22 @@ it('puts the choices away while it is writing, leaving the room to the text', as
   expect(screen.queryByRole('combobox')).not.toBeInTheDocument()
   await userEvent.click(screen.getByRole('button', { name: 'Stop transcription' }))
   expect(screen.getAllByRole('combobox')).toHaveLength(5)
+})
+
+// In a player the button at hand is only a small icon: the text keeps one that says what it does.
+it('offers a stop button in words inside the transcript of a player', async () => {
+  usePrefs.setState({ lang: 'en', model: 'tiny' })
+  const tools = document.body.appendChild(document.createElement('div'))
+  render(
+    <ToolbarSlot value={{ element: tools, open: () => {} }}>
+      <TranscriptPanel track={{ id: 'a', title: 'A', url: 'https://x.test/a.mp3', live: false }} />
+    </ToolbarSlot>,
+  )
+  await userEvent.click(screen.getByRole('button', { name: 'Transcribe' }))
+  const stop = await screen.findByText('Stop transcription', { selector: '.transcript-head button' })
+  await userEvent.click(stop)
+  expect(screen.queryByText('Stop transcription', { selector: '.transcript-head button' })).not.toBeInTheDocument()
+  tools.remove()
 })
 
 const radio = { id: 'r', title: 'R', url: 'https://x.test/live.mp3', live: true }

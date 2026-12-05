@@ -10,7 +10,7 @@ const pair = (v: unknown) => object(v) && text(v.text) && text(v.translation)
 const word = (v: unknown) => object(v) && text(v.text) && typeof v.start === 'number' && typeof v.end === 'number'
 
 const details = (v: unknown) => v === undefined || (object(v) && text(v.english) && all(v.frequent, text) && all(v.examples, pair))
-const clip = (v: unknown) => v === undefined || (object(v) && /^audio\/(mpeg|aac|mp4)$/.test(String(v.type)) && text(v.text) && (v.words === undefined || all(v.words, word)))
+const clip = (v: unknown) => v === undefined || (object(v) && /^audio\/(mpeg|aac|mp4|wav)$/.test(String(v.type)) && text(v.text) && (v.words === undefined || all(v.words, word)))
 
 /** Words read from a repository are untrusted: only what has the whole shape of one is taken. */
 export function isEntry(v: unknown): v is Entry {
