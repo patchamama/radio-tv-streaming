@@ -7,6 +7,7 @@ import { PlayButton } from '../../shared/components/PlayButton'
 import { formatTime, formatWhen } from '../../shared/format'
 import { usePrefs, useT } from '../../shared/i18n/prefs'
 import { usePlayer } from '../../shared/player/store'
+import { Export } from './Export'
 import { RecordingTimer } from '../../shared/recording/RecordingTimer'
 import { recordingState, SavedTranscript } from '../../shared/recording/SavedTranscript'
 import { isPlayable, recordingTrack, useRecordings, type Recording } from '../../shared/recording/store'
@@ -36,6 +37,7 @@ function RecordingCard({ recording: r }: { recording: Recording }) {
   const track = recordingTrack(r)
   const playing = usePlayingCard(track.url)
   const [open, setOpen] = useState(false)
+  const [taking, setTaking] = useState(false)
   const ready = isPlayable(r)
   const model = useRecordings((s) => s.model)
   return (
@@ -59,6 +61,11 @@ function RecordingCard({ recording: r }: { recording: Recording }) {
           </button>
         )}
         <button type="button" className="btn" aria-expanded={open} onClick={() => setOpen(!open)}>{t('showText')}</button>
+        {r.capture !== 'on' && r.starts.length > 0 && (
+          <button type="button" className="icon-action" aria-expanded={taking} aria-label={`${t('download')}: ${track.title}`} title={t('download')} onClick={() => setTaking(!taking)}>
+            <Icon name="download" />
+          </button>
+        )}
         <button type="button" className="icon-action" aria-label={`${t('deleteRecording')}: ${track.title}`} title={t('deleteRecording')}
           onClick={() => {
             if (usePlayer.getState().track?.url === track.url) usePlayer.getState().stop()
@@ -67,6 +74,7 @@ function RecordingCard({ recording: r }: { recording: Recording }) {
           <Icon name="trash" />
         </button>
       </div>
+      {taking && r.capture !== 'on' && <Export recording={r} />}
       {open && <div className="mt-2"><SavedTranscript id={r.id} /></div>}
     </li>
   )

@@ -2,6 +2,7 @@ import { mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { byDate, parseFeed } from '../src/shared/feeds/parse'
 import { readText } from '../src/shared/feeds/read'
 import type { FeedItem, Source } from '../src/shared/types'
+import { saveCovers } from './covers'
 
 const sources: Source[] = JSON.parse(readFileSync('public/data/sources.json', 'utf8'))
 const feeds = sources.filter((s) => ['news', 'podcast', 'youtube'].includes(s.kind) && !s.external)
@@ -35,4 +36,5 @@ for (const edition of new Set(feeds.map((s) => s.edition))) {
   writeFileSync(`public/data/feeds/${edition}.json`, JSON.stringify({ generatedAt: new Date().toISOString(), items }))
   console.log(`${edition}: ${items.length} items`)
 }
+await saveCovers(sources).catch((error) => console.warn('covers:', error))
 if (results.every((r) => !r.items.length)) process.exit(1)

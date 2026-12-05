@@ -2,6 +2,16 @@ export const LANGS = ['es', 'en', 'de'] as const
 export type Lang = (typeof LANGS)[number]
 
 const es = {
+  download: "Descargar",
+  downloadAudioFile: "Audio",
+  downloadSrt: "Subtítulos (.srt)",
+  downloadHighlight: "Palabras resaltadas (VLC)",
+  downloadVideo: "Vídeo con portada (.mp4)",
+  makingVideo: "Creando el vídeo…",
+  videoFailed: "Este navegador no puede crear el vídeo. Se pueden descargar el audio y los subtítulos.",
+  noTextYet: "Todavía no hay texto de esta grabación.",
+  exportFailed: "No se pudo preparar la descarga.",
+  downloadNote: "En VLC, un archivo de subtítulos con el mismo nombre que el audio o el vídeo se carga solo; el de palabras resaltadas se añade desde el menú de subtítulos.",
   translateTo: "Traducir al",
   noTranslation: "No traducir",
   loadingTranslator: "Preparando la traducción…",
@@ -331,7 +341,6 @@ const es = {
   transcribeError: "No se puede leer este audio directamente. Prueba con el micrófono.",
   micError: "No se pudo usar el micrófono o el modelo.",
   offline: "Sin conexión a Internet. Se muestran los datos guardados.",
-  download: "Descargar",
   downloading: "Descargando…",
   removeDownload: "Quitar descarga",
   downloadFailed: "No se puede descargar",
@@ -404,6 +413,16 @@ const es = {
 export type MessageKey = keyof typeof es
 
 const en: typeof es = {
+  download: "Download",
+  downloadAudioFile: "Audio",
+  downloadSrt: "Subtitles (.srt)",
+  downloadHighlight: "Highlighted words (VLC)",
+  downloadVideo: "Video with cover (.mp4)",
+  makingVideo: "Making the video…",
+  videoFailed: "This browser cannot make the video. The audio and the subtitles can be downloaded.",
+  noTextYet: "There is no text of this recording yet.",
+  exportFailed: "The download could not be prepared.",
+  downloadNote: "In VLC a subtitle file with the same name as the audio or video loads by itself; the highlighted one is added from the subtitle menu.",
   translateTo: "Translate into",
   noTranslation: "No translation",
   loadingTranslator: "Preparing the translation…",
@@ -733,7 +752,6 @@ const en: typeof es = {
   transcribeError: "This audio cannot be read directly. Try the microphone.",
   micError: "The microphone or the model could not be used.",
   offline: "No internet connection. Saved data is shown.",
-  download: "Download",
   downloading: "Downloading…",
   removeDownload: "Remove download",
   downloadFailed: "Download not possible",
@@ -804,6 +822,16 @@ const en: typeof es = {
 }
 
 const de: typeof es = {
+  download: "Herunterladen",
+  downloadAudioFile: "Audio",
+  downloadSrt: "Untertitel (.srt)",
+  downloadHighlight: "Hervorgehobene Wörter (VLC)",
+  downloadVideo: "Video mit Titelbild (.mp4)",
+  makingVideo: "Video wird erstellt…",
+  videoFailed: "Dieser Browser kann das Video nicht erstellen. Audio und Untertitel lassen sich herunterladen.",
+  noTextYet: "Zu dieser Aufnahme gibt es noch keinen Text.",
+  exportFailed: "Der Download konnte nicht vorbereitet werden.",
+  downloadNote: "In VLC lädt eine Untertiteldatei mit gleichem Namen wie Audio oder Video von selbst; die hervorgehobene wird über das Untertitelmenü hinzugefügt.",
   translateTo: "Übersetzen in",
   noTranslation: "Nicht übersetzen",
   loadingTranslator: "Übersetzung wird vorbereitet…",
@@ -1133,7 +1161,6 @@ const de: typeof es = {
   transcribeError: "Dieses Audio kann nicht direkt gelesen werden. Versuche das Mikrofon.",
   micError: "Mikrofon oder Modell nicht nutzbar.",
   offline: "Keine Internetverbindung. Gespeicherte Daten werden angezeigt.",
-  download: "Herunterladen",
   downloading: "Wird geladen…",
   removeDownload: "Download entfernen",
   downloadFailed: "Download nicht möglich",

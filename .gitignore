@@ -6,6 +6,8 @@ dist/
 coverage/
 public/data/feeds
 public/data/channels/
+public/data/covers/
+public/data/covers.json
 .DS_Store
 .playwright-mcp/
 packaging/desktop/site/
