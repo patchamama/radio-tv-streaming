@@ -239,6 +239,7 @@ Every push to `main` runs the tests and publishes the site to GitHub Pages: http
 | Live television with transcript: the picture waits while the sound already loaded ahead of it is written down | 2.42.0 | Done |
 | Tests no longer leave a background save running, which could fail the scheduled build | 2.42.1 | Done |
 | Model test on the device, automatic change to a smaller model, low battery ends night mode, player buttons always visible, model choice in the player, sound 2 s after its text by default | 2.43.0 | Done |
+| Player keeps its height while transcribing, subtitles on one line, repeated punctuation and words in transcripts become three dots | 2.44.0 | Done |
 
 ## Pending
 

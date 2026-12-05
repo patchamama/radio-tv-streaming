@@ -143,9 +143,9 @@ export function YouTubeVideo({ videoId, title, seek, onTime, onClose }: Props) {
           <input type="range" className="min-w-0 flex-1 accent-accent" aria-label={t('position')} aria-valuetext={formatTime(time)} min={0} max={Math.floor(state.duration)} value={Math.min(time, Math.floor(state.duration))} onChange={(e) => command('seekTo', Number(e.target.value), true)} />
           <span className="shrink-0 font-mono tabular-nums">{formatTime(time)} / {formatTime(state.duration)}</span>
           {state.tracks.length > 0 && (
-            <div className="flex w-full flex-wrap items-center gap-2">
+            <div className="subtitle-row">
             <label className="flex min-w-0 flex-1 items-center gap-2">
-              {t('subtitles')}
+              <span className="shrink-0">{t('subtitles')}</span>
               <select className="field min-w-0 flex-1" value={subtitles ?? state.track} onChange={(e) => choose(e.target.value)}>
                 <option value="">{t('subtitlesOff')}</option>
                 {state.tracks.map((s) => (
@@ -153,7 +153,7 @@ export function YouTubeVideo({ videoId, title, seek, onTime, onClose }: Props) {
                 ))}
               </select>
             </label>
-            <TextZoom />
+            {(subtitles ?? state.track) && <TextZoom compact />}
             </div>
           )}
         </div>

@@ -4,9 +4,11 @@ import { createEngine, modelKept, releaseEngines } from './engine'
 let made = 0
 let killed = 0
 const sent: { gpu?: boolean; compact?: boolean }[] = []
+let answer = 'webgpu'
 beforeEach(() => {
   releaseEngines()
   sent.length = 0
+  answer = 'webgpu'
   made = 0
   killed = 0
   localStorage.removeItem('rg-gpu-trial')
@@ -18,7 +20,7 @@ beforeEach(() => {
     }
     postMessage(message: { id: number; gpu?: boolean }) {
       sent.push(message)
-      queueMicrotask(() => this.onmessage?.({ data: { type: 'done', id: message.id, value: 'webgpu' } }))
+      queueMicrotask(() => this.onmessage?.({ data: { type: 'done', id: message.id, value: answer } }))
     }
     terminate() {
       killed++
@@ -126,4 +128,15 @@ it('keeps the model of whoever still uses it when another one is asked for', asy
   expect(killed).toBe(1)
   second.close()
   expect(killed).toBe(1)
+})
+
+it('hands the text on without what the model repeated while stuck', async () => {
+  on('Mozilla/5.0 (Macintosh)', 0)
+  const engine = createEngine()
+  await engine.load('onnx-community/whisper-tiny', () => {})
+  answer = 'Und , , , , , , dann'
+  expect(await engine.recognize(new Float32Array(1), 'de')).toBe('Und... dann')
+  answer = JSON.stringify([{ start: 0, end: 1, text: ' ja ja ja ja ja' }])
+  expect(await engine.recognizeTimed(new Float32Array(1), 'de')).toEqual([{ start: 0, end: 1, text: 'ja...' }])
+  engine.close()
 })

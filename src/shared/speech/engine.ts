@@ -1,5 +1,6 @@
 import { usePrefs } from '../i18n/prefs'
 import type { Line } from './session'
+import { tidy } from './tidy'
 import type { Reply, Request } from './worker'
 
 /** iPads present themselves as Macs with a touch screen. */
@@ -168,9 +169,10 @@ export function createEngine() {
       host.progress.add(told)
       return mine(host.device)
     },
-    recognize: (audio: Float32Array<ArrayBufferLike>, language: string) => ask((id) => ({ type: 'run', id, audio: audio as Float32Array, language })),
+    recognize: async (audio: Float32Array<ArrayBufferLike>, language: string) => tidy(await ask((id) => ({ type: 'run', id, audio: audio as Float32Array, language }))),
     async recognizeTimed(audio: Float32Array<ArrayBufferLike>, language: string): Promise<Line[]> {
-      return JSON.parse(await ask((id) => ({ type: 'run', id, audio: audio as Float32Array, language, timestamps: true }))) as Line[]
+      const lines = JSON.parse(await ask((id) => ({ type: 'run', id, audio: audio as Float32Array, language, timestamps: true }))) as Line[]
+      return lines.map((line) => ({ ...line, text: tidy(line.text) }))
     },
     close() {
       for (const reject of pending) reject(new Error('closed'))

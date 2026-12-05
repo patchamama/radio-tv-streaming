@@ -9,13 +9,14 @@ const STEP = 0.2
 export const zoomStyle = (zoom: number) => ({ '--zoom': zoom }) as CSSProperties
 
 /** Larger or smaller letters for transcripts and subtitles. */
-export function TextZoom() {
+/** Compact, it leaves out its visible name: for rows with little room. */
+export function TextZoom({ compact }: { compact?: boolean }) {
   const t = useT()
   const zoom = usePrefs((s) => s.textZoom)
   const change = (by: number) => usePrefs.setState({ textZoom: Math.round(Math.min(LARGEST, Math.max(SMALLEST, zoom + by)) * 10) / 10 })
   return (
     <span role="group" aria-label={t('textSize')} className="setting">
-      <span aria-hidden="true">{t('textSize')}</span>
+      {!compact && <span aria-hidden="true">{t('textSize')}</span>}
       <span className="stepper">
       <button type="button" aria-label={t('textSmaller')} title={t('textSmaller')} disabled={zoom <= SMALLEST} onClick={() => change(-STEP)}>A−</button>
       <output>{Math.round(zoom * 100)}%</output>

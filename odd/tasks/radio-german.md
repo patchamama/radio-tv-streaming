@@ -149,6 +149,8 @@ Static web app to listen/watch information in German (plus en-GB, en-US, es-ES, 
 - S145: "si se puede detectar si está a la corriente o el nivel de carga, que si está con nivel de carga bajo, se apague o quite el modo noche, si se está cargando se puede activar en caso de tareas que lo requieran como la alarma" (T115)
 - S146: "corrije en player que los botones de play, guardar,... estén siempre visibles, las opciones que se pueden ocultar son las demás del idioma del audio, entrada del audio, elegir modelo (agregar esta opción), retraso" (T116)
 - S147: "retrasa por defecto 2 segundos más el audio de la trANSCRIPCIÓN" (T116)
+- S148: "si se ponen subtitulos revisa porque se pone más largo de lo normal la sección (height)" (T117)
+- S149: "corrije textos de transcripciones pues a veces pone 20 comas seguidas y cosas así que no están bien, quizás poner tres puntos y ya." (T117)
 - S9: app version shown in the frontend banner and matching git tag `vX.Y.Z`; no `.claude/` in commits; no AI co-author.
 
 ## Tasks
@@ -262,6 +264,7 @@ Static web app to listen/watch information in German (plus en-GB, en-US, es-ES, 
 | T114 | v2.43.0 model test, smaller model when too slow, refresh icon | S143-S144 | inline | done (tag v2.43.0) |
 | T115 | v2.43.0 battery and night mode | S145 | inline | done (tag v2.43.0) |
 | T116 | v2.43.0 player buttons, model choice, 2 s default delay | S146-S147 | inline | done (tag v2.43.0) |
+| T117 | v2.44.0 player height with text, subtitle row, repeated text | S148-S149 | inline | done (tag v2.44.0) |
 | T1 | v0.1.0 skeleton, i18n, banner, catalog, live radio, player | S1,S3,S9 | inline | done 31e3826 (RED/GREEN, v0.1.0) |
 | T2 | v0.2.0 aggregator, news, podcasts, filters | S1,S3,S4 | inline | done (tag v0.2.0) |
 | T3 | v0.3.0 live TV, YouTube views, unified search | S1,S8 | inline | done 469d73f (tag v0.3.0) |
@@ -352,3 +355,4 @@ Static web app to listen/watch information in German (plus en-GB, en-US, es-ES, 
 - L77 (2026-12-05): "corrije que cuando se descarga el modelo el cambio de porciento  por un lado sube al 80% después muestra 34% y así variable todo el tiempo, quizás mejor que se mantenga el porciento menor para no dar una idea errónea del avance y me gustaría que se muestre esto con una barra de progreso. También mejora las opciones que se muestran en el player para que se vean más profesionales y modernas visualmente. Pregunta: en un pwa no es posible saber si el teléfono está conectado a la electricidad y la cantidad de batería que le queda al teléfono, quizás con la ayuda del service worker? El service worker en una app no es capaz de lanzar la misma app como cuando recibe un push notification y que se muestra la app o la  notificación, así si hay un checking en el sw de la hora, se puede programar un becker y la app le envía un mensaje que le permite fijar la hora de alarma y canal de audio y al activarse que se envie al frontend visual el play del canal." Follow-ups: "en el caso de canales de tv reproduciéndose no es posible retrasarlo y solo capturar el audio y hacer la transcripción y después con el retraso poner la transcripción, aunque esto determine más uso de datos?" (question, answered, not implemented); "las noticias que se muestran en movimiento ponerlas quizás con diferentes colores, o tipo de letra cada una para distinguirlas bien"; "pon modo claro/oscuro definible con un icono".
 - L78 (2026-12-05): "sí", answering "¿Hago ahora la TV con retraso sincronizado, sabiendo el gasto extra de datos?". The sound hls.js already loads ahead of the picture is used, so no second download is needed.
 - L79 (2026-12-05): S143-S147 requests, quoted in Specs. Assumptions: low battery is 20 % or less unplugged; slow means 3 of the last 5 pieces take more than 80 % of their length; speed and bookmark stay among the folding options. Found and fixed on the way: holding a live picture for its text was taken as a pause and started a background save (2.42.0).
+- L80 (2026-12-05): S148-S149 requests, quoted in Specs. Assumption: "subtitulos" covers both the YouTube subtitle row and the live transcript; both were corrected. Text already saved is not rewritten.

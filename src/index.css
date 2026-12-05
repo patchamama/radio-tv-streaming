@@ -127,6 +127,11 @@ body {
 /* A floating video keeps play or pause within reach. */
 .size-mini .video-bar > :not(.video-toggle) { display: none; }
 .size-mini .video-bar { justify-content: center; }
+/* The subtitles and their size share one line, whatever the width. */
+.subtitle-row { @apply flex w-full items-center gap-2; }
+.subtitle-row select { min-width: 5rem; }
+.subtitle-row .stepper output { min-width: 2.75rem; }
+.subtitle-row .stepper button { min-width: 2.25rem; }
 /* A card that lifts or blurs would hold a fixed video inside itself. */
 .card:has(.size-large, .size-mini) { transition: none; backdrop-filter: none; overflow: visible; animation: none; }
 /* Kept apart: written together with "transform", the build turns it into a zero move, which still holds the video inside. */
@@ -207,8 +212,8 @@ li.card:has([data-player-slot]), li.card:has([data-player-slot]):hover { transla
 .alarm-mark { position: absolute; right: -0.15rem; top: -0.15rem; display: grid; width: 1.1rem; height: 1.1rem; place-items: center; border-radius: 9999px; background: #fcd34d; color: #451a03; line-height: 1; pointer-events: none; }
 
 /* The transcript: the line being heard stands out and is kept in sight. */
-/* While there is text it is meant to be the only thing that scrolls: the player grows to hold it and the news line steps aside. */
-.transcript { @apply relative mt-2 space-y-1 overflow-y-auto text-sm; max-height: max(5rem, min(15rem, calc(82vh - 26rem))); scrollbar-width: thin; overscroll-behavior: contain; }
+/* The player keeps its usual height with text in it: the news line steps aside and the controls draw together. */
+.transcript { @apply relative mt-2 space-y-1 overflow-y-auto text-sm; max-height: max(5rem, min(15rem, calc(60vh - 21rem))); scrollbar-width: thin; overscroll-behavior: contain; }
 .transcript-controls .field { max-width: 100%; font-size: 0.875rem; }
 .transcript-controls { display: flex; flex-direction: column; gap: 0.5rem; }
 
@@ -259,23 +264,32 @@ li.card:has([data-player-slot]), li.card:has([data-player-slot]):hover { transla
 @media (prefers-reduced-motion: reduce) { .switch, .switch::after, .meter .bar::-webkit-progress-value { transition: none; } }
 .panel-body { scrollbar-width: thin; }
 .ticker-window { scrollbar-width: none; }
-@media (max-width: 47.99rem) {
-  section.safe-bottom:has(#player-options.flex .transcript):not(.panel-max) { max-height: 82vh; }
-}
 section:has(#player-options.flex .transcript) .ticker { display: none; }
 .panel-max .transcript { max-height: calc(100dvh - 27rem); min-height: 8rem; }
 @media (min-width: 48rem) {
   /* At a side the player has the whole height; above or below it may take three quarters. */
   .panel-side .transcript { max-height: max(8rem, calc(100dvh - 27rem)); }
-  .panel-flat .transcript { max-height: max(6rem, calc(75vh - 22rem)); }
-  .panel-flat:has(#player-options.flex .transcript):not(.panel-sized) { max-height: 75vh; }
+  .panel-flat .transcript { max-height: max(5rem, calc(60vh - 21rem)); }
 }
 .transcript-controls:empty { display: none; }
 /* With the settings folded away the text takes their room, also that of the other tools of the player. */
 #player-options:has(> .transcript-bare) > :not(.transcript-bare) { display: none; }
-.transcript-bare .transcript { max-height: max(8rem, calc(82vh - 19rem)); }
+.transcript-bare .transcript { max-height: max(6rem, calc(60vh - 19rem)); }
 .panel-max .transcript-bare .transcript, .panel-side .transcript-bare .transcript { max-height: max(8rem, calc(100dvh - 20rem)); }
-.panel-flat .transcript-bare .transcript { max-height: max(6rem, calc(75vh - 16rem)); }
+.panel-flat .transcript-bare .transcript { max-height: max(6rem, calc(60vh - 19rem)); }
+/* Where height is scarce (a phone, or a player above or below the page), what stands over the text takes one line each and is swiped sideways. */
+@media (max-width: 47.99rem) {
+  section:not(.panel-max) .transcript-card:has(> .transcript) :is(.transcript-settings, .sync-meter) { flex-direction: row; flex-wrap: nowrap; align-items: center; overflow-x: auto; scrollbar-width: thin; }
+  section:not(.panel-max) .transcript-card:has(> .transcript) .transcript-settings { gap: 1.25rem; }
+  section:not(.panel-max) .transcript-card:has(> .transcript) .transcript-settings > * { flex: none; border-width: 0; margin: 0; }
+  section:not(.panel-max) .transcript-card:has(> .transcript) .sync-meter > * { flex: none; font-size: 0.75rem; }
+}
+@media (min-width: 48rem) {
+  .panel-flat .transcript-card:has(> .transcript) :is(.transcript-settings, .sync-meter) { flex-direction: row; flex-wrap: nowrap; align-items: center; overflow-x: auto; scrollbar-width: thin; }
+  .panel-flat .transcript-card:has(> .transcript) .transcript-settings { gap: 1.25rem; }
+  .panel-flat .transcript-card:has(> .transcript) .transcript-settings > * { flex: none; border-width: 0; margin: 0; }
+  .panel-flat .transcript-card:has(> .transcript) .sync-meter > * { flex: none; font-size: 0.75rem; }
+}
 .transcript li { @apply rounded px-1; font-size: calc(1em * var(--zoom, 1)); line-height: 1.45; }
 .transcript li[aria-current] { background: color-mix(in srgb, var(--accent) 16%, transparent); font-weight: 600; }
 
