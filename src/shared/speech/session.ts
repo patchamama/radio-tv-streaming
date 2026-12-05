@@ -16,14 +16,16 @@ export interface Line {
   start: number
   end: number
   text: string
+  /** The line in another language, when one was asked for. */
+  translation?: string
   /** When each word is said, where the model tells. */
   words?: Word[]
 }
 
 /** What a model made of a piece of sound; the times of its words count from the start of the piece. */
-export type Heard = string | { text: string; words?: Word[] }
+export type Heard = string | { text: string; words?: Word[]; translation?: string }
 
-export const asHeard = (heard: Heard) => (typeof heard === 'string' ? { text: heard, words: undefined } : heard)
+export const asHeard = (heard: Heard): Exclude<Heard, string> => (typeof heard === 'string' ? { text: heard } : heard)
 
 interface Options {
   recognize: (audio: Float32Array<ArrayBufferLike>) => Promise<Heard>
@@ -53,7 +55,7 @@ export async function transcribe(chunks: AsyncIterable<Chunk>, { recognize, posi
     if (signal.aborted) return
     const text = heard.text.trim()
     const within = (at: number) => Math.min(end, start + at)
-    if (text) onLine({ start, end, text, ...(heard.words && { words: heard.words.map((w) => ({ text: w.text, start: within(w.start), end: within(w.end) })) }) })
+    if (text) onLine({ start, end, text, ...(heard.translation && { translation: heard.translation }), ...(heard.words && { words: heard.words.map((w) => ({ text: w.text, start: within(w.start), end: within(w.end) })) }) })
     onUpTo?.(end)
   }
 }

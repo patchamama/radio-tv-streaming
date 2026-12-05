@@ -23,6 +23,7 @@ import { RecordingTimer } from '../../shared/recording/RecordingTimer'
 import { useRecordings } from '../../shared/recording/store'
 import type { Track } from '../../shared/types'
 import { createEngine, modelKept } from '../../shared/speech/engine'
+import { createTranslator } from '../../shared/speech/translator'
 import { fitInPlayer } from '../../shared/speech/fit'
 import { currentLine, shownLines, useHeardLine, useWordFlow } from '../../shared/speech/reveal'
 import { createDelay, MARGIN, nextDelay, SHORTEST, type Delay } from './delay'
@@ -37,7 +38,7 @@ import { TextZoom, zoomStyle } from '../../shared/speech/TextZoom'
 import { useRewind } from './useRewind'
 import { downloadAudio, transcribeAll } from './full'
 import { canCapture, playerChunks } from './player-tap'
-import { transcribe, type Chunk, type Line } from '../../shared/speech/session'
+import { asHeard, transcribe, type Chunk, type Line } from '../../shared/speech/session'
 import { withFallback } from './fallback'
 import { audioDuration, fileChunks, microphoneChunks, streamChunks } from '../../shared/speech/sources'
 
@@ -78,6 +79,9 @@ export function TranscriptPanel({ track }: { track: Track }) {
   /** The delay the text needs, without what is added by hand. */
   const needed = useRef(0)
   const zoom = usePrefs((s) => s.textZoom)
+  const into = usePrefs((s) => s.translateTo)
+  /** Why there is no translation although one was asked for. */
+  const [untranslated, setUntranslated] = useState(false)
   const settings = usePrefs((s) => s.transcriptSettings)
   /** Which way the sound is being delayed: a delayed copy of the player, or its own reading. */
   const [way, setWay] = useState<'copy' | 'reading' | null>(null)
@@ -165,6 +169,7 @@ export function TranscriptPanel({ track }: { track: Track }) {
   const start = async () => {
     const abort = new AbortController()
     let engine = createEngine()
+    let translator: ReturnType<typeof createTranslator> | null = null
     // Made now, while the press of the button still allows it: Safari starts no sound later.
     const output = sync && syncable && track.live && !picture && window.AudioContext ? new AudioContext() : null
     void output?.resume()
@@ -172,6 +177,7 @@ export function TranscriptPanel({ track }: { track: Track }) {
     stop.current = () => {
       abort.abort()
       engine.close()
+      translator?.close()
       setRunning(false)
       setStatus('')
       setProgress(null)
@@ -189,6 +195,7 @@ export function TranscriptPanel({ track }: { track: Track }) {
     upTo.current = null
     heardAt.current = () => null
     setRunning(true)
+    setUntranslated(false)
     setLines([])
     setLead(null)
     setWhole(false)
@@ -198,14 +205,39 @@ export function TranscriptPanel({ track }: { track: Track }) {
       if (abort.signal.aborted) return
       setLanguage(said)
       spoken.current = said
+      const target = usePrefs.getState().translateTo
+      const translating = !!target && target !== said
+      // Translating takes its share of the device: a lighter model writes meanwhile.
+      const chosenModel = usePrefs.getState().model
+      const writer = (translating && smallerModel(chosenModel)) || chosenModel
+      /** The text in the other language; nothing when it cannot be had. */
+      const translated = async (text: string) => {
+        if (!translator || !text) return undefined
+        return translator.translate(text).catch((error) => void console.warn('Translation failed:', error))
+      }
+      if (translating) {
+        const made = createTranslator(said, target)
+        setStatus(t('loadingTranslator'))
+        try {
+          await made.load((p) => !abort.signal.aborted && setProgress(p / 100))
+          if (abort.signal.aborted) return made.close()
+          translator = made
+        } catch (error) {
+          console.warn('The translator could not be loaded:', error)
+          made.close()
+          if (abort.signal.aborted) return
+          setUntranslated(true)
+        }
+        setProgress(null)
+      }
       // The same figures mean something else when nothing is downloaded: say which it is.
-      const kept = await modelKept(MODELS[model].repo)
+      const kept = await modelKept(MODELS[writer].repo)
       const loading = t(kept ? 'loadingModel' : 'downloadingModel')
       setStatus(loading)
-      const device = await engine.load(MODELS[model].repo, (p) => setProgress(p / 100))
+      const device = await engine.load(MODELS[writer].repo, (p) => setProgress(p / 100))
       if (abort.signal.aborted) return
       setProgress(null)
-      setStatus(`${MODELS[model].label} — ${device === 'webgpu' ? 'GPU' : 'CPU'}`)
+      setStatus(`${MODELS[writer].label} — ${device === 'webgpu' ? 'GPU' : 'CPU'}`)
       if (mode === 'full' && !track.live) {
         // Playback keeps going: the file is fetched separately and the model runs in its own worker.
         setStatus(t('downloading'))
@@ -220,9 +252,14 @@ export function TranscriptPanel({ track }: { track: Track }) {
           onProgress: setProgress,
         })
         if (abort.signal.aborted) return
+        for (const line of result) {
+          line.translation = await translated(line.text)
+          if (abort.signal.aborted) return
+        }
         setLines(result)
         setWhole(true)
         engine.close()
+        translator?.close()
         setRunning(false)
         setProgress(null)
         setStatus(t('transcriptReady'))
@@ -270,8 +307,7 @@ export function TranscriptPanel({ track }: { track: Track }) {
         if (hold && picture) return element.currentTime
         return copying && delay.current?.seconds != null ? element.currentTime - delay.current.seconds : null
       }
-      // The chosen model may have been changed on the way here, so it is read now.
-      let using = usePrefs.getState().model
+      let using = writer
       const tooSlow = createWatch()
       const health = createHealth()
       let swapping = false
@@ -296,7 +332,8 @@ export function TranscriptPanel({ track }: { track: Track }) {
           .then(() => {
             if (abort.signal.aborted) return
             setStatus(t('lighter').replace('{from}', MODELS[from].label).replace('{to}', MODELS[smaller].label))
-            usePrefs.getState().setModel(smaller)
+            // A model made lighter for translating is not kept as the choice.
+            if (!translating) usePrefs.getState().setModel(smaller)
           })
           .catch(async (error) => {
             if (abort.signal.aborted) return
@@ -322,7 +359,10 @@ export function TranscriptPanel({ track }: { track: Track }) {
         health.wrote(took, audio.length / 16_000)
         const smaller = smallerModel(using)
         if (!abort.signal.aborted && tooSlow(took, audio.length / 16_000) && smaller) lighten(smaller)
-        return text
+        if (!translator) return text
+        // Translated before the line is handed on: held or delayed sound waits for both.
+        const heard = asHeard(text)
+        return { ...heard, translation: await translated(heard.text) }
       }
       const run = (chunks: AsyncIterable<Chunk>, at: () => number | null) =>
         transcribe(track.live ? back.keep(chunks, input === 'microphone') : chunks, {
@@ -409,6 +449,7 @@ export function TranscriptPanel({ track }: { track: Track }) {
         console.warn('Transcription failed:', error)
         setProgress(null)
         engine.close()
+        translator?.close()
         setRunning(false)
         useKeepWriting.setState({ wanted: false })
         setStatus(t(input === 'microphone' ? 'micError' : 'transcribeError'))
@@ -484,6 +525,7 @@ export function TranscriptPanel({ track }: { track: Track }) {
                   chosen.current = true
                   setLanguage(v)
                 }} options={LANGUAGES} />
+                <Pick label={t('translateTo')} value={into} onChange={(v) => usePrefs.setState({ translateTo: v })} options={[['', t('noTranslation')], ...LANGUAGES]} />
                 {!track.live && <Pick label={t('transcriptMode')} value={mode} onChange={(v) => setMode(v as typeof mode)} options={[['live', t('modeLive')], ['full', t('modeFull')]]} />}
                 {(track.live || mode === 'live') && <Pick label={t('audioInput')} value={input} onChange={(v) => setInput(v as typeof input)} options={[['player', t('inputPlayer')], ['stream', t('inputStream')], ['microphone', t('inputMic')]]} />}
               </div>
@@ -504,6 +546,8 @@ export function TranscriptPanel({ track }: { track: Track }) {
             {lines.length > 0 && <button className="btn export-button" onClick={() => saveText(track.title, lines)}><Icon name="download" size={18} />{t('export')}</button>}
           </div>
         )}
+        {untranslated && <p role="status" className="hint">{t('translationFailed')}</p>}
+        {!running && !bare && into && <p className="hint">{t('translateNote')}</p>}
         <p role="status" className="model-line">{back.lost ? t('notKept') : status}</p>
       </div>
       {kept && !bare && (

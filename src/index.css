@@ -359,3 +359,6 @@ section:has(#player-options.flex .transcript) .ticker { display: none; }
 .change-list { @apply flex flex-col gap-2 text-sm; }
 .change-list strong { color: var(--accent-text, var(--accent)); }
 .icon-action.transcribe-button.is-writing { @apply border-red-500 text-red-600; }
+
+/* The same line in another language: under it, smaller and in italics. */
+.transcript .translation { display: block; font-size: 0.85em; font-style: italic; font-weight: 400; opacity: 0.8; }

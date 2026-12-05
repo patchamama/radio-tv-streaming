@@ -99,7 +99,7 @@ it('puts the choices away while it is writing, leaving the room to the text', as
   await screen.findByRole('button', { name: 'Stop transcription' })
   expect(screen.queryByRole('combobox')).not.toBeInTheDocument()
   await userEvent.click(screen.getByRole('button', { name: 'Stop transcription' }))
-  expect(screen.getAllByRole('combobox')).toHaveLength(4)
+  expect(screen.getAllByRole('combobox')).toHaveLength(5)
 })
 
 const radio = { id: 'r', title: 'R', url: 'https://x.test/live.mp3', live: true }

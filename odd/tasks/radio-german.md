@@ -286,7 +286,7 @@ Static web app to listen/watch information in German (plus en-GB, en-US, es-ES, 
 | T118 | v2.45.0 waiting drawing, transcription kept across stations, coloured reserve | S150-S152 | inline | done (tag v2.45.0) |
 | T119 | v2.46.0 word timestamps and highlighted word | S153, S156-S157 | inline | done (tag v2.46.0) |
 | T120 | v2.47.0 automatic model test with progress | S154, S163 | inline | done (tag v2.47.0) |
-| T121 | v2.48.0 translation under each line | S155 | inline | pending |
+| T121 | v2.48.0 translation under each line | S155 | inline | done (tag v2.50.0) |
 | T122 | v2.49.0 download saved audio with .srt, VLC highlight and .mp4 with cover | S158-S159 | inline | pending |
 | T123 | README: features, transcription ideas, models, algorithms, alarm ideas (after v2.49.0) | S160 | inline | pending |
 | T124 | Portuguese editions, new news, radio and podcast sources, transcription in en, es, pt | S161-S162 | inline | done (tag v2.49.0) |

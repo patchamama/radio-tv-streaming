@@ -2,6 +2,11 @@ export const LANGS = ['es', 'en', 'de'] as const
 export type Lang = (typeof LANGS)[number]
 
 const es = {
+  translateTo: "Traducir al",
+  noTranslation: "No traducir",
+  loadingTranslator: "Preparando la traducción…",
+  translationFailed: "No hay traducción disponible: solo se escribe la transcripción.",
+  translateNote: "La traducción se hace en el equipo (se descargan unos 110 MB por par de idiomas, 220 MB si pasa por el inglés). Mientras traduce se usa un modelo de transcripción más ligero y el sonido se retrasa más.",
   whatsNew: "Novedades",
   changeHistory: "Historial de mejoras",
   latestVersion: "Última versión disponible",
@@ -399,6 +404,11 @@ const es = {
 export type MessageKey = keyof typeof es
 
 const en: typeof es = {
+  translateTo: "Translate into",
+  noTranslation: "No translation",
+  loadingTranslator: "Preparing the translation…",
+  translationFailed: "The translation is not available: only the transcript is written.",
+  translateNote: "The translation is made on the device (about 110 MB are downloaded per pair of languages, 220 MB when it goes through English). While translating, a lighter transcription model is used and the sound is delayed more.",
   whatsNew: "What is new",
   changeHistory: "Change history",
   latestVersion: "Latest version available",
@@ -794,6 +804,11 @@ const en: typeof es = {
 }
 
 const de: typeof es = {
+  translateTo: "Übersetzen in",
+  noTranslation: "Nicht übersetzen",
+  loadingTranslator: "Übersetzung wird vorbereitet…",
+  translationFailed: "Keine Übersetzung verfügbar: nur das Transkript wird geschrieben.",
+  translateNote: "Übersetzt wird auf dem Gerät (etwa 110 MB je Sprachpaar, 220 MB über Englisch). Dabei wird ein kleineres Transkriptmodell genutzt und der Ton stärker verzögert.",
   whatsNew: "Neuigkeiten",
   changeHistory: "Änderungsverlauf",
   latestVersion: "Neueste verfügbare Version",
