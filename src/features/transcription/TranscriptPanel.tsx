@@ -6,6 +6,7 @@ import { Pick } from './Pick'
 import { usePrefs, useT } from '../../shared/i18n/prefs'
 import { MODELS } from '../../shared/models'
 import { playerElement } from '../../shared/player/element'
+import { useStreamAudio } from '../../shared/player/stream-audio'
 import { usePlayer } from '../../shared/player/store'
 import { canRecord } from '../../shared/recording/capture'
 import { RecordingTimer } from '../../shared/recording/RecordingTimer'
@@ -46,8 +47,13 @@ export function TranscriptPanel({ track }: { track: Track }) {
   const stop = useRef<() => void>(() => {})
   const list = useRef<HTMLOListElement>(null)
   const sync = usePrefs((s) => s.syncText)
-  /** Sound and text can be kept together where the sound is read from the broadcast or the player; a picture cannot be delayed with it. */
-  const syncable = !track.video && input !== 'microphone' && (track.live || mode === 'live')
+  const feed = useStreamAudio((s) => s.feed)
+  /** A picture can wait for its text where its player hands out the sound it has loaded ahead. */
+  const picture = !!track.video && !!track.live && !!feed
+  /** Sound and text can be kept together where the sound is read from the broadcast or the player. */
+  const syncable = (!track.video || picture) && input !== 'microphone' && (track.live || mode === 'live')
+  /** Whether the picture on screen is being held for its text. */
+  const [timed, setTimed] = useState(false)
   const delay = useRef<Delay>(null)
   const relay = useRef<Relay>(null)
   /** The delay the text needs, without what is added by hand. */
@@ -88,7 +94,7 @@ export function TranscriptPanel({ track }: { track: Track }) {
   // Live capture and the microphone deliver words after they were heard: nothing to wait for.
   // Sound delayed by hand leaves its text that many seconds ahead.
   const clock = useCallback(() => (relay.current ? relay.current.heard() + usePrefs.getState().syncExtra : null), [])
-  const count = useWordFlow(whole ? NONE : lines, way !== null || (!track.live && input !== 'microphone'), way === 'copy' && late !== null ? Math.max(0, late - extra) : 0, way === 'reading' ? clock : undefined)
+  const count = useWordFlow(whole ? NONE : lines, timed || way !== null || (!track.live && input !== 'microphone'), timed ? -extra : way === 'copy' && late !== null ? Math.max(0, late - extra) : 0, way === 'reading' ? clock : undefined)
   const back = useRewind(track)
   useEffect(() => {
     delay.current?.quiet(back.where === 'replay')
@@ -117,7 +123,7 @@ export function TranscriptPanel({ track }: { track: Track }) {
     const abort = new AbortController()
     const engine = createEngine()
     // Made now, while the press of the button still allows it: Safari starts no sound later.
-    const output = sync && syncable && track.live && window.AudioContext ? new AudioContext() : null
+    const output = sync && syncable && track.live && !picture && window.AudioContext ? new AudioContext() : null
     void output?.resume()
     abort.signal.addEventListener('abort', () => void output?.close()?.catch(() => {}), { once: true })
     stop.current = () => {
@@ -128,6 +134,7 @@ export function TranscriptPanel({ track }: { track: Track }) {
       setProgress(null)
       setHeld(false)
       setLead(null)
+      setTimed(false)
     }
     const position = () => (track.live ? null : usePlayer.getState().time)
     setRunning(true)
@@ -177,7 +184,7 @@ export function TranscriptPanel({ track }: { track: Track }) {
           return kind
         })
       }
-      delay.current = synced && track.live ? createDelay(needed.current + usePrefs.getState().syncExtra, told('copy')) : null
+      delay.current = synced && track.live && !picture ? createDelay(needed.current + usePrefs.getState().syncExtra, told('copy')) : null
       relay.current = null
       let hold: ReturnType<typeof holdForText> | null = null
       /** Whether the lines are timed by the player itself, being copied from it. */
@@ -185,7 +192,8 @@ export function TranscriptPanel({ track }: { track: Track }) {
       const measure = (line: Line) => {
         if (!element || input === 'microphone') return
         const heard = relay.current?.heard()
-        if (heard !== undefined) setLead(heard < 0 ? null : line.start - heard)
+        if (hold && picture) setLead(line.start - element.currentTime)
+        else if (heard !== undefined) setLead(heard < 0 ? null : line.start - heard)
         else if (copying) setLead((delay.current?.seconds ?? 0) - (element.currentTime - line.start))
         else if (!track.live) setLead(line.start - element.currentTime)
       }
@@ -213,6 +221,26 @@ export function TranscriptPanel({ track }: { track: Track }) {
           },
         })
       if (input === 'microphone') return await run(microphoneChunks(position, abort.signal), position)
+      // The picture waits while the sound loaded ahead of it is written down.
+      const early = synced && picture && element
+        ? async () => {
+            back.timedBy(true)
+            copying = false
+            const waiting = holdForText(element, abort.signal, setHeld)
+            hold = waiting
+            setTimed(true)
+            const at = () => element.currentTime
+            try {
+              await run(feed!.chunks(element.currentTime, abort.signal), at)
+            } catch (error) {
+              setTimed(false)
+              hold = null
+              throw error
+            } finally {
+              waiting.done()
+            }
+          }
+        : null
       // Live capture is already in step with playback, so nothing is skipped or held back.
       const fromPlayer = element
         ? () => {
@@ -255,7 +283,7 @@ export function TranscriptPanel({ track }: { track: Track }) {
       // Where the player cannot be captured (Safari), reading the address is the way that works.
       const ahead = synced && !track.live
       const order = input === 'stream' || ahead || !(element && canCapture(element)) ? [direct, fromPlayer] : [fromPlayer, direct]
-      await withFallback(order.filter((a) => a !== null), () => abort.signal.aborted, () => setStatus(t('tapFallback')))
+      await withFallback((early ? [early, fromPlayer] : order).filter((a) => a !== null), () => abort.signal.aborted, () => setStatus(t('tapFallback')))
     } catch (error) {
       if (!abort.signal.aborted) {
         console.warn('Transcription failed:', error)
@@ -281,7 +309,7 @@ export function TranscriptPanel({ track }: { track: Track }) {
           {back.where && <button className="btn-primary" onClick={back.live}>{t('backToLive')}</button>}
           {open && <SettingsToggle />}
         </div>
-        {running && (track.live || late !== null || lead !== null) && <DelayNow late={late} lead={lead} />}
+        {running && (track.live || late !== null || lead !== null) && <DelayNow late={late} lead={lead} picture={timed} />}
         {running && way === 'copy' && first > 0 && <SoundStartsIn seconds={first} />}
         {running && way === 'reading' && late === null && <p role="status" className="hint">{t('waitingSound')}</p>}
         {held && <p role="status" className="hint">{t('waitingText')}</p>}
@@ -297,7 +325,7 @@ export function TranscriptPanel({ track }: { track: Track }) {
             )}
             {!running && syncable && (
               <label className="setting">
-                <span>{t('syncText')}</span>
+                <span>{t(picture ? 'syncPicture' : 'syncText')}</span>
                 <input type="checkbox" className="switch" checked={sync} onChange={(e) => usePrefs.setState({ syncText: e.target.checked })} />
               </label>
             )}

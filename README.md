@@ -236,6 +236,7 @@ Every push to `main` runs the tests and publishes the site to GitHub Pages: http
 | Media library programmes, history, shared links and Spotify embeds play in the player too | 2.39.0 | Done |
 | Synced sound also where the player cannot be copied, manual extra delay, delay on screen, text zoom, foldable transcript settings, play button, shared model | 2.40.0 | Done |
 | One-way model download progress bar, restyled player and transcript controls, headlines in alternating colors and lettering, light/dark button in the menu | 2.41.0 | Done |
+| Live television with transcript: the picture waits while the sound already loaded ahead of it is written down | 2.42.0 | Done |
 
 ## Pending
 
@@ -265,6 +266,7 @@ Every push to `main` runs the tests and publishes the site to GitHub Pages: http
 
 ## Known limitations
 
+- Holding live television for its text works where the player uses hls.js (Chromium, Firefox, Android). Safari and iPhone play television natively, and there the text still arrives after the picture.
 - The delay works where the sound of the player can be copied: not for television pictures, nor for addresses that refuse it. Detecting the charger needs the Battery Status API, which Safari and Firefox lack.
 - Alarms and scheduled recordings need the app open. Night mode keeps it awake behind a locked screen by playing silence, which is not guaranteed: a call, another audio app or the system may stop it, and it uses battery.
 - Saving with transcript goes on only while the app is open. A web app cannot keep recording once the system suspends it, which phones do when it is hidden and silent; a service worker cannot do this work either.

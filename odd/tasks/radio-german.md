@@ -143,6 +143,7 @@ Static web app to listen/watch information in German (plus en-GB, en-US, es-ES, 
 - S139: "mejora las opciones que se muestran en el player para que se vean más profesionales y modernas visualmente" (T111)
 - S140: "las noticias que se muestran en movimiento ponerlas quizás con diferentes colores, o tipo de letra cada una para distinguirlas bien" (T111)
 - S141: "pon modo claro/oscuro definible con un icono" (T111)
+- S142: "en el caso de canales de tv reproduciéndose no es posible retrasarlo y solo capturar el audio y hacer la transcripción y después con el retraso poner la transcripción, aunque esto determine más uso de datos?" (T112; accepted with "sí")
 - S9: app version shown in the frontend banner and matching git tag `vX.Y.Z`; no `.claude/` in commits; no AI co-author.
 
 ## Tasks
@@ -251,6 +252,7 @@ Static web app to listen/watch information in German (plus en-GB, en-US, es-ES, 
 | T105 | v2.40.0 one shared model | S132 | inline | done (tag v2.40.0) |
 | T104 | v2.40.0 sound waits for its text, manual extra delay | S131 | inline | done (tag v2.40.0) |
 | T111 | v2.41.0 download bar, player restyle, headline looks, theme button | S138-S141 | inline | done (tag v2.41.0) |
+| T112 | v2.42.0 live television held for its transcript | S142 | inline | done (tag v2.42.0) |
 | T1 | v0.1.0 skeleton, i18n, banner, catalog, live radio, player | S1,S3,S9 | inline | done 31e3826 (RED/GREEN, v0.1.0) |
 | T2 | v0.2.0 aggregator, news, podcasts, filters | S1,S3,S4 | inline | done (tag v0.2.0) |
 | T3 | v0.3.0 live TV, YouTube views, unified search | S1,S8 | inline | done 469d73f (tag v0.3.0) |
@@ -339,3 +341,4 @@ Static web app to listen/watch information in German (plus en-GB, en-US, es-ES, 
 - L75: S130 logged. Media library programmes, history, shared links and Spotify embeds use the player panel; the in-card frame component is gone. Verified in Chromium with an ARTE programme, which keeps playing after changing page.
 - L76: S131-S137 logged. Causes found: where the player cannot be copied (Safari, iPhone, or the reading input) the sound was never delayed; now it is played from the read pieces once their text is there. The model was loaded twice because the station left behind went on being saved with its own engine. The broken letter could not be reproduced: published feeds are clean; fixed the likely paths (exported files without alphabet, feeds in other alphabets, named web letters). Not verified on Safari or phones.
 - L77 (2026-12-05): "corrije que cuando se descarga el modelo el cambio de porciento  por un lado sube al 80% después muestra 34% y así variable todo el tiempo, quizás mejor que se mantenga el porciento menor para no dar una idea errónea del avance y me gustaría que se muestre esto con una barra de progreso. También mejora las opciones que se muestran en el player para que se vean más profesionales y modernas visualmente. Pregunta: en un pwa no es posible saber si el teléfono está conectado a la electricidad y la cantidad de batería que le queda al teléfono, quizás con la ayuda del service worker? El service worker en una app no es capaz de lanzar la misma app como cuando recibe un push notification y que se muestra la app o la  notificación, así si hay un checking en el sw de la hora, se puede programar un becker y la app le envía un mensaje que le permite fijar la hora de alarma y canal de audio y al activarse que se envie al frontend visual el play del canal." Follow-ups: "en el caso de canales de tv reproduciéndose no es posible retrasarlo y solo capturar el audio y hacer la transcripción y después con el retraso poner la transcripción, aunque esto determine más uso de datos?" (question, answered, not implemented); "las noticias que se muestran en movimiento ponerlas quizás con diferentes colores, o tipo de letra cada una para distinguirlas bien"; "pon modo claro/oscuro definible con un icono".
+- L78 (2026-12-05): "sí", answering "¿Hago ahora la TV con retraso sincronizado, sabiendo el gasto extra de datos?". The sound hls.js already loads ahead of the picture is used, so no second download is needed.

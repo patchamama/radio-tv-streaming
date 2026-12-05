@@ -4,7 +4,7 @@ import type { Chunk } from './session'
 const RATE = 16_000
 const SECONDS = 10
 
-async function decode(data: ArrayBuffer): Promise<Float32Array> {
+export async function decode(data: ArrayBuffer): Promise<Float32Array> {
   const context = new OfflineAudioContext(1, 1, RATE)
   const buffer = await context.decodeAudioData(data)
   const mono = new Float32Array(buffer.length)

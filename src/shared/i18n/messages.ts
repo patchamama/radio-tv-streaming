@@ -2,6 +2,7 @@ export const LANGS = ['es', 'en', 'de'] as const
 export type Lang = (typeof LANGS)[number]
 
 const es = {
+  syncPicture: "Detener la imagen para que el texto vaya al día",
   toDark: "Cambiar a modo oscuro",
   toLight: "Cambiar a modo claro",
   hideSettings: "Ocultar ajustes",
@@ -44,7 +45,7 @@ const es = {
   nightOn: "Modo noche activo: se puede bloquear el teléfono",
   nightInterrupted: "El modo noche está interrumpido: así la alarma no sonará con la pantalla bloqueada",
   nightHelp: "Reproduce silencio hasta la hora para que la alarma suene o la grabación programada empiece con la pantalla bloqueada. Activarlo cada noche, dejar la aplicación abierta, el teléfono cargando y el volumen multimedia alto. No está garantizado: una llamada, otra aplicación de audio o el sistema pueden cortarlo. Los botones de pausa de auriculares y de la pantalla bloqueada se ignoran: se sale desde la aplicación. Permite las notificaciones para recibir un aviso si se interrumpe.",
-  downloadingModel: "Descargando el modelo (solo la primera vez)…",
+  downloadingModel: "Descargando el modelo…",
   saveText: "Guardar con transcripción",
   saveAnother: "Guardar otra a partir de ahora",
   stopSaving: "Dejar de guardar",
@@ -367,6 +368,7 @@ const es = {
 export type MessageKey = keyof typeof es
 
 const en: typeof es = {
+  syncPicture: "Hold the picture so the text keeps up",
   toDark: "Switch to dark mode",
   toLight: "Switch to light mode",
   hideSettings: "Hide settings",
@@ -409,7 +411,7 @@ const en: typeof es = {
   nightOn: "Night mode is on: the phone may be locked",
   nightInterrupted: "Night mode is interrupted: the alarm will not sound with the screen locked",
   nightHelp: "Plays silence until the hour so the alarm can sound, or a scheduled recording begin, with the screen locked. Start it every night, leave the app open, the phone charging and the media volume up. It is not guaranteed: a call, another audio app or the system may stop it. Pause buttons of headsets and of the locked screen are ignored: leave it from the app. Allow notifications to be warned if it is interrupted.",
-  downloadingModel: "Downloading the model (only the first time)…",
+  downloadingModel: "Downloading the model…",
   saveText: "Save with transcript",
   saveAnother: "Start saving another from now",
   stopSaving: "Stop saving",
@@ -730,6 +732,7 @@ const en: typeof es = {
 }
 
 const de: typeof es = {
+  syncPicture: "Bild anhalten, damit der Text Schritt hält",
   toDark: "Zum dunklen Modus wechseln",
   toLight: "Zum hellen Modus wechseln",
   hideSettings: "Einstellungen ausblenden",
@@ -772,7 +775,7 @@ const de: typeof es = {
   nightOn: "Nachtmodus aktiv: Das Telefon kann gesperrt werden",
   nightInterrupted: "Nachtmodus unterbrochen: Der Wecker klingelt bei gesperrtem Bildschirm nicht",
   nightHelp: "Spielt bis zur gewählten Zeit Stille ab, damit bei gesperrtem Bildschirm der Wecker klingelt oder die Aufnahme beginnt. Jeden Abend starten, App offen lassen, Telefon laden und Medienlautstärke aufdrehen. Ohne Garantie: Ein Anruf, eine andere Audio-App oder das System können ihn beenden. Pausetasten von Kopfhörern und Sperrbildschirm werden ignoriert: beendet wird in der App. Benachrichtigungen erlauben, um bei Unterbrechung gewarnt zu werden.",
-  downloadingModel: "Modell wird heruntergeladen (nur beim ersten Mal)…",
+  downloadingModel: "Modell wird heruntergeladen…",
   saveText: "Mit Transkript speichern",
   saveAnother: "Ab jetzt neu speichern",
   stopSaving: "Speichern beenden",

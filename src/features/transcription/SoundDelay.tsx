@@ -35,12 +35,13 @@ export function SoundStartsIn({ seconds }: { seconds: number }) {
  * The delay there is right now. `late` is how late the sound plays, and `lead` how long before its
  * sound the last line was there; negative when it came after.
  */
-export function DelayNow({ late, lead }: { late: number | null; lead: number | null }) {
+export function DelayNow({ late, lead, picture }: { late: number | null; lead: number | null; picture?: boolean }) {
   const t = useT()
   const text = lead === null ? null : Math.round(lead)
   return (
     <div className="sync-meter">
-      <p role="status" className={late === null ? 'sync-chip' : 'sync-chip is-late'}>{late === null ? t('noDelay') : t('delayed').replace('{seconds}', String(late))}</p>
+      {/* A held picture and its sound stay together: only the text has something to say. */}
+      {!picture && <p role="status" className={late === null ? 'sync-chip' : 'sync-chip is-late'}>{late === null ? t('noDelay') : t('delayed').replace('{seconds}', String(late))}</p>}
       {text !== null && <p className={`sync-chip tabular-nums ${text < 0 ? 'is-behind' : 'is-ahead'}`}>{t(text < 0 ? 'textAfter' : 'textBefore').replace('{seconds}', String(Math.abs(text)))}</p>}
     </div>
   )

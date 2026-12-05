@@ -12,6 +12,7 @@ import { bindMediaSession, setPlaying, updatePosition } from './media-session'
 import { useNeighbours } from './neighbours'
 import { OfficialPage } from './OfficialPage'
 import { usePlayer } from './store'
+import { createAudioFeed, useStreamAudio } from './stream-audio'
 
 const isHls = (url: string) => url.split('?')[0].endsWith('.m3u8')
 
@@ -57,6 +58,18 @@ export function MediaPlayer({ track }: { track: Track }) {
           return start()
         }
         const hls = new Hls()
+        // Television loads its sound ahead of what it shows: it is handed on, to be written down early.
+        const feed = track.video && track.live ? createAudioFeed() : null
+        if (feed) {
+          hls.on(Hls.Events.BUFFER_CODECS, (_, tracks) => {
+            const header = (tracks.audio ?? tracks.audiovideo)?.initSegment
+            if (header) feed.init(header)
+          })
+          hls.on(Hls.Events.BUFFER_APPENDING, (_, { type, frag, data }) => {
+            if (type !== 'video') feed.append(frag.sn, frag.start, frag.duration, data)
+          })
+          useStreamAudio.setState({ feed })
+        }
         // Unlike the native player, this one reports a broken stream here and not on the element.
         hls.on(Hls.Events.ERROR, (_, data) => {
           if (!data.fatal) return
@@ -65,7 +78,10 @@ export function MediaPlayer({ track }: { track: Track }) {
         })
         hls.loadSource(track.url)
         hls.attachMedia(el)
-        destroy = () => hls.destroy()
+        destroy = () => {
+          if (feed) useStreamAudio.setState({ feed: null })
+          hls.destroy()
+        }
         start()
       })
     } else if (track.live) {
