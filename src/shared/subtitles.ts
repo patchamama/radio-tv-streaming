@@ -1,4 +1,4 @@
-import type { Line } from '../../shared/speech/session'
+import type { Line } from './speech/session'
 
 /** The colour VLC and other players give the word being said. */
 const COLOUR = '#ffd400'

@@ -5,7 +5,7 @@ import { getLines, recordedSound } from '../../shared/recording/files'
 import type { Recording } from '../../shared/recording/store'
 import { saveFile } from '../../shared/save-file'
 import { ProgressBar } from '../../shared/speech/ProgressBar'
-import { fileName, highlightSrt, soundExtension, srt } from './subtitles'
+import { fileName, highlightSrt, soundExtension, srt } from '../../shared/subtitles'
 
 /** What a kept recording can be taken away as. */
 export function Export({ recording: r }: { recording: Recording }) {

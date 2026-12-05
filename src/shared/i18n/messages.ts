@@ -2,6 +2,8 @@ export const LANGS = ['es', 'en', 'de'] as const
 export type Lang = (typeof LANGS)[number]
 
 const es = {
+  zipNote: "Palabras, audios y subtítulos en un solo archivo",
+  withoutSound: "{count} palabras van sin audio: no está en este navegador.",
   stopSound: "Detener el audio",
   allHeadlines: "Todos los titulares",
   openNews: "Abrir la noticia",
@@ -497,6 +499,8 @@ const es = {
 export type MessageKey = keyof typeof es
 
 const en: typeof es = {
+  zipNote: "Words, sound and subtitles in one file",
+  withoutSound: "{count} words go without their sound: it is not in this browser.",
   stopSound: "Stop the sound",
   allHeadlines: "All headlines",
   openNews: "Open the news",
@@ -990,6 +994,8 @@ const en: typeof es = {
 }
 
 const de: typeof es = {
+  zipNote: "Wörter, Ton und Untertitel in einer Datei",
+  withoutSound: "{count} Wörter ohne Ton: er ist nicht in diesem Browser.",
   stopSound: "Ton anhalten",
   allHeadlines: "Alle Schlagzeilen",
   openNews: "Meldung öffnen",

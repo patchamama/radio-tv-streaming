@@ -118,6 +118,7 @@ Ideas, none of them built yet:
 
 ## Features
 
+- Vocabulary download as one ZIP: JSON naming the files, CSV, the sound of each word and an .srt subtitle with the spoken word highlighted
 - Hearing a vocabulary card pauses the player until it ends, offers a stop button, and only one card sounds at a time
 - All headlines window from the moving ticker: search, summary on unfold, keyboard navigation, link to the article
 - Vocabulary review and learn modes, sound with highlighted words on every card, one-card refresh and improve-all with a language model
@@ -353,10 +354,10 @@ Every push to `main` runs the tests and publishes the site to GitHub Pages: http
 | Review and learn modes, sound on every card, repeated lines once, labelled stop button | 2.60.0 | Done |
 | All headlines window from the moving ticker | 2.61.0 | Done |
 | Vocabulary card sound: stop button, player waits, one card at a time | 2.62.0 | Done |
+| Vocabulary ZIP download with sound and subtitles | 2.63.0 | Done |
 
 ## Pending
 
-- [ ] Vocabulary download as a single package with the audio files and the references to them (today CSV and JSON carry text and word times only)
 - [ ] Confirm on a real iPad that playback stopped by the system resumes
 - [ ] Try the word cards with real OpenAI and Claude keys, and a local Ollama server
 - [ ] Save the vocabulary to a real GitHub repository from a phone

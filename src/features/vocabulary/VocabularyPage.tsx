@@ -10,6 +10,7 @@ import { translatePending, useTranslating } from '../../shared/vocabulary/transl
 import { NAMES } from '../../shared/vocabulary/words'
 import { toCsv } from './export'
 import { ImproveAll } from './ImproveAll'
+import { packWords } from './package'
 import { WordCard } from './WordCard'
 
 export function VocabularyPage() {
@@ -31,6 +32,18 @@ export function VocabularyPage() {
   const listed = entries.filter((e) => !wanted || normalize(`${e.word} ${e.translation ?? ''}`).includes(wanted))
   const languages = [...new Set([...pair, ...entries.flatMap((e) => [e.lang, e.into])])]
   const download = (name: string, content: string, type: string) => saveFile(name, new Blob([content], { type }))
+  const [packed, setPacked] = useState<string | null>(null)
+  const pack = async () => {
+    setPacked('…')
+    try {
+      const { blob, silent } = await packWords(entries)
+      saveFile('vocabulary.zip', blob)
+      setPacked(silent ? t('withoutSound').replace('{count}', String(silent)) : null)
+    } catch (error) {
+      console.warn('The package could not be made:', error)
+      setPacked(t('exportFailed'))
+    }
+  }
   return (
     <>
       <div className="mb-3 flex flex-wrap items-center gap-3">
@@ -61,8 +74,10 @@ export function VocabularyPage() {
           {t('download')}
           <button type="button" className="btn" onClick={() => download('vocabulary.csv', `\uFEFF${toCsv(entries)}`, 'text/csv;charset=utf-8')}>CSV</button>
           <button type="button" className="btn" onClick={() => download('vocabulary.json', JSON.stringify(entries, null, 1), 'application/json')}>JSON</button>
+          <button type="button" className="btn-primary" disabled={!entries.length || packed === '…'} title={t('zipNote')} onClick={() => void pack()}>ZIP</button>
         </span>
       </div>
+      {packed && <p role="status" className="mb-2 text-sm">{packed}</p>}
       {model !== 'off' && entries.length > 0 && <ImproveAll ids={entries.map((e) => e.id)} />}
       {percent !== null && <p role="status" className="mb-2 text-sm">{t('loadingTranslator')} {percent}%</p>}
       <p className="mb-3 text-sm"><a className="link" href="#offline/stats">{t('statsLink')}</a></p>
