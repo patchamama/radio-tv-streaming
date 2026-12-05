@@ -1,5 +1,8 @@
 import { create } from 'zustand'
 import { alive } from '../library/store'
+import { askCard } from '../llm/card'
+import { KEY_PLATFORM, useLlm, type LlmKind } from '../llm/config'
+import { useSecrets } from '../secrets'
 import { createTranslator } from '../speech/translator'
 import { useVocabulary, type Entry } from './store'
 
@@ -8,7 +11,39 @@ export const useTranslating = create<{ percent: number | null }>(() => ({ percen
 
 const waiting = () => alive(useVocabulary.getState().words).filter((e) => e.state === 'waiting')
 
-async function translateGroup(entries: Entry[]) {
+/** The key for the chosen service; null while the vault that holds it is locked. A compatible server may need none. */
+function keyFor(kind: Exclude<LlmKind, 'off'>) {
+  const account = useSecrets.getState().accounts?.find((a) => a.platform === KEY_PLATFORM[kind])
+  return account ? account.fields.key : kind === 'compatible' ? '' : null
+}
+
+/** Fills a card with what the outside model says; answers whether it could. */
+export async function askModel(id: string): Promise<boolean> {
+  const config = useLlm.getState()
+  if (config.kind === 'off') return false
+  const { change } = useVocabulary.getState()
+  const entry = useVocabulary.getState().words[id]
+  const key = keyFor(config.kind)
+  if (key === null) {
+    change(id, { problem: 'locked' })
+    return false
+  }
+  try {
+    const { translation, sentence, ...details } = await askCard(config, key, { word: entry.word, line: entry.line, from: entry.lang, to: entry.into })
+    change(id, { translation, lineTranslation: sentence || undefined, details, problem: undefined, state: 'done' })
+    return true
+  } catch (error) {
+    console.warn('The language model could not be asked:', error)
+    change(id, { problem: error instanceof Error ? error.message : String(error) })
+    return false
+  }
+}
+
+async function translateGroup(all: Entry[]) {
+  // The outside model goes first; what it cannot do is translated on the device.
+  const entries: Entry[] = []
+  for (const e of all) if (!(await askModel(e.id))) entries.push(e)
+  if (!entries.length) return
   const [{ lang, into }] = entries
   const { change } = useVocabulary.getState()
   const translator = createTranslator(lang, into)
@@ -33,18 +68,19 @@ async function translateGroup(entries: Entry[]) {
 
 let running: Promise<void> | null = null
 
+async function translateAll() {
+  for (let next = waiting(); next.length; next = waiting()) {
+    const [{ lang, into }] = next
+    await translateGroup(next.filter((e) => e.lang === lang && e.into === into))
+  }
+}
+
 /** Translates every word still waiting, one pair of languages at a time. */
 export function translatePending(): Promise<void> {
-  running ??= (async () => {
-    try {
-      for (let next = waiting(); next.length; next = waiting()) {
-        const [{ lang, into }] = next
-        await translateGroup(next.filter((e) => e.lang === lang && e.into === into))
-      }
-    } finally {
-      running = null
-    }
-  })()
+  // Cleared afterwards, never from inside: with nothing waiting the work ends before it is stored.
+  running ??= translateAll().finally(() => {
+    running = null
+  })
   return running
 }
 

@@ -69,7 +69,8 @@ const POLICY = [
   "style-src 'self' 'unsafe-inline'",
   "img-src 'self' https: data: blob:",
   "media-src 'self' https: blob: data:",
-  "connect-src 'self' https: blob: data:",
+  // A language model may run on the reader's own computer, which speaks plain http.
+  "connect-src 'self' https: blob: data: http://localhost:* http://127.0.0.1:*",
   'frame-src https://www.youtube-nocookie.com https://www.arte.tv https://secure-embed.rtve.es https://open.spotify.com https://sdk.scdn.co',
   "object-src 'none'",
   "base-uri 'self'",

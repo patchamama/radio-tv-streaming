@@ -8,6 +8,6 @@ const field = (value: string) => {
 
 export const toCsv = (entries: Entry[]) =>
   [
-    'word,language,translation,into,sentence,sentence translation,source,date',
-    ...entries.map((e) => [e.word, e.lang, e.translation ?? '', e.into, e.line, e.lineTranslation ?? '', e.source.title, new Date(e.at).toISOString().slice(0, 10)].map(field).join(',')),
+    'word,language,translation,into,sentence,sentence translation,source,date,frequent translations,english,examples',
+    ...entries.map((e) => [e.word, e.lang, e.translation ?? '', e.into, e.line, e.lineTranslation ?? '', e.source.title, new Date(e.at).toISOString().slice(0, 10), e.details?.frequent.join('; ') ?? '', e.details?.english ?? '', e.details?.examples.map((x) => `${x.text} = ${x.translation}`).join(' | ') ?? ''].map(field).join(',')),
   ].join('\r\n')

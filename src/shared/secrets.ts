@@ -6,6 +6,9 @@ export const PLATFORMS = {
   youtube: ['key'],
   podcastindex: ['key', 'secret'],
   spotify: ['clientId'],
+  openai: ['key'],
+  anthropic: ['key'],
+  compatible: ['key'],
 } as const
 export type Platform = keyof typeof PLATFORMS
 

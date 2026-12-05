@@ -43,7 +43,7 @@ export function VocabularyPage() {
           setOrder(Object.fromEntries(entries.map((e) => [e.id, Math.random()])))
           setOpen(null)
         }}>{t('shuffle')}</button>
-        <input type="search" className="field min-w-0 flex-1" aria-label={t('search')} placeholder={t('search')} value={text} onChange={(e) => setText(e.target.value)} />
+        <input type="search" className="field min-w-40 flex-1" aria-label={t('search')} placeholder={t('search')} value={text} onChange={(e) => setText(e.target.value)} />
         <span className="flex items-center gap-2 text-sm">
           {t('download')}
           <button type="button" className="btn" onClick={() => download('vocabulary.csv', `\uFEFF${toCsv(entries)}`, 'text/csv;charset=utf-8')}>CSV</button>

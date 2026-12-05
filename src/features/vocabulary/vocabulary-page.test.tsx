@@ -50,6 +50,6 @@ it('downloads the words at any time', async () => {
 
 it('writes a table that spreadsheets read safely', () => {
   const [header, row] = toCsv([{ ...entry('c', '=1+1', 'de', 'es', 'a "b", c'), line: 'x' }]).split('\r\n')
-  expect(header).toBe('word,language,translation,into,sentence,sentence translation,source,date')
-  expect(row).toBe(`'=1+1,de,"a ""b"", c",es,x,,Dlf,1970-01-01`)
+  expect(header).toBe('word,language,translation,into,sentence,sentence translation,source,date,frequent translations,english,examples')
+  expect(row).toBe(`'=1+1,de,"a ""b"", c",es,x,,Dlf,1970-01-01,,,`)
 })

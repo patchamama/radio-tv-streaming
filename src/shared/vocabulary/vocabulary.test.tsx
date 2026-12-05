@@ -83,6 +83,14 @@ it('keeps a word that could not be translated, to try again', async () => {
   expect(alive(useVocabulary.getState().words)[0]).toMatchObject({ state: 'done', translation: 'es:Haus' })
 })
 
+it('still translates after being asked when nothing was waiting', async () => {
+  const { translatePending } = await import('./translate')
+  await translatePending()
+  useVocabulary.getState().add({ word: 'Baum', lang: 'de', line: 'Ein Baum', source: { title: 'x' } })
+  await translatePending()
+  expect(alive(useVocabulary.getState().words)[0]).toMatchObject({ translation: 'es:Baum', state: 'done' })
+})
+
 it('shows the vocabulary section only once there is a word', async () => {
   vi.stubGlobal('fetch', async () => new Response('[]'))
   render(<App />)

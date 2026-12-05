@@ -1,6 +1,7 @@
 import { create } from 'zustand'
 import { persist } from 'zustand/middleware'
 import type { Collection, Stamped } from '../library/merge'
+import type { Card } from '../llm/card'
 import { cleanWord, targetOf, type Pair } from './words'
 
 export interface Entry extends Stamped {
@@ -13,6 +14,10 @@ export interface Entry extends Stamped {
   /** The sentence it was said in. */
   line: string
   lineTranslation?: string
+  /** What an outside language model adds to the card. */
+  details?: Pick<Card, 'frequent' | 'english' | 'examples'>
+  /** Why that model could not be asked: "locked" for a locked vault. */
+  problem?: string
   /** Seconds into its source where the sentence begins. */
   start?: number
   source: { title: string; channel?: string; url?: string }
@@ -48,7 +53,7 @@ export const useVocabulary = create<State>()(
           line: found.line,
           start: found.start,
           source: found.source,
-          ...(same && kept.line !== found.line && { lineTranslation: undefined, state: 'waiting' as const }),
+          ...(same && kept.line !== found.line && { lineTranslation: undefined, details: undefined, problem: undefined, state: 'waiting' as const }),
           updatedAt: Date.now(),
         }
         set({ words: { ...get().words, [id]: entry } })

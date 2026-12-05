@@ -408,3 +408,6 @@ section:has(#player-options.flex .transcript) .ticker { display: none; }
 .word-example mark { background: color-mix(in srgb, var(--accent) 35%, transparent); color: inherit; border-radius: 0.2rem; }
 .word-example .word[aria-current='true'] { background: var(--accent); color: #fff; border-radius: 0.2rem; }
 .stats-button.is-pointed { background: var(--accent); border-color: var(--accent); color: #fff; box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 35%, transparent); }
+
+.word-details dt { font-weight: 600; }
+.word-details dd { margin-bottom: 0.25rem; }

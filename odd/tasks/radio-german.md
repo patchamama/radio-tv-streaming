@@ -307,7 +307,7 @@ Static web app to listen/watch information in German (plus en-GB, en-US, es-ES, 
 | T128 | settings full screen and quick links | S170 | inline | done (tag v2.52.0) |
 | T129 | hide channels and restore them from settings | S171 | inline | done (tag v2.53.0) |
 | T130 | vocabulary from the transcript: add words, translate, cards, learning, download | S172-S173 | inline | done (tag v2.54.0) |
-| T131 | external language model for word cards, editable prompt | S174 | inline | pending |
+| T131 | external language model for word cards, editable prompt | S174 | inline | done (tag v2.56.0) |
 | T132 | audio piece of each word with highlight | S175 | inline | pending |
 | T133 | vocabulary kept in a GitHub repository | S176 | inline | pending |
 | T134 | one standard text conversion for every source | S177 | inline | done (tag v2.51.3) |
@@ -419,3 +419,4 @@ Static web app to listen/watch information in German (plus en-GB, en-US, es-ES, 
 - L94 (2026-12-05): "corrije estos posibles problemas de caracteres para que no funcione con nuevos canales y que se haga la conversion de forma estandar"
 - L95 (2026-12-05): "En transcripciones guardadas deseo que se brinde una opción de ver estadísticas de palabras más usadas, y así que se muestren las palabras quitando artículos, preposiciones, y estas palabras que no brindan información en sí en diferentes idiomas (inglés, alemán, español, portugués) y mostrar grafica modificable de slice o barra pudiendo seleccionar el top 10, 20, ... y pudiendo seleccionar cualquiera palabra y que muestre los trosos de audio en que aparece con la transcripción con resaltado para ver los ejemplos y aquí también que se brinde la opción de agregar al vocabulario, esta opción de estadísticas debe de mostrarse con un icono de estadísticas y en vocabulario debe de haber un enlace que permita acceder a las transcripciones en el caché y para poder ver las estadísticas y en ese caso que se muestre con resaltado cambiando el color del botón de estadísticas en cada card de caché mostrado, claro que contengan transcripciones."
 - L96 (2026-12-05): "es posible en la transcripción usando el modelo de transcripción que este detecte el cambio de voces?" (question only; answered: Whisper does not; possible with pyannote segmentation 3.0 plus WeSpeaker in Transformers.js; not implemented)
+- L97 (2026-12-05): T131 done. Found and fixed a defect shipped in 2.54.0-2.55.0: opening the vocabulary with nothing waiting left translation stuck until reload (RED then GREEN). Claude checked with an intercepted request and a local stand-in for compatible servers; no real keys.
