@@ -2,6 +2,19 @@ export const LANGS = ['es', 'en', 'de'] as const
 export type Lang = (typeof LANGS)[number]
 
 const es = {
+  wordStats: "Estadísticas de palabras",
+  statsLink: "Estadísticas de palabras de las transcripciones guardadas",
+  mostUsed: "Palabras más usadas",
+  timesSaid: "{count} veces",
+  otherWords: "Otras palabras",
+  chartKind: "Gráfica",
+  chartBars: "Barras",
+  chartSlices: "Porciones",
+  howMany: "Cuántas",
+  differentWords: "{count} palabras distintas, sin artículos, preposiciones ni muletillas",
+  chooseWord: "Elige una palabra para oír dónde se dice.",
+  addToVocabulary: "Agregar «{word}» al vocabulario",
+  playFrom: "Reproducir desde {time}",
   vocabulary: "Vocabulario",
   "nav.vocabulary": "Vocabulario",
   addSelected: "Agregar «{word}»",
@@ -439,6 +452,19 @@ const es = {
 export type MessageKey = keyof typeof es
 
 const en: typeof es = {
+  wordStats: "Word statistics",
+  statsLink: "Word statistics of saved transcripts",
+  mostUsed: "Most used words",
+  timesSaid: "{count} times",
+  otherWords: "Other words",
+  chartKind: "Chart",
+  chartBars: "Bars",
+  chartSlices: "Slices",
+  howMany: "How many",
+  differentWords: "{count} different words, without articles, prepositions or fillers",
+  chooseWord: "Choose a word to hear where it is said.",
+  addToVocabulary: "Add “{word}” to the vocabulary",
+  playFrom: "Play from {time}",
   vocabulary: "Vocabulary",
   "nav.vocabulary": "Vocabulary",
   addSelected: "Add “{word}”",
@@ -874,6 +900,19 @@ const en: typeof es = {
 }
 
 const de: typeof es = {
+  wordStats: "Wortstatistik",
+  statsLink: "Wortstatistik der gespeicherten Transkripte",
+  mostUsed: "Häufigste Wörter",
+  timesSaid: "{count}-mal",
+  otherWords: "Weitere Wörter",
+  chartKind: "Diagramm",
+  chartBars: "Balken",
+  chartSlices: "Kreis",
+  howMany: "Wie viele",
+  differentWords: "{count} verschiedene Wörter, ohne Artikel, Präpositionen und Füllwörter",
+  chooseWord: "Ein Wort wählen, um zu hören, wo es fällt.",
+  addToVocabulary: "„{word}“ zum Wortschatz hinzufügen",
+  playFrom: "Ab {time} abspielen",
   vocabulary: "Wortschatz",
   "nav.vocabulary": "Wortschatz",
   addSelected: "„{word}“ hinzufügen",

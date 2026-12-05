@@ -88,6 +88,7 @@ Measured once on a desktop with a GPU and German news: tiny ran 9.5 times faster
 - [ ] Larger distilled models (such as Whisper large v3 turbo) on desktops with enough GPU memory
 - [ ] Telling speakers apart, and skipping music
 - [ ] Spaced repetition for the saved vocabulary
+- [ ] Speaker changes in transcripts (pyannote segmentation and speaker embeddings on the device)
 - [ ] Searching all saved transcripts, and jumping to the sound from a result
 - [ ] Short summaries and headlines of a saved programme, made on the device
 - [ ] Reading the translation aloud with the device voices
@@ -113,6 +114,7 @@ Ideas, none of them built yet:
 
 ## Features
 
+- Word statistics for saved transcripts: most used words without articles, prepositions or fillers (German, English, Spanish, Portuguese), as bars or slices, with each occurrence playable and addable to the vocabulary
 - Vocabulary from transcripts: touch or select a word to keep it with its sentence and source, translated on the device between two chosen languages; cards, a learning mode that shows one language, and CSV or JSON download
 - Channels of no interest can be hidden on the device, and brought back from Settings
 - Settings begin with quick links to every section and can fill the screen on tablets and desktops

@@ -51,6 +51,7 @@ export function VocabularyPage() {
         </span>
       </div>
       {percent !== null && <p role="status" className="mb-2 text-sm">{t('loadingTranslator')} {percent}%</p>}
+      <p className="mb-3 text-sm"><a className="link" href="#offline/stats">{t('statsLink')}</a></p>
       {!entries.length && <p>{t('noWords')}</p>}
       <ul className="cards">
         {listed.map((e) => <WordCard key={e.id} entry={e} show={show} open={open === e.id} onToggle={() => setOpen(open === e.id ? null : e.id)} />)}

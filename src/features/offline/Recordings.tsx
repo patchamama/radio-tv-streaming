@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useRef, useState, useSyncExternalStore } from 'react'
 import { Icon } from '../../shared/components/Icon'
 import { Logo } from '../../shared/components/Logo'
 import { Marquee } from '../../shared/components/Marquee'
@@ -8,36 +8,50 @@ import { formatTime, formatWhen } from '../../shared/format'
 import { usePrefs, useT } from '../../shared/i18n/prefs'
 import { usePlayer } from '../../shared/player/store'
 import { Export } from './Export'
+import { Stats } from './Stats'
 import { RecordingTimer } from '../../shared/recording/RecordingTimer'
 import { recordingState, SavedTranscript } from '../../shared/recording/SavedTranscript'
 import { isPlayable, recordingTrack, useRecordings, type Recording } from '../../shared/recording/store'
+
+function onHash(changed: () => void) {
+  window.addEventListener('hashchange', changed)
+  return () => window.removeEventListener('hashchange', changed)
+}
 
 export function Recordings() {
   const t = useT()
   const items = useRecordings((s) => s.items)
   const minutes = usePrefs((s) => s.recordMinutes)
+  // Reached from the vocabulary, the way to the statistics is pointed out.
+  const pointed = useSyncExternalStore(onHash, () => window.location.hash === '#offline/stats')
+  const section = useRef<HTMLElement>(null)
   const list = Object.values(items).sort((a, b) => b.at - a.at)
+  const shown = list.length > 0
+  useEffect(() => {
+    if (pointed && shown) section.current?.scrollIntoView?.({ block: 'start' })
+  }, [pointed, shown])
   if (!list.length) return null
   return (
-    <section className="mb-4">
+    <section className="mb-4" ref={section}>
       <h3 className="mb-1 font-semibold">{t('savedTexts')} ({list.length})</h3>
       <p className="mb-2 text-sm opacity-70">
         {t('recordHelp').replace('{minutes}', String(minutes))} <a className="link" href="#settings">{t('transcription')}</a>
       </p>
       <ul className="cards">
-        {list.map((r) => <RecordingCard key={r.id} recording={r} />)}
+        {list.map((r) => <RecordingCard key={r.id} recording={r} pointed={pointed} />)}
       </ul>
     </section>
   )
 }
 
-function RecordingCard({ recording: r }: { recording: Recording }) {
+function RecordingCard({ recording: r, pointed }: { recording: Recording; pointed: boolean }) {
   const t = useT()
   const lang = usePrefs((s) => s.lang)
   const track = recordingTrack(r)
   const playing = usePlayingCard(track.url)
   const [open, setOpen] = useState(false)
   const [taking, setTaking] = useState(false)
+  const [counting, setCounting] = useState(false)
   const ready = isPlayable(r)
   const model = useRecordings((s) => s.model)
   return (
@@ -61,6 +75,11 @@ function RecordingCard({ recording: r }: { recording: Recording }) {
           </button>
         )}
         <button type="button" className="btn" aria-expanded={open} onClick={() => setOpen(!open)}>{t('showText')}</button>
+        {(r.written > 0 || r.text === 'done') && (
+          <button type="button" className={`icon-action stats-button${pointed ? ' is-pointed' : ''}`} aria-expanded={counting} aria-label={`${t('wordStats')}: ${track.title}`} title={t('wordStats')} onClick={() => setCounting(!counting)}>
+            <Icon name="stats" />
+          </button>
+        )}
         {r.capture !== 'on' && r.starts.length > 0 && (
           <button type="button" className="icon-action" aria-expanded={taking} aria-label={`${t('download')}: ${track.title}`} title={t('download')} onClick={() => setTaking(!taking)}>
             <Icon name="download" />
@@ -75,6 +94,7 @@ function RecordingCard({ recording: r }: { recording: Recording }) {
         </button>
       </div>
       {taking && r.capture !== 'on' && <Export recording={r} />}
+      {counting && <Stats recording={r} />}
       {open && <div className="mt-2"><SavedTranscript id={r.id} /></div>}
     </li>
   )
