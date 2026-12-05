@@ -25,6 +25,7 @@ import { useRoom } from './room'
 import { useCardSlot, useDock } from './slot'
 import { SpotifyPlayer } from './SpotifyPlayer'
 import { usePlayer } from './store'
+import { ToolbarSlot } from './toolbar'
 
 const INLINE = 'panel-inline absolute z-[5] overflow-hidden rounded-xl border'
 
@@ -32,6 +33,7 @@ export function PlayerBar({ tools, below }: { tools?: (track: Track) => ReactNod
   const t = useT()
   const { track, rate, setRate, stop, autoplay } = usePlayer()
   const [expanded, setExpanded] = useState(false)
+  const [slotButton, setSlotButton] = useState<HTMLSpanElement | null>(null)
   const night = isNight(track?.url)
   const framed = isFramed(track)
   const slot = useCardSlot()
@@ -90,6 +92,7 @@ export function PlayerBar({ tools, below }: { tools?: (track: Track) => ReactNod
           {!framed && panel !== 'min' && <PlayToggle className="player-play" />}
           {!spotify && !framed && <DownloadButton key={`keep:${track.url}`} track={track} />}
           {!isRecording(track.url) && <ShareButton key={`share:${track.url}`} item={sharedTrack(track)} />}
+          <span ref={setSlotButton} className="contents" />
         </div>
         {/* Hidden rather than unmounted, so a running transcription survives folding. */}
         <div id="player-options" className={`player-options w-full flex-wrap items-center gap-3 ${expanded ? 'flex' : 'hidden'}`}>
@@ -108,7 +111,9 @@ export function PlayerBar({ tools, below }: { tools?: (track: Track) => ReactNod
               <BookmarkForm key={track.id} track={track} />
             </div>
           )}
-          {!spotify && !framed && tools?.(track)}
+          {!spotify && !framed && (
+            <ToolbarSlot value={{ element: slotButton, open: () => setExpanded(true) }}>{tools?.(track)}</ToolbarSlot>
+          )}
         </div>
           </>
         )}

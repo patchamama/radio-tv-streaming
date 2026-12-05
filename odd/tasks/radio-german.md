@@ -168,6 +168,7 @@ Static web app to listen/watch information in German (plus en-GB, en-US, es-ES, 
 - S164: "cuando se haga una actualización de la app, deseo que en el idioma de la app se muestren las mejoras insertadas desde la versión anterior existente en la app actual hasta la nueva instalada, y para ello deben de existir documentados los cambios hecho en cada version liberada" (T125)
 - S165: "poner en settings opción de mostrar historial de mejoras" (T125)
 - S166: "en update mejor mostrar la última versión disponible con un icono que muestre actualizar" (T125)
+- S167: "junto a los botones siempre visibles de play, grabar,... poner botón de transcribir" (T125)
 - S9: app version shown in the frontend banner and matching git tag `vX.Y.Z`; no `.claude/` in commits; no AI co-author.
 
 ## Tasks
@@ -289,7 +290,7 @@ Static web app to listen/watch information in German (plus en-GB, en-US, es-ES, 
 | T122 | v2.49.0 download saved audio with .srt, VLC highlight and .mp4 with cover | S158-S159 | inline | pending |
 | T123 | README: features, transcription ideas, models, algorithms, alarm ideas (after v2.49.0) | S160 | inline | pending |
 | T124 | Portuguese editions, new news, radio and podcast sources, transcription in en, es, pt | S161-S162 | inline | pending |
-| T125 | v2.48.0 what is new after an update, with a change list per version | S164-S166 | inline | pending |
+| T125 | v2.48.0 what is new after an update, with a change list per version | S164-S167 | inline | done (tag v2.48.0) |
 | T1 | v0.1.0 skeleton, i18n, banner, catalog, live radio, player | S1,S3,S9 | inline | done 31e3826 (RED/GREEN, v0.1.0) |
 | T2 | v0.2.0 aggregator, news, podcasts, filters | S1,S3,S4 | inline | done (tag v0.2.0) |
 | T3 | v0.3.0 live TV, YouTube views, unified search | S1,S8 | inline | done 469d73f (tag v0.3.0) |
@@ -391,3 +392,4 @@ Static web app to listen/watch information in German (plus en-GB, en-US, es-ES, 
 - L88 (2026-12-05): delivery order changed: 2.47.0 model test and screen, 2.48.0 what is new, 2.49.0 Portuguese and sources, then translation, downloads and README.
 - L89 (2026-12-05): "poner en settings opción de mostrar historial de mejoras"
 - L90 (2026-12-05): "en update mejor mostrar la última versión disponible con un icono que muestre actualizar"
+- L91 (2026-12-05): "junto a los botones siempre visibles de play, grabar,... poner botón de transcribir"

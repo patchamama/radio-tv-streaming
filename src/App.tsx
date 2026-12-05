@@ -42,6 +42,7 @@ import { NewsTicker } from './shared/components/NewsTicker'
 import { NarrowContext, useNarrow } from './shared/components/narrow'
 import { MenuLine } from './shared/components/MenuLine'
 import { UpdateButton } from './shared/components/UpdateButton'
+import { WhatsNew } from './shared/changelog/WhatsNew'
 import { useFilterPanel } from './shared/components/filter-panel'
 import { pageClass } from './shared/player/layout'
 import { useAlarm } from './shared/alarm/store'
@@ -89,6 +90,9 @@ const fromHash = (): Page => {
   const page = window.location.hash.slice(1).split('/')[0]
   return page in PAGES ? (page as Page) : 'radio'
 }
+
+/** Read before anything is saved: whether the app was already used in this browser. */
+const RETURNING = !!localStorage.getItem('rg-prefs')
 
 function Shell() {
   const t = useT()
@@ -179,6 +183,7 @@ function Shell() {
       </a>
       <OfflineNotice />
       <AlarmWatch />
+      <WhatsNew returning={RETURNING} />
       <NarrowContext value={narrow}>
         <header ref={header} className="banner" data-narrow={narrow || undefined}>
           <div className="mx-auto flex max-w-[110rem] flex-wrap items-center gap-4 p-4">

@@ -1,6 +1,7 @@
 import { useEffect } from 'react'
 import { Icon } from '../../shared/components/Icon'
 import { UpdateAction } from '../../shared/components/UpdateAction'
+import { History } from '../../shared/changelog/History'
 import { useT } from '../../shared/i18n/prefs'
 import { useUpdate } from '../../shared/update-store'
 
@@ -17,10 +18,15 @@ export function VersionSection() {
         {state === 'failed' && t('versionUnknown')}
         {state === 'checked' && !next && t('upToDate')}
       </span>
-      {next && <UpdateAction version={next} />}
+      {next && (
+        <span className="inline-flex items-center gap-1">
+          {t('latestVersion')}:<UpdateAction version={next} />
+        </span>
+      )}
       <button type="button" className={`icon-action${state === 'checking' ? ' is-busy' : ''}`} disabled={state === 'checking'} aria-label={t('checkAgain')} title={t('checkAgain')} onClick={() => void check()}>
         {state === 'checking' ? <span className="spinner" aria-hidden="true" /> : <Icon name="refresh" />}
       </button>
+      <History />
     </div>
   )
 }

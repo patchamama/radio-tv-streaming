@@ -351,3 +351,11 @@ section:has(#player-options.flex .transcript) .ticker { display: none; }
 .transcript .word[aria-current] { background: var(--accent); color: #fff; box-shadow: 0 0 0 0.12rem var(--accent); }
 .transcript .word.is-ahead { opacity: 0.55; }
 .sync-chip.reserve::before { content: none; }
+
+/* What is new after an update, and the history of changes. */
+.whats-new { position: fixed; inset: 0; z-index: 90; display: grid; place-items: center; padding: 1rem; background: rgb(15 23 42 / 0.55); }
+.whats-new-card { @apply flex w-full max-w-md flex-col gap-3 rounded-3xl bg-white p-5 text-slate-900 shadow-2xl dark:bg-slate-900 dark:text-slate-100; max-height: 80vh; }
+.whats-new-card .change-list { overflow-y: auto; }
+.change-list { @apply flex flex-col gap-2 text-sm; }
+.change-list strong { color: var(--accent-text, var(--accent)); }
+.icon-action.transcribe-button.is-writing { @apply border-red-500 text-red-600; }

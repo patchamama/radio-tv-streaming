@@ -2,6 +2,9 @@ export const LANGS = ['es', 'en', 'de'] as const
 export type Lang = (typeof LANGS)[number]
 
 const es = {
+  whatsNew: "Novedades",
+  changeHistory: "Historial de mejoras",
+  latestVersion: "Última versión disponible",
   keepScreen: "Mantener la pantalla encendida mientras suena",
   keepScreenNote: "Durante una transcripción la pantalla queda siempre encendida. En iPad y iPhone hace falta iPadOS/iOS 16.4 o posterior; con la app instalada en la pantalla de inicio, 18.4. Si bloqueas el equipo con el botón, la web se detiene igual.",
   testAll: "Probar todos automáticamente",
@@ -396,6 +399,9 @@ const es = {
 export type MessageKey = keyof typeof es
 
 const en: typeof es = {
+  whatsNew: "What is new",
+  changeHistory: "Change history",
+  latestVersion: "Latest version available",
   keepScreen: "Keep the screen on while something plays",
   keepScreenNote: "While transcribing the screen always stays on. iPad and iPhone need iPadOS/iOS 16.4 or later; 18.4 with the app installed on the home screen. Locking the device with its button still stops a web app.",
   testAll: "Test all automatically",
@@ -788,6 +794,9 @@ const en: typeof es = {
 }
 
 const de: typeof es = {
+  whatsNew: "Neuigkeiten",
+  changeHistory: "Änderungsverlauf",
+  latestVersion: "Neueste verfügbare Version",
   keepScreen: "Bildschirm beim Abspielen anlassen",
   keepScreenNote: "Beim Transkribieren bleibt der Bildschirm immer an. iPad und iPhone brauchen iPadOS/iOS 16.4 oder neuer, als installierte App 18.4. Wird das Gerät per Taste gesperrt, hält die Web-App trotzdem an.",
   testAll: "Alle automatisch testen",

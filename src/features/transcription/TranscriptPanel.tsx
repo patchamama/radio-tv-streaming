@@ -1,4 +1,6 @@
-import { useCallback, useEffect, useRef, useState } from 'react'
+import { useCallback, useContext, useEffect, useRef, useState } from 'react'
+import { createPortal } from 'react-dom'
+import { ToolbarSlot } from '../../shared/player/toolbar'
 import { Icon } from '../../shared/components/Icon'
 import { Patience } from '../../shared/components/Patience'
 import { isFramed } from '../../shared/player/framed'
@@ -424,16 +426,30 @@ export function TranscriptPanel({ track }: { track: Track }) {
   }
   const waiting = !running ? null : progress !== null ? status : held ? t('waitingText') : way === 'reading' && late === null ? t('waitingSound') : null
 
+  const bar = useContext(ToolbarSlot)
+  const label = running ? t('stopTranscript') : t('transcribe')
+
   const open = running || lines.length > 0
   const bare = !settings
   return (
     <div className={`transcript-card w-full${bare ? ' transcript-bare' : ''}`}>
       <div className="transcript-controls">
         <div className="transcript-head">
-          <button className={running ? 'btn stop-button' : 'btn-primary start-button'} onClick={toggle}>
-            <Icon name={running ? 'stopSave' : 'text'} size={18} />
-            {running ? t('stopTranscript') : t('transcribe')}
-          </button>
+          {/* In a player the button stands with those always at hand. */}
+          {bar.element ? createPortal(
+            <button type="button" className={`icon-action transcribe-button${running ? ' is-writing' : ''}`} aria-label={label} title={label} aria-pressed={running} onClick={() => {
+              if (!running) bar.open()
+              toggle()
+            }}>
+              <Icon name={running ? 'stopSave' : 'text'} />
+            </button>,
+            bar.element,
+          ) : (
+            <button className={running ? 'btn stop-button' : 'btn-primary start-button'} onClick={toggle}>
+              <Icon name={running ? 'stopSave' : 'text'} size={18} />
+              {label}
+            </button>
+          )}
           {back.where && <button className="btn-primary" onClick={back.live}>{t('backToLive')}</button>}
           <SettingsToggle />
         </div>
