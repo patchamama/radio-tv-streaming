@@ -1,4 +1,5 @@
 import { pipeline, type AutomaticSpeechRecognitionPipeline } from '@huggingface/transformers'
+import { createProgress } from './progress'
 
 export type Request =
   | { type: 'load'; id: number; repo: string; gpu: boolean; compact?: boolean }
@@ -15,12 +16,14 @@ const post = (reply: Reply) => self.postMessage(reply)
 
 async function load(id: number, repo: string, gpu: boolean, compact: boolean): Promise<'webgpu' | 'wasm'> {
   const device = gpu ? 'webgpu' : 'wasm'
+  const progress = createProgress()
   try {
     recognizer = (await pipeline('automatic-speech-recognition', repo, {
       device,
       dtype: gpu ? { encoder_model: compact ? 'q4' : 'fp32', decoder_model_merged: 'q4' } : 'q8',
-      progress_callback: (p: { status: string; progress?: number }) => {
-        if (p.status === 'progress') post({ type: 'progress', id, percent: Math.round(p.progress ?? 0) })
+      progress_callback: (p: { status: string; file?: string; loaded?: number; total?: number }) => {
+        const percent = p.status === 'progress' ? progress(p) : null
+        if (percent !== null) post({ type: 'progress', id, percent })
       },
     })) as AutomaticSpeechRecognitionPipeline
     return device

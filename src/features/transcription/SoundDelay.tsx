@@ -9,10 +9,13 @@ export function ExtraDelay() {
   const extra = usePrefs((s) => s.syncExtra)
   const change = (by: number) => usePrefs.setState({ syncExtra: Math.min(MOST, Math.max(0, extra + by)) })
   return (
-    <span className="inline-flex items-center gap-1 text-sm">
-      <button type="button" className="btn" aria-label={t('soundSooner')} title={t('soundSooner')} disabled={extra <= 0} onClick={() => change(-1)}>−</button>
-      <span>{t('extraDelay').replace('{seconds}', String(extra))}</span>
-      <button type="button" className="btn" aria-label={t('soundLater')} title={t('soundLater')} disabled={extra >= MOST} onClick={() => change(1)}>+</button>
+    <span className="setting">
+      <span>{t('extraDelay')}</span>
+      <span className="stepper">
+      <button type="button" aria-label={t('soundSooner')} title={t('soundSooner')} disabled={extra <= 0} onClick={() => change(-1)}>−</button>
+      <output>{extra} s</output>
+      <button type="button" aria-label={t('soundLater')} title={t('soundLater')} disabled={extra >= MOST} onClick={() => change(1)}>+</button>
+      </span>
     </span>
   )
 }
@@ -25,7 +28,7 @@ export function SoundStartsIn({ seconds }: { seconds: number }) {
     const timer = setInterval(() => setLeft((l) => Math.max(0, l - 1)), 1000)
     return () => clearInterval(timer)
   }, [])
-  return left > 0 ? <p className="text-sm font-semibold">{t('preparingSound').replace('{seconds}', String(left))}</p> : null
+  return left > 0 ? <p className="hint">{t('preparingSound').replace('{seconds}', String(left))}</p> : null
 }
 
 /**
@@ -36,9 +39,9 @@ export function DelayNow({ late, lead }: { late: number | null; lead: number | n
   const t = useT()
   const text = lead === null ? null : Math.round(lead)
   return (
-    <div className="flex w-full flex-wrap items-center gap-x-3 gap-y-1 text-sm font-semibold">
-      <p role="status">{late === null ? t('noDelay') : t('delayed').replace('{seconds}', String(late))}</p>
-      {text !== null && <p className="tabular-nums">{t(text < 0 ? 'textAfter' : 'textBefore').replace('{seconds}', String(Math.abs(text)))}</p>}
+    <div className="sync-meter">
+      <p role="status" className={late === null ? 'sync-chip' : 'sync-chip is-late'}>{late === null ? t('noDelay') : t('delayed').replace('{seconds}', String(late))}</p>
+      {text !== null && <p className={`sync-chip tabular-nums ${text < 0 ? 'is-behind' : 'is-ahead'}`}>{t(text < 0 ? 'textAfter' : 'textBefore').replace('{seconds}', String(Math.abs(text)))}</p>}
     </div>
   )
 }

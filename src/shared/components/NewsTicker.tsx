@@ -45,7 +45,7 @@ function Headlines({ track }: { track: Track }) {
     <div role="group" aria-label={t('headlines')} className={`ticker flex w-full items-center gap-2${paused || opened ? ' ticker-paused' : ''}`}>
       <div className="min-w-0 flex-1 text-sm">
         {lines.map((line, n) => (
-          <Line key={n} show={show} items={line} seconds={(Math.max(60, line.reduce((sum, i) => sum + i.title.length + 4, 0)) * CHARACTER) / speed} />
+          <Line key={n} show={show} items={line} first={n * 2} seconds={(Math.max(60, line.reduce((sum, i) => sum + i.title.length + 4, 0)) * CHARACTER) / speed} />
         ))}
       </div>
       <button type="button" className="btn ticker-pause shrink-0" aria-pressed={paused} aria-label={t('pauseHeadlines')} title={t('pauseHeadlines')} onClick={() => setPaused(!paused)}>
@@ -83,12 +83,15 @@ const place = ({ x, y }: Place) => {
 }
 const address = (item: FeedItem) => (/^https?:\/\//i.test(item.link) ? item.link : undefined)
 
-function Line({ items, seconds, show }: { items: FeedItem[]; seconds: number; show: Show }) {
+/** Looks that headlines take in turn, so one is told from the next. */
+const TONES = 5
+
+function Line({ items, first, seconds, show }: { items: FeedItem[]; first: number; seconds: number; show: Show }) {
   const list = (copy: boolean) => (
     // The second copy only closes the loop: it is hidden from keyboards and screen readers.
     <ul className={`ticker-list${copy ? ' ticker-copy' : ''}`} aria-hidden={copy || undefined}>
-      {items.map((i) => (
-        <li key={i.id}>
+      {items.map((i, n) => (
+        <li key={i.id} className={`tone-${(first + n) % TONES}`}>
           <a href={address(i)} target="_blank" rel="noreferrer" tabIndex={copy ? -1 : undefined}
             onPointerDown={(e) => show.pressed(e.pointerType)}
             onPointerOver={(e) => e.pointerType === 'mouse' && show.hover(i, e.nativeEvent)}

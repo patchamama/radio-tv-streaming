@@ -94,3 +94,13 @@ it('on a phone shows the touched headline in a small window, where touching it o
   await userEvent.click(within(window_).getByRole('button', { name: 'Close' }))
   expect(screen.queryByRole('dialog')).not.toBeInTheDocument()
 })
+
+it('gives neighbouring headlines their own look, also across the two lines', async () => {
+  feeds['de.json'] = { items: [1, 2, 3, 4, 5, 6, 7].map((n) => item('n-de', n, `Meldung ${n}`)) }
+  show()
+  await screen.findByRole('link', { name: 'Meldung 7' })
+  const lines = screen.getAllByRole('list').map((list) => [...list.querySelectorAll('li')].map((li) => li.className))
+  for (const tones of lines) tones.forEach((tone, i) => expect(tone).not.toBe(tones[i - 1]))
+  lines[0].forEach((tone, i) => expect(tone).not.toBe(lines[1][i]))
+  expect(new Set(lines.flat()).size).toBeGreaterThanOrEqual(4)
+})

@@ -61,7 +61,7 @@ body {
 .swatch-grape { background: linear-gradient(135deg, #7e22ce, #4338ca); }
 .swatch-rose { background: linear-gradient(135deg, #be185d, #9333ea); }
 .swatch-graphite { background: linear-gradient(135deg, #334155, #0f172a); }
-.chip { @apply cursor-pointer rounded-full border border-slate-300 bg-white/80 px-3 py-1.5 text-sm transition-colors hover:border-accent aria-checked:border-accent aria-checked:bg-accent aria-checked:text-white dark:border-slate-700 dark:bg-slate-900/80; }
+.sync-chip { @apply cursor-pointer rounded-full border border-slate-300 bg-white/80 px-3 py-1.5 text-sm transition-colors hover:border-accent aria-checked:border-accent aria-checked:bg-accent aria-checked:text-white dark:border-slate-700 dark:bg-slate-900/80; }
 .top-button { @apply flex h-11 w-11 cursor-pointer items-center justify-center rounded-full transition-colors hover:bg-white/20 aria-checked:bg-white/30 aria-checked:ring-2 aria-checked:ring-white aria-[current=page]:bg-white aria-[current=page]:text-slate-900; }
 
 .marquee { display: block; min-width: 0; overflow: hidden; white-space: nowrap; }
@@ -83,6 +83,9 @@ body {
 .field { max-width: 100%; }
 @media (max-width: 767px) {
   .menu-open .tab { padding-inline: 0.625rem; }
+  /* All the round buttons fit on the second line of a phone. */
+  .banner .menu-open { column-gap: 0; }
+  .banner .menu-open .top-button { width: 2.5rem; }
 }
 /* The same beside a wide player, where the screen is large but the menu has the room of a phone. */
 .banner[data-narrow] .menu-open .tab { padding-inline: 0.625rem; }
@@ -91,7 +94,18 @@ body {
 .ticker-window { container-type: inline-size; overflow: hidden; white-space: nowrap; line-height: 1.6; }
 .ticker-strip { display: flex; width: max-content; animation: ticker linear infinite; }
 .ticker-list { display: flex; flex-shrink: 0; min-width: 100cqw; }
-.ticker-list li::after { content: '•'; margin-inline: 0.75rem; opacity: 0.5; }
+.ticker-list li::after { content: '◆'; margin-inline: 0.75rem; font-size: 0.55em; vertical-align: middle; opacity: 0.6; }
+/* Headlines take turns in color and lettering. */
+.ticker-list .tone-0 { color: #6d28d9; font-weight: 700; }
+.ticker-list .tone-1 { color: #0f766e; font-family: Georgia, 'Times New Roman', serif; }
+.ticker-list .tone-2 { color: #b45309; font-weight: 600; }
+.ticker-list .tone-3 { color: #1d4ed8; font-family: Georgia, 'Times New Roman', serif; font-style: italic; }
+.ticker-list .tone-4 { color: #be123c; font-weight: 500; }
+.dark .ticker-list .tone-0 { color: #c4b5fd; }
+.dark .ticker-list .tone-1 { color: #5eead4; }
+.dark .ticker-list .tone-2 { color: #fcd34d; }
+.dark .ticker-list .tone-3 { color: #93c5fd; }
+.dark .ticker-list .tone-4 { color: #fda4af; }
 .ticker-list a:hover { text-decoration: underline; }
 .ticker:hover .ticker-strip, .ticker:focus-within .ticker-strip, .ticker-paused .ticker-strip { animation-play-state: paused; }
 @keyframes ticker { to { transform: translateX(-50%); } }
@@ -195,7 +209,54 @@ li.card:has([data-player-slot]), li.card:has([data-player-slot]):hover { transla
 /* The transcript: the line being heard stands out and is kept in sight. */
 /* While there is text it is meant to be the only thing that scrolls: the player grows to hold it and the news line steps aside. */
 .transcript { @apply relative mt-2 space-y-1 overflow-y-auto text-sm; max-height: max(5rem, min(15rem, calc(82vh - 26rem))); scrollbar-width: thin; overscroll-behavior: contain; }
-.transcript-controls .field { max-width: 11rem; font-size: 0.875rem; }
+.transcript-controls .field { max-width: 100%; font-size: 0.875rem; }
+.transcript-controls { display: flex; flex-direction: column; gap: 0.5rem; }
+
+/* The tools of what is playing sit together on one tray, play first and filled. */
+.toolbar { @apply flex w-full flex-wrap items-center gap-2 rounded-2xl bg-slate-100 p-1.5 dark:bg-slate-800/70; }
+.toolbar:empty { display: none; }
+.toolbar .icon-action { @apply border-transparent bg-white shadow-sm dark:bg-slate-900; }
+.toolbar .icon-action:hover { @apply border-accent; }
+.toolbar .icon-action.player-play { @apply bg-accent text-white shadow-md hover:text-white hover:brightness-110; }
+.toolbar .icon-action.is-saved, .toolbar .icon-action.is-recording { @apply text-white; }
+.toolbar .icon-action.is-saved { @apply bg-accent; }
+.toolbar .icon-action.is-recording { background: #dc2626; }
+
+/* The transcript: what starts it, how sound and text stand, and its settings. */
+.transcript-head { @apply flex flex-wrap items-center gap-2; }
+.start-button, .stop-button, .export-button { @apply inline-flex items-center justify-center gap-2; }
+.stop-button { @apply border-red-300 font-medium text-red-700 hover:border-red-500 dark:border-red-900 dark:text-red-300; }
+.quiet-button { @apply inline-flex min-h-11 cursor-pointer items-center gap-1.5 rounded-lg px-2 text-sm text-slate-600 hover:text-accent-text dark:text-slate-300; }
+.sync-meter { @apply flex w-full flex-wrap gap-2 text-sm; }
+.sync-chip { @apply inline-flex items-center gap-2 rounded-xl bg-slate-100 px-3 py-1 font-medium dark:bg-slate-800; }
+.sync-chip::before { content: ''; @apply size-2 shrink-0 rounded-full bg-slate-400; }
+.sync-chip.is-late::before { background: var(--accent); }
+.sync-chip.is-ahead::before { @apply bg-emerald-500; }
+.sync-chip.is-behind::before { @apply bg-amber-500; }
+.hint { @apply text-sm font-medium text-accent-text; }
+.model-line { @apply text-xs text-slate-500 dark:text-slate-400; }
+.model-line:empty { display: none; }
+.transcript-settings { @apply flex flex-col divide-y divide-slate-200 rounded-2xl border border-slate-200 px-3 dark:divide-slate-800 dark:border-slate-800; }
+.transcript-settings:empty { display: none; }
+.transcript-settings > .picks { @apply py-2; }
+.picks { display: grid; grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr)); gap: 0.5rem; }
+.pick { @apply flex min-w-0 flex-col gap-1 text-xs text-slate-500 dark:text-slate-400; }
+.pick .field { @apply w-full text-slate-900 dark:text-slate-100; }
+.setting { @apply flex min-h-11 items-center justify-between gap-3 text-sm; }
+.transcript-settings > .export-button { @apply my-1.5 self-start; }
+.switch { appearance: none; position: relative; flex: none; width: 2.75rem; height: 1.625rem; border-radius: 9999px; cursor: pointer; background: #94a3b8; transition: background-color 0.15s; }
+.switch::after { content: ''; position: absolute; top: 0.1875rem; left: 0.1875rem; width: 1.25rem; height: 1.25rem; border-radius: 9999px; background: #fff; box-shadow: 0 1px 3px rgb(0 0 0 / 0.3); transition: translate 0.15s; }
+.switch:checked { background: var(--accent); }
+.switch:checked::after { translate: 1.125rem 0; }
+.switch:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.stepper { @apply inline-flex shrink-0 items-center rounded-full border border-slate-300 dark:border-slate-700; }
+.stepper button { @apply flex h-9 min-w-11 cursor-pointer items-center justify-center rounded-full px-2 font-semibold hover:text-accent-text disabled:cursor-default disabled:opacity-35; }
+.stepper output { @apply min-w-12 text-center tabular-nums; }
+.meter .bar { appearance: none; flex: 1; height: 0.625rem; border: 0; border-radius: 9999px; overflow: hidden; background: color-mix(in srgb, var(--accent) 18%, transparent); }
+.meter .bar::-webkit-progress-bar { background: transparent; }
+.meter .bar::-webkit-progress-value { background: var(--accent); border-radius: 9999px; transition: width 0.3s; }
+.meter .bar::-moz-progress-bar { background: var(--accent); }
+@media (prefers-reduced-motion: reduce) { .switch, .switch::after, .meter .bar::-webkit-progress-value { transition: none; } }
 .panel-body { scrollbar-width: thin; }
 .ticker-window { scrollbar-width: none; }
 @media (max-width: 47.99rem) {
@@ -211,7 +272,8 @@ section:has(#player-options.flex .transcript) .ticker { display: none; }
 }
 .transcript-controls:empty { display: none; }
 /* With the settings folded away the text takes their room, also that of the other tools of the player. */
-#player-options:has(> .transcript-bare) > :not(.transcript-bare, .player-play) { display: none; }
+#player-options:has(> .transcript-bare) > :not(.transcript-bare, .toolbar) { display: none; }
+#player-options:has(> .transcript-bare) > .toolbar > :not(.player-play) { display: none; }
 .transcript-bare .transcript { max-height: max(8rem, calc(82vh - 19rem)); }
 .panel-max .transcript-bare .transcript, .panel-side .transcript-bare .transcript { max-height: max(8rem, calc(100dvh - 20rem)); }
 .panel-flat .transcript-bare .transcript { max-height: max(6rem, calc(75vh - 16rem)); }

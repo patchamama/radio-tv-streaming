@@ -1,5 +1,8 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
+import { Icon } from '../../shared/components/Icon'
 import { formatTime } from '../../shared/format'
+import { ProgressBar } from '../../shared/speech/ProgressBar'
+import { Pick } from './Pick'
 import { usePrefs, useT } from '../../shared/i18n/prefs'
 import { MODELS } from '../../shared/models'
 import { playerElement } from '../../shared/player/element'
@@ -25,7 +28,7 @@ import { transcribe, type Chunk, type Line } from '../../shared/speech/session'
 import { withFallback } from './fallback'
 import { audioDuration, fileChunks, microphoneChunks, streamChunks } from '../../shared/speech/sources'
 
-const LANGUAGES = ['de', 'en', 'es']
+const LANGUAGES: [string, string][] = [['de', 'Deutsch'], ['en', 'English'], ['es', 'Español']]
 const NONE: Line[] = []
 
 export function TranscriptPanel({ track }: { track: Track }) {
@@ -137,8 +140,9 @@ export function TranscriptPanel({ track }: { track: Track }) {
       const kept = await modelKept(MODELS[model].repo)
       const loading = t(kept ? 'loadingModel' : 'downloadingModel')
       setStatus(loading)
-      const device = await engine.load(MODELS[model].repo, (p) => setStatus(`${loading} ${p}%`))
+      const device = await engine.load(MODELS[model].repo, (p) => setProgress(p / 100))
       if (abort.signal.aborted) return
+      setProgress(null)
       setStatus(`${MODELS[model].label} — ${device === 'webgpu' ? 'GPU' : 'CPU'}`)
       if (mode === 'full' && !track.live) {
         // Playback keeps going: the file is fetched separately and the model runs in its own worker.
@@ -267,62 +271,55 @@ export function TranscriptPanel({ track }: { track: Track }) {
   /** Folded away only around a transcript: before it, they are what is needed. */
   const bare = open && !settings
   return (
-    <div className={`w-full${bare ? ' transcript-bare' : ''}`}>
-      <div className="transcript-controls flex flex-wrap items-center gap-2">
-        <button className="btn" onClick={() => (running ? stop.current() : void start())}>{running ? t('stopTranscript') : t('transcribe')}</button>
-        {/* They cannot be changed while writing: the room is better used by the text. */}
-        {!running && !bare && (
-          <>
-            <select className="field" aria-label={t('audioLanguage')} value={language} onChange={(e) => setLanguage(e.target.value)}>
-              {LANGUAGES.map((l) => <option key={l}>{l}</option>)}
-            </select>
-            {!track.live && (
-              <select className="field" aria-label={t('transcriptMode')} value={mode} onChange={(e) => setMode(e.target.value as typeof mode)}>
-                <option value="live">{t('modeLive')}</option>
-                <option value="full">{t('modeFull')}</option>
-              </select>
-            )}
-            {(track.live || mode === 'live') && (<select className="field" aria-label={t('audioInput')} value={input} onChange={(e) => setInput(e.target.value as typeof input)}>
-              <option value="player">{t('inputPlayer')}</option>
-              <option value="stream">{t('inputStream')}</option>
-              <option value="microphone">{t('inputMic')}</option>
-            </select>)}
-          </>
-        )}
-        {!running && !bare && syncable && (
-          <label className="flex items-center gap-2 text-sm">
-            <input type="checkbox" checked={sync} onChange={(e) => usePrefs.setState({ syncText: e.target.checked })} />
-            {t('syncText')}
-          </label>
-        )}
+    <div className={`transcript-card w-full${bare ? ' transcript-bare' : ''}`}>
+      <div className="transcript-controls">
+        <div className="transcript-head">
+          <button className={running ? 'btn stop-button' : 'btn-primary start-button'} onClick={() => (running ? stop.current() : void start())}>
+            <Icon name={running ? 'stopSave' : 'text'} size={18} />
+            {running ? t('stopTranscript') : t('transcribe')}
+          </button>
+          {back.where && <button className="btn-primary" onClick={back.live}>{t('backToLive')}</button>}
+          {open && <SettingsToggle />}
+        </div>
         {running && (track.live || late !== null || lead !== null) && <DelayNow late={late} lead={lead} />}
         {running && way === 'copy' && first > 0 && <SoundStartsIn seconds={first} />}
-        {running && way === 'reading' && late === null && <p role="status" className="text-sm font-semibold">{t('waitingSound')}</p>}
-        {open && <SettingsToggle />}
-        {!bare && sync && syncable && track.live && <ExtraDelay />}
-        {open && !bare && <TextZoom />}
-        {held && <p role="status" className="text-sm font-semibold">{t('waitingText')}</p>}
-        {!bare && lines.length > 0 && <button className="btn" onClick={() => saveText(track.title, lines)}>{t('export')}</button>}
-        {open && !bare && (
-          <label className="flex items-center gap-2 text-sm">
-            <input type="checkbox" checked={follow} onChange={(e) => usePrefs.setState({ followTranscript: e.target.checked })} />
-            {t('followLast')}
-          </label>
+        {running && way === 'reading' && late === null && <p role="status" className="hint">{t('waitingSound')}</p>}
+        {held && <p role="status" className="hint">{t('waitingText')}</p>}
+        {!bare && (
+          <div className="transcript-settings">
+            {/* They cannot be changed while writing: the room is better used by the text. */}
+            {!running && (
+              <div className="picks">
+                <Pick label={t('audioLanguage')} value={language} onChange={setLanguage} options={LANGUAGES} />
+                {!track.live && <Pick label={t('transcriptMode')} value={mode} onChange={(v) => setMode(v as typeof mode)} options={[['live', t('modeLive')], ['full', t('modeFull')]]} />}
+                {(track.live || mode === 'live') && <Pick label={t('audioInput')} value={input} onChange={(v) => setInput(v as typeof input)} options={[['player', t('inputPlayer')], ['stream', t('inputStream')], ['microphone', t('inputMic')]]} />}
+              </div>
+            )}
+            {!running && syncable && (
+              <label className="setting">
+                <span>{t('syncText')}</span>
+                <input type="checkbox" className="switch" checked={sync} onChange={(e) => usePrefs.setState({ syncText: e.target.checked })} />
+              </label>
+            )}
+            {open && (
+              <label className="setting">
+                <span>{t('followLast')}</span>
+                <input type="checkbox" className="switch" checked={follow} onChange={(e) => usePrefs.setState({ followTranscript: e.target.checked })} />
+              </label>
+            )}
+            {sync && syncable && track.live && <ExtraDelay />}
+            {open && <TextZoom />}
+            {lines.length > 0 && <button className="btn export-button" onClick={() => saveText(track.title, lines)}><Icon name="download" size={18} />{t('export')}</button>}
+          </div>
         )}
-        {back.where && <button className="btn-primary" onClick={back.live}>{t('backToLive')}</button>}
-        <p role="status" className="text-sm opacity-70">{back.lost ? t('notKept') : status}</p>
+        <p role="status" className="model-line">{back.lost ? t('notKept') : status}</p>
       </div>
       {kept && !bare && (
         <p className="mt-1 flex flex-wrap items-center gap-2 text-sm">
           <span role="status">{t('savingBackground')}</span> <RecordingTimer recording={kept} />
         </p>
       )}
-      {progress !== null && (
-        <div className="mt-2 flex items-center gap-2 text-sm">
-          <progress className="h-2 flex-1" max={1} value={progress} aria-label={status} />
-          <span>{Math.round(progress * 100)}%</span>
-        </div>
-      )}
+      {progress !== null && <div className="mt-2"><ProgressBar value={progress} label={status} /></div>}
       {visible.length > 0 && (
         <ol ref={list} aria-live="polite" aria-relevant="additions" className="transcript" style={zoomStyle(zoom)}>
           {visible.map((l, i) => (

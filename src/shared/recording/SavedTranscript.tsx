@@ -1,5 +1,7 @@
 import { useEffect, useRef } from 'react'
+import { Icon } from '../components/Icon'
 import { formatTime } from '../format'
+import { ProgressBar } from '../speech/ProgressBar'
 import { usePrefs, useT } from '../i18n/prefs'
 import { usePlayer } from '../player/store'
 import { fitInPlayer } from '../speech/fit'
@@ -42,20 +44,26 @@ export function SavedTranscript({ id }: { id: string }) {
   }, [follow, current, zoom, settings])
   if (!recording) return null
   return (
-    <div className={`w-full${!settings && lines.length > 0 ? ' transcript-bare' : ''}`}>
-      <div className="transcript-controls flex flex-wrap items-center gap-2">
-        {recording.capture === 'on' && <button className="btn" onClick={() => useRecordings.getState().stop(id)}>{t('stopSaving')}</button>}
-        {(recording.text === 'paused' || recording.text === 'failed') && <button className="btn" onClick={() => useRecordings.getState().resume(id)}>{t('finishText')}</button>}
-        {settings && lines.length > 0 && <button className="btn" onClick={() => saveText(recording.track.title, lines)}>{t('export')}</button>}
-        {lines.length > 0 && <SettingsToggle />}
-        {(settings || !lines.length) && <label className="flex items-center gap-2 text-sm">
-          <input type="checkbox" checked={follow} onChange={(e) => usePrefs.setState({ followTranscript: e.target.checked })} />
-          {t('followLast')}
-        </label>}
-        {settings && lines.length > 0 && <TextZoom />}
-        {recording.capture === 'on' && <RecordingTimer recording={recording} />}
-        <p role="status" className="text-sm opacity-70">{t(recordingState(recording))}{recording.capture !== 'on' && ` — ${formatTime(recording.seconds)}`}</p>
-        {recording.text === 'on' && model && <p className="text-sm opacity-70">{t(model.download ? 'downloadingModel' : 'loadingModel')} {model.percent}%</p>}
+    <div className={`transcript-card w-full${!settings && lines.length > 0 ? ' transcript-bare' : ''}`}>
+      <div className="transcript-controls">
+        <div className="transcript-head">
+          {recording.capture === 'on' && <button className="btn stop-button" onClick={() => useRecordings.getState().stop(id)}><Icon name="stopSave" size={18} />{t('stopSaving')}</button>}
+          {(recording.text === 'paused' || recording.text === 'failed') && <button className="btn-primary" onClick={() => useRecordings.getState().resume(id)}>{t('finishText')}</button>}
+          {recording.capture === 'on' && <RecordingTimer recording={recording} />}
+          {lines.length > 0 && <SettingsToggle />}
+        </div>
+        {(settings || !lines.length) && (
+          <div className="transcript-settings">
+            <label className="setting">
+              <span>{t('followLast')}</span>
+              <input type="checkbox" className="switch" checked={follow} onChange={(e) => usePrefs.setState({ followTranscript: e.target.checked })} />
+            </label>
+            {lines.length > 0 && <TextZoom />}
+            {lines.length > 0 && <button className="btn export-button" onClick={() => saveText(recording.track.title, lines)}><Icon name="download" size={18} />{t('export')}</button>}
+          </div>
+        )}
+        <p role="status" className="model-line">{t(recordingState(recording))}{recording.capture !== 'on' && ` — ${formatTime(recording.seconds)}`}</p>
+        {recording.text === 'on' && model && <ProgressBar value={model.percent / 100} label={t(model.download ? 'downloadingModel' : 'loadingModel')} />}
       </div>
       {lines.length > 0 && (
         <ol ref={list} className="transcript" style={zoomStyle(zoom)}>

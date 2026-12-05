@@ -235,6 +235,7 @@ Every push to `main` runs the tests and publishes the site to GitHub Pages: http
 | Saved videos and sound, and every YouTube video, play in the player instead of inside their card | 2.38.0 | Done |
 | Media library programmes, history, shared links and Spotify embeds play in the player too | 2.39.0 | Done |
 | Synced sound also where the player cannot be copied, manual extra delay, delay on screen, text zoom, foldable transcript settings, play button, shared model | 2.40.0 | Done |
+| One-way model download progress bar, restyled player and transcript controls, headlines in alternating colors and lettering, light/dark button in the menu | 2.41.0 | Done |
 
 ## Pending
 

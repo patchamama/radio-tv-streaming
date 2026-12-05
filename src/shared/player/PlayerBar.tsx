@@ -86,7 +86,8 @@ export function PlayerBar({ tools, below }: { tools?: (track: Track) => ReactNod
         {!night && (
           <>
         {/* Hidden rather than unmounted, so a running transcription survives folding. */}
-        <div id="player-options" className={`w-full flex-wrap items-center gap-3 ${expanded ? 'flex' : 'hidden'}`}>
+        <div id="player-options" className={`player-options w-full flex-wrap items-center gap-3 ${expanded ? 'flex' : 'hidden'}`}>
+          <div className="toolbar">
           {!framed && panel !== 'min' && <PlayToggle className="player-play" />}
           {!track.live && !spotify && !framed && (
             <label className="text-sm">
@@ -101,6 +102,7 @@ export function PlayerBar({ tools, below }: { tools?: (track: Track) => ReactNod
           {!spotify && !framed && <DownloadButton key={`keep:${track.url}`} track={track} />}
           {!track.live && !framed && <BookmarkForm key={track.id} track={track} />}
           {!isRecording(track.url) && <ShareButton key={`share:${track.url}`} item={sharedTrack(track)} />}
+          </div>
           {!spotify && !framed && tools?.(track)}
         </div>
           </>

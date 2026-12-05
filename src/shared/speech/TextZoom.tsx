@@ -14,10 +14,13 @@ export function TextZoom() {
   const zoom = usePrefs((s) => s.textZoom)
   const change = (by: number) => usePrefs.setState({ textZoom: Math.round(Math.min(LARGEST, Math.max(SMALLEST, zoom + by)) * 10) / 10 })
   return (
-    <span role="group" aria-label={t('textSize')} className="inline-flex items-center gap-1">
-      <button type="button" className="btn" aria-label={t('textSmaller')} title={t('textSmaller')} disabled={zoom <= SMALLEST} onClick={() => change(-STEP)}>A−</button>
-      <span className="w-12 text-center text-sm tabular-nums">{Math.round(zoom * 100)}%</span>
-      <button type="button" className="btn" aria-label={t('textLarger')} title={t('textLarger')} disabled={zoom >= LARGEST} onClick={() => change(STEP)}>A+</button>
+    <span role="group" aria-label={t('textSize')} className="setting">
+      <span aria-hidden="true">{t('textSize')}</span>
+      <span className="stepper">
+      <button type="button" aria-label={t('textSmaller')} title={t('textSmaller')} disabled={zoom <= SMALLEST} onClick={() => change(-STEP)}>A−</button>
+      <output>{Math.round(zoom * 100)}%</output>
+      <button type="button" aria-label={t('textLarger')} title={t('textLarger')} disabled={zoom >= LARGEST} onClick={() => change(STEP)}>A+</button>
+      </span>
     </span>
   )
 }

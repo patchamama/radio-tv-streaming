@@ -1,3 +1,4 @@
+import { ThemeToggle } from './shared/components/ThemeToggle'
 import { QueryClient, QueryClientProvider, useQueryClient } from '@tanstack/react-query'
 import { useEffect, useRef, useState } from 'react'
 import { AllPage } from './features/all/AllPage'
@@ -235,6 +236,7 @@ function Shell() {
                 )}
                 <div className={menuExpanded ? 'contents' : 'ml-auto flex items-center gap-1'}>
                   <EditionMenu />
+                  <ThemeToggle />
                   {(['offline', 'search', 'settings'] as const).map((p) => (
                     <a
                       key={p}

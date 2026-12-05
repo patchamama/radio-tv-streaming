@@ -5,10 +5,12 @@ export type Mode = (typeof MODES)[number]
 
 const prefersDark = () => window.matchMedia?.('(prefers-color-scheme: dark)').matches ?? false
 
+export const isDark = (mode: Mode) => mode === 'dark' || (mode === 'system' && prefersDark())
+
 export function applyTheme(palette: Palette, mode: Mode) {
   const root = document.documentElement
   root.dataset.palette = palette
-  const dark = mode === 'dark' || (mode === 'system' && prefersDark())
+  const dark = isDark(mode)
   root.classList.toggle('dark', dark)
   root.style.colorScheme = dark ? 'dark' : 'light'
   const accent = getComputedStyle(root).getPropertyValue('--accent').trim()

@@ -2,6 +2,8 @@ export const LANGS = ['es', 'en', 'de'] as const
 export type Lang = (typeof LANGS)[number]
 
 const es = {
+  toDark: "Cambiar a modo oscuro",
+  toLight: "Cambiar a modo claro",
   hideSettings: "Ocultar ajustes",
   showSettings: "Mostrar ajustes",
   noDelay: "Sonido sin retraso",
@@ -9,14 +11,14 @@ const es = {
   textAfter: "El texto llega {seconds} s después de su sonido",
   soundLater: "Sonido más tarde",
   soundSooner: "Sonido más pronto",
-  extraDelay: "Sonido {seconds} s después del texto",
+  extraDelay: "Retraso extra del sonido",
   preparingSound: "El sonido empieza en {seconds} s, para que el texto llegue a tiempo",
   waitingSound: "Sonido en pausa hasta que su texto esté listo…",
   textSize: "Tamaño del texto",
   textSmaller: "Texto más chico",
   textLarger: "Texto más grande",
   syncText: "Retrasar el sonido para que el texto vaya al día",
-  delayed: "Sonido retrasado {seconds} s; si el texto llega tarde, se alarga solo",
+  delayed: "Sonido retrasado {seconds} s",
   waitingText: "Esperando al texto…",
   nightPlugged: "Activar el modo noche solo al conectar el teléfono a la corriente",
   nightPluggedNote: "Con una alarma activa y sin nada sonando, entra tras 30 segundos sin tocar la aplicación o al bloquear la pantalla. Al desconectar el cargador, sale.",
@@ -365,6 +367,8 @@ const es = {
 export type MessageKey = keyof typeof es
 
 const en: typeof es = {
+  toDark: "Switch to dark mode",
+  toLight: "Switch to light mode",
   hideSettings: "Hide settings",
   showSettings: "Show settings",
   noDelay: "Sound without delay",
@@ -372,14 +376,14 @@ const en: typeof es = {
   textAfter: "Text arrives {seconds} s after its sound",
   soundLater: "Sound later",
   soundSooner: "Sound sooner",
-  extraDelay: "Sound {seconds} s after the text",
+  extraDelay: "Extra sound delay",
   preparingSound: "The sound starts in {seconds} s, so the text is on time",
   waitingSound: "Sound paused until its text is ready…",
   textSize: "Text size",
   textSmaller: "Smaller text",
   textLarger: "Larger text",
   syncText: "Delay the sound so the text keeps up",
-  delayed: "Sound delayed {seconds} s; it grows by itself if the text arrives late",
+  delayed: "Sound delayed {seconds} s",
   waitingText: "Waiting for the text…",
   nightPlugged: "Start night mode by itself when the phone is plugged in",
   nightPluggedNote: "With an alarm on and nothing sounding, it starts after 30 seconds untouched or once the screen is locked. Unplugging ends it.",
@@ -726,6 +730,8 @@ const en: typeof es = {
 }
 
 const de: typeof es = {
+  toDark: "Zum dunklen Modus wechseln",
+  toLight: "Zum hellen Modus wechseln",
   hideSettings: "Einstellungen ausblenden",
   showSettings: "Einstellungen anzeigen",
   noDelay: "Ton ohne Verzögerung",
@@ -733,14 +739,14 @@ const de: typeof es = {
   textAfter: "Text kommt {seconds} s nach seinem Ton",
   soundLater: "Ton später",
   soundSooner: "Ton früher",
-  extraDelay: "Ton {seconds} s nach dem Text",
+  extraDelay: "Zusätzliche Tonverzögerung",
   preparingSound: "Der Ton beginnt in {seconds} s, damit der Text rechtzeitig kommt",
   waitingSound: "Ton pausiert, bis sein Text fertig ist…",
   textSize: "Textgröße",
   textSmaller: "Kleinerer Text",
   textLarger: "Größerer Text",
   syncText: "Ton verzögern, damit der Text Schritt hält",
-  delayed: "Ton um {seconds} s verzögert; wächst selbst, wenn der Text zu spät kommt",
+  delayed: "Ton {seconds} s verzögert",
   waitingText: "Warten auf den Text…",
   nightPlugged: "Nachtmodus selbst starten, wenn das Telefon am Strom hängt",
   nightPluggedNote: "Mit aktivem Wecker und ohne Ton startet er nach 30 Sekunden ohne Berührung oder beim Sperren. Trennen vom Strom beendet ihn.",

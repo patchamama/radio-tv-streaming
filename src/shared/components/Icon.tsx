@@ -56,6 +56,8 @@ const PATHS = {
   article: 'M6 2h9l5 5v15H6zM14 2v6h6M9 12h8M9 16h8M9 8h2',
   web: 'M12 3a9 9 0 1 0 .01 0M3 12h18M12 3c6 5 6 13 0 18-6-5-6-13 0-18',
   more: 'M6 15l6-6 6 6',
+  sun: 'M12 8a4 4 0 1 0 .01 0M12 2v2.5M12 19.5V22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M2 12h2.5M19.5 12H22M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8',
+  moon: 'M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5z',
 } as const
 
 export type IconName = keyof typeof PATHS
