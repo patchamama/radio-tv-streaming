@@ -24,7 +24,7 @@ export function SettingsPage() {
   const t = useT()
   const left = useTimeLeft()
   const first = useAlarm((s) => soonest(s.alarms.filter((a) => !a.minutes)))
-  const { playerPosition, setPlayerPosition, playerInCard, showEmpty } = usePrefs()
+  const { playerPosition, setPlayerPosition, playerInCard, showEmpty, keepPlaying } = usePrefs()
   const blocks: SettingsBlock[] = [
     { id: 'version', icon: 'data', title: t('version'), content: <VersionSection /> },
     { id: 'refresh', icon: 'refresh', title: t('sourcesTitle'), content: <RefreshSources /> },
@@ -58,6 +58,11 @@ export function SettingsPage() {
             {t('playerInCard')}
           </label>
           <p className="mt-1 text-sm opacity-70">{t('playerInCardNote')}</p>
+          <label className="mt-3 flex items-center gap-2">
+            <input type="checkbox" checked={keepPlaying} onChange={(e) => usePrefs.setState({ keepPlaying: e.target.checked })} />
+            {t('keepPlaying')}
+          </label>
+          <p className="mt-1 text-sm opacity-70">{t('keepPlayingNote')}</p>
         </>
       ),
     },

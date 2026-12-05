@@ -46,6 +46,8 @@ interface Prefs {
   showEmpty: boolean
   /** The transcript scrolls by itself to the line being written or heard. */
   followTranscript: boolean
+  /** Play again when the sound stops without anybody asking. */
+  keepPlaying: boolean
   /** The transcript may use the graphics processor. */
   gpu: boolean
   /** Longest recording of a broadcast saved with its transcript. */
@@ -78,7 +80,7 @@ const isTouchApple = () => /iPhone|iPad|iPod/.test(navigator.userAgent) || (/Mac
 
 export const usePrefs = create<Prefs>()(
   persist(
-    (set) => ({ lang: systemLanguage(), langChosen: false, model: 'base', display: 'auto', playerPosition: 'right', playerPanel: 'normal', playerInCard: false, playerSizes: {}, edition: 'de', menuExpanded: true, showEmpty: false, followTranscript: true, gpu: true, recordMinutes: 60, syncText: true, syncDelay: 10, waitArt: true, translateTo: '', keepScreen: isTouchApple(), textZoom: 1, transcriptSettings: true, ticker: true, tickerSpeed: 'normal', setPlayerPosition: (playerPosition) => set({ playerPosition }), setDisplay: (display) => set({ display }), palette: 'grape', mode: 'system', setTheme: (theme) => set(theme), setLang: (lang) => set({ lang, langChosen: true }), setModel: (model) => set({ model }) }),
+    (set) => ({ lang: systemLanguage(), langChosen: false, model: 'base', display: 'auto', playerPosition: 'right', playerPanel: 'normal', playerInCard: false, playerSizes: {}, edition: 'de', menuExpanded: true, showEmpty: false, followTranscript: true, keepPlaying: true, gpu: true, recordMinutes: 60, syncText: true, syncDelay: 10, waitArt: true, translateTo: '', keepScreen: isTouchApple(), textZoom: 1, transcriptSettings: true, ticker: true, tickerSpeed: 'normal', setPlayerPosition: (playerPosition) => set({ playerPosition }), setDisplay: (display) => set({ display }), palette: 'grape', mode: 'system', setTheme: (theme) => set(theme), setLang: (lang) => set({ lang, langChosen: true }), setModel: (model) => set({ model }) }),
     {
       name: 'rg-prefs',
       version: 4,

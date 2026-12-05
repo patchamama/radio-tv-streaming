@@ -8,6 +8,7 @@ import { isRecording } from '../recording/files'
 import { playOn } from '../recording/grow'
 import type { Track } from '../types'
 import { playerElement, playerToggle } from './element'
+import { useKeepPlaying } from './keep-playing'
 import { bindMediaSession, setPlaying, updatePosition } from './media-session'
 import { useNeighbours } from './neighbours'
 import { OfficialPage } from './OfficialPage'
@@ -24,6 +25,9 @@ export function MediaPlayer({ track }: { track: Track }) {
   const [failed, setFailed] = useState<string | null>(null)
   // Sources are first requested with CORS so their audio can be transcribed; those that refuse are replayed without it.
   const [noCors, setNoCors] = useState<string | null>(null)
+  // Raised to connect again to the same address.
+  const [connection, setConnection] = useState(0)
+  const { resuming, recovers } = useKeepPlaying(ref, track, () => setConnection((n) => n + 1))
 
   useEffect(() => {
     const el = ref.current
@@ -72,7 +76,7 @@ export function MediaPlayer({ track }: { track: Track }) {
         }
         // Unlike the native player, this one reports a broken stream here and not on the element.
         hls.on(Hls.Events.ERROR, (_, data) => {
-          if (!data.fatal) return
+          if (!data.fatal || recovers()) return
           if (native && withCors) setNoCors(track.url)
           else setFailed(track.url)
         })
@@ -99,7 +103,7 @@ export function MediaPlayer({ track }: { track: Track }) {
       cancelled = true
       destroy?.()
     }
-  }, [track, noCors])
+  }, [track, noCors, connection, recovers])
 
   const around = useNeighbours()
   const known = around.url === track.url
@@ -178,7 +182,11 @@ export function MediaPlayer({ track }: { track: Track }) {
         controls
         playsInline
         className={track.video ? 'aspect-video w-full rounded bg-black' : 'h-12 w-full max-w-md'}
-        onError={() => (noCors === track.url ? setFailed(track.url) : setNoCors(track.url))}
+        onError={() => {
+          if (recovers()) return
+          if (noCors === track.url) setFailed(track.url)
+          else setNoCors(track.url)
+        }}
         onLoadedMetadata={(e) => {
           const resume = usePlayer.getState().seekTo ?? usePlayer.getState().positions[track.id]
           if (!track.live && resume) e.currentTarget.currentTime = resume
@@ -217,6 +225,7 @@ export function MediaPlayer({ track }: { track: Track }) {
   return (
     <>
       {track.video ? <Sizeable title={track.title} className="w-full max-w-sm xl:max-w-none">{element}</Sizeable> : element}
+      {resuming && <p role="status" className="hint w-full">{t('resuming')}</p>}
       {failed === track.url && <p role="alert" className="w-full text-sm text-red-600">{t('playError')}<OfficialPage url={track.url} /></p>}
     </>
   )

@@ -2,6 +2,9 @@ export const LANGS = ['es', 'en', 'de'] as const
 export type Lang = (typeof LANGS)[number]
 
 const es = {
+  resuming: "La reproducción se detuvo sola: reanudando…",
+  keepPlaying: "Reanudar si la reproducción se detiene sola",
+  keepPlayingNote: "Si tú la pausas, queda en pausa. Si al pausarla con los controles del reproductor vuelve a sonar, pausa otra vez y se respeta.",
   hearIt: "Escucharlo",
   downloadSound: "Descargar el sonido",
   soundGone: "El sonido de esta palabra ya no está en este navegador.",
@@ -473,6 +476,9 @@ const es = {
 export type MessageKey = keyof typeof es
 
 const en: typeof es = {
+  resuming: "Playback stopped by itself. Resuming…",
+  keepPlaying: "Resume when playback stops by itself",
+  keepPlayingNote: "When you pause it, it stays paused. Should it start again after pausing with the player’s own controls, pause once more and it is respected.",
   hearIt: "Hear it",
   downloadSound: "Download the sound",
   soundGone: "The sound of this word is no longer in this browser.",
@@ -942,6 +948,9 @@ const en: typeof es = {
 }
 
 const de: typeof es = {
+  resuming: "Wiedergabe von selbst gestoppt – wird fortgesetzt…",
+  keepPlaying: "Fortsetzen, wenn die Wiedergabe von selbst stoppt",
+  keepPlayingNote: "Selbst pausiert bleibt pausiert. Falls nach dem Pausieren über die Player-Bedienung doch wieder Ton kommt, erneut pausieren – das gilt dann.",
   hearIt: "Anhören",
   downloadSound: "Ton herunterladen",
   soundGone: "Der Ton zu diesem Wort ist in diesem Browser nicht mehr vorhanden.",
