@@ -362,3 +362,20 @@ section:has(#player-options.flex .transcript) .ticker { display: none; }
 
 /* The same line in another language: under it, smaller and in italics. */
 .transcript .translation { display: block; font-size: 0.85em; font-style: italic; font-weight: 400; opacity: 0.8; }
+
+/* Settings: links to the sections at the start, and the whole window on wide screens. */
+.settings-top { display: flex; align-items: flex-start; gap: 0.75rem; margin-bottom: 1.5rem; }
+.settings-links { display: flex; flex: 1; min-width: 0; gap: 0.5rem; overflow-x: auto; padding-bottom: 0.25rem; scrollbar-width: thin; }
+.settings-links .btn { display: inline-flex; flex: none; align-items: center; gap: 0.35rem; font-size: 0.875rem; }
+.settings-blocks section { scroll-margin-top: 1rem; }
+.settings-size { display: none; flex: none; }
+@media (min-width: 48rem) {
+  .settings-size { display: inline-flex; }
+  .settings-links { flex-wrap: wrap; overflow: visible; }
+  .settings-max { position: fixed; inset: 0; z-index: 60; overflow-y: auto; overscroll-behavior: contain; padding: 0 1.5rem 2rem; @apply bg-slate-100 dark:bg-slate-950; }
+  .settings-max .settings-top { position: sticky; top: 0; z-index: 1; margin-inline: -1.5rem; padding: 1rem 1.5rem; box-shadow: 0 1px 0 rgb(127 127 127 / 25%); @apply bg-slate-100 dark:bg-slate-950; }
+  .settings-max .settings-blocks section { scroll-margin-top: 8rem; }
+  .settings-max .settings-blocks { max-width: 100rem; margin-inline: auto; columns: 24rem; column-gap: 2.5rem; }
+  .settings-max .settings-blocks section { break-inside: avoid-column; }
+  html.settings-open-full { overflow: hidden; }
+}

@@ -9,7 +9,7 @@ import type { FeedItem } from '../types'
 const source = (id: string, kind: string, edition: string) => ({ id, name: id, kind, edition, category: 'news', url: `https://x.test/${id}`, homepage: 'https://x.test' })
 const sources = [source('radio-de', 'radio', 'de'), source('tv-de', 'tv', 'de'), source('radio-cu', 'radio', 'es-CU')]
 const fetched = vi.fn(async (url: string) => Response.json(String(url).endsWith('sources.json') ? sources : { items: [] }))
-const nav = () => within(screen.getByRole('navigation'))
+const nav = () => within(screen.getAllByRole('navigation')[0])
 const change = (edition: 'de' | 'es-CU') => act(async () => {
   usePrefs.setState({ edition })
   await new Promise((done) => setTimeout(done, 20))

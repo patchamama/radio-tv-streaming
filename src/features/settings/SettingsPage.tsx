@@ -1,13 +1,11 @@
-import type { ReactNode } from 'react'
-import { Icon, type IconName } from '../../shared/components/Icon'
 import { LanguageMenu } from '../../shared/components/LanguageMenu'
-import { Labeled } from '../../shared/components/Labeled'
 import { soonest, useAlarm } from '../../shared/alarm/store'
 import { useTimeLeft } from '../../shared/alarm/time-left'
 import { usePrefs, useT } from '../../shared/i18n/prefs'
 import { AddSource } from './AddSource'
 import { AlarmSection } from './AlarmSection'
 import { RefreshSources } from './RefreshSources'
+import { SettingsFrame, type SettingsBlock } from './SettingsFrame'
 import { GestureSection } from './GestureSection'
 import { InstallSection } from './InstallSection'
 import { TickerSection } from './TickerSection'
@@ -20,53 +18,51 @@ import { VersionSection } from './VersionSection'
 import { TranscriptionSection } from './TranscriptionSection'
 import { VaultSection } from './VaultSection'
 
-function Block({ title, icon, children }: { title: string; icon: IconName; children: ReactNode }) {
-  return (
-    <section className="mb-8">
-      <h3 className="mb-2 text-lg font-semibold"><Labeled icon={<Icon name={icon} />} text={title} always /></h3>
-      {children}
-    </section>
-  )
-}
-
 export function SettingsPage() {
   const t = useT()
   const left = useTimeLeft()
   const first = useAlarm((s) => soonest(s.alarms.filter((a) => !a.minutes)))
   const { playerPosition, setPlayerPosition, playerInCard, showEmpty } = usePrefs()
-  return (
-    <>
-      <Block icon="data" title={t('version')}><VersionSection /></Block>
-      <Block icon="refresh" title={t('sourcesTitle')}><RefreshSources /></Block>
-      <Block icon="alarm" title={`${t('alarm')}${left(first)}`}><AlarmSection /></Block>
-      <Block icon="gesture" title={t('gestures')}><GestureSection /></Block>
-      <Block icon="web" title={t('language')}>
-        <LanguageMenu />
-        <label className="mt-2 flex items-center gap-2 text-sm">
-          <input type="checkbox" checked={showEmpty} onChange={(e) => usePrefs.setState({ showEmpty: e.target.checked })} />
-          {t('showEmpty')}
-        </label>
-      </Block>
-      <Block icon="phone" title={t('installApp')}><InstallSection /></Block>
-      <Block icon="plus" title={t('addByQr')}><AddSource /></Block>
-      <Block icon="data" title={t('data')}><BackupSection /></Block>
-      <Block icon="palette" title={t('appearance')}><ThemeSection /></Block>
-      <Block icon="palette" title={t('playerPlace')}>
-        <select className="field" aria-label={t('playerPlace')} value={playerPosition} onChange={(e) => setPlayerPosition(e.target.value as PlayerPosition)}>
-          {POSITIONS.map((p) => <option key={p} value={p}>{t(`place.${p}`)}</option>)}
-        </select>
-        <p className="mt-1 text-sm opacity-70">{t('playerPlaceNote')}</p>
-        <label className="mt-3 flex items-center gap-2">
-          <input type="checkbox" checked={playerInCard} onChange={(e) => usePrefs.setState({ playerInCard: e.target.checked, playerPanel: 'normal' })} />
-          {t('playerInCard')}
-        </label>
-        <p className="mt-1 text-sm opacity-70">{t('playerInCardNote')}</p>
-      </Block>
-      <Block icon="article" title={t('headlines')}><TickerSection /></Block>
-      <Block icon="phone" title={t('openOnPhone')}><ShareSection /></Block>
-      <Block icon="key" title={t('accounts')}><VaultSection /></Block>
-      <Block icon="plus" title={t('customSources')}><SourcesSection /></Block>
-      <Block icon="text" title={t('transcription')}><TranscriptionSection /></Block>
-    </>
-  )
+  const blocks: SettingsBlock[] = [
+    { id: 'version', icon: 'data', title: t('version'), content: <VersionSection /> },
+    { id: 'refresh', icon: 'refresh', title: t('sourcesTitle'), content: <RefreshSources /> },
+    { id: 'alarm', icon: 'alarm', title: `${t('alarm')}${left(first)}`, short: t('alarm'), content: <AlarmSection /> },
+    { id: 'gestures', icon: 'gesture', title: t('gestures'), content: <GestureSection /> },
+    {
+      id: 'language', icon: 'web', title: t('language'), content: (
+        <>
+          <LanguageMenu />
+          <label className="mt-2 flex items-center gap-2 text-sm">
+            <input type="checkbox" checked={showEmpty} onChange={(e) => usePrefs.setState({ showEmpty: e.target.checked })} />
+            {t('showEmpty')}
+          </label>
+        </>
+      ),
+    },
+    { id: 'install', icon: 'phone', title: t('installApp'), content: <InstallSection /> },
+    { id: 'qr', icon: 'plus', title: t('addByQr'), content: <AddSource /> },
+    { id: 'data', icon: 'data', title: t('data'), content: <BackupSection /> },
+    { id: 'appearance', icon: 'palette', title: t('appearance'), content: <ThemeSection /> },
+    {
+      id: 'player', icon: 'palette', title: t('playerPlace'), content: (
+        <>
+          <select className="field" aria-label={t('playerPlace')} value={playerPosition} onChange={(e) => setPlayerPosition(e.target.value as PlayerPosition)}>
+            {POSITIONS.map((p) => <option key={p} value={p}>{t(`place.${p}`)}</option>)}
+          </select>
+          <p className="mt-1 text-sm opacity-70">{t('playerPlaceNote')}</p>
+          <label className="mt-3 flex items-center gap-2">
+            <input type="checkbox" checked={playerInCard} onChange={(e) => usePrefs.setState({ playerInCard: e.target.checked, playerPanel: 'normal' })} />
+            {t('playerInCard')}
+          </label>
+          <p className="mt-1 text-sm opacity-70">{t('playerInCardNote')}</p>
+        </>
+      ),
+    },
+    { id: 'headlines', icon: 'article', title: t('headlines'), content: <TickerSection /> },
+    { id: 'phone', icon: 'phone', title: t('openOnPhone'), content: <ShareSection /> },
+    { id: 'accounts', icon: 'key', title: t('accounts'), content: <VaultSection /> },
+    { id: 'sources', icon: 'plus', title: t('customSources'), content: <SourcesSection /> },
+    { id: 'transcription', icon: 'text', title: t('transcription'), content: <TranscriptionSection /> },
+  ]
+  return <SettingsFrame blocks={blocks} />
 }

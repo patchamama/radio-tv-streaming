@@ -2,6 +2,10 @@ export const LANGS = ['es', 'en', 'de'] as const
 export type Lang = (typeof LANGS)[number]
 
 const es = {
+  settingsSections: "Secciones de los ajustes",
+  goTo: "Ir a",
+  fullScreen: "Pantalla completa",
+  leaveFullScreen: "Salir de pantalla completa",
   download: "Descargar",
   downloadAudioFile: "Audio",
   downloadSrt: "Subtítulos (.srt)",
@@ -413,6 +417,10 @@ const es = {
 export type MessageKey = keyof typeof es
 
 const en: typeof es = {
+  settingsSections: "Sections of the settings",
+  goTo: "Go to",
+  fullScreen: "Full screen",
+  leaveFullScreen: "Leave full screen",
   download: "Download",
   downloadAudioFile: "Audio",
   downloadSrt: "Subtitles (.srt)",
@@ -822,6 +830,10 @@ const en: typeof es = {
 }
 
 const de: typeof es = {
+  settingsSections: "Abschnitte der Einstellungen",
+  goTo: "Gehe zu",
+  fullScreen: "Vollbild",
+  leaveFullScreen: "Vollbild verlassen",
   download: "Herunterladen",
   downloadAudioFile: "Audio",
   downloadSrt: "Untertitel (.srt)",

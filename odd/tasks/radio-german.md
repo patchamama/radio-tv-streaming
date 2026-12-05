@@ -303,7 +303,7 @@ Static web app to listen/watch information in German (plus en-GB, en-US, es-ES, 
 | T125 | v2.48.0 what is new after an update, with a change list per version | S164-S167 | inline | done (tag v2.48.0) |
 | T126 | follow off when a time of the transcript is chosen | S168 | inline | done (tag v2.50.1) |
 | T127 | strange characters in headlines (WDR 5) | S169 | inline | done (tag v2.51.2) |
-| T128 | settings full screen and quick links | S170 | inline | pending |
+| T128 | settings full screen and quick links | S170 | inline | done (tag v2.52.0) |
 | T129 | hide channels and restore them from settings | S171 | inline | pending |
 | T130 | vocabulary from the transcript: add words, translate, cards, learning, download | S172-S173 | inline | pending |
 | T131 | external language model for word cards, editable prompt | S174 | inline | pending |
