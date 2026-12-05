@@ -337,9 +337,24 @@ Every push to `main` runs the tests and publishes the site to GitHub Pages: http
 | Portuguese editions with radio, news and podcasts, martial arts and music history podcasts, transcript in the language of the station | 2.49.0 | Done |
 | Translation of the transcript on the device, under each line, with a lighter transcription model | 2.50.0 | Done |
 | Download of saved audio, .srt subtitles, highlighted words for VLC and .mp4 with the channel cover | 2.51.0 | Done |
+| Readable letters from every station and publisher | 2.51.3 | Done |
+| Quick links in Settings, full-screen settings, hiding channels | 2.53.0 | Done |
+| Vocabulary from transcripts with translation, cards and download | 2.54.0 | Done |
+| Word statistics of saved transcripts with chart and audio examples | 2.55.0 | Done |
+| Word cards from an outside language model | 2.56.0 | Done |
+| The sound of each saved word, with highlight | 2.57.0 | Done |
+| Playback that stops by itself is resumed | 2.58.0 | Done |
+| Vocabulary and its sound saved in a GitHub repository | 2.59.0 | Done |
+| Review and learn modes, sound on every card, repeated lines once, labelled stop button | 2.60.0 | Done |
+| All headlines window from the moving ticker | 2.61.0 | Done |
 
 ## Pending
 
+- [ ] Demo video and animation of the current version, phone first and then desktop
+- [ ] Vocabulary download as a single package with the audio files and the references to them (today CSV and JSON carry text and word times only)
+- [ ] Confirm on a real iPad that playback stopped by the system resumes
+- [ ] Try the word cards with real OpenAI and Claude keys, and a local Ollama server
+- [ ] Save the vocabulary to a real GitHub repository from a phone
 - [ ] Play a Spotify episode with a real Premium account (the player is only tested against a simulated Spotify)
 - [ ] On air titles for more radios: most streams reject the browser request for their metadata
 - [ ] FM tuning with an external USB receiver (RTL-SDR) through WebUSB; the phone's own FM chip is not reachable from the web
@@ -355,7 +370,7 @@ Every push to `main` runs the tests and publishes the site to GitHub Pages: http
 - [ ] Import and export of subscriptions as OPML
 - [ ] Play queue, continue listening and sleep timer
 - [ ] Read news aloud with the device voices
-- [ ] Lock screen and headset controls (Media Session)
+- [ ] Detect speaker changes in transcripts, on the device (segmentation and speaker models beside Whisper)
 - [ ] Export of bookmarks and notes to Anki or Markdown
 - [ ] Program guide for radio and TV
 - [ ] Notifications for new episodes of favorite shows
@@ -378,6 +393,9 @@ Every push to `main` runs the tests and publishes the site to GitHub Pages: http
 - The model is downloaded from Hugging Face on first use and cached for offline use afterwards.
 - Translation is made line by line without context, and into or from Portuguese through English: expect mistakes with names and long sentences.
 - The `.mp4` download needs WebCodecs with an H.264 encoder (Chromium, recent Safari); the audio is copied into it as received. Audio and subtitles download everywhere.
+- Vocabulary sound is kept in the browser of one device; it travels only when saved to a GitHub repository. For live sound it exists for the last ten minutes of transcription.
+- Word cards from an outside model send the word and its sentence to that service, which may charge for it. A local Ollama server must allow the page through `OLLAMA_ORIGINS`.
+- Resuming playback by itself depends on the browser allowing it; a locked or suspended page may need a touch.
 - Play counts appear only where the source publishes them (YouTube, archive.org, radio-browser).
 - Feeds you add yourself work only if their server allows CORS.
 - Live streams need a connection; offline mode covers saved data and downloaded episodes.
