@@ -13,7 +13,7 @@ beforeEach(() => {
 
 it('tells the languages of a card and, while folded, that touching it shows the meaning', async () => {
   render(<VocabularyPage />)
-  const card = screen.getByRole('listitem')
+  const [card] = screen.getAllByRole('listitem')
   expect(within(card).getByLabelText('Deutsch to Español')).toHaveTextContent('DEES')
   expect(within(card).getByText('Touch to see the meaning')).toBeInTheDocument()
   await userEvent.click(screen.getByRole('button', { name: /^Häuser/ }))

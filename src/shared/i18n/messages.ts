@@ -2,6 +2,17 @@ export const LANGS = ['es', 'en', 'de'] as const
 export type Lang = (typeof LANGS)[number]
 
 const es = {
+  addByHand: "Agregar una palabra",
+  wordToAdd: "Palabra para agregar",
+  wordLanguage: "Idioma de la palabra",
+  lookUp: "Buscar",
+  lookingUp: "Buscando en las transcripciones y traduciendo…",
+  sentenceOf: "frase {n} de {total}",
+  anotherSentence: "Otra frase",
+  notInTranscripts: "No aparece en ninguna transcripción guardada: se guardará sin frase ni audio.",
+  soundFound: "Audio de la frase",
+  saveWord: "Guardar palabra",
+  addedByHand: "Agregada a mano",
   fromTo: "{from} a {to}",
   touchForMeaning: "Toca para ver el significado",
   inThisSentence: "En esta frase",
@@ -502,6 +513,17 @@ const es = {
 export type MessageKey = keyof typeof es
 
 const en: typeof es = {
+  addByHand: "Add a word",
+  wordToAdd: "Word to add",
+  wordLanguage: "Language of the word",
+  lookUp: "Look it up",
+  lookingUp: "Searching the transcripts and translating…",
+  sentenceOf: "sentence {n} of {total}",
+  anotherSentence: "Another sentence",
+  notInTranscripts: "It appears in no saved transcript: it will be saved without sentence or sound.",
+  soundFound: "Sound of the sentence",
+  saveWord: "Save word",
+  addedByHand: "Added by hand",
   fromTo: "{from} to {to}",
   touchForMeaning: "Touch to see the meaning",
   inThisSentence: "In this sentence",
@@ -1000,6 +1022,17 @@ const en: typeof es = {
 }
 
 const de: typeof es = {
+  addByHand: "Wort hinzufügen",
+  wordToAdd: "Neues Wort",
+  wordLanguage: "Sprache des Wortes",
+  lookUp: "Nachschlagen",
+  lookingUp: "Transkripte werden durchsucht und übersetzt…",
+  sentenceOf: "Satz {n} von {total}",
+  anotherSentence: "Anderer Satz",
+  notInTranscripts: "Kommt in keinem gespeicherten Transkript vor: wird ohne Satz und Ton gespeichert.",
+  soundFound: "Ton des Satzes",
+  saveWord: "Wort speichern",
+  addedByHand: "Von Hand hinzugefügt",
   fromTo: "{from} nach {to}",
   touchForMeaning: "Antippen zeigt die Bedeutung",
   inThisSentence: "In diesem Satz",

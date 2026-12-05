@@ -118,6 +118,7 @@ Ideas, none of them built yet:
 
 ## Features
 
+- Words added by hand from an empty card at the end of the vocabulary: looked up in the saved transcripts, saved with their sentence, sound and translation
 - Vocabulary download as one ZIP: JSON naming the files, CSV, the sound of each word and an .srt subtitle with the spoken word highlighted
 - Hearing a vocabulary card pauses the player until it ends, offers a stop button, and only one card sounds at a time
 - All headlines window from the moving ticker: search, summary on unfold, keyboard navigation, link to the article
@@ -356,6 +357,7 @@ Every push to `main` runs the tests and publishes the site to GitHub Pages: http
 | Vocabulary card sound: stop button, player waits, one card at a time | 2.62.0 | Done |
 | Vocabulary ZIP download with sound and subtitles | 2.63.0 | Done |
 | New vocabulary card design | 2.64.0 | Done |
+| Words added by hand, found in saved transcripts | 2.65.0 | Done |
 
 ## Pending
 

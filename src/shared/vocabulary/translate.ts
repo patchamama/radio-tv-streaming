@@ -39,6 +39,40 @@ export async function askModel(id: string): Promise<boolean> {
   }
 }
 
+export type Preview = Pick<Entry, 'translation' | 'lineTranslation' | 'details' | 'problem'>
+
+/** What a word not yet saved would carry: asked of the outside model, else translated on the device. */
+export async function preview(word: string, line: string, from: string, into: string): Promise<Preview> {
+  const config = useLlm.getState()
+  let problem: string | undefined
+  if (config.kind !== 'off') {
+    const key = keyFor(config.kind)
+    if (key === null) problem = 'locked'
+    else {
+      try {
+        const { translation, sentence, ...details } = await askCard(config, key, { word, line, from, to: into })
+        return { translation, lineTranslation: line === word ? undefined : sentence || undefined, details }
+      } catch (error) {
+        console.warn('The language model could not be asked:', error)
+        problem = error instanceof Error ? error.message : String(error)
+      }
+    }
+  }
+  const translator = createTranslator(from, into)
+  try {
+    await translator.load((percent) => useTranslating.setState({ percent }))
+    useTranslating.setState({ percent: null })
+    const translation = await translator.translate(word)
+    return { translation, lineTranslation: line === word ? undefined : await translator.translate(line), problem }
+  } catch (error) {
+    console.warn('Translation of vocabulary failed:', error)
+    return { problem }
+  } finally {
+    useTranslating.setState({ percent: null })
+    translator.close()
+  }
+}
+
 async function translateGroup(all: Entry[]) {
   // The outside model goes first; what it cannot do is translated on the device.
   const entries: Entry[] = []

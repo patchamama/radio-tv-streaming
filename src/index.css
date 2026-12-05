@@ -451,3 +451,6 @@ section:has(#player-options.flex .transcript) .ticker { display: none; }
 .word-foot { display: flex; align-items: center; justify-content: flex-end; gap: 0.6rem; margin-top: auto; padding-top: 0.75rem; }
 .word-card.is-open .word-foot { border-top: 1px solid color-mix(in srgb, var(--accent) 18%, transparent); margin-top: 0.9rem; }
 .cards:has(> .word-card) { align-items: start; }
+.word-new { border-style: dashed; border-width: 2px; border-color: color-mix(in srgb, var(--accent) 45%, transparent); }
+.word-new .word-part { margin-top: 0.4rem; }
+.word-input { font-family: Georgia, 'Times New Roman', serif; font-size: 1.25rem; text-align: center; }

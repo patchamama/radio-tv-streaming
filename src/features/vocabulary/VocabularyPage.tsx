@@ -8,6 +8,7 @@ import { RepoSync } from '../../shared/vocabulary/RepoSync'
 import { useVocabulary } from '../../shared/vocabulary/store'
 import { translatePending, useTranslating } from '../../shared/vocabulary/translate'
 import { NAMES } from '../../shared/vocabulary/words'
+import { AddWord } from './AddWord'
 import { toCsv } from './export'
 import { ImproveAll } from './ImproveAll'
 import { packWords } from './package'
@@ -85,6 +86,7 @@ export function VocabularyPage() {
       {!entries.length && <p>{t('noWords')}</p>}
       <ul className="cards">
         {listed.map((e) => <WordCard key={e.id} entry={e} show={show} learning={study === 'learn'} open={study === 'learn' || open === e.id} onToggle={() => setOpen(open === e.id ? null : e.id)} />)}
+        <AddWord />
       </ul>
     </>
   )
