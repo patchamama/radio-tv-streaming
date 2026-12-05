@@ -1,5 +1,6 @@
 import { useQuery } from '@tanstack/react-query'
 import { useEffect, useState } from 'react'
+import { readText } from './feeds/read'
 import type { NowPlaying } from './types'
 
 export interface Slot { title: string; start: number; end: number }
@@ -20,7 +21,8 @@ export async function fetchSlots({ type, key }: NowPlaying): Promise<Slot[]> {
   const res = await fetch(ADDRESS[type](key))
   if (!res.ok) throw new Error(`HTTP ${res.status}`)
   if (type === 'wdr') {
-    const title = (await res.text()).trim().slice(0, 200)
+    // WDR writes it in Latin-1, not in UTF-8.
+    const title = (await readText(res)).trim().slice(0, 200)
     return title ? [{ title, start: 0, end: Number.MAX_SAFE_INTEGER }] : []
   }
   if (type === 'orf') {
