@@ -18,7 +18,7 @@ import type { Track } from '../types'
 import { isSpotifyUri } from '../spotify-play'
 import { PLAYER_CLASS } from './layout'
 import { MediaPlayer } from './MediaPlayer'
-import { MiniToggle } from './MiniToggle'
+import { PlayToggle } from './PlayToggle'
 import { PanelSize } from './PanelSize'
 import { ResizeLine } from './ResizeLine'
 import { useRoom } from './room'
@@ -75,7 +75,7 @@ export function PlayerBar({ tools, below }: { tools?: (track: Track) => ReactNod
           {track.live && <LiveNow guide={track.nowPlaying} />}
           <p className="truncate text-sm opacity-70">{[!track.live && track.subtitle, !autoplay && t('resume')].filter(Boolean).join(' — ')}</p>
         </div>
-        {panel === 'min' && !framed && <MiniToggle />}
+        {panel === 'min' && !framed && <PlayToggle className="panel-keep" />}
         <div className="panel-media contents">{framed ? <FramedPlayer track={track} /> : spotify ? <SpotifyPlayer key={track.url} track={track} /> : <MediaPlayer track={track} />}</div>
         {!night && <FavoriteButton track={track} />}
         {!night && <button className="btn" aria-expanded={expanded} aria-controls="player-options" onClick={() => setExpanded(!expanded)}>
@@ -87,6 +87,7 @@ export function PlayerBar({ tools, below }: { tools?: (track: Track) => ReactNod
           <>
         {/* Hidden rather than unmounted, so a running transcription survives folding. */}
         <div id="player-options" className={`w-full flex-wrap items-center gap-3 ${expanded ? 'flex' : 'hidden'}`}>
+          {!framed && panel !== 'min' && <PlayToggle className="player-play" />}
           {!track.live && !spotify && !framed && (
             <label className="text-sm">
               {t('speed')}{' '}

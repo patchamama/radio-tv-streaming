@@ -47,7 +47,8 @@ interface Host {
   worker: Worker
   waiting: Map<number, { resolve: (v: string) => void; reject: (e: Error) => void }>
   next: number
-  progress: (percent: number) => void
+  progress: Set<(percent: number) => void>
+  users: number
   /** Which model it was asked for, and the answer: the device it runs on. */
   key: string
   device: Promise<string>
@@ -55,7 +56,9 @@ interface Host {
   broken: boolean
 }
 
-let spare: { host: Host; timer: ReturnType<typeof setTimeout> } | null = null
+/** The model asked for last. Whoever wants the same one shares it, so it is never loaded twice. */
+let latest: Host | null = null
+let idle: ReturnType<typeof setTimeout> | undefined
 
 function send(host: Host, message: (id: number) => Request, transfer: Transferable[] = []) {
   return new Promise<string>((resolve, reject) => {
@@ -72,32 +75,42 @@ function end(host: Host) {
   host.worker.terminate()
 }
 
-function take(key: string): Host | null {
-  if (!spare) return null
-  const { host, timer } = spare
-  clearTimeout(timer)
-  spare = null
-  if (host.key === key && !host.broken) return host
-  end(host)
-  return null
+function drop() {
+  clearTimeout(idle)
+  if (latest && !latest.users) {
+    end(latest)
+    latest = null
+  }
 }
 
-function park(host: Host) {
-  if (host.broken) return end(host)
-  take('')
-  spare = { host, timer: setTimeout(() => take(''), IDLE) }
+function take(repo: string, key: string): Host {
+  if (latest && latest.key === key && !latest.broken) clearTimeout(idle)
+  else {
+    drop()
+    latest = start(repo, key)
+  }
+  latest.users++
+  return latest
 }
 
-/** Lets go of any model still held in memory. */
+function leave(host: Host) {
+  host.users--
+  if (host.users) return
+  if (host !== latest) return end(host)
+  if (host.broken) return drop()
+  idle = setTimeout(drop, IDLE)
+}
+
+/** Lets go of any model still held in memory that nobody is using. */
 export function releaseEngines() {
-  take('')
+  drop()
 }
 
 function start(repo: string, key: string): Host {
   const worker = new Worker(new URL('./worker.ts', import.meta.url), { type: 'module' })
-  const host: Host = { worker, waiting: new Map(), next: 0, progress: () => {}, key, device: Promise.resolve(''), gpu: false, broken: false }
+  const host: Host = { worker, waiting: new Map(), next: 0, progress: new Set(), users: 0, key, device: Promise.resolve(''), gpu: false, broken: false }
   worker.onmessage = ({ data }: MessageEvent<Reply>) => {
-    if (data.type === 'progress') return host.progress(data.percent)
+    if (data.type === 'progress') return host.progress.forEach((tell) => tell(data.percent))
     const entry = host.waiting.get(data.id)
     host.waiting.delete(data.id)
     if (data.type === 'done') entry?.resolve(data.value)
@@ -133,6 +146,7 @@ export async function modelKept(repo: string): Promise<boolean> {
 
 export function createEngine() {
   let host: Host | null = null
+  let told: ((percent: number) => void) | null = null
   /** What this user of the model is still waiting for; closing gives up on it without stopping the worker. */
   const pending = new Set<(e: Error) => void>()
   const mine = <T,>(work: Promise<T>) =>
@@ -149,8 +163,9 @@ export function createEngine() {
   return {
     load(repo: string, onProgress: (percent: number) => void) {
       const key = `${repo}:${usePrefs.getState().gpu}`
-      host = take(key) ?? start(repo, key)
-      host.progress = onProgress
+      host = take(repo, key)
+      told = onProgress
+      host.progress.add(told)
       return mine(host.device)
     },
     recognize: (audio: Float32Array<ArrayBufferLike>, language: string) => ask((id) => ({ type: 'run', id, audio: audio as Float32Array, language })),
@@ -161,8 +176,8 @@ export function createEngine() {
       for (const reject of pending) reject(new Error('closed'))
       pending.clear()
       if (!host) return
-      host.progress = () => {}
-      park(host)
+      host.progress.delete(told!)
+      leave(host)
       host = null
     },
   }

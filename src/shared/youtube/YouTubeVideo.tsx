@@ -1,7 +1,8 @@
 import { useEffect, useRef, useState } from 'react'
 import { formatTime } from '../format'
 import { markVideo } from '../history/store'
-import { useT } from '../i18n/prefs'
+import { usePrefs, useT } from '../i18n/prefs'
+import { TextZoom } from '../speech/TextZoom'
 import { Icon } from '../components/Icon'
 import { Sizeable } from '../components/Sizeable'
 import { useYouTube } from './useYouTube'
@@ -22,6 +23,7 @@ export function YouTubeVideo({ videoId, title, seek, onTime, onClose }: Props) {
   const { state, command, listen, ready } = useYouTube(frame)
   const [subtitles, setSubtitles] = useState<string | null>(null)
   const [first] = useState(seek?.time)
+  const zoom = usePrefs((s) => s.textZoom)
   // Until the player answers, the only way to move it is its address.
   const [address, setAddress] = useState(first)
   const asked = useRef(seek)
@@ -55,11 +57,26 @@ export function YouTubeVideo({ videoId, title, seek, onTime, onClose }: Props) {
     command('setOption', 'captions', 'track', { languageCode: code })
   }
 
+  // The player knows sizes from -1 to 3.
+  const letters = Math.min(3, Math.max(-1, Math.round((zoom - 1) / 0.4)))
+  const sentLetters = useRef(0)
+  useEffect(() => {
+    // The usual size is only asked for after another one.
+    if (subtitles && (letters || sentLetters.current)) {
+      sentLetters.current = letters
+      command('setOption', 'captions', 'fontSize', letters)
+    }
+    // Only a new size or new subtitles ask for it again.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [letters, subtitles])
+
   // The player can drop the subtitles when it changes size, so the chosen ones are asked for again.
   const wanted = useRef('')
+  const letterSize = useRef(letters)
   const steer = useRef(command)
   useEffect(() => {
     wanted.current = subtitles ?? ''
+    letterSize.current = letters
     steer.current = command
   })
   useEffect(() => {
@@ -70,6 +87,7 @@ export function YouTubeVideo({ videoId, title, seek, onTime, onClose }: Props) {
         if (!wanted.current) return
         steer.current('loadModule', 'captions')
         steer.current('setOption', 'captions', 'track', { languageCode: wanted.current })
+        if (letterSize.current) steer.current('setOption', 'captions', 'fontSize', letterSize.current)
       }, 600)
     }
     document.addEventListener('fullscreenchange', restore)
@@ -125,7 +143,8 @@ export function YouTubeVideo({ videoId, title, seek, onTime, onClose }: Props) {
           <input type="range" className="min-w-0 flex-1 accent-accent" aria-label={t('position')} aria-valuetext={formatTime(time)} min={0} max={Math.floor(state.duration)} value={Math.min(time, Math.floor(state.duration))} onChange={(e) => command('seekTo', Number(e.target.value), true)} />
           <span className="shrink-0 font-mono tabular-nums">{formatTime(time)} / {formatTime(state.duration)}</span>
           {state.tracks.length > 0 && (
-            <label className="flex w-full items-center gap-2">
+            <div className="flex w-full flex-wrap items-center gap-2">
+            <label className="flex min-w-0 flex-1 items-center gap-2">
               {t('subtitles')}
               <select className="field min-w-0 flex-1" value={subtitles ?? state.track} onChange={(e) => choose(e.target.value)}>
                 <option value="">{t('subtitlesOff')}</option>
@@ -134,6 +153,8 @@ export function YouTubeVideo({ videoId, title, seek, onTime, onClose }: Props) {
                 ))}
               </select>
             </label>
+            <TextZoom />
+            </div>
           )}
         </div>
       )}

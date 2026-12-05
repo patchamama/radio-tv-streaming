@@ -52,6 +52,12 @@ interface Prefs {
   recordMinutes: number
   /** Whether the sound is held back while being transcribed, so that its text arrives in time. */
   syncText: boolean
+  /** Seconds the sound comes later than its text, chosen by hand. */
+  syncExtra: number
+  /** Size of the letters of transcripts and subtitles. */
+  textZoom: number
+  /** Whether the settings around a transcript are on screen. */
+  transcriptSettings: boolean
   /** The delay that was last enough on this device, in seconds. */
   syncDelay: number
   setPlayerPosition: (playerPosition: PlayerPosition) => void
@@ -65,7 +71,7 @@ interface Prefs {
 
 export const usePrefs = create<Prefs>()(
   persist(
-    (set) => ({ lang: systemLanguage(), langChosen: false, model: 'base', display: 'auto', playerPosition: 'right', playerPanel: 'normal', playerInCard: false, playerSizes: {}, edition: 'de', menuExpanded: true, showEmpty: false, followTranscript: true, gpu: true, recordMinutes: 60, syncText: true, syncDelay: 10, ticker: true, tickerSpeed: 'normal', setPlayerPosition: (playerPosition) => set({ playerPosition }), setDisplay: (display) => set({ display }), palette: 'grape', mode: 'system', setTheme: (theme) => set(theme), setLang: (lang) => set({ lang, langChosen: true }), setModel: (model) => set({ model }) }),
+    (set) => ({ lang: systemLanguage(), langChosen: false, model: 'base', display: 'auto', playerPosition: 'right', playerPanel: 'normal', playerInCard: false, playerSizes: {}, edition: 'de', menuExpanded: true, showEmpty: false, followTranscript: true, gpu: true, recordMinutes: 60, syncText: true, syncDelay: 10, syncExtra: 0, textZoom: 1, transcriptSettings: true, ticker: true, tickerSpeed: 'normal', setPlayerPosition: (playerPosition) => set({ playerPosition }), setDisplay: (display) => set({ display }), palette: 'grape', mode: 'system', setTheme: (theme) => set(theme), setLang: (lang) => set({ lang, langChosen: true }), setModel: (model) => set({ model }) }),
     {
       name: 'rg-prefs',
       version: 3,

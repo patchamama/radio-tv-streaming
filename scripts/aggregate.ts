@@ -1,5 +1,6 @@
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { byDate, parseFeed } from '../src/shared/feeds/parse'
+import { readText } from '../src/shared/feeds/read'
 import type { FeedItem, Source } from '../src/shared/types'
 
 const sources: Source[] = JSON.parse(readFileSync('public/data/sources.json', 'utf8'))
@@ -13,7 +14,7 @@ const results = await Promise.all(
     try {
       const res = await fetch(source.url, { signal: AbortSignal.timeout(20_000), headers: { 'user-agent': 'radio-tv-streaming' } })
       if (!res.ok) throw new Error(`HTTP ${res.status}`)
-      const all = parseFeed(await res.text(), source.id, source.kind === 'podcast' ? WHOLE : undefined)
+      const all = parseFeed(await readText(res), source.id, source.kind === 'podcast' ? WHOLE : undefined)
       const items = all.slice(0, 30)
       if (!items.length) throw new Error('no items')
       return { source, items, all }

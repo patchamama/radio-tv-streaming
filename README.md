@@ -78,7 +78,9 @@ The Android and iPhone packages open the published web app. The desktop apps bun
   - Pausing, going back or closing a broadcast being transcribed goes on saving it in the background
   - Saved recordings have their own colour, play with the text in step, and are listed with the offline copies
 - Beside a wide player, a narrow page lays out its menu as on a phone
-- While transcribing, the sound is delayed so the text arrives in time, and the delay grows by itself until it keeps up; recordings wait for their text instead
+- While transcribing, the sound is delayed so the text arrives in time, and the delay grows by itself until it keeps up; recordings wait for their text instead. The delay is shown on screen and can be lengthened by hand
+- Transcripts and subtitles can be enlarged, and the settings around a transcript folded away
+- One loaded transcription model serves every station, also while another one is saved in the background
 - Night mode starts by itself for a waiting alarm only while the phone is plugged in (can be switched off)
 - Favourites that can be heard or watched (YouTube, ARTE, RTVE, ARD, Spotify, audiobooks) play in the player
 - Every video, also YouTube, media libraries and Spotify embeds, plays in the player, so browsing goes on while it runs
@@ -232,6 +234,7 @@ Every push to `main` runs the tests and publishes the site to GitHub Pages: http
 | Delayed sound so the transcript keeps up; night mode for alarms only when plugged in; play for saved ARTE and RTVE programmes | 2.37.0 | Done |
 | Saved videos and sound, and every YouTube video, play in the player instead of inside their card | 2.38.0 | Done |
 | Media library programmes, history, shared links and Spotify embeds play in the player too | 2.39.0 | Done |
+| Synced sound also where the player cannot be copied, manual extra delay, delay on screen, text zoom, foldable transcript settings, play button, shared model | 2.40.0 | Done |
 
 ## Pending
 

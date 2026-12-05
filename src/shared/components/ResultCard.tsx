@@ -6,6 +6,7 @@ import { DownloadButton } from '../offline/DownloadButton'
 import { archiveFiles } from '../archive'
 import { ItemCard } from './ItemCard'
 import { parseFeed } from '../feeds/parse'
+import { readText } from '../feeds/read'
 import { usePrefs, useT } from '../i18n/prefs'
 import { FavoriteButton } from '../library/FavoriteButton'
 import { usePlayer } from '../player/store'
@@ -31,7 +32,7 @@ export function ResultCard({ result: r }: { result: Result }) {
     queryFn: async () => {
       const res = await fetch(r.feedUrl!)
       if (!res.ok) throw new Error(`HTTP ${res.status}`)
-      return parseFeed(await res.text(), r.id, 15)
+      return parseFeed(await readText(res), r.id, 15)
     },
   })
   const files = useQuery({ queryKey: ['archive', r.archiveId], enabled: open && !!r.archiveId, queryFn: () => archiveFiles(r.archiveId!) })

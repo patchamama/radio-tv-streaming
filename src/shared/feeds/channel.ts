@@ -1,6 +1,7 @@
 import { dataUrl } from '../catalog/useCatalog'
 import type { FeedItem, Source } from '../types'
 import { parseFeed } from './parse'
+import { readText } from './read'
 
 const MOST = 500
 
@@ -13,5 +14,5 @@ export async function channelEntries(source: Source): Promise<FeedItem[]> {
   if (!source.cors) throw new Error('No full list for this channel')
   const res = await fetch(source.url)
   if (!res.ok) throw new Error(`HTTP ${res.status}`)
-  return parseFeed(await res.text(), source.id, MOST)
+  return parseFeed(await readText(res), source.id, MOST)
 }

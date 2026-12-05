@@ -2,6 +2,19 @@ export const LANGS = ['es', 'en', 'de'] as const
 export type Lang = (typeof LANGS)[number]
 
 const es = {
+  hideSettings: "Ocultar ajustes",
+  showSettings: "Mostrar ajustes",
+  noDelay: "Sonido sin retraso",
+  textBefore: "Texto listo {seconds} s antes de su sonido",
+  textAfter: "El texto llega {seconds} s después de su sonido",
+  soundLater: "Sonido más tarde",
+  soundSooner: "Sonido más pronto",
+  extraDelay: "Sonido {seconds} s después del texto",
+  preparingSound: "El sonido empieza en {seconds} s, para que el texto llegue a tiempo",
+  waitingSound: "Sonido en pausa hasta que su texto esté listo…",
+  textSize: "Tamaño del texto",
+  textSmaller: "Texto más chico",
+  textLarger: "Texto más grande",
   syncText: "Retrasar el sonido para que el texto vaya al día",
   delayed: "Sonido retrasado {seconds} s; si el texto llega tarde, se alarga solo",
   waitingText: "Esperando al texto…",
@@ -352,6 +365,19 @@ const es = {
 export type MessageKey = keyof typeof es
 
 const en: typeof es = {
+  hideSettings: "Hide settings",
+  showSettings: "Show settings",
+  noDelay: "Sound without delay",
+  textBefore: "Text ready {seconds} s before its sound",
+  textAfter: "Text arrives {seconds} s after its sound",
+  soundLater: "Sound later",
+  soundSooner: "Sound sooner",
+  extraDelay: "Sound {seconds} s after the text",
+  preparingSound: "The sound starts in {seconds} s, so the text is on time",
+  waitingSound: "Sound paused until its text is ready…",
+  textSize: "Text size",
+  textSmaller: "Smaller text",
+  textLarger: "Larger text",
   syncText: "Delay the sound so the text keeps up",
   delayed: "Sound delayed {seconds} s; it grows by itself if the text arrives late",
   waitingText: "Waiting for the text…",
@@ -700,6 +726,19 @@ const en: typeof es = {
 }
 
 const de: typeof es = {
+  hideSettings: "Einstellungen ausblenden",
+  showSettings: "Einstellungen anzeigen",
+  noDelay: "Ton ohne Verzögerung",
+  textBefore: "Text {seconds} s vor seinem Ton fertig",
+  textAfter: "Text kommt {seconds} s nach seinem Ton",
+  soundLater: "Ton später",
+  soundSooner: "Ton früher",
+  extraDelay: "Ton {seconds} s nach dem Text",
+  preparingSound: "Der Ton beginnt in {seconds} s, damit der Text rechtzeitig kommt",
+  waitingSound: "Ton pausiert, bis sein Text fertig ist…",
+  textSize: "Textgröße",
+  textSmaller: "Kleinerer Text",
+  textLarger: "Größerer Text",
   syncText: "Ton verzögern, damit der Text Schritt hält",
   delayed: "Ton um {seconds} s verzögert; wächst selbst, wenn der Text zu spät kommt",
   waitingText: "Warten auf den Text…",

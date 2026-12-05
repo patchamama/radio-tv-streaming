@@ -57,7 +57,7 @@ const playing = (lag = 0) => {
  * Lets the transcript come out word by word. With `follow`, words wait for playback to reach them;
  * otherwise (live sound, whose lines arrive after being heard) they come as they are recognized.
  */
-export function useWordFlow(lines: Line[], follow: boolean, lag = 0): number {
+export function useWordFlow(lines: Line[], follow: boolean, lag = 0, clock?: () => number | null): number {
   const [count, setCount] = useState(0)
   const shown = useRef({ count: 0, at: 0 })
   useEffect(() => {
@@ -67,7 +67,7 @@ export function useWordFlow(lines: Line[], follow: boolean, lag = 0): number {
     }
     const step = () => {
       const state = shown.current
-      const waiting = dueWords(lines, follow ? playing(lag) : null) - state.count
+      const waiting = dueWords(lines, follow ? (clock ? clock() : playing(lag)) : null) - state.count
       if (waiting <= 0 || Date.now() - state.at < pace(waiting)) return
       state.count++
       state.at = Date.now()
@@ -76,7 +76,7 @@ export function useWordFlow(lines: Line[], follow: boolean, lag = 0): number {
     step()
     const timer = setInterval(step, TICK)
     return () => clearInterval(timer)
-  }, [lines, follow, lag])
+  }, [lines, follow, lag, clock])
   return lines.length ? count : 0
 }
 

@@ -2,6 +2,8 @@ export interface Chunk {
   audio: Float32Array<ArrayBufferLike>
   start: number
   end: number
+  /** The sound as it was received, where it can be played again. */
+  bytes?: ArrayBuffer
 }
 
 export interface Line {

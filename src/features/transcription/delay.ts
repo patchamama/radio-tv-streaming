@@ -1,3 +1,5 @@
+import { followPlayer } from './follow'
+
 /** Seconds the sound starts late, and the most it may be. */
 export const SHORTEST = 8
 export const LONGEST = 60
@@ -25,12 +27,10 @@ export function createDelay(start: number, changed: (seconds: number | null) => 
   let wanted = start
   let line: DelayNode | null = null
   let volume: GainNode | null = null
-  /** The delayed sound follows the buttons of the player, which itself stays silent. */
-  let silenced = false
+  let loudness = 1
   let quieted = false
-  let level = 1
   const apply = () => {
-    if (volume) volume.gain.value = silenced || quieted ? 0 : level
+    if (volume) volume.gain.value = quieted ? 0 : loudness
   }
   return {
     get seconds() {
@@ -46,29 +46,12 @@ export function createDelay(start: number, changed: (seconds: number | null) => 
       volume.connect(context.destination)
       if (rerouted) source.disconnect(context.destination)
       else element.muted = true
-      // What waits in the delay must not go on sounding while the player is paused.
-      const pause = () => void context.suspend()
-      const play = () => void context.resume()
-      const buttons = () => {
-        level = element.volume
-        // Unmuting would add the sound as it arrives to the delayed one: the press is meant for the latter.
-        if (!element.muted) {
-          element.muted = true
-          silenced = !silenced
-        }
+      followPlayer(context, element, signal, rerouted, (value) => {
+        loudness = value
         apply()
-      }
-      level = element.volume
-      silenced = false
-      apply()
-      if (!rerouted) element.addEventListener('volumechange', buttons)
-      element.addEventListener('pause', pause)
-      element.addEventListener('play', play)
+      })
       const out = volume
       signal.addEventListener('abort', () => {
-        element.removeEventListener('volumechange', buttons)
-        element.removeEventListener('pause', pause)
-        element.removeEventListener('play', play)
         source.disconnect(own)
         out.disconnect()
         if (rerouted) source.connect(context.destination)

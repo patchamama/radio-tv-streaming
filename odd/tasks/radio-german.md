@@ -132,6 +132,13 @@ Static web app to listen/watch information in German (plus en-GB, en-US, es-ES, 
 - S128: "revisa que los videos y audios que se pongan en favoritos, que tengan play y si se pulsa el play debe de verse en el player aparte" (T102)
 - S129: "también en videos de youtube que se use el player" (T102)
 - S130: "si, todo" in answer to "¿Querés que los programas de ARTE y RTVE de la mediateca también vayan al player?" (T103)
+- S131: "estoy probando la transcripción y no funciona tan bien la simultaneidad pues he visto que no ha retrasado el streaming para lograrlo, revisa eso y si se está playeando debe de pararse y esperar unos segundos para dar con tiempo al transcriptor el audio del streaming y después reproducirlo con el delay de audio y así que salga la transcripción en tiempo, en este caso también se puede brindar una opción que permita retrasar más el audio en relación a la salida de la transcripción manualmente y quizás con eso retroalimentar aquí como ajustarlo." (T104)
+- S132: "si cambio de canal de audio a otra emisora y doy a que se muestre la transcripción, se vuelve a cargar  el modelo y no debería de ser pues ya estaba cargado previamente." (T105)
+- S133: "estan saliendo a veces texto con caracteres especiales que se están traduciendo mal la encriptación y por ejemplo con \"ö\" se muestra un simbolo extraño, corrije esto." (T106)
+- S134: "agrega también zoom que permita hacer zoom de los subtitulos o transcripción mostrada" (T107)
+- S135: "también en modo transcripción que se muestre el delay existente en la pantalla" (T108)
+- S136: "al mostrarse la transcripción que se pueda opcionalmente ocultar la parte de los ajustes o mostrar" (T109)
+- S137: "en el player pon un botón físico antes del botón de guardar y compartir que permite play/stop el audio" (T110)
 - S9: app version shown in the frontend banner and matching git tag `vX.Y.Z`; no `.claude/` in commits; no AI co-author.
 
 ## Tasks
@@ -232,6 +239,13 @@ Static web app to listen/watch information in German (plus en-GB, en-US, es-ES, 
 | T99 | v2.37.0 delayed sound for transcripts | S125 | inline | done (tag v2.37.0) |
 | T102 | v2.38.0 favourites and YouTube videos play in the player | S128, S129 | inline | done (tag v2.38.0) |
 | T103 | v2.39.0 no player inside cards anymore | S130 | inline | done (tag v2.39.0) |
+| T110 | v2.40.0 play and stop button in the player tools | S137 | inline | done (tag v2.40.0) |
+| T109 | v2.40.0 foldable transcript settings | S136 | inline | done (tag v2.40.0) |
+| T108 | v2.40.0 delay shown on screen | S135 | inline | done (tag v2.40.0) |
+| T107 | v2.40.0 zoom of transcripts and subtitles | S134 | inline | done (tag v2.40.0) |
+| T106 | v2.40.0 letters of feeds and saved transcripts | S133 | inline | done (tag v2.40.0) |
+| T105 | v2.40.0 one shared model | S132 | inline | done (tag v2.40.0) |
+| T104 | v2.40.0 sound waits for its text, manual extra delay | S131 | inline | done (tag v2.40.0) |
 | T1 | v0.1.0 skeleton, i18n, banner, catalog, live radio, player | S1,S3,S9 | inline | done 31e3826 (RED/GREEN, v0.1.0) |
 | T2 | v0.2.0 aggregator, news, podcasts, filters | S1,S3,S4 | inline | done (tag v0.2.0) |
 | T3 | v0.3.0 live TV, YouTube views, unified search | S1,S8 | inline | done 469d73f (tag v0.3.0) |
@@ -318,3 +332,4 @@ Static web app to listen/watch information in German (plus en-GB, en-US, es-ES, 
 - L73: S125-S127 logged. Delay: Web Audio delay line over the copied player sound (8-60 s, starts at the last value that was enough), recordings are paused until their file is read ahead; television pictures left out. Charger: Battery Status API only; where missing nothing starts by itself. Favourites: players derived for ARTE and RTVE programmes and shared ones; channels open inside the app. Verified in Chromium: real Whisper tiny on Deutschlandfunk (delay grew 10 to 13 s and held, text in step, player unmuted on stop), ARTE favourite playing. Not verified: Safari and iPhone, a real charger, long sessions.
 - L74: S128-S129 logged. Framed players (YouTube, ARTE, RTVE, Spotify) live in the player panel; they are not restored on a later visit. ARD favourites saved from now on keep where their video is asked for; older ones cannot be rebuilt and play after saving them again. ARTE and RTVE programmes inside the media library still open in their card. Verified in Chromium: audiobook favourite sounding, channel video in the player on phone and wide screens.
 - L75: S130 logged. Media library programmes, history, shared links and Spotify embeds use the player panel; the in-card frame component is gone. Verified in Chromium with an ARTE programme, which keeps playing after changing page.
+- L76: S131-S137 logged. Causes found: where the player cannot be copied (Safari, iPhone, or the reading input) the sound was never delayed; now it is played from the read pieces once their text is there. The model was loaded twice because the station left behind went on being saved with its own engine. The broken letter could not be reproduced: published feeds are clean; fixed the likely paths (exported files without alphabet, feeds in other alphabets, named web letters). Not verified on Safari or phones.

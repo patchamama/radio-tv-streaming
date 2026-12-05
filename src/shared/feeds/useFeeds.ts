@@ -1,3 +1,4 @@
+import { readText } from './read'
 import { useQueries } from '@tanstack/react-query'
 import { useEffect } from 'react'
 import { cachePut } from '../cache/db'
@@ -30,7 +31,7 @@ export function useFeeds(sources: Source[]) {
       queryFn: async () => {
         const res = await fetch(s.url)
         if (!res.ok) throw new Error(`HTTP ${res.status}`)
-        return parseFeed(await res.text(), s.id)
+        return parseFeed(await readText(res), s.id)
       },
     })),
   })

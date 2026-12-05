@@ -33,8 +33,9 @@ it('always offers play or pause on the minimized player', async () => {
   expect(screen.getByRole('button', { name: 'Play' })).toHaveClass('panel-keep')
 })
 
-it('leaves the controls to the player itself when it is not minimized', () => {
+it('has it among the tools of the player when it is not minimized', () => {
   usePrefs.setState({ playerPanel: 'normal' })
   render(<PlayerBar />)
-  expect(screen.queryByRole('button', { name: /^(Play|Pause)$/ })).not.toBeInTheDocument()
+  expect(document.querySelectorAll('.panel-keep.icon-action')).toHaveLength(0)
+  expect(document.querySelector('.player-play')!.closest('#player-options')).not.toBeNull()
 })

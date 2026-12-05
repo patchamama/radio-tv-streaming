@@ -62,7 +62,9 @@ export async function* streamChunks(url: string, from: number, signal: AbortSign
   let found = false
   for await (const s of segments(read(res), SECONDS, from)) {
     found = true
-    yield { audio: await decode(s.bytes.buffer), start: s.start, end: s.end }
+    // Decoding takes the buffer away: a copy is kept to be played.
+    const bytes = s.bytes.slice().buffer
+    yield { audio: await decode(s.bytes.buffer), bytes, start: s.start, end: s.end }
   }
   // Playlists (HLS) and unknown containers hold no frames: report it instead of ending silently.
   if (!found && !signal.aborted) throw new Error('No readable audio in this address')
