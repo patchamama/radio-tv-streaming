@@ -1,0 +1,68 @@
+import { create } from 'zustand'
+import { persist } from 'zustand/middleware'
+import type { Collection, Stamped } from '../library/merge'
+import { cleanWord, targetOf, type Pair } from './words'
+
+export interface Entry extends Stamped {
+  word: string
+  /** Language it was heard in, and the one it is translated into. */
+  lang: string
+  into: string
+  translation?: string
+  state: 'waiting' | 'done' | 'failed'
+  /** The sentence it was said in. */
+  line: string
+  lineTranslation?: string
+  /** Seconds into its source where the sentence begins. */
+  start?: number
+  source: { title: string; channel?: string; url?: string }
+  at: number
+}
+
+export type Found = Pick<Entry, 'word' | 'lang' | 'line' | 'start' | 'source'>
+
+interface State {
+  words: Collection<Entry>
+  /** The two languages translated between. */
+  pair: Pair
+  /** Keeps a word; heard again, its newer sentence is kept. Answers its id, or null for no word. */
+  add: (found: Found) => string | null
+  change: (id: string, patch: Partial<Entry>) => void
+  remove: (id: string) => void
+}
+
+export const useVocabulary = create<State>()(
+  persist(
+    (set, get) => ({
+      words: {},
+      pair: ['de', 'es'],
+      add: (found) => {
+        const word = cleanWord(found.word)
+        if (!word) return null
+        const into = targetOf(found.lang, get().pair)
+        const id = `${found.lang}:${into}:${word.toLowerCase()}`
+        const kept = get().words[id]
+        const same = kept && !kept.deleted
+        const entry: Entry = {
+          ...(same ? kept : { id, word, lang: found.lang, into, state: 'waiting' as const, at: Date.now() }),
+          line: found.line,
+          start: found.start,
+          source: found.source,
+          ...(same && kept.line !== found.line && { lineTranslation: undefined, state: 'waiting' as const }),
+          updatedAt: Date.now(),
+        }
+        set({ words: { ...get().words, [id]: entry } })
+        return id
+      },
+      change: (id, patch) => {
+        const kept = get().words[id]
+        if (kept) set({ words: { ...get().words, [id]: { ...kept, ...patch, updatedAt: Date.now() } } })
+      },
+      remove: (id) => get().change(id, { deleted: true }),
+    }),
+    { name: 'rg-vocabulary' },
+  ),
+)
+
+/** While on, touching a word of a transcript keeps it. */
+export const usePicking = create<{ on: boolean }>(() => ({ on: false }))

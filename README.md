@@ -87,7 +87,7 @@ Measured once on a desktop with a GPU and German news: tiny ran 9.5 times faster
 - [ ] Overlapping windows with agreement between two passes, to show text earlier and correct it
 - [ ] Larger distilled models (such as Whisper large v3 turbo) on desktops with enough GPU memory
 - [ ] Telling speakers apart, and skipping music
-- [ ] Touching a word to look it up and keep it for vocabulary practice, with export to Anki
+- [ ] Spaced repetition for the saved vocabulary
 - [ ] Searching all saved transcripts, and jumping to the sound from a result
 - [ ] Short summaries and headlines of a saved programme, made on the device
 - [ ] Reading the translation aloud with the device voices
@@ -113,6 +113,7 @@ Ideas, none of them built yet:
 
 ## Features
 
+- Vocabulary from transcripts: touch or select a word to keep it with its sentence and source, translated on the device between two chosen languages; cards, a learning mode that shows one language, and CSV or JSON download
 - Channels of no interest can be hidden on the device, and brought back from Settings
 - Settings begin with quick links to every section and can fill the screen on tablets and desktops
 - Text from every station and publisher goes through one decoding step: byte order marks, the declared alphabet, Latin text claiming to be UTF-8, double encoding and HTML entities
@@ -346,7 +347,6 @@ Every push to `main` runs the tests and publishes the site to GitHub Pages: http
 - [ ] Play queue, continue listening and sleep timer
 - [ ] Read news aloud with the device voices
 - [ ] Lock screen and headset controls (Media Session)
-- [ ] Click-to-look-up vocabulary in transcripts
 - [ ] Export of bookmarks and notes to Anki or Markdown
 - [ ] Program guide for radio and TV
 - [ ] Notifications for new episodes of favorite shows

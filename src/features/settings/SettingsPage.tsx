@@ -16,6 +16,7 @@ import { ShareSection } from './ShareSection'
 import { SourcesSection } from './SourcesSection'
 import { ThemeSection } from './ThemeSection'
 import { VersionSection } from './VersionSection'
+import { VocabularySection } from './VocabularySection'
 import { TranscriptionSection } from './TranscriptionSection'
 import { VaultSection } from './VaultSection'
 
@@ -64,6 +65,7 @@ export function SettingsPage() {
     { id: 'phone', icon: 'phone', title: t('openOnPhone'), content: <ShareSection /> },
     { id: 'accounts', icon: 'key', title: t('accounts'), content: <VaultSection /> },
     { id: 'sources', icon: 'plus', title: t('customSources'), content: <SourcesSection /> },
+    { id: 'vocabulary', icon: 'vocabulary', title: t('vocabulary'), content: <VocabularySection /> },
     { id: 'transcription', icon: 'text', title: t('transcription'), content: <TranscriptionSection /> },
   ]
   return <SettingsFrame blocks={blocks} />

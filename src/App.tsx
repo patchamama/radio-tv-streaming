@@ -53,6 +53,8 @@ import { sectionOf } from './shared/player/section'
 import { PlayerBar } from './shared/player/PlayerBar'
 import { usePlayer } from './shared/player/store'
 import { applyTheme } from './shared/theme'
+import { useVocabulary } from './shared/vocabulary/store'
+import { VocabularyPage } from './features/vocabulary/VocabularyPage'
 import { handleSpotifyRedirect } from './shared/spotify'
 
 const PAGES = {
@@ -68,6 +70,7 @@ const PAGES = {
   settings: () => <SettingsPage />,
   mediathek: () => <MediathekPage />,
   history: () => <HistoryPage />,
+  vocabulary: () => <VocabularyPage />,
   offline: () => <OfflinePage />,
   shared: () => <SharedPage />,
   channel: () => <ChannelPage />,
@@ -75,7 +78,7 @@ const PAGES = {
 type Page = keyof typeof PAGES
 
 // Search and settings live as icons at the top right.
-const NAV = ['all', 'radio', 'tv', 'news', 'podcast', 'youtube', 'audiobooks', 'library', 'history'] as const
+const NAV = ['all', 'radio', 'tv', 'news', 'podcast', 'youtube', 'audiobooks', 'vocabulary', 'library', 'history'] as const
 
 // Audiobooks and the library have content of their own, whatever the catalog holds.
 const CHANNELS = ['radio', 'tv', 'news', 'podcast', 'youtube'] as const
@@ -120,7 +123,9 @@ function Shell() {
   const saving = useRecordings((r) => Object.values(r.items).some((i) => i.capture === 'on'))
   const showEmpty = usePrefs((s) => s.showEmpty)
   const hasContent = (p: string) => !catalog || !(CHANNELS as readonly string[]).includes(p) || kinds.has(p as SourceKind)
-  const sections = NAV.filter((p) => p === page || showEmpty || hasContent(p))
+  const learning = useVocabulary((s) => Object.values(s.words).some((w) => !w.deleted))
+  // The vocabulary is a section once there is a word in it.
+  const sections = NAV.filter((p) => p === page || (p === 'vocabulary' ? learning : showEmpty || hasContent(p)))
   // Another language of the sources starts over: fresh data, and out of a section that has none.
   const client = useQueryClient()
   const shownEdition = useRef(edition)

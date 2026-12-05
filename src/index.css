@@ -379,3 +379,10 @@ section:has(#player-options.flex .transcript) .ticker { display: none; }
   .settings-max .settings-blocks section { break-inside: avoid-column; }
   html.settings-open-full { overflow: hidden; }
 }
+
+/* Vocabulary: words that can be touched in a transcript, and the cards that keep them. */
+.vocabulary-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; margin-block: 0.5rem; }
+.transcript .picking [data-word] { cursor: pointer; text-decoration: underline dotted; text-underline-offset: 0.25em; }
+.transcript .picking [data-word]:hover { background: color-mix(in srgb, var(--accent) 25%, transparent); border-radius: 0.2rem; }
+.word-front { display: flex; width: 100%; cursor: pointer; flex-direction: column; align-items: center; gap: 0.25rem; padding-block: 0.75rem; text-align: center; }
+.word-card mark { background: color-mix(in srgb, var(--accent) 35%, transparent); color: inherit; border-radius: 0.2rem; }

@@ -13,6 +13,7 @@ import { saveText } from '../speech/save'
 import { SettingsToggle } from '../speech/SettingsToggle'
 import { TextZoom, zoomStyle } from '../speech/TextZoom'
 import type { Line } from '../speech/session'
+import { VocabularyBar } from '../vocabulary/VocabularyBar'
 import { RecordingTimer } from './RecordingTimer'
 import { recordingTrack, useRecordings, type Recording } from './store'
 
@@ -70,6 +71,7 @@ export function SavedTranscript({ id }: { id: string }) {
         <p role="status" className="model-line">{t(recordingState(recording))}{recording.capture !== 'on' && ` — ${formatTime(recording.seconds)}`}</p>
         {recording.text === 'on' && model && <ProgressBar value={model.percent / 100} label={t(model.download ? 'downloadingModel' : 'loadingModel')} />}
       </div>
+      {lines.length > 0 && <VocabularyBar list={list} lines={lines} language={recording.language} track={recording.track} />}
       {lines.length > 0 && (
         <ol ref={list} className="transcript" style={zoomStyle(zoom)}>
           {lines.map((l, i) => (

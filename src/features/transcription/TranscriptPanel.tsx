@@ -5,6 +5,7 @@ import { Icon } from '../../shared/components/Icon'
 import { Patience } from '../../shared/components/Patience'
 import { isFramed } from '../../shared/player/framed'
 import { useKeepWriting } from './keep'
+import { VocabularyBar } from '../../shared/vocabulary/VocabularyBar'
 import { spokenLanguage } from '../../shared/recording/language'
 import { createHealth } from './health'
 import { Reserve } from './ReserveChip'
@@ -556,6 +557,7 @@ export function TranscriptPanel({ track }: { track: Track }) {
         </p>
       )}
       {progress !== null && <div className="mt-2"><ProgressBar value={progress} label={status} /></div>}
+      {visible.length > 0 && <VocabularyBar list={list} lines={visible} language={language} track={track} />}
       {visible.length > 0 && (
         <ol ref={list} aria-live="polite" aria-relevant="additions" className="transcript" style={zoomStyle(zoom)}>
           {visible.map((l, i) => (
