@@ -108,13 +108,13 @@ function Shell() {
   const pickRandom = useRandom((s) => s.pick)
   const menuExpanded = usePrefs((s) => s.menuExpanded)
   const edition = usePrefs((s) => s.edition)
-  const catalog = useCatalog().data
-  useFollowTrack(catalog)
+  const { data: catalog, all: known } = useCatalog()
+  useFollowTrack(known)
   const armed = useAlarm((s) => s.alarms.some((a) => a.enabled))
   useEffect(() => {
-    knownSources.current = catalog ?? []
+    knownSources.current = known ?? []
   })
-  const sounding = usePlayer((s) => sectionOf(s.track, catalog ?? [], s.origin))
+  const sounding = usePlayer((s) => sectionOf(s.track, known ?? [], s.origin))
   const kinds = available(catalog ?? [], { edition }).kinds
   // A section without channels in this language is left out, unless it is the one open.
   const saving = useRecordings((r) => Object.values(r.items).some((i) => i.capture === 'on'))

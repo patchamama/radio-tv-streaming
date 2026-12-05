@@ -1,5 +1,6 @@
 import { useQuery } from '@tanstack/react-query'
 import { useLibrary } from '../library/store'
+import { useHidden } from './hidden'
 import { mergeCatalog } from './merge-catalog'
 import { useSubscriptions } from './subscriptions'
 import type { Source } from '../types'
@@ -16,5 +17,8 @@ export function useCatalog() {
   const custom = useLibrary((s) => s.sources)
   const repos = useSubscriptions((s) => s.repos)
   const query = useQuery({ queryKey: ['catalog'], queryFn: () => fetchJson<Source[]>(dataUrl('sources.json')) })
-  return { ...query, data: query.data && mergeCatalog(query.data, custom, repos) }
+  const hidden = useHidden((s) => s.channels)
+  const all = query.data && mergeCatalog(query.data, custom, repos)
+  // `data` is what is listed; `all` also holds the hidden channels, to recognise what is already known.
+  return { ...query, all, data: all?.filter((s) => !hidden[s.id]) }
 }

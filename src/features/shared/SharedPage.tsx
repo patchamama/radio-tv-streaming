@@ -43,7 +43,7 @@ export function SharedPage() {
 
 function SharedCard({ item }: { item: Shared }) {
   const t = useT()
-  const listed = useCatalog().data?.find((s) => s.id === item.channel)
+  const listed = useCatalog().all?.find((s) => s.id === item.channel)
   const track: Track | null = item.url
     ? { id: item.id ?? item.url, title: item.title, subtitle: item.from, url: item.url, live: !!item.live, video: item.video, link: item.page, logo: item.logo, channel: item.channel }
     : null

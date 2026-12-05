@@ -2,6 +2,12 @@ export const LANGS = ['es', 'en', 'de'] as const
 export type Lang = (typeof LANGS)[number]
 
 const es = {
+  hideChannel: "Ocultar canal",
+  hideChannelNote: "Ocultar este canal (se recupera en Ajustes)",
+  hiddenChannels: "Canales ocultos",
+  noHidden: "No hay canales ocultos.",
+  showAgain: "Volver a mostrar",
+  showAllAgain: "Volver a mostrar todos",
   settingsSections: "Secciones de los ajustes",
   goTo: "Ir a",
   fullScreen: "Pantalla completa",
@@ -417,6 +423,12 @@ const es = {
 export type MessageKey = keyof typeof es
 
 const en: typeof es = {
+  hideChannel: "Hide channel",
+  hideChannelNote: "Hide this channel (bring it back in Settings)",
+  hiddenChannels: "Hidden channels",
+  noHidden: "No channel is hidden.",
+  showAgain: "Show again",
+  showAllAgain: "Show all again",
   settingsSections: "Sections of the settings",
   goTo: "Go to",
   fullScreen: "Full screen",
@@ -830,6 +842,12 @@ const en: typeof es = {
 }
 
 const de: typeof es = {
+  hideChannel: "Kanal ausblenden",
+  hideChannelNote: "Diesen Kanal ausblenden (in den Einstellungen zurückholen)",
+  hiddenChannels: "Ausgeblendete Kanäle",
+  noHidden: "Kein Kanal ist ausgeblendet.",
+  showAgain: "Wieder anzeigen",
+  showAllAgain: "Alle wieder anzeigen",
   settingsSections: "Abschnitte der Einstellungen",
   goTo: "Gehe zu",
   fullScreen: "Vollbild",

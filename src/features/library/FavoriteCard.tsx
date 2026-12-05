@@ -29,7 +29,7 @@ export function FavoriteCard({ favorite }: { favorite: Favorite }) {
   const book = archiveId(track)
   const files = useQuery({ queryKey: ['archive', book], enabled: open && !!book, queryFn: () => archiveFiles(decodeURIComponent(book!)) })
   // A channel saved as favourite is explored here, not only on its own site.
-  const source = useCatalog().data?.find((s) => s.id === track.id)
+  const source = useCatalog().all?.find((s) => s.id === track.id)
   const channel = track.page && source && ['news', 'podcast', 'youtube'].includes(source.kind)
   const play = async () => {
     setFailed(false)

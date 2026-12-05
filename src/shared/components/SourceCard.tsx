@@ -1,6 +1,7 @@
 import { sharedTrack } from '../share/link'
 import { ShareButton } from '../share/ShareButton'
 import type { ReactNode } from 'react'
+import { HideButton } from '../catalog/HideButton'
 import { isLive, sourceTrack } from '../catalog/source-track'
 import { formatWhen } from '../format'
 import { usePrefs, useT } from '../i18n/prefs'
@@ -48,6 +49,7 @@ export function SourceCard({ source, latest, children }: { source: Source; lates
         <a className="icon-action" href={source.homepage} target="_blank" rel="noreferrer" aria-label={`${t('site')}: ${source.name}`} title={t('site')}>
           <Icon name="web" />
         </a>
+        <HideButton source={source} />
         <ShareButton item={live ? sharedTrack(sourceTrack(source)) : { title: source.name, logo: source.logo, page: source.homepage, channel: source.id }} />
       </div>
     </li>

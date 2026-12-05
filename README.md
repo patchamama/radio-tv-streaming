@@ -113,6 +113,7 @@ Ideas, none of them built yet:
 
 ## Features
 
+- Channels of no interest can be hidden on the device, and brought back from Settings
 - Settings begin with quick links to every section and can fill the screen on tablets and desktops
 - Text from every station and publisher goes through one decoding step: byte order marks, the declared alphabet, Latin text claiming to be UTF-8, double encoding and HTML entities
 - Live radio from public broadcasters, with a persistent player

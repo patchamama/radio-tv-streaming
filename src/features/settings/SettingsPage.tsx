@@ -7,6 +7,7 @@ import { AlarmSection } from './AlarmSection'
 import { RefreshSources } from './RefreshSources'
 import { SettingsFrame, type SettingsBlock } from './SettingsFrame'
 import { GestureSection } from './GestureSection'
+import { HiddenSection } from './HiddenSection'
 import { InstallSection } from './InstallSection'
 import { TickerSection } from './TickerSection'
 import { POSITIONS, type PlayerPosition } from '../../shared/player/layout'
@@ -26,6 +27,7 @@ export function SettingsPage() {
   const blocks: SettingsBlock[] = [
     { id: 'version', icon: 'data', title: t('version'), content: <VersionSection /> },
     { id: 'refresh', icon: 'refresh', title: t('sourcesTitle'), content: <RefreshSources /> },
+    { id: 'hidden', icon: 'hide', title: t('hiddenChannels'), content: <HiddenSection /> },
     { id: 'alarm', icon: 'alarm', title: `${t('alarm')}${left(first)}`, short: t('alarm'), content: <AlarmSection /> },
     { id: 'gestures', icon: 'gesture', title: t('gestures'), content: <GestureSection /> },
     {

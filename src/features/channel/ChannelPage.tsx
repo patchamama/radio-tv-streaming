@@ -1,6 +1,8 @@
+import { useHidden } from '../../shared/catalog/hidden'
+import { HideButton } from '../../shared/catalog/HideButton'
 import { LoadMore } from '../../shared/components/LoadMore'
 import { useQuery } from '@tanstack/react-query'
-import { useState, useSyncExternalStore } from 'react'
+import { useState, useSyncExternalStore, useEffect } from 'react'
 import { useCatalog } from '../../shared/catalog/useCatalog'
 import { ItemCard } from '../../shared/components/ItemCard'
 import { Logo } from '../../shared/components/Logo'
@@ -22,6 +24,12 @@ export function ChannelPage() {
   const id = useSyncExternalStore(onHash, () => decodeURIComponent(window.location.hash.split('/')[1] ?? ''))
   const catalog = useCatalog()
   const source = catalog.data?.find((s) => s.id === id)
+  const hidden = useHidden((s) => !!s.channels[id])
+  // Hidden while open: back to the section it came from.
+  useEffect(() => {
+    const kind = catalog.all?.find((s) => s.id === id)?.kind
+    if (hidden && kind) window.location.hash = kind === 'audiobook' ? 'audiobooks' : kind
+  }, [hidden, catalog.all, id])
   if (!source) return <Status loading={catalog.isLoading} error={catalog.isError} empty />
   return <Channel key={source.id} source={source} t={t} />
 }
@@ -38,7 +46,8 @@ function Channel({ source, t }: { source: Source; t: ReturnType<typeof useT> }) 
       <div className="mb-3 flex items-center gap-3">
         <a className="btn shrink-0" href={`#${source.kind}`}>← {t(`nav.${source.kind}` as 'nav.podcast')}</a>
         <Logo src={source.logo} name={source.name} />
-        <h2 className="min-w-0 text-lg font-semibold">{source.name}{!loading && ` (${items.length})`}</h2>
+        <h2 className="min-w-0 flex-1 text-lg font-semibold">{source.name}{!loading && ` (${items.length})`}</h2>
+        <HideButton source={source} />
       </div>
       <Status loading={loading} error={false} empty={!loading && items.length === 0} />
       <ul className="cards">

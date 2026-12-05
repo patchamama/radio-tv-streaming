@@ -29,7 +29,7 @@ function described(item: Shared, edition: Source['edition']): Omit<Source, 'id'>
 export function AddSharedSource({ item }: { item: Shared }) {
   const t = useT()
   const edition = usePrefs((s) => s.edition)
-  const catalog = useCatalog().data
+  const catalog = useCatalog().all
   const addSource = useLibrary((s) => s.addSource)
   const [added, setAdded] = useState(false)
   const source = described(item, edition || 'de')

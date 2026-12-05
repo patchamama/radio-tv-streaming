@@ -19,7 +19,7 @@ export function AlarmSection() {
   const { alarms, awake, add } = useAlarm()
   const edition = usePrefs((s) => s.edition)
   const recordMinutes = usePrefs((s) => s.recordMinutes)
-  const catalog = useCatalog().data ?? []
+  const catalog = useCatalog().all ?? []
   const choices = (kind: 'radio' | 'tv') =>
     catalog
       .filter((s) => s.kind === kind && !s.noSignal)
