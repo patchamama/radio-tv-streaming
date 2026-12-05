@@ -36,13 +36,16 @@ export async function keepClip(id: string, line: Line, take: (line: Line) => Pro
   try {
     const piece = await take(line)
     if (!piece) return
-    await (await caches.open(CACHE)).put(address(id), new Response(piece.blob))
+    await writeClip(id, piece.blob)
     const words = line.words?.map((w) => ({ text: w.text, start: Math.max(0, w.start - piece.from), end: Math.max(0, w.end - piece.from) }))
     useVocabulary.getState().change(id, { clip: { type: piece.blob.type, text: line.text, words } })
   } catch (error) {
     console.warn('The sound of the word could not be kept:', error)
   }
 }
+
+export const writeClip = async (id: string, sound: Blob | ArrayBuffer) =>
+  (await caches.open(CACHE)).put(address(id), new Response(sound instanceof ArrayBuffer || !('arrayBuffer' in sound) ? sound : await sound.arrayBuffer()))
 
 export async function readClip(id: string, type: string): Promise<Blob | null> {
   const found = await (await caches.open(CACHE)).match(address(id))

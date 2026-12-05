@@ -311,7 +311,7 @@ Static web app to listen/watch information in German (plus en-GB, en-US, es-ES, 
 | T130 | vocabulary from the transcript: add words, translate, cards, learning, download | S172-S173 | inline | done (tag v2.54.0) |
 | T131 | external language model for word cards, editable prompt | S174 | inline | done (tag v2.56.0) |
 | T132 | audio piece of each word with highlight | S175 | inline | done (tag v2.57.0) |
-| T133 | vocabulary kept in a GitHub repository | S176 | inline | pending |
+| T133 | vocabulary kept in a GitHub repository | S176 | inline | done (tag v2.59.0); GitHub checked against a stand-in only |
 | T134 | one standard text conversion for every source | S177 | inline | done (tag v2.51.3) |
 | T135 | word statistics of saved transcripts with chart, audio examples and add to vocabulary | S178 | inline | done (tag v2.55.0) |
 | T136 | demo with animated GIF and audio, phone then desktop, a title card before each part, replacing the current animation | S179 | inline | pending (after T133) |

@@ -1,4 +1,5 @@
 import { useT } from '../../shared/i18n/prefs'
+import { RepoSync } from '../../shared/vocabulary/RepoSync'
 import { LlmSettings } from './LlmSettings'
 import { useVocabulary } from '../../shared/vocabulary/store'
 import { NAMES, type Pair } from '../../shared/vocabulary/words'
@@ -24,6 +25,7 @@ export function VocabularySection() {
       </div>
       <p className="mt-1 text-sm opacity-70">{t('pairNote')}</p>
       <LlmSettings />
+      <div className="mt-4"><RepoSync /></div>
     </>
   )
 }

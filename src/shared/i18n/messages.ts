@@ -2,6 +2,14 @@ export const LANGS = ['es', 'en', 'de'] as const
 export type Lang = (typeof LANGS)[number]
 
 const es = {
+  repository: "Repositorio",
+  saveToRepo: "Guardar en el repositorio",
+  saveAnyway: "Guardar de todos modos",
+  publicWarning: "Ese repositorio es público: cualquiera puede leer tus palabras, sus frases y el audio.",
+  vocabularySaved: "Vocabulario guardado: {count} palabras",
+  cannotWrite: "El token no puede escribir en ese repositorio: necesita permiso de lectura y escritura sobre su contenido.",
+  noRepoYet: "Para guardar el vocabulario en GitHub, agrega un repositorio con token en",
+  repoLocked: "Para guardar el vocabulario en GitHub, desbloquea",
   resuming: "La reproducción se detuvo sola: reanudando…",
   keepPlaying: "Reanudar si la reproducción se detiene sola",
   keepPlayingNote: "Si tú la pausas, queda en pausa. Si al pausarla con los controles del reproductor vuelve a sonar, pausa otra vez y se respeta.",
@@ -476,6 +484,14 @@ const es = {
 export type MessageKey = keyof typeof es
 
 const en: typeof es = {
+  repository: "Repository",
+  saveToRepo: "Save to the repository",
+  saveAnyway: "Save anyway",
+  publicWarning: "That repository is public: anyone can read your words, their sentences and the sound.",
+  vocabularySaved: "Vocabulary saved: {count} words",
+  cannotWrite: "The token cannot write to that repository: it needs read and write permission on its contents.",
+  noRepoYet: "To save the vocabulary on GitHub, add a repository with a token in",
+  repoLocked: "To save the vocabulary on GitHub, unlock",
   resuming: "Playback stopped by itself. Resuming…",
   keepPlaying: "Resume when playback stops by itself",
   keepPlayingNote: "When you pause it, it stays paused. Should it start again after pausing with the player’s own controls, pause once more and it is respected.",
@@ -948,6 +964,14 @@ const en: typeof es = {
 }
 
 const de: typeof es = {
+  repository: "Repository",
+  saveToRepo: "Im Repository speichern",
+  saveAnyway: "Trotzdem speichern",
+  publicWarning: "Dieses Repository ist öffentlich: jeder kann Wörter, Sätze und Ton lesen.",
+  vocabularySaved: "Wortschatz gespeichert: {count} Wörter",
+  cannotWrite: "Das Token kann in dieses Repository nicht schreiben: Es braucht Lese- und Schreibrecht für die Inhalte.",
+  noRepoYet: "Um den Wortschatz auf GitHub zu speichern, ein Repository mit Token anlegen unter",
+  repoLocked: "Um den Wortschatz auf GitHub zu speichern, entsperren:",
   resuming: "Wiedergabe von selbst gestoppt – wird fortgesetzt…",
   keepPlaying: "Fortsetzen, wenn die Wiedergabe von selbst stoppt",
   keepPlayingNote: "Selbst pausiert bleibt pausiert. Falls nach dem Pausieren über die Player-Bedienung doch wieder Ton kommt, erneut pausieren – das gilt dann.",

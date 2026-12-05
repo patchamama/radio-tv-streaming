@@ -114,6 +114,7 @@ Ideas, none of them built yet:
 
 ## Features
 
+- Vocabulary saved to a GitHub repository of yours, words and sound, merged between devices; a public repository is only written after a second confirmation
 - Playback that stops by itself is resumed: unexpected pauses, broadcasts that end, fail or stop moving are retried; a pause you ask for is respected
 - Every saved word keeps the sound of its sentence: MP3 copied out of saved recordings, or encoded from the audio just transcribed; replay with word highlighting and download
 - Word cards from an outside language model if wanted (OpenAI, Claude, or any OpenAI-compatible server such as Ollama): translation in context, the three most frequent ones, five examples and the English translation, with an editable prompt; keys stay in the encrypted vault, and the device translates when the model cannot be reached

@@ -3,6 +3,7 @@ import { normalize } from '../../shared/catalog/filter'
 import { useT } from '../../shared/i18n/prefs'
 import { alive } from '../../shared/library/store'
 import { saveFile } from '../../shared/save-file'
+import { RepoSync } from '../../shared/vocabulary/RepoSync'
 import { useVocabulary } from '../../shared/vocabulary/store'
 import { translatePending, useTranslating } from '../../shared/vocabulary/translate'
 import { NAMES } from '../../shared/vocabulary/words'
@@ -52,6 +53,7 @@ export function VocabularyPage() {
       </div>
       {percent !== null && <p role="status" className="mb-2 text-sm">{t('loadingTranslator')} {percent}%</p>}
       <p className="mb-3 text-sm"><a className="link" href="#offline/stats">{t('statsLink')}</a></p>
+      <div className="mb-3"><RepoSync /></div>
       {!entries.length && <p>{t('noWords')}</p>}
       <ul className="cards">
         {listed.map((e) => <WordCard key={e.id} entry={e} show={show} open={open === e.id} onToggle={() => setOpen(open === e.id ? null : e.id)} />)}
