@@ -1,6 +1,7 @@
 import { useQuery } from '@tanstack/react-query'
 import { useEffect, useState } from 'react'
 import { readText } from './feeds/read'
+import { cleanText } from './text'
 import type { NowPlaying } from './types'
 
 export interface Slot { title: string; start: number; end: number }
@@ -22,16 +23,16 @@ export async function fetchSlots({ type, key }: NowPlaying): Promise<Slot[]> {
   if (!res.ok) throw new Error(`HTTP ${res.status}`)
   if (type === 'wdr') {
     // WDR writes it in Latin-1, not in UTF-8.
-    const title = (await readText(res)).trim().slice(0, 200)
+    const title = cleanText(await readText(res)).trim().slice(0, 200)
     return title ? [{ title, start: 0, end: Number.MAX_SAFE_INTEGER }] : []
   }
   if (type === 'orf') {
-    return ((await res.json()) as OrfDay[]).flatMap((d) => d.broadcasts).map(({ title, start, end }) => ({ title, start, end }))
+    return (JSON.parse(await readText(res)) as OrfDay[]).flatMap((d) => d.broadcasts).map(({ title, start, end }) => ({ title: cleanText(title), start, end }))
   }
-  return ((await res.json()) as ArdGuide).channels
+  return (JSON.parse(await readText(res)) as ArdGuide).channels
     .filter((c) => c.id === key)
     .flatMap((c) => c.timeSlots.flat())
-    .map((s) => ({ title: s.coreTitle ?? s.title ?? '', start: Date.parse(s.broadcastedOn), end: Date.parse(s.broadcastEnd) }))
+    .map((s) => ({ title: cleanText(s.coreTitle ?? s.title ?? ''), start: Date.parse(s.broadcastedOn), end: Date.parse(s.broadcastEnd) }))
 }
 
 export const currentOf = (slots: Slot[], now: number): Slot | null => slots.find((s) => s.start <= now && now < s.end) ?? null

@@ -113,6 +113,7 @@ Ideas, none of them built yet:
 
 ## Features
 
+- Text from every station and publisher goes through one decoding step: byte order marks, the declared alphabet, Latin text claiming to be UTF-8, double encoding and HTML entities
 - Live radio from public broadcasters, with a persistent player
 - Live TV, news, podcasts and channel videos with dates, durations and view counts when published
 - Feed aggregation through GitHub Actions for sources without CORS
