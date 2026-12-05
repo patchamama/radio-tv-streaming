@@ -1,6 +1,7 @@
 import { usePrefs } from '../i18n/prefs'
 import type { Line, Word } from './session'
 import { intoLines } from './words'
+import { createVoices, labelWords, type Stretch, type Turn, type Voices } from './speakers'
 import { tidy } from './tidy'
 import type { Reply, Request } from './worker'
 
@@ -171,6 +172,23 @@ export function createEngine() {
     if (words.length && text === written) return { text, words }
     return { text, ...(words.length && { span: [words[0].start, words[words.length - 1].end] as const }) }
   }
+  const own = createVoices()
+  /** Tells who says each word. The text is worth having without it. */
+  const named = async (words: Word[], audio: Float32Array<ArrayBufferLike>, voices: Voices) => {
+    if (!usePrefs.getState().speakers || !words.length) return words
+    try {
+      const found = JSON.parse(await ask((id) => ({ type: 'voices', id, audio: audio as Float32Array }))) as (Stretch & { vector: number[] })[]
+      const turns = found.flatMap(({ start, end, vector }): Turn[] => {
+        const speaker = voices.name(vector, end - start)
+        return speaker === undefined ? [] : [{ start, end, speaker }]
+      })
+      return labelWords(words, turns)
+    } catch (error) {
+      if (!host) throw error
+      console.warn('The voices could not be told apart:', error)
+      return words
+    }
+  }
   return {
     load(repo: string, onProgress: (percent: number) => void) {
       const key = `${repo}:${usePrefs.getState().gpu}`
@@ -181,12 +199,12 @@ export function createEngine() {
     },
     async recognize(audio: Float32Array<ArrayBufferLike>, language: string) {
       const { text, words } = await hear(audio, language)
-      return words ? { text, words } : { text }
+      return words ? { text, words: await named(words, audio, own) } : { text }
     },
     /** The same, as lines with their own times: for sound that is written down in one go. */
-    async recognizeTimed(audio: Float32Array<ArrayBufferLike>, language: string): Promise<Line[]> {
+    async recognizeTimed(audio: Float32Array<ArrayBufferLike>, language: string, voices = own): Promise<Line[]> {
       const { text, words, span } = await hear(audio, language)
-      if (words) return intoLines(words)
+      if (words) return intoLines(await named(words, audio, voices))
       const [start, end] = span ?? [0, audio.length / 16_000]
       return text ? [{ start, end, text }] : []
     },

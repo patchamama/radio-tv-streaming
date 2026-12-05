@@ -57,7 +57,7 @@ The main feature of the app: whatever is playing can be read at the same time, a
 
 ### Models
 
-Everything runs in web workers with [Transformers.js](https://github.com/huggingface/transformers.js), on the GPU through WebGPU when there is one and on the processor (WebAssembly) otherwise. Models are downloaded from Hugging Face once and kept in the browser.
+Everything runs in web workers with [Transformers.js](https://github.com/huggingface/transformers.js), on the GPU through WebGPU when there is one and on the processor (WebAssembly) otherwise. Models are downloaded from Hugging Face once and kept in the browser. Speaker changes are found with [pyannote segmentation 3.0](https://huggingface.co/onnx-community/pyannote-segmentation-3.0) and told apart with [WeSpeaker](https://huggingface.co/onnx-community/wespeaker-voxceleb-resnet34-LM).
 
 | Purpose | Model | Download (processor / GPU) |
 |---|---|---|
@@ -90,9 +90,7 @@ Measured once on a desktop with a GPU and German news: tiny ran 9.5 times faster
 - [ ] Voice activity detection (for example Silero VAD) to cut at pauses instead of fixed lengths, so no word is split
 - [ ] Overlapping windows with agreement between two passes, to show text earlier and correct it
 - [ ] Larger distilled models (such as Whisper large v3 turbo) on desktops with enough GPU memory
-- [ ] Telling speakers apart, and skipping music
 - [ ] Spaced repetition for the saved vocabulary
-- [ ] Speaker changes in transcripts (pyannote segmentation and speaker embeddings on the device)
 - [ ] Searching all saved transcripts, and jumping to the sound from a result
 - [ ] Short summaries and headlines of a saved programme, made on the device
 - [ ] Reading the translation aloud with the device voices
@@ -118,6 +116,7 @@ Ideas, none of them built yet:
 
 ## Features
 
+- Speaker change detection on the device (pyannote segmentation 3.0 and WeSpeaker, about 8 MB): the transcript reads as a dialogue, alternating upright and italic type; on by default, can be switched off
 - Words added by hand from an empty card at the end of the vocabulary: looked up in the saved transcripts, saved with their sentence, sound and translation
 - Vocabulary download as one ZIP: JSON naming the files, CSV, the sound of each word and an .srt subtitle with the spoken word highlighted
 - Hearing a vocabulary card pauses the player until it ends, offers a stop button, and only one card sounds at a time
@@ -358,6 +357,7 @@ Every push to `main` runs the tests and publishes the site to GitHub Pages: http
 | Vocabulary ZIP download with sound and subtitles | 2.63.0 | Done |
 | New vocabulary card design | 2.64.0 | Done |
 | Words added by hand, found in saved transcripts | 2.65.0 | Done |
+| Speaker change detection and dialogue format | 2.66.0 | Done |
 
 ## Pending
 
@@ -379,7 +379,6 @@ Every push to `main` runs the tests and publishes the site to GitHub Pages: http
 - [ ] Import and export of subscriptions as OPML
 - [ ] Play queue, continue listening and sleep timer
 - [ ] Read news aloud with the device voices
-- [ ] Detect speaker changes in transcripts, on the device (segmentation and speaker models beside Whisper)
 - [ ] Export of bookmarks and notes to Anki or Markdown
 - [ ] Program guide for radio and TV
 - [ ] Notifications for new episodes of favorite shows

@@ -64,6 +64,8 @@ interface Prefs {
   textZoom: number
   /** Whether the settings around a transcript are on screen. */
   transcriptSettings: boolean
+  /** Voices are told apart and a change of voice written as dialogue. */
+  speakers: boolean
   /** The delay that was last enough on this device, in seconds. */
   syncDelay: number
   setPlayerPosition: (playerPosition: PlayerPosition) => void
@@ -80,7 +82,7 @@ const isTouchApple = () => /iPhone|iPad|iPod/.test(navigator.userAgent) || (/Mac
 
 export const usePrefs = create<Prefs>()(
   persist(
-    (set) => ({ lang: systemLanguage(), langChosen: false, model: 'base', display: 'auto', playerPosition: 'right', playerPanel: 'normal', playerInCard: false, playerSizes: {}, edition: 'de', menuExpanded: true, showEmpty: false, followTranscript: true, keepPlaying: true, gpu: true, recordMinutes: 60, syncText: true, syncDelay: 10, waitArt: true, translateTo: '', keepScreen: isTouchApple(), textZoom: 1, transcriptSettings: true, ticker: true, tickerSpeed: 'normal', setPlayerPosition: (playerPosition) => set({ playerPosition }), setDisplay: (display) => set({ display }), palette: 'grape', mode: 'system', setTheme: (theme) => set(theme), setLang: (lang) => set({ lang, langChosen: true }), setModel: (model) => set({ model }) }),
+    (set) => ({ lang: systemLanguage(), langChosen: false, model: 'base', display: 'auto', playerPosition: 'right', playerPanel: 'normal', playerInCard: false, playerSizes: {}, edition: 'de', menuExpanded: true, showEmpty: false, followTranscript: true, keepPlaying: true, gpu: true, recordMinutes: 60, syncText: true, syncDelay: 10, waitArt: true, translateTo: '', keepScreen: isTouchApple(), textZoom: 1, transcriptSettings: true, speakers: true, ticker: true, tickerSpeed: 'normal', setPlayerPosition: (playerPosition) => set({ playerPosition }), setDisplay: (display) => set({ display }), palette: 'grape', mode: 'system', setTheme: (theme) => set(theme), setLang: (lang) => set({ lang, langChosen: true }), setModel: (model) => set({ model }) }),
     {
       name: 'rg-prefs',
       version: 4,

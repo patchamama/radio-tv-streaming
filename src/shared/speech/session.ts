@@ -11,6 +11,8 @@ export interface Word {
   start: number
   end: number
   text: string
+  /** Who says it, numbered by order of appearance, where voices were told apart. */
+  speaker?: number
 }
 
 export interface Line {
@@ -57,7 +59,7 @@ export async function transcribe(chunks: AsyncIterable<Chunk>, { recognize, posi
     const text = heard.text.trim()
     const within = (at: number) => Math.min(end, start + at)
     if (text) {
-      const line = { start, end, text, ...(heard.translation && { translation: heard.translation }), ...(heard.words && { words: heard.words.map((w) => ({ text: w.text, start: within(w.start), end: within(w.end) })) }) }
+      const line = { start, end, text, ...(heard.translation && { translation: heard.translation }), ...(heard.words && { words: heard.words.map((w) => ({ ...w, start: within(w.start), end: within(w.end) })) }) }
       rememberSound(line, audio)
       onLine(line)
     }

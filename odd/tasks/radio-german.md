@@ -340,7 +340,7 @@ Static web app to listen/watch information in German (plus en-GB, en-US, es-ES, 
 | T140 | vocabulary card sound | S185 | inline | done (tag v2.62.0) |
 | T141 | vocabulary ZIP download | S186 | inline | done (tag v2.63.0) |
 | T142 | vocabulary card redesign | S187 | inline | done (tag v2.64.0) |
-| T143 | speaker change detection and dialogue view | S188 | inline | pending |
+| T143 | speaker change detection and dialogue view | S188 | inline | done (tag v2.66.0); verified with a synthetic two-voice German dialogue in headless Chromium |
 | T144 | CodeGraph update | S189 | inline | done: 1.6.2 to 1.6.7, project indexed (.codegraph ignored by git) |
 | T145 | empty card to add a word by hand, found in transcripts | S190 | inline | done (tag v2.65.0) |
 

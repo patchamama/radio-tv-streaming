@@ -5,6 +5,7 @@ import { ProgressBar } from '../speech/ProgressBar'
 import { usePrefs, useT } from '../i18n/prefs'
 import { playerElement } from '../player/element'
 import { usePlayer } from '../player/store'
+import { useDialogue } from '../speech/useDialogue'
 import { Spoken } from '../speech/Spoken'
 import { useSpoken } from '../speech/useSpoken'
 import { fitInPlayer } from '../speech/fit'
@@ -37,6 +38,7 @@ export function SavedTranscript({ id }: { id: string }) {
   const zoom = usePrefs((s) => s.textZoom)
   const settings = usePrefs((s) => s.transcriptSettings)
   const place = useCallback(() => playerElement.current?.currentTime ?? null, [])
+  const dialogue = useDialogue(lines)
   const spokenAt = useSpoken(lines, here === null ? null : place)
   const current = spokenAt ? spokenAt[0] : here === null ? -1 : currentLine(lines, here)
   useEffect(() => {
@@ -82,7 +84,7 @@ export function SavedTranscript({ id }: { id: string }) {
                 usePrefs.setState({ followTranscript: false })
                 usePlayer.getState().play(recordingTrack(recording), Math.floor(l.start))
               }}>{formatTime(l.start)}</button>
-              <Spoken line={l} lang={recording.language} word={spokenAt?.[0] === i ? spokenAt[1] : -1} ahead={!!spokenAt && i > spokenAt[0]} />
+              <Spoken {...(dialogue && { before: dialogue[i] })} line={l} lang={recording.language} word={spokenAt?.[0] === i ? spokenAt[1] : -1} ahead={!!spokenAt && i > spokenAt[0]} />
             </li>
           ))}
         </ol>

@@ -31,6 +31,7 @@ import { createDelay, MARGIN, nextDelay, SHORTEST, type Delay } from './delay'
 import { holdForText } from './hold'
 import { createRelay, type Relay } from './relay'
 import { DelayNow, SoundStartsIn } from './SoundDelay'
+import { useDialogue } from '../../shared/speech/useDialogue'
 import { Spoken } from '../../shared/speech/Spoken'
 import { useSpoken } from '../../shared/speech/useSpoken'
 import { saveText } from '../../shared/speech/save'
@@ -155,6 +156,7 @@ export function TranscriptPanel({ track }: { track: Track }) {
   const spokenAt = useSpoken(lines, followable ? place : null)
   const karaoke = followable && !back.where && !whole
   const visible = whole || karaoke ? lines : shownLines(lines, count)
+  const dialogue = useDialogue(visible)
   const current = spokenAt ? spokenAt[0] : back.where === 'replay' ? currentLine(visible, back.at) : whole || back.where === 'video' ? heard : karaoke ? -1 : visible.length - 1
   const follow = usePrefs((s) => s.followTranscript)
   /** Writing goes on at the end; hearing something earlier goes on around that line. */
@@ -576,7 +578,7 @@ export function TranscriptPanel({ track }: { track: Track }) {
                 carryOn.current?.()
                 back.to(l.start)
               }}>{formatTime(l.start)}</button>
-              <Spoken line={l} lang={language} word={spokenAt?.[0] === i ? spokenAt[1] : -1} ahead={!!spokenAt && i > spokenAt[0]} />
+              <Spoken {...(dialogue && { before: dialogue[i] })} line={l} lang={language} word={spokenAt?.[0] === i ? spokenAt[1] : -1} ahead={!!spokenAt && i > spokenAt[0]} />
             </li>
           ))}
         </ol>

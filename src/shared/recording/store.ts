@@ -5,6 +5,7 @@ import { persist } from 'zustand/middleware'
 import { usePrefs } from '../i18n/prefs'
 import { MODELS } from '../models'
 import { createEngine, modelKept } from '../speech/engine'
+import { createVoices, type Voices } from '../speech/speakers'
 import type { Line } from '../speech/session'
 import { fileChunks } from '../speech/sources'
 import type { Track } from '../types'
@@ -117,6 +118,10 @@ export const useRecordings = create<State>()(
         }
       }
 
+      /** The voices met in each recording, so that its parts number them alike. */
+      const met = new Map<string, Voices>()
+      const voicesOf = (id: string) => met.get(id) ?? met.set(id, createVoices()).get(id)!
+
       /** One model at a time writes down every recording, as fast as the device allows. */
       const write = async () => {
         if (writing) return
@@ -143,7 +148,7 @@ export const useRecordings = create<State>()(
             for await (const chunk of fileChunks(await getPiece(next.id, next.written))) {
               end = chunk.end
               if (chunk.audio.every((v) => Math.abs(v) < 0.005)) continue
-              for (const l of await engine.recognizeTimed(chunk.audio, next.language)) {
+              for (const l of await engine.recognizeTimed(chunk.audio, next.language, voicesOf(next.id))) {
                 const text = l.text.trim()
                 if (text) added.push(shift({ ...l, text }, from + chunk.start))
               }

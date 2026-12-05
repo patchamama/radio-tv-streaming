@@ -2,6 +2,8 @@ export const LANGS = ['es', 'en', 'de'] as const
 export type Lang = (typeof LANGS)[number]
 
 const es = {
+  tellSpeakers: "Detectar cambio de hablante",
+  tellSpeakersNote: "La transcripción se escribe como diálogo, alternando letra normal y cursiva. Descarga la primera vez dos modelos pequeños (unos 8 MB).",
   addByHand: "Agregar una palabra",
   wordToAdd: "Palabra para agregar",
   wordLanguage: "Idioma de la palabra",
@@ -513,6 +515,8 @@ const es = {
 export type MessageKey = keyof typeof es
 
 const en: typeof es = {
+  tellSpeakers: "Tell speakers apart",
+  tellSpeakersNote: "The transcript is written as dialogue, alternating upright and italic type. Two small models (about 8 MB) are downloaded the first time.",
   addByHand: "Add a word",
   wordToAdd: "Word to add",
   wordLanguage: "Language of the word",
@@ -1022,6 +1026,8 @@ const en: typeof es = {
 }
 
 const de: typeof es = {
+  tellSpeakers: "Sprecherwechsel erkennen",
+  tellSpeakersNote: "Das Transkript wird als Dialog geschrieben, abwechselnd normal und kursiv. Beim ersten Mal werden zwei kleine Modelle (etwa 8 MB) geladen.",
   addByHand: "Wort hinzufügen",
   wordToAdd: "Neues Wort",
   wordLanguage: "Sprache des Wortes",
