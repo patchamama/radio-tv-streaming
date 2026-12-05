@@ -114,6 +114,7 @@ Ideas, none of them built yet:
 
 ## Features
 
+- All headlines window from the moving ticker: search, summary on unfold, keyboard navigation, link to the article
 - Vocabulary review and learn modes, sound with highlighted words on every card, one-card refresh and improve-all with a language model
 - Transcripts write a repeated line once and translate sentence by sentence
 - Vocabulary saved to a GitHub repository of yours, words and sound, merged between devices; a public repository is only written after a second confirmation

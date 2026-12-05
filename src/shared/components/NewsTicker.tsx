@@ -4,6 +4,7 @@ import { useCatalog } from '../catalog/useCatalog'
 import { useFeeds } from '../feeds/useFeeds'
 import { usePrefs, useT } from '../i18n/prefs'
 import type { FeedItem, Track } from '../types'
+import { AllHeadlines } from './AllHeadlines'
 import { Icon } from './Icon'
 
 /** Pixels per second of each choice. */
@@ -21,6 +22,7 @@ function Headlines({ track }: { track: Track }) {
   const chosen = usePrefs((s) => s.edition)
   const speed = SPEED[usePrefs((s) => s.tickerSpeed)]
   const [paused, setPaused] = useState(false)
+  const [reading, setReading] = useState(false)
   const [note, setNote] = useState<Note | null>(null)
   const [opened, setOpened] = useState<(FeedItem & Place) | null>(null)
   /** What the last press came from: a finger cannot rest above a headline, so its first touch only shows it. */
@@ -38,11 +40,12 @@ function Headlines({ track }: { track: Track }) {
   const catalog = useCatalog().data ?? []
   const edition = catalog.find((s) => s.url === track.url || s.id === track.id)?.edition ?? (chosen || 'de')
   const { items } = useFeeds(catalog.filter((s) => s.kind === 'news' && s.edition === edition))
-  const latest = [...new Map(items.map((i) => [i.title, i])).values()].slice(0, HEADLINES)
+  const all = [...new Map(items.map((i) => [i.title, i])).values()]
+  const latest = all.slice(0, HEADLINES)
   if (!latest.length) return null
   const lines = [latest.filter((_, n) => n % 2 === 0), latest.filter((_, n) => n % 2 === 1)].filter((line) => line.length)
   return (
-    <div role="group" aria-label={t('headlines')} className={`ticker flex w-full items-center gap-2${paused || opened ? ' ticker-paused' : ''}`}>
+    <div role="group" aria-label={t('headlines')} className={`ticker relative flex w-full items-center gap-2${paused || opened || reading ? ' ticker-paused' : ''}`}>
       <div className="min-w-0 flex-1 text-sm">
         {lines.map((line, n) => (
           <Line key={n} show={show} items={line} first={n * 2} seconds={(Math.max(60, line.reduce((sum, i) => sum + i.title.length + 4, 0)) * CHARACTER) / speed} />
@@ -51,6 +54,7 @@ function Headlines({ track }: { track: Track }) {
       <button type="button" className="btn ticker-pause shrink-0" aria-pressed={paused} aria-label={t('pauseHeadlines')} title={t('pauseHeadlines')} onClick={() => setPaused(!paused)}>
         <Icon name={paused ? 'play' : 'pause'} />
       </button>
+      <AllHeadlines items={all} sources={catalog} onOpen={setReading} />
       {note && !opened && createPortal(<p role="tooltip" className="ticker-note" style={place(note)}>{note.title}</p>, document.body)}
       {opened && createPortal(
         <div role="dialog" aria-label={t('headlines')} className="ticker-window-note" style={place(opened)}>

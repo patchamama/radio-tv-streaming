@@ -2,6 +2,9 @@ export const LANGS = ['es', 'en', 'de'] as const
 export type Lang = (typeof LANGS)[number]
 
 const es = {
+  allHeadlines: "Todos los titulares",
+  openNews: "Abrir la noticia",
+  noSummary: "Esta noticia no trae resumen.",
   stopImproving: "Detener",
   studyMode: "Modo",
   review: "Repasar",
@@ -493,6 +496,9 @@ const es = {
 export type MessageKey = keyof typeof es
 
 const en: typeof es = {
+  allHeadlines: "All headlines",
+  openNews: "Open the news",
+  noSummary: "This news brings no summary.",
   stopImproving: "Stop",
   studyMode: "Mode",
   review: "Review",
@@ -982,6 +988,9 @@ const en: typeof es = {
 }
 
 const de: typeof es = {
+  allHeadlines: "Alle Schlagzeilen",
+  openNews: "Meldung öffnen",
+  noSummary: "Diese Meldung hat keine Zusammenfassung.",
   stopImproving: "Stoppen",
   studyMode: "Modus",
   review: "Wiederholen",
