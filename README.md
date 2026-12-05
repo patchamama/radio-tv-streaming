@@ -37,6 +37,80 @@ The Android and iPhone packages open the published web app. The desktop apps bun
 ![TanStack Query](https://img.shields.io/badge/TanStack_Query-5-FF4154?logo=reactquery&logoColor=white)
 ![Vitest](https://img.shields.io/badge/Vitest-5-6E9F18?logo=vitest&logoColor=white)
 
+## Transcription on the device
+
+The main feature of the app: whatever is playing can be read at the same time, and translated, without the audio ever leaving the device.
+
+- Words appear with their own times and the word being said is highlighted, live and in saved recordings
+- The sound is delayed so the text is ready before it is heard; a coloured reserve shows how far ahead the text is (green: room to spare, yellow: running low, red: the text may arrive late)
+- The language spoken is taken from the station (German, English, Spanish or Portuguese) and can be changed by hand
+- Translation into another of those languages under each line, in smaller italics
+- The transcript goes on when the station is changed
+- Going to a moment of the transcript jumps there and stops following the last line
+- Saving with transcript: sound and text kept together, also on schedule
+- Saved recordings can be downloaded as audio, `.srt` subtitles, highlighted words for VLC, or `.mp4` with the channel cover
+- A model test measures speed and text quality on the device and picks a model; a smaller one takes over when the chosen one cannot keep up
+
+### Models
+
+Everything runs in web workers with [Transformers.js](https://github.com/huggingface/transformers.js), on the GPU through WebGPU when there is one and on the processor (WebAssembly) otherwise. Models are downloaded from Hugging Face once and kept in the browser.
+
+| Purpose | Model | Download (processor / GPU) |
+|---|---|---|
+| Transcription, lightest | `onnx-community/whisper-tiny_timestamped` | about 40 / 118 MB |
+| Transcription, middle | `onnx-community/whisper-base_timestamped` | about 76 / 205 MB |
+| Transcription, most accurate | `onnx-community/whisper-small_timestamped` | about 248 / 585 MB |
+| Translation between German, English and Spanish | `Xenova/opus-mt-{from}-{to}` | about 110 MB per pair |
+| Translation from and into Portuguese | `Xenova/opus-mt-ROMANCE-en`, `Xenova/opus-mt-en-ROMANCE` | about 110 MB each, through English |
+
+Measured once on a desktop with a GPU and German news: tiny ran 9.5 times faster than the sound (78 % of the words as the largest model wrote them), base 7.4 times (90 %), small 4.2 times (reference). Phones are much slower: run the test in the settings.
+
+### Algorithms
+
+| Step | How it works |
+|---|---|
+| Reading the sound | The player's own output is captured; where the browser cannot (Safari, files), the address is read over a second connection |
+| Cutting | MP3 and AAC are split at frame boundaries without re-encoding: 10 s pieces live, about 29 s for whole files and recordings; each is decoded to mono 16 kHz |
+| Silence | Pieces without any signal are skipped, so the model is not asked to invent text |
+| Word times | Whisper is asked for word timestamps; words are gathered into lines at sentence ends, pauses longer than 1.5 s or 14 words |
+| Stuck model | Runs of repeated words, letters or punctuation are replaced by three dots |
+| Sound delay | A delay line (Web Audio) starts the sound late; when a line arrives after its sound, the delay grows by the shortfall plus a margin, up to 60 s |
+| Holding instead of delaying | Recordings and hls.js television pause until the text is far enough ahead |
+| Keeping up | Slow pieces and a reserve that keeps running out switch to the next smaller model; a slow broadcast alone does not |
+| Choosing a model | Each model writes the same 20 s sample; quality is one minus the word error rate against the largest model, and the best text at twice real time or faster wins |
+| Memory on phones | Lighter weights, one model on the GPU at a time, and a fallback to the processor if trying the GPU closed the page |
+| Translation | Each finished line goes through a Marian (opus-mt) model on the processor, leaving the GPU to Whisper, which meanwhile uses the next smaller size |
+
+### Ideas for transcription
+
+- [ ] Voice activity detection (for example Silero VAD) to cut at pauses instead of fixed lengths, so no word is split
+- [ ] Overlapping windows with agreement between two passes, to show text earlier and correct it
+- [ ] Larger distilled models (such as Whisper large v3 turbo) on desktops with enough GPU memory
+- [ ] Telling speakers apart, and skipping music
+- [ ] Touching a word to look it up and keep it for vocabulary practice, with export to Anki
+- [ ] Searching all saved transcripts, and jumping to the sound from a result
+- [ ] Short summaries and headlines of a saved programme, made on the device
+- [ ] Reading the translation aloud with the device voices
+- [ ] Subtitles embedded in the downloaded video
+
+## Keeping the alarm and recordings alive
+
+A web app is suspended by the system when it is neither seen nor heard. What the app does today:
+
+- Night mode plays almost silent sound until the alarm hour, so it can sound behind a locked screen
+- It starts by itself while something is saved, and for waiting alarms while the phone is plugged in; a low battery ends it
+- The screen is kept on while transcribing or saving where the browser offers a wake lock (on by default on iPhone and iPad)
+- An interrupted night mode is retried and warns with a notification
+
+Ideas, none of them built yet:
+
+- [ ] A native wrapper (Capacitor) with the system alarm and background audio permissions: the only dependable way on iPhone and iPad
+- [ ] An Android app of its own using AlarmManager and a foreground service, in place of the web wrapper
+- [ ] Web Push from a small server or a scheduled workflow at the alarm hour: it notifies, but cannot start sound by itself
+- [ ] A calendar file (`.ics`) for each alarm, so the system calendar reminds with a link that opens the station
+- [ ] Opening the app at a set time through iOS Shortcuts automations
+- [ ] An installable desktop alarm that wakes the computer from sleep
+
 ## Features
 
 - Live radio from public broadcasters, with a persistent player
@@ -78,7 +152,7 @@ The Android and iPhone packages open the published web app. The desktop apps bun
   - Pausing, going back or closing a broadcast being transcribed goes on saving it in the background
   - Saved recordings have their own colour, play with the text in step, and are listed with the offline copies
 - Beside a wide player, a narrow page lays out its menu as on a phone
-- While transcribing, the sound is delayed so the text arrives in time, and the delay grows by itself until it keeps up; recordings wait for their text instead. The delay is shown on screen and can be lengthened by hand
+- While transcribing, the sound is delayed so the text arrives in time, and the delay grows by itself until it keeps up; recordings wait for their text instead. The delay is shown on screen
 - Transcripts and subtitles can be enlarged, and the settings around a transcript folded away
 - One loaded transcription model serves every station, also while another one is saved in the background
 - Night mode starts by itself for a waiting alarm only while the phone is plugged in (can be switched off)
@@ -137,6 +211,9 @@ The Android and iPhone packages open the published web app. The desktop apps bun
 - The card of what is playing is highlighted and labelled
 - Importing skips sources, favorites and bookmarks that are already there
 - Interface in Spanish, English and German
+- Portuguese editions (Portugal and Brazil), and podcasts about martial arts and music history in several languages
+- After an update, what is new since the former version is shown; Settings keeps the whole history of changes
+- A drawing keeps company during long waits (can be switched off)
 - Source catalog filtered by edition, category and CEFR level
 
 ## Getting started
@@ -266,7 +343,7 @@ Every push to `main` runs the tests and publishes the site to GitHub Pages: http
 - [ ] Play queue, continue listening and sleep timer
 - [ ] Read news aloud with the device voices
 - [ ] Lock screen and headset controls (Media Session)
-- [ ] Translation of transcripts and click-to-look-up vocabulary
+- [ ] Click-to-look-up vocabulary in transcripts
 - [ ] Export of bookmarks and notes to Anki or Markdown
 - [ ] Program guide for radio and TV
 - [ ] Notifications for new episodes of favorite shows
@@ -287,6 +364,8 @@ Every push to `main` runs the tests and publishes the site to GitHub Pages: http
 - Capturing the player or reading a file needs a source that allows CORS; otherwise use the microphone input.
 - Safari and iOS capture player audio differently from Chrome and still need testing on real devices.
 - The model is downloaded from Hugging Face on first use and cached for offline use afterwards.
+- Translation is made line by line without context, and into or from Portuguese through English: expect mistakes with names and long sentences.
+- The `.mp4` download needs WebCodecs with an H.264 encoder (Chromium, recent Safari); the audio is copied into it as received. Audio and subtitles download everywhere.
 - Play counts appear only where the source publishes them (YouTube, archive.org, radio-browser).
 - Feeds you add yourself work only if their server allows CORS.
 - Live streams need a connection; offline mode covers saved data and downloaded episodes.

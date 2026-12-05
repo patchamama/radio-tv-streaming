@@ -10,6 +10,7 @@ export interface Change {
  * Versions before 2.30.0 were only written down in English.
  */
 export const CHANGES: Change[] = [
+  { version: '2.51.1', es: 'Documentación ampliada sobre la transcripción, sus modelos y algoritmos, y sobre cómo mantener la alarma.', en: 'More documentation about transcription, its models and algorithms, and about keeping the alarm alive.', de: 'Ausführlichere Dokumentation zur Transkription, ihren Modellen und Verfahren und dazu, wie der Wecker wach bleibt.' },
   { version: '2.51.0', es: 'Lo guardado se puede descargar: audio, subtítulos .srt, palabras resaltadas para VLC y vídeo .mp4 con la portada del canal.', en: 'Recordings can be downloaded: audio, .srt subtitles, highlighted words for VLC and an .mp4 video with the channel cover.', de: 'Aufnahmen lassen sich herunterladen: Audio, .srt-Untertitel, hervorgehobene Wörter für VLC und ein .mp4-Video mit Titelbild des Senders.' },
   { version: '2.50.1', es: 'Al saltar a un momento de la transcripción se desactiva «Seguir la última línea».', en: 'Going to a moment of the transcript turns "Follow the last line" off.', de: 'Ein Sprung zu einer Stelle im Transkript schaltet „Der letzten Zeile folgen“ aus.' },
   { version: '2.50.0', es: 'Traducción de la transcripción a otro idioma, hecha en el equipo, bajo cada línea en cursiva.', en: 'Translation of the transcript into another language, made on the device, under each line in italics.', de: 'Übersetzung des Transkripts in eine andere Sprache, auf dem Gerät erstellt, kursiv unter jeder Zeile.' },
