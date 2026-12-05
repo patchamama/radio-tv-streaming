@@ -18,6 +18,7 @@ import { LivePage } from './features/live/LivePage'
 import { ChannelPage } from './features/channel/ChannelPage'
 import { watchAutoSave } from './shared/offline/saved'
 import { NightBadge } from './shared/alarm/NightBadge'
+import { CarryOnNotice } from './shared/player/CarryOnNotice'
 import { AlarmWatch } from './shared/alarm/AlarmWatch'
 import { runAction } from './shared/gestures/actions'
 import { useGestures } from './shared/gestures/store'
@@ -188,6 +189,7 @@ function Shell() {
         {t('skip')}
       </a>
       <OfflineNotice />
+      <CarryOnNotice />
       <AlarmWatch />
       <WhatsNew returning={RETURNING} />
       <NarrowContext value={narrow}>

@@ -1,3 +1,5 @@
+import { rememberPlaying } from './player/carry-on'
+
 /** Is `candidate` a later version than `current`? Anything that is not x.y.z never is. */
 export function isNewer(candidate: string, current: string): boolean {
   if (!/^\d+\.\d+\.\d+$/.test(candidate)) return false
@@ -33,6 +35,7 @@ export async function applyUpdate(): Promise<void> {
       })
     }
   } finally {
+    rememberPlaying()
     window.location.reload()
   }
 }

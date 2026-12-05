@@ -466,3 +466,7 @@ section:has(#player-options.flex .transcript) .ticker { display: none; }
 .dark .voice-5 { color: #5eead4; }
 .dark .voice-6 { color: #f9a8d4; }
 .dark .voice-7 { color: #93c5fd; }
+
+/* Asked for only when the browser would not let the sound start by itself. */
+.carry-on { position: fixed; inset: auto 0 45% 0; z-index: 40; display: flex; justify-content: center; padding: 0 1rem; pointer-events: none; }
+.carry-on > button { pointer-events: auto; box-shadow: 0 0.75rem 2rem rgb(0 0 0 / 0.35); }
