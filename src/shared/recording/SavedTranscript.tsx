@@ -74,7 +74,11 @@ export function SavedTranscript({ id }: { id: string }) {
         <ol ref={list} className="transcript" style={zoomStyle(zoom)}>
           {lines.map((l, i) => (
             <li key={`${l.start}-${i}`} aria-current={i === current ? 'true' : undefined} className="flex gap-2">
-              <button className="link shrink-0 self-start whitespace-nowrap" onClick={() => usePlayer.getState().play(recordingTrack(recording), Math.floor(l.start))}>{formatTime(l.start)}</button>
+              <button className="link shrink-0 self-start whitespace-nowrap" onClick={() => {
+                // Going to a moment means reading on from there.
+                usePrefs.setState({ followTranscript: false })
+                usePlayer.getState().play(recordingTrack(recording), Math.floor(l.start))
+              }}>{formatTime(l.start)}</button>
               <Spoken line={l} lang={recording.language} word={spokenAt?.[0] === i ? spokenAt[1] : -1} ahead={!!spokenAt && i > spokenAt[0]} />
             </li>
           ))}

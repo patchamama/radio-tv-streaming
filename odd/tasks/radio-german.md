@@ -169,6 +169,7 @@ Static web app to listen/watch information in German (plus en-GB, en-US, es-ES, 
 - S165: "poner en settings opción de mostrar historial de mejoras" (T125)
 - S166: "en update mejor mostrar la última versión disponible con un icono que muestre actualizar" (T125)
 - S167: "junto a los botones siempre visibles de play, grabar,... poner botón de transcribir" (T125)
+- S168: "si se selecciona en la transcripción un tiempo determinado para saltar a esa posición, deseo que se desactive la opción "Seguir la última línea" para poder seguir en ese orden."
 - S9: app version shown in the frontend banner and matching git tag `vX.Y.Z`; no `.claude/` in commits; no AI co-author.
 
 ## Tasks
@@ -291,6 +292,7 @@ Static web app to listen/watch information in German (plus en-GB, en-US, es-ES, 
 | T123 | README: features, transcription ideas, models, algorithms, alarm ideas (after v2.49.0) | S160 | inline | pending |
 | T124 | Portuguese editions, new news, radio and podcast sources, transcription in en, es, pt | S161-S162 | inline | done (tag v2.49.0) |
 | T125 | v2.48.0 what is new after an update, with a change list per version | S164-S167 | inline | done (tag v2.48.0) |
+| T126 | follow off when a time of the transcript is chosen | S168 | inline | done (tag v2.50.1) |
 | T1 | v0.1.0 skeleton, i18n, banner, catalog, live radio, player | S1,S3,S9 | inline | done 31e3826 (RED/GREEN, v0.1.0) |
 | T2 | v0.2.0 aggregator, news, podcasts, filters | S1,S3,S4 | inline | done (tag v0.2.0) |
 | T3 | v0.3.0 live TV, YouTube views, unified search | S1,S8 | inline | done 469d73f (tag v0.3.0) |
@@ -393,3 +395,4 @@ Static web app to listen/watch information in German (plus en-GB, en-US, es-ES, 
 - L89 (2026-12-05): "poner en settings opción de mostrar historial de mejoras"
 - L90 (2026-12-05): "en update mejor mostrar la última versión disponible con un icono que muestre actualizar"
 - L91 (2026-12-05): "junto a los botones siempre visibles de play, grabar,... poner botón de transcribir"
+- L92 (2026-12-05): "si se selecciona en la transcripción un tiempo determinado para saltar a esa posición, deseo que se desactive la opción "Seguir la última línea" para poder seguir en ese orden." RED: jump.test 2 failed without the change; GREEN with it.

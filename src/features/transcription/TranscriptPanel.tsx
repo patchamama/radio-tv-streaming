@@ -561,6 +561,8 @@ export function TranscriptPanel({ track }: { track: Track }) {
           {visible.map((l, i) => (
             <li key={`${l.start}-${i}`} aria-current={i === current ? 'true' : undefined} className="flex gap-2">
               <button className="link shrink-0 self-start whitespace-nowrap" onClick={() => {
+                // Going to a moment means reading on from there, not being taken back to the end.
+                usePrefs.setState({ followTranscript: false })
                 if (!track.live) return usePlayer.getState().play(track, Math.floor(l.start))
                 carryOn.current?.()
                 back.to(l.start)
