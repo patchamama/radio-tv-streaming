@@ -1,3 +1,4 @@
+import { rememberSound } from './heard-sound'
 export interface Chunk {
   audio: Float32Array<ArrayBufferLike>
   start: number
@@ -55,7 +56,11 @@ export async function transcribe(chunks: AsyncIterable<Chunk>, { recognize, posi
     if (signal.aborted) return
     const text = heard.text.trim()
     const within = (at: number) => Math.min(end, start + at)
-    if (text) onLine({ start, end, text, ...(heard.translation && { translation: heard.translation }), ...(heard.words && { words: heard.words.map((w) => ({ text: w.text, start: within(w.start), end: within(w.end) })) }) })
+    if (text) {
+      const line = { start, end, text, ...(heard.translation && { translation: heard.translation }), ...(heard.words && { words: heard.words.map((w) => ({ text: w.text, start: within(w.start), end: within(w.end) })) }) }
+      rememberSound(line, audio)
+      onLine(line)
+    }
     onUpTo?.(end)
   }
 }

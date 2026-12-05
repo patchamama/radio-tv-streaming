@@ -114,6 +114,7 @@ Ideas, none of them built yet:
 
 ## Features
 
+- Every saved word keeps the sound of its sentence: MP3 copied out of saved recordings, or encoded from the audio just transcribed; replay with word highlighting and download
 - Word cards from an outside language model if wanted (OpenAI, Claude, or any OpenAI-compatible server such as Ollama): translation in context, the three most frequent ones, five examples and the English translation, with an editable prompt; keys stay in the encrypted vault, and the device translates when the model cannot be reached
 - Word statistics for saved transcripts: most used words without articles, prepositions or fillers (German, English, Spanish, Portuguese), as bars or slices, with each occurrence playable and addable to the vocabulary
 - Vocabulary from transcripts: touch or select a word to keep it with its sentence and source, translated on the device between two chosen languages; cards, a learning mode that shows one language, and CSV or JSON download

@@ -6,6 +6,7 @@ import { useLlm } from '../../shared/llm/config'
 import { useVocabulary, type Entry } from '../../shared/vocabulary/store'
 import { askModel, retry } from '../../shared/vocabulary/translate'
 import { NAMES } from '../../shared/vocabulary/words'
+import { Clip } from './Clip'
 
 /** The sentence with the word marked where it stands. */
 function Marked({ line, word }: { line: string; word: string }): ReactNode {
@@ -43,6 +44,7 @@ export function WordCard({ entry: e, show, open, onToggle }: { entry: Entry; sho
           </label>
           <p lang={e.lang} className="text-base"><Marked line={e.line} word={e.word} /></p>
           {e.lineTranslation && <p lang={e.into} className="italic opacity-80">{e.lineTranslation}</p>}
+          {e.clip && <Clip entry={e} clip={e.clip} />}
           {e.details && (
             <>
               <dl className="word-details">

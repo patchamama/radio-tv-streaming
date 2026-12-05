@@ -7,6 +7,7 @@ import { recordedSound } from '../../shared/recording/files'
 import type { Recording } from '../../shared/recording/store'
 import type { Line } from '../../shared/speech/session'
 import { useSpoken } from '../../shared/speech/useSpoken'
+import { keepClip, pieceOfRecording } from '../../shared/vocabulary/clips'
 import { useVocabulary } from '../../shared/vocabulary/store'
 import { translatePending } from '../../shared/vocabulary/translate'
 import { keyOf, WORD, type WordCount } from './word-stats'
@@ -85,6 +86,7 @@ export function Examples({ recording: r, lines, found }: { recording: Recording;
     if (!id) return
     setAdded(found.key)
     void translatePending()
+    void keepClip(id, line, pieceOfRecording(r))
   }
 
   return (

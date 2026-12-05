@@ -2,6 +2,9 @@ export const LANGS = ['es', 'en', 'de'] as const
 export type Lang = (typeof LANGS)[number]
 
 const es = {
+  hearIt: "Escucharlo",
+  downloadSound: "Descargar el sonido",
+  soundGone: "El sonido de esta palabra ya no está en este navegador.",
   languageModel: "Modelo de lenguaje",
   onDeviceOnly: "Ninguno: traducir en el equipo",
   compatibleServer: "Compatible con OpenAI (Ollama u otro)",
@@ -470,6 +473,9 @@ const es = {
 export type MessageKey = keyof typeof es
 
 const en: typeof es = {
+  hearIt: "Hear it",
+  downloadSound: "Download the sound",
+  soundGone: "The sound of this word is no longer in this browser.",
   languageModel: "Language model",
   onDeviceOnly: "None: translate on the device",
   compatibleServer: "OpenAI compatible (Ollama or other)",
@@ -936,6 +942,9 @@ const en: typeof es = {
 }
 
 const de: typeof es = {
+  hearIt: "Anhören",
+  downloadSound: "Ton herunterladen",
+  soundGone: "Der Ton zu diesem Wort ist in diesem Browser nicht mehr vorhanden.",
   languageModel: "Sprachmodell",
   onDeviceOnly: "Keines: auf dem Gerät übersetzen",
   compatibleServer: "OpenAI-kompatibel (Ollama u. a.)",

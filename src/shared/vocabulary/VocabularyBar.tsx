@@ -2,6 +2,7 @@ import { useEffect, useRef, useState, type RefObject } from 'react'
 import { useT } from '../i18n/prefs'
 import type { Line } from '../speech/session'
 import type { Track } from '../types'
+import { keepClip, pieceHeard, type Piece } from './clips'
 import { usePicking, useVocabulary } from './store'
 import { translatePending, useTranslating } from './translate'
 import { cleanWord } from './words'
@@ -15,29 +16,32 @@ interface Props {
   lines: Line[]
   language: string
   track: Track
+  /** Where the sound of a line is taken from; as just heard, if not said. */
+  take?: (line: Line) => Promise<Piece | null>
 }
 
 /** Turns the vocabulary mode on, and keeps what is then touched or selected in the transcript. */
-export function VocabularyBar({ list, lines, language, track }: Props) {
+export function VocabularyBar({ list, lines, language, track, take = pieceHeard }: Props) {
   const t = useT()
   const on = usePicking((s) => s.on)
   const [selected, setSelected] = useState<{ word: string; line: Line } | null>(null)
   const [last, setLast] = useState<string | null>(null)
   const entry = useVocabulary((s) => (last ? s.words[last] : undefined))
   const percent = useTranslating((s) => s.percent)
-  const latest = useRef({ lines, language, track })
+  const latest = useRef({ lines, language, track, take })
   useEffect(() => {
-    latest.current = { lines, language, track }
+    latest.current = { lines, language, track, take }
   })
 
   const keep = (word: string, line: Line) => {
-    const { language, track } = latest.current
+    const { language, track, take } = latest.current
     const web = /^https?:/i.test(track.url) && !track.url.includes('.invalid/')
     const id = useVocabulary.getState().add({ word, lang: language, line: line.text, start: line.start, source: { title: track.title, channel: track.channel ?? track.id, ...(web && { url: track.page && typeof track.page === 'string' ? track.page : track.url }) } })
     if (!id) return
     setLast(id)
     setSelected(null)
     void translatePending()
+    void keepClip(id, line, take)
   }
   const kept = useRef(keep)
   useEffect(() => {

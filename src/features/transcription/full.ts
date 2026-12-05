@@ -1,3 +1,4 @@
+import { rememberSound } from '../../shared/speech/heard-sound'
 import type { Chunk, Line } from '../../shared/speech/session'
 import { shift } from '../../shared/speech/words'
 
@@ -39,7 +40,10 @@ export async function transcribeAll(chunks: AsyncIterable<Chunk>, { duration, re
     if (signal.aborted) break
     for (const part of await recognize(audio)) {
       const text = part.text.trim()
-      if (text) lines.push(shift({ ...part, text }, start))
+      if (!text) continue
+      const line = shift({ ...part, text }, start)
+      rememberSound(line, audio.subarray(Math.floor(part.start * 16_000), Math.ceil(part.end * 16_000)))
+      lines.push(line)
     }
     if (duration > 0) onProgress(Math.min(1, end / duration))
   }

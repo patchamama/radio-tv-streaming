@@ -2,6 +2,8 @@ import { create } from 'zustand'
 import { persist } from 'zustand/middleware'
 import type { Collection, Stamped } from '../library/merge'
 import type { Card } from '../llm/card'
+import type { Word } from '../speech/session'
+import { removeClip } from './clips'
 import { cleanWord, targetOf, type Pair } from './words'
 
 export interface Entry extends Stamped {
@@ -18,6 +20,8 @@ export interface Entry extends Stamped {
   details?: Pick<Card, 'frequent' | 'english' | 'examples'>
   /** Why that model could not be asked: "locked" for a locked vault. */
   problem?: string
+  /** The sound of the sentence, kept in this browser; times count from its start. */
+  clip?: { type: string; text: string; words?: Word[] }
   /** Seconds into its source where the sentence begins. */
   start?: number
   source: { title: string; channel?: string; url?: string }
@@ -53,7 +57,7 @@ export const useVocabulary = create<State>()(
           line: found.line,
           start: found.start,
           source: found.source,
-          ...(same && kept.line !== found.line && { lineTranslation: undefined, details: undefined, problem: undefined, state: 'waiting' as const }),
+          ...(same && kept.line !== found.line && { lineTranslation: undefined, clip: undefined, details: undefined, problem: undefined, state: 'waiting' as const }),
           updatedAt: Date.now(),
         }
         set({ words: { ...get().words, [id]: entry } })
@@ -63,7 +67,10 @@ export const useVocabulary = create<State>()(
         const kept = get().words[id]
         if (kept) set({ words: { ...get().words, [id]: { ...kept, ...patch, updatedAt: Date.now() } } })
       },
-      remove: (id) => get().change(id, { deleted: true }),
+      remove: (id) => {
+        get().change(id, { deleted: true, clip: undefined })
+        void removeClip(id).catch(() => {})
+      },
     }),
     { name: 'rg-vocabulary' },
   ),
