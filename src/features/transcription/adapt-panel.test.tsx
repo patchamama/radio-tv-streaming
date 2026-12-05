@@ -18,8 +18,8 @@ vi.mock('../../shared/speech/engine', () => ({
       },
       // The larger model needs 12 s for each second of sound; the smaller one hardly any.
       recognize: async () => {
-        now += repo.endsWith('base') ? 12_000 : 100
-        return repo.endsWith('base') ? 'langsam' : 'schnell'
+        now += repo.includes('whisper-base') ? 12_000 : 100
+        return repo.includes('whisper-base') ? 'langsam' : 'schnell'
       },
       close: () => {},
     }
@@ -52,7 +52,7 @@ it('changes to the smaller model when the chosen one keeps falling behind, and k
   await userEvent.click(screen.getByRole('button', { name: 'Transcribe' }))
   expect(await screen.findByText(/Whisper base is too slow here: changed to Whisper tiny/)).toBeInTheDocument()
   expect(usePrefs.getState().model).toBe('tiny')
-  expect(loaded).toEqual(['onnx-community/whisper-base', 'onnx-community/whisper-tiny'])
+  expect(loaded).toEqual(['onnx-community/whisper-base_timestamped', 'onnx-community/whisper-tiny_timestamped'])
   // The words come out one by one.
   await vi.waitFor(() => expect(screen.getByRole('list')).toHaveTextContent(/langsam.*schnell/), { timeout: 8000 })
   await userEvent.click(screen.getByRole('button', { name: 'Stop transcription' }))

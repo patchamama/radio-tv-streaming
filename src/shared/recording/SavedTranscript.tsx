@@ -1,9 +1,12 @@
-import { useEffect, useRef } from 'react'
+import { useCallback, useEffect, useRef } from 'react'
 import { Icon } from '../components/Icon'
 import { formatTime } from '../format'
 import { ProgressBar } from '../speech/ProgressBar'
 import { usePrefs, useT } from '../i18n/prefs'
+import { playerElement } from '../player/element'
 import { usePlayer } from '../player/store'
+import { Spoken } from '../speech/Spoken'
+import { useSpoken } from '../speech/useSpoken'
 import { fitInPlayer } from '../speech/fit'
 import { currentLine } from '../speech/reveal'
 import { saveText } from '../speech/save'
@@ -31,7 +34,9 @@ export function SavedTranscript({ id }: { id: string }) {
   const list = useRef<HTMLOListElement>(null)
   const zoom = usePrefs((s) => s.textZoom)
   const settings = usePrefs((s) => s.transcriptSettings)
-  const current = here === null ? -1 : currentLine(lines, here)
+  const place = useCallback(() => playerElement.current?.currentTime ?? null, [])
+  const spokenAt = useSpoken(lines, here === null ? null : place)
+  const current = spokenAt ? spokenAt[0] : here === null ? -1 : currentLine(lines, here)
   useEffect(() => {
     void useRecordings.getState().load(id)
   }, [id])
@@ -70,7 +75,7 @@ export function SavedTranscript({ id }: { id: string }) {
           {lines.map((l, i) => (
             <li key={`${l.start}-${i}`} aria-current={i === current ? 'true' : undefined} className="flex gap-2">
               <button className="link shrink-0 self-start whitespace-nowrap" onClick={() => usePlayer.getState().play(recordingTrack(recording), Math.floor(l.start))}>{formatTime(l.start)}</button>
-              <span lang={recording.language}>{l.text}</span>
+              <Spoken line={l} lang={recording.language} word={spokenAt?.[0] === i ? spokenAt[1] : -1} ahead={!!spokenAt && i > spokenAt[0]} />
             </li>
           ))}
         </ol>

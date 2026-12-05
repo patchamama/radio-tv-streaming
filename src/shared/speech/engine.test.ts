@@ -49,7 +49,7 @@ it.each([
   ['Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7)', 0, 'small', true, false],
 ])('uses the graphics processor, with lighter weights on phones (%s, %i, %s)', async (agent, touches, model, gpu, compact) => {
   on(agent, touches)
-  await load(`onnx-community/whisper-${model}`)
+  await load(`onnx-community/whisper-${model}_timestamped`)
   expect(sent[0]).toMatchObject({ gpu })
   if (gpu) expect(sent[0]).toMatchObject({ compact })
 })
@@ -130,13 +130,23 @@ it('keeps the model of whoever still uses it when another one is asked for', asy
   expect(killed).toBe(1)
 })
 
-it('hands the text on without what the model repeated while stuck', async () => {
+it('hands on the text with the time of each word', async () => {
   on('Mozilla/5.0 (Macintosh)', 0)
   const engine = createEngine()
-  await engine.load('onnx-community/whisper-tiny', () => {})
-  answer = 'Und , , , , , , dann'
-  expect(await engine.recognize(new Float32Array(1), 'de')).toBe('Und... dann')
-  answer = JSON.stringify([{ start: 0, end: 1, text: ' ja ja ja ja ja' }])
-  expect(await engine.recognizeTimed(new Float32Array(1), 'de')).toEqual([{ start: 0, end: 1, text: 'ja...' }])
+  await engine.load('onnx-community/whisper-tiny_timestamped', () => {})
+  answer = JSON.stringify({ text: ' Guten Tag.', words: [{ text: ' Guten', start: 0, end: 0.5 }, { text: ' Tag.', start: 0.5, end: 1 }] })
+  expect(await engine.recognize(new Float32Array(1), 'de')).toEqual({ text: 'Guten Tag.', words: [{ text: 'Guten', start: 0, end: 0.5 }, { text: 'Tag.', start: 0.5, end: 1 }] })
+  expect(await engine.recognizeTimed(new Float32Array(1), 'de')).toMatchObject([{ start: 0, end: 1, text: 'Guten Tag.' }])
+  engine.close()
+})
+
+it('hands the text on without what the model repeated while stuck, and then without word times', async () => {
+  on('Mozilla/5.0 (Macintosh)', 0)
+  const engine = createEngine()
+  await engine.load('onnx-community/whisper-tiny_timestamped', () => {})
+  const stuck = Array.from({ length: 6 }, (_, i) => ({ text: ' ja', start: i, end: i + 1 }))
+  answer = JSON.stringify({ text: ' ja ja ja ja ja ja', words: stuck })
+  expect(await engine.recognize(new Float32Array(1), 'de')).toEqual({ text: 'ja...' })
+  expect(await engine.recognizeTimed(new Float32Array(1), 'de')).toEqual([{ start: 0, end: 6, text: 'ja...' }])
   engine.close()
 })

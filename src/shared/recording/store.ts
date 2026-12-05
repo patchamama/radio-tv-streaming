@@ -1,3 +1,4 @@
+import { shift } from '../speech/words'
 import { create } from 'zustand'
 import { persist } from 'zustand/middleware'
 import { usePrefs } from '../i18n/prefs'
@@ -143,7 +144,7 @@ export const useRecordings = create<State>()(
               if (chunk.audio.every((v) => Math.abs(v) < 0.005)) continue
               for (const l of await engine.recognizeTimed(chunk.audio, next.language)) {
                 const text = l.text.trim()
-                if (text) added.push({ start: from + chunk.start + l.start, end: from + chunk.start + l.end, text })
+                if (text) added.push(shift({ ...l, text }, from + chunk.start))
               }
             }
             const now = get().items[next.id]

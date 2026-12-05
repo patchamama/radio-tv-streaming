@@ -6,14 +6,27 @@ export interface Chunk {
   bytes?: ArrayBuffer
 }
 
-export interface Line {
+export interface Word {
   start: number
   end: number
   text: string
 }
 
+export interface Line {
+  start: number
+  end: number
+  text: string
+  /** When each word is said, where the model tells. */
+  words?: Word[]
+}
+
+/** What a model made of a piece of sound; the times of its words count from the start of the piece. */
+export type Heard = string | { text: string; words?: Word[] }
+
+export const asHeard = (heard: Heard) => (typeof heard === 'string' ? { text: heard, words: undefined } : heard)
+
 interface Options {
-  recognize: (audio: Float32Array<ArrayBufferLike>) => Promise<string>
+  recognize: (audio: Float32Array<ArrayBufferLike>) => Promise<Heard>
   /** Playback position in seconds, or null for live input. */
   position: () => number | null
   signal: AbortSignal
@@ -36,9 +49,11 @@ export async function transcribe(chunks: AsyncIterable<Chunk>, { recognize, posi
       onUpTo?.(end)
       continue
     }
-    const text = (await recognize(audio)).trim()
+    const heard = asHeard(await recognize(audio))
     if (signal.aborted) return
-    if (text) onLine({ start, end, text })
+    const text = heard.text.trim()
+    const within = (at: number) => Math.min(end, start + at)
+    if (text) onLine({ start, end, text, ...(heard.words && { words: heard.words.map((w) => ({ text: w.text, start: within(w.start), end: within(w.end) })) }) })
     onUpTo?.(end)
   }
 }

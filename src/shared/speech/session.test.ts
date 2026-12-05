@@ -21,3 +21,9 @@ it('skips audio the listener already passed and stops when aborted', async () =>
   await transcribe(three(), { recognize: async () => 'x', position: () => 55, signal: abort.signal, onLine: (l) => { lines.push(l); abort.abort() } })
   expect(lines.map((l) => l.start)).toEqual([20])
 })
+
+it('keeps the time of every word, counted from where its sound stands', async () => {
+  const lines: Line[] = []
+  await transcribe(three(), { recognize: async () => ({ text: 'Guten Tag', words: [{ text: 'Guten', start: 0.5, end: 1 }, { text: 'Tag', start: 1, end: 99 }] }), position: () => 0, signal: new AbortController().signal, onLine: (l) => lines.push(l) })
+  expect(lines[1].words).toEqual([{ text: 'Guten', start: 20.5, end: 21 }, { text: 'Tag', start: 21, end: 30 }])
+})

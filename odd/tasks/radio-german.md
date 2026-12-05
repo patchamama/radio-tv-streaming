@@ -161,6 +161,9 @@ Static web app to listen/watch information in German (plus en-GB, en-US, es-ES, 
 - S157: "en la transcripción con resaltado de palabra, de alguna forma hay que guardar esto en la transcripción para al verse el audio que se muestre correctamente el resaltado." (T119)
 - S158: "en los audios con transcripción guardados que aparecen en caché, agregar opción de descargar audio con transcripción y transcripción iría acompañada de formato .srt y formato de resaltado para vlc" (T122)
 - S159: "me gustaría que se pueda descargar también un .mp4 poniendo de portada el favicon o imagen del canal con más calidad." (T122)
+- S160: "actualiza readme con últimas funcionalidades e ideas, resaltando transcripciones, ideas de transcripciones, modelos usados, algoritmos usados, ideas para mantener la alarma." (T123)
+- S161: "revisa que la transcripción funcione en otros idiomas como inglés, español y portugués." (T124)
+- S162: "Agrega también unos canales de noticias y radio en portugués de portugal y de brasil y algunos podcast sobre cultura y música de brasil, así como de artes marciales. También agrega podcasts en inglés, alemán y castellano sobre artes marciales e historia de la música" (T124)
 - S9: app version shown in the frontend banner and matching git tag `vX.Y.Z`; no `.claude/` in commits; no AI co-author.
 
 ## Tasks
@@ -276,10 +279,12 @@ Static web app to listen/watch information in German (plus en-GB, en-US, es-ES, 
 | T116 | v2.43.0 player buttons, model choice, 2 s default delay | S146-S147 | inline | done (tag v2.43.0) |
 | T117 | v2.44.0 player height with text, subtitle row, repeated text | S148-S149 | inline | done (tag v2.44.0) |
 | T118 | v2.45.0 waiting drawing, transcription kept across stations, coloured reserve | S150-S152 | inline | done (tag v2.45.0) |
-| T119 | v2.46.0 word timestamps and highlighted word | S153 | inline | pending |
+| T119 | v2.46.0 word timestamps and highlighted word | S153, S156-S157 | inline | done (tag v2.46.0) |
 | T120 | v2.47.0 automatic model test with progress | S154 | inline | pending |
 | T121 | v2.48.0 translation under each line | S155 | inline | pending |
 | T122 | v2.49.0 download saved audio with .srt, VLC highlight and .mp4 with cover | S158-S159 | inline | pending |
+| T123 | README: features, transcription ideas, models, algorithms, alarm ideas (after v2.49.0) | S160 | inline | pending |
+| T124 | Portuguese editions, new news, radio and podcast sources, transcription in en, es, pt | S161-S162 | inline | pending |
 | T1 | v0.1.0 skeleton, i18n, banner, catalog, live radio, player | S1,S3,S9 | inline | done 31e3826 (RED/GREEN, v0.1.0) |
 | T2 | v0.2.0 aggregator, news, podcasts, filters | S1,S3,S4 | inline | done (tag v0.2.0) |
 | T3 | v0.3.0 live TV, YouTube views, unified search | S1,S8 | inline | done 469d73f (tag v0.3.0) |
@@ -375,3 +380,4 @@ Static web app to listen/watch information in German (plus en-GB, en-US, es-ES, 
 - L82 (2026-12-05): checked on Hugging Face: onnx-community/whisper-{tiny,base,small}_timestamped and Xenova/opus-mt for every pair of de, es, en are published. Assumptions: the funny animation is an own drawing (SVG), not a downloaded GIF (licence, size, offline); transcription is kept when changing between live broadcasts and the one left behind is no longer saved in the background.
 - L83 (2026-12-05): "con esto último pedido del tiempo de transcripción con resaltado con colores del texto que se va diciendo, la opción de retraso extra del sonido se pudiera no tener en cuenta siendo automático"
 - L84 (2026-12-05): "en la transcripción con resaltado de palabra, de alguna forma hay que guardar esto en la transcripción para al verse el audio que se muestre correctamente el resaltado. También en los audios con transcripción guardados que aparecen en caché, agregar opción de descargar audio con transcripción y transcripción iría acompañada de formato .srt y formato de resaltado para vlc, y en ese caso me gustaría que se pueda descargar también un .mp4 poniendo de portada el favicon o imagen del canal con más calidad."
+- L85 (2026-12-05): "actualiza readme con últimas funcionalidades e ideas, resaltando transcripciones, ideas de transcripciones, modelos usados, algoritmos usados, ideas para mantener la alarma. también revisa que la transcripción funcione en otros idiomas como inglés, español y portugués. Agrega también unos canales de noticias y radio en portugués de portugal y de brasil y algunos podcast sobre cultura y música de brasil, así como de artes marciales. También agrega podcasts en inglés, alemán y castellano sobre artes marciales e historia de la música"

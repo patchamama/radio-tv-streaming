@@ -345,3 +345,9 @@ section:has(#player-options.flex .transcript) .ticker { display: none; }
 @media (prefers-reduced-motion: reduce) { .snail * { animation: none !important; } .reserve-bar > span { transition: none; } }
 /* The reserve says most about what comes next: it stands first, in sight even where the row is swiped. */
 .sync-meter .reserve { order: -1; }
+
+/* The voice followed through the text: the word being said is marked, those to come stand back. */
+.transcript .word { border-radius: 0.2rem; }
+.transcript .word[aria-current] { background: var(--accent); color: #fff; box-shadow: 0 0 0 0.12rem var(--accent); }
+.transcript .word.is-ahead { opacity: 0.55; }
+.sync-chip.reserve::before { content: none; }

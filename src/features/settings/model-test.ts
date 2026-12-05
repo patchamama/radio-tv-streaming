@@ -1,5 +1,6 @@
 import type { ModelId } from '../../shared/models'
 import { createEngine } from '../../shared/speech/engine'
+import { asHeard } from '../../shared/speech/session'
 import { streamChunks } from '../../shared/speech/sources'
 
 /** The sound every model writes down: German news, the same for all of them. */
@@ -37,7 +38,7 @@ export async function measure(repo: string, sample: Float32Array, onProgress: (p
     // The first run prepares the model and would count against it.
     await engine.recognize(sample.slice(0, 2 * RATE), LANGUAGE)
     const from = performance.now()
-    const text = await engine.recognize(sample, LANGUAGE)
+    const { text } = asHeard(await engine.recognize(sample, LANGUAGE))
     const took = Math.max(1, performance.now() - from) / 1000
     return { speed: sample.length / RATE / took, device, text: text.trim() }
   } finally {

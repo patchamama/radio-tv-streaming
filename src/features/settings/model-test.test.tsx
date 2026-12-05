@@ -12,7 +12,7 @@ vi.mock('../../shared/speech/engine', () => ({
     let name = ''
     return {
       load: async (repo: string) => {
-        name = repo.split('-').pop()!
+        name = repo.split('-').pop()!.replace('_timestamped', '')
         return 'webgpu'
       },
       recognize: async (audio: Float32Array) => {

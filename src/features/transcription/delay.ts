@@ -3,6 +3,8 @@ import { followPlayer } from './follow'
 /** Seconds the sound starts late, and the most it may be. */
 export const SHORTEST = 8
 export const LONGEST = 60
+/** Seconds the delayed sound comes after what its text needs. */
+export const MARGIN = 2
 /** Extra room taken each time, so that one slow line does not mean lengthening again at the next. */
 const ROOM = 2
 

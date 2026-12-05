@@ -241,7 +241,7 @@ Every push to `main` runs the tests and publishes the site to GitHub Pages: http
 | Model test on the device, automatic change to a smaller model, low battery ends night mode, player buttons always visible, model choice in the player, sound 2 s after its text by default | 2.43.0 | Done |
 | Player keeps its height while transcribing, subtitles on one line, repeated punctuation and words in transcripts become three dots | 2.44.0 | Done |
 | Drawing during waits (can be switched off), transcription follows when changing station, coloured text reserve | 2.45.0 | Done |
-| Word by word timing from the model, highlighted and saved with recordings | 2.46.0 | Planned |
+| Word by word timing from the model, highlighted and saved with recordings; the sound margin is automatic | 2.46.0 | Done |
 | Automatic model test with progress and recommendation | 2.47.0 | Planned |
 | Translation under each transcript line | 2.48.0 | Planned |
 | Download saved audio with subtitles (.srt, VLC highlight) and as .mp4 with cover | 2.49.0 | Planned |

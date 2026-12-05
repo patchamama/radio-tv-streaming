@@ -1,5 +1,6 @@
 import { usePrefs } from '../i18n/prefs'
-import type { Line } from './session'
+import type { Line, Word } from './session'
+import { intoLines } from './words'
 import { tidy } from './tidy'
 import type { Reply, Request } from './worker'
 
@@ -24,7 +25,7 @@ async function chooseGpu(repo: string) {
   if (!usePrefs.getState().gpu) return false
   if (isPhone()) {
     // The larger model does not fit, nor do two at once.
-    if (repo.endsWith('small') || onGpu) return false
+    if (repo.includes('whisper-small') || onGpu) return false
     const trial = localStorage.getItem(GPU_TRIAL)
     if (trial && trial !== PAGE) {
       localStorage.setItem(GPU_TRIAL, 'failed')
@@ -161,6 +162,15 @@ export function createEngine() {
     passed()
     return answer
   }
+  /** The text without what the model repeated while stuck; its word times only where they still fit. */
+  const hear = async (audio: Float32Array<ArrayBufferLike>, language: string): Promise<{ text: string; words?: Word[]; span?: readonly [number, number] }> => {
+    const heard = JSON.parse(await ask((id) => ({ type: 'run', id, audio: audio as Float32Array, language }))) as { text: string; words: Word[] }
+    const words = heard.words.map((w) => ({ ...w, text: w.text.trim() })).filter((w) => w.text)
+    const written = words.map((w) => w.text).join(' ')
+    const text = tidy(written || heard.text)
+    if (words.length && text === written) return { text, words }
+    return { text, ...(words.length && { span: [words[0].start, words[words.length - 1].end] as const }) }
+  }
   return {
     load(repo: string, onProgress: (percent: number) => void) {
       const key = `${repo}:${usePrefs.getState().gpu}`
@@ -169,10 +179,16 @@ export function createEngine() {
       host.progress.add(told)
       return mine(host.device)
     },
-    recognize: async (audio: Float32Array<ArrayBufferLike>, language: string) => tidy(await ask((id) => ({ type: 'run', id, audio: audio as Float32Array, language }))),
+    async recognize(audio: Float32Array<ArrayBufferLike>, language: string) {
+      const { text, words } = await hear(audio, language)
+      return words ? { text, words } : { text }
+    },
+    /** The same, as lines with their own times: for sound that is written down in one go. */
     async recognizeTimed(audio: Float32Array<ArrayBufferLike>, language: string): Promise<Line[]> {
-      const lines = JSON.parse(await ask((id) => ({ type: 'run', id, audio: audio as Float32Array, language, timestamps: true }))) as Line[]
-      return lines.map((line) => ({ ...line, text: tidy(line.text) }))
+      const { text, words, span } = await hear(audio, language)
+      if (words) return intoLines(words)
+      const [start, end] = span ?? [0, audio.length / 16_000]
+      return text ? [{ start, end, text }] : []
     },
     close() {
       for (const reject of pending) reject(new Error('closed'))

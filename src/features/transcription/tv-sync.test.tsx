@@ -17,7 +17,7 @@ let element: HTMLVideoElement
 let paused: boolean
 
 beforeEach(() => {
-  usePrefs.setState({ lang: 'en', model: 'tiny', syncText: true, syncExtra: 0 })
+  usePrefs.setState({ lang: 'en', model: 'tiny', syncText: true })
   element = document.createElement('video')
   paused = false
   Object.defineProperty(element, 'currentTime', { configurable: true, value: 100 })

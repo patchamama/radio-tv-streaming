@@ -3,7 +3,7 @@ import { createProgress } from './progress'
 
 export type Request =
   | { type: 'load'; id: number; repo: string; gpu: boolean; compact?: boolean }
-  | { type: 'run'; id: number; audio: Float32Array; language: string; timestamps?: boolean }
+  | { type: 'run'; id: number; audio: Float32Array; language: string }
 
 export type Reply =
   | { type: 'progress'; id: number; percent: number }
@@ -45,12 +45,11 @@ async function handle(data: Request) {
       post({ type: 'done', id: data.id, value: await load(data.id, data.repo, data.gpu, !!data.compact) })
       return
     }
-    const output = await recognizer!(data.audio, { language: data.language, task: 'transcribe', return_timestamps: !!data.timestamps })
+    const output = await recognizer!(data.audio, { language: data.language, task: 'transcribe', return_timestamps: 'word' })
     const result = [output].flat()[0]
-    if (!data.timestamps) return post({ type: 'done', id: data.id, value: result.text })
     const seconds = data.audio.length / 16_000
-    const lines = (result.chunks ?? [{ timestamp: [0, seconds], text: result.text }]).map(({ timestamp: [start, end], text }) => ({ start, end: end ?? seconds, text }))
-    post({ type: 'done', id: data.id, value: JSON.stringify(lines) })
+    const words = (result.chunks ?? []).map(({ timestamp: [start, end], text }) => ({ start, end: end ?? seconds, text }))
+    post({ type: 'done', id: data.id, value: JSON.stringify({ text: result.text, words }) })
   } catch (error) {
     post({ type: 'error', id: data.id, message: error instanceof Error ? error.message : String(error) })
   }

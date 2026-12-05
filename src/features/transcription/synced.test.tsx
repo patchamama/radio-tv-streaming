@@ -28,7 +28,7 @@ vi.mock('../../shared/speech/sources', () => ({ streamChunks: async function* ()
 const live = { id: 'dlf', title: 'Dlf', url: 'https://radio.test/live.mp3', live: true }
 
 beforeEach(() => {
-  usePrefs.setState({ lang: 'en', model: 'tiny', syncText: true, syncDelay: 12, syncExtra: 0 })
+  usePrefs.setState({ lang: 'en', model: 'tiny', syncText: true, syncDelay: 12 })
   given = undefined
   const el = document.createElement('audio')
   Object.defineProperty(el, 'currentTime', { configurable: true, value: 100 })
@@ -39,7 +39,7 @@ it('delays a broadcast and lengthens the delay until the text keeps up', async (
   render(<TranscriptPanel track={live} />)
   expect(screen.getByRole('checkbox', { name: 'Delay the sound so the text keeps up' })).toBeChecked()
   await userEvent.click(screen.getByRole('button', { name: 'Transcribe' }))
-  expect(await screen.findByText(/Sound delayed 22 s/)).toBeInTheDocument()
+  expect(await screen.findByText(/Sound delayed 24 s/)).toBeInTheDocument()
   expect(usePrefs.getState().syncDelay).toBe(22)
   expect(playerElement.current!.muted).toBe(true)
   await userEvent.click(screen.getByRole('button', { name: 'Stop transcription' }))
@@ -62,21 +62,6 @@ it('is not offered for a picture, which cannot be delayed with its sound', () =>
   expect(screen.queryByRole('checkbox', { name: /Delay the sound/ })).not.toBeInTheDocument()
 })
 
-it('offers to let the sound come later than the text, by hand, and remembers it', async () => {
-  usePrefs.setState({ syncExtra: 0 })
-  render(<TranscriptPanel track={live} />)
-  await userEvent.click(screen.getByRole('button', { name: 'Transcribe' }))
-  expect(await screen.findByText(/Sound delayed 22 s/)).toBeInTheDocument()
-  expect(screen.getByText(/The sound starts in \d+ s/)).toBeInTheDocument()
-  await userEvent.click(screen.getByRole('button', { name: 'Sound later' }))
-  await userEvent.click(screen.getByRole('button', { name: 'Sound later' }))
-  expect(await screen.findByText(/Sound delayed 24 s/)).toBeInTheDocument()
-  expect(usePrefs.getState()).toMatchObject({ syncExtra: 2, syncDelay: 22 })
-  await userEvent.click(screen.getByRole('button', { name: 'Sound sooner' }))
-  expect(await screen.findByText(/Sound delayed 23 s/)).toBeInTheDocument()
-  await userEvent.click(screen.getByRole('button', { name: 'Stop transcription' }))
-})
-
 it('makes the transcript larger on demand', async () => {
   usePrefs.setState({ textZoom: 1 })
   Object.defineProperty(playerElement.current!, 'currentTime', { configurable: true, value: 300 })
@@ -89,12 +74,11 @@ it('makes the transcript larger on demand', async () => {
 })
 
 it('shows on screen how late the sound is and how late the text arrives', async () => {
-  usePrefs.setState({ syncExtra: 0 })
   render(<TranscriptPanel track={live} />)
   await userEvent.click(screen.getByRole('button', { name: 'Transcribe' }))
-  // Heard at second 80, written at 100, with the sound 12 s late: 8 s too late.
-  expect(await screen.findByText('Text arrives 8 s after its sound')).toBeInTheDocument()
-  expect(screen.getByText(/Sound delayed 22 s/)).toBeInTheDocument()
+  // Heard at second 80, written at 100, with the sound 14 s late: 6 s too late.
+  expect(await screen.findByText('Text arrives 6 s after its sound')).toBeInTheDocument()
+  expect(screen.getByText(/Sound delayed 24 s/)).toBeInTheDocument()
   await userEvent.click(screen.getByRole('button', { name: 'Stop transcription' }))
   expect(screen.queryByText(/Text arrives/)).not.toBeInTheDocument()
 })
@@ -115,7 +99,7 @@ it('folds the settings away while the transcript is shown, keeping the delay in 
   await userEvent.click(screen.getByRole('button', { name: 'Transcribe' }))
   await screen.findByRole('list')
   await userEvent.click(screen.getByRole('button', { name: 'Hide settings' }))
-  for (const name of ['Larger text', 'Sound later', 'Export']) expect(screen.queryByRole('button', { name })).not.toBeInTheDocument()
+  for (const name of ['Larger text', 'Export']) expect(screen.queryByRole('button', { name })).not.toBeInTheDocument()
   expect(screen.queryByRole('checkbox')).not.toBeInTheDocument()
   expect(screen.getByText(/Sound delayed/)).toBeInTheDocument()
   expect(screen.getByRole('list').closest('.transcript-bare')).not.toBeNull()

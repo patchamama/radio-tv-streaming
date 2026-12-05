@@ -21,10 +21,12 @@ import type { Track } from '../../shared/types'
 import { createEngine, modelKept } from '../../shared/speech/engine'
 import { fitInPlayer } from '../../shared/speech/fit'
 import { currentLine, shownLines, useHeardLine, useWordFlow } from '../../shared/speech/reveal'
-import { createDelay, nextDelay, SHORTEST, type Delay } from './delay'
+import { createDelay, MARGIN, nextDelay, SHORTEST, type Delay } from './delay'
 import { holdForText } from './hold'
 import { createRelay, type Relay } from './relay'
-import { DelayNow, ExtraDelay, SoundStartsIn } from './SoundDelay'
+import { DelayNow, SoundStartsIn } from './SoundDelay'
+import { Spoken } from '../../shared/speech/Spoken'
+import { useSpoken } from '../../shared/speech/useSpoken'
 import { saveText } from '../../shared/speech/save'
 import { SettingsToggle } from '../../shared/speech/SettingsToggle'
 import { TextZoom, zoomStyle } from '../../shared/speech/TextZoom'
@@ -64,7 +66,6 @@ export function TranscriptPanel({ track }: { track: Track }) {
   const relay = useRef<Relay>(null)
   /** The delay the text needs, without what is added by hand. */
   const needed = useRef(0)
-  const extra = usePrefs((s) => s.syncExtra)
   const zoom = usePrefs((s) => s.textZoom)
   const settings = usePrefs((s) => s.transcriptSettings)
   /** Which way the sound is being delayed: a delayed copy of the player, or its own reading. */
@@ -80,9 +81,9 @@ export function TranscriptPanel({ track }: { track: Track }) {
   const heardAt = useRef<() => number | null>(() => null)
   const ranOut = useRef(() => {})
   const reserve = useCallback(() => {
-    const heard = heardAt.current()
+    const heard = track.live ? heardAt.current() : null
     return heard === null || upTo.current === null ? null : upTo.current - heard
-  }, [])
+  }, [track.live])
 
   useEffect(() => () => stop.current(), [])
   // Pausing, going back or closing a broadcast being written down loses what is sent meanwhile:
@@ -113,21 +114,29 @@ export function TranscriptPanel({ track }: { track: Track }) {
   }, [track.url])
   const kept = useRecordings((s) => Object.values(s.items).find((r) => r.capture === 'on' && r.track.url === track.url))
   // Live capture and the microphone deliver words after they were heard: nothing to wait for.
-  // Sound delayed by hand leaves its text that many seconds ahead.
-  const clock = useCallback(() => (relay.current ? relay.current.heard() + usePrefs.getState().syncExtra : null), [])
-  const count = useWordFlow(whole ? NONE : lines, timed || way !== null || (!track.live && input !== 'microphone'), timed ? -extra : way === 'copy' && late !== null ? Math.max(0, late - extra) : 0, way === 'reading' ? clock : undefined)
+  // Delayed sound leaves its text a moment ahead.
+  const clock = useCallback(() => (relay.current ? relay.current.heard() + MARGIN : null), [])
+  const count = useWordFlow(whole ? NONE : lines, timed || way !== null || (!track.live && input !== 'microphone'), timed ? -MARGIN : way === 'copy' && late !== null ? Math.max(0, late - MARGIN) : 0, way === 'reading' ? clock : undefined)
   const back = useRewind(track)
   useEffect(() => {
     delay.current?.quiet(back.where === 'replay')
     relay.current?.quiet(back.where === 'replay')
   }, [back.where, late])
-  useEffect(() => {
-    if (delay.current?.seconds != null) delay.current.set(needed.current + extra)
-    relay.current?.extra(extra)
-  }, [extra])
   const heard = useHeardLine(lines, whole || back.where === 'video')
-  const visible = whole ? lines : shownLines(lines, count)
-  const current = back.where === 'replay' ? currentLine(visible, back.at) : whole || back.where === 'video' ? heard : visible.length - 1
+  // With word times and a known place in the sound, whole lines show and the voice is followed through them.
+  const timedWords = !!lines.at(-1)?.words
+  const replayAt = back.where === 'replay' ? back.at : null
+  const followable = timedWords && (replayAt !== null || whole || back.where === 'video' || way !== null || timed || (!track.live && input !== 'microphone'))
+  const place = useCallback(() => {
+    if (replayAt !== null) return replayAt
+    if (running) return heardAt.current()
+    const el = playerElement.current
+    return el && (!el.paused || el.currentTime > 0) ? el.currentTime : null
+  }, [replayAt, running])
+  const spokenAt = useSpoken(lines, followable ? place : null)
+  const karaoke = followable && !back.where && !whole
+  const visible = whole || karaoke ? lines : shownLines(lines, count)
+  const current = spokenAt ? spokenAt[0] : back.where === 'replay' ? currentLine(visible, back.at) : whole || back.where === 'video' ? heard : karaoke ? -1 : visible.length - 1
   const follow = usePrefs((s) => s.followTranscript)
   /** Writing goes on at the end; hearing something earlier goes on around that line. */
   const writing = !whole && !back.where
@@ -136,9 +145,9 @@ export function TranscriptPanel({ track }: { track: Track }) {
     if (!follow || !box) return
     fitInPlayer(box)
     const line = box.children[current] as HTMLElement | undefined
-    if (writing) box.scrollTo?.({ top: box.scrollHeight })
+    if (writing && !karaoke) box.scrollTo?.({ top: box.scrollHeight })
     else if (line) box.scrollTo?.({ top: line.offsetTop - (box.clientHeight - line.offsetHeight) / 2 })
-  }, [follow, writing, current, count, zoom, settings])
+  }, [follow, writing, karaoke, current, count, zoom, settings])
 
   const start = async () => {
     const abort = new AbortController()
@@ -213,7 +222,7 @@ export function TranscriptPanel({ track }: { track: Track }) {
           return kind
         })
       }
-      delay.current = synced && track.live && !picture ? createDelay(needed.current + usePrefs.getState().syncExtra, told('copy')) : null
+      delay.current = synced && track.live && !picture ? createDelay(needed.current + MARGIN, told('copy')) : null
       relay.current = null
       let hold: ReturnType<typeof holdForText> | null = null
       /** Whether the lines are timed by the player itself, being copied from it. */
@@ -232,14 +241,16 @@ export function TranscriptPanel({ track }: { track: Track }) {
         const longer = nextDelay(needed.current, element.currentTime - needed.current - line.start)
         if (longer === needed.current) return
         needed.current = longer
-        delay.current.set(longer + usePrefs.getState().syncExtra)
+        delay.current.set(longer + MARGIN)
         usePrefs.setState({ syncDelay: longer })
       }
       heardAt.current = () => {
+        // A recording is heard where its player stands.
+        if (!track.live) return input === 'microphone' ? null : (element?.currentTime ?? null)
         const own = relay.current?.heard()
         if (own !== undefined) return own < 0 ? null : own
         if (!element || input === 'microphone') return null
-        if (hold && (picture || !track.live)) return element.currentTime
+        if (hold && picture) return element.currentTime
         return copying && delay.current?.seconds != null ? element.currentTime - delay.current.seconds : null
       }
       // The chosen model may have been changed on the way here, so it is read now.
@@ -352,7 +363,7 @@ export function TranscriptPanel({ track }: { track: Track }) {
         abort.signal.addEventListener('abort', end, { once: true })
         // Started without a press of a button, a browser may refuse the sound: then it is left alone.
         if (synced && track.live && element && output && output.state !== 'suspended') {
-          relay.current = createRelay(output, element, over.signal, usePrefs.getState().syncExtra, told('reading'))
+          relay.current = createRelay(output, element, over.signal, MARGIN, told('reading'))
           setWay('reading')
         }
         const own = relay.current
@@ -455,7 +466,6 @@ export function TranscriptPanel({ track }: { track: Track }) {
                 <input type="checkbox" className="switch" checked={follow} onChange={(e) => usePrefs.setState({ followTranscript: e.target.checked })} />
               </label>
             )}
-            {sync && syncable && track.live && <ExtraDelay />}
             {open && <TextZoom />}
             {lines.length > 0 && <button className="btn export-button" onClick={() => saveText(track.title, lines)}><Icon name="download" size={18} />{t('export')}</button>}
           </div>
@@ -477,7 +487,7 @@ export function TranscriptPanel({ track }: { track: Track }) {
                 carryOn.current?.()
                 back.to(l.start)
               }}>{formatTime(l.start)}</button>
-              <span lang={language}>{l.text}</span>
+              <Spoken line={l} lang={language} word={spokenAt?.[0] === i ? spokenAt[1] : -1} ahead={!!spokenAt && i > spokenAt[0]} />
             </li>
           ))}
         </ol>

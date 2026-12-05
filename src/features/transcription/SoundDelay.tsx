@@ -1,25 +1,6 @@
 import { useEffect, useState, type ReactNode } from 'react'
 import { Patience } from '../../shared/components/Patience'
-import { usePrefs, useT } from '../../shared/i18n/prefs'
-
-const MOST = 30
-
-/** Lets the sound come later than its text by hand; what is chosen is used again next time. */
-export function ExtraDelay() {
-  const t = useT()
-  const extra = usePrefs((s) => s.syncExtra)
-  const change = (by: number) => usePrefs.setState({ syncExtra: Math.min(MOST, Math.max(0, extra + by)) })
-  return (
-    <span className="setting">
-      <span>{t('extraDelay')}</span>
-      <span className="stepper">
-      <button type="button" aria-label={t('soundSooner')} title={t('soundSooner')} disabled={extra <= 0} onClick={() => change(-1)}>−</button>
-      <output>{extra} s</output>
-      <button type="button" aria-label={t('soundLater')} title={t('soundLater')} disabled={extra >= MOST} onClick={() => change(1)}>+</button>
-      </span>
-    </span>
-  )
-}
+import { useT } from '../../shared/i18n/prefs'
 
 /** Counts down the silence a delayed broadcast starts with. */
 export function SoundStartsIn({ seconds }: { seconds: number }) {

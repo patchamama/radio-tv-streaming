@@ -1,4 +1,5 @@
 import type { Chunk, Line } from '../../shared/speech/session'
+import { shift } from '../../shared/speech/words'
 
 /** Downloads the whole file into memory, reporting progress from 0 to 1 when the size is known. */
 export async function downloadAudio(url: string, signal: AbortSignal, onProgress: (p: number) => void): Promise<Uint8Array<ArrayBuffer>> {
@@ -38,7 +39,7 @@ export async function transcribeAll(chunks: AsyncIterable<Chunk>, { duration, re
     if (signal.aborted) break
     for (const part of await recognize(audio)) {
       const text = part.text.trim()
-      if (text) lines.push({ start: start + part.start, end: start + part.end, text })
+      if (text) lines.push(shift({ ...part, text }, start))
     }
     if (duration > 0) onProgress(Math.min(1, end / duration))
   }
