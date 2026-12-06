@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, type RefObject } from 'react'
+import { useEffect, useRef, useState, type RefObject, type ReactNode } from 'react'
 import { useT } from '../i18n/prefs'
 import type { Line } from '../speech/session'
 import type { Track } from '../types'
@@ -18,10 +18,12 @@ interface Props {
   track: Track
   /** Where the sound of a line is taken from; as just heard, if not said. */
   take?: (line: Line) => Promise<Piece | null>
+  /** More buttons of the transcript, beside the vocabulary one. */
+  children?: ReactNode
 }
 
 /** Turns the vocabulary mode on, and keeps what is then touched or selected in the transcript. */
-export function VocabularyBar({ list, lines, language, track, take }: Props) {
+export function VocabularyBar({ list, lines, language, track, take, children }: Props) {
   const t = useT()
   const on = usePicking((s) => s.on)
   const [selected, setSelected] = useState<{ word: string; line: Line; at: { top: number; left: number } } | null>(null)
@@ -107,6 +109,7 @@ export function VocabularyBar({ list, lines, language, track, take }: Props) {
   return (
     <div className="vocabulary-bar">
       <button type="button" className="btn" aria-pressed={on} onClick={() => usePicking.setState({ on: !on })}>{t('vocabulary')}</button>
+      {children}
       {/* Next to the selection, where it cannot be missed; clear of the edges of the screen. */}
       {on && selected && (
         <button type="button" className="btn-primary vocabulary-float" style={{ top: Math.max(8, Math.min(selected.at.top, window.innerHeight - 60)), left: Math.max(8, Math.min(selected.at.left, window.innerWidth - 220)) }} onPointerDown={(e) => e.preventDefault()} onClick={() => {

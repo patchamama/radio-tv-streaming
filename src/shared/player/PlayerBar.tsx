@@ -111,7 +111,7 @@ export function PlayerBar({ tools, below }: { tools?: (track: Track) => ReactNod
               <BookmarkForm key={track.id} track={track} />
             </div>
           )}
-          {!spotify && !framed && (
+          {!spotify && (
             <ToolbarSlot value={{ element: slotButton, open: () => setExpanded(true) }}>{tools?.(track)}</ToolbarSlot>
           )}
         </div>

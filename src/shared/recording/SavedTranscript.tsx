@@ -8,9 +8,10 @@ import { usePlayer } from '../player/store'
 import { useDialogue } from '../speech/useDialogue'
 import { Spoken } from '../speech/Spoken'
 import { useSpoken } from '../speech/useSpoken'
-import { fitInPlayer } from '../speech/fit'
+import { bringIntoView, fitInPlayer } from '../speech/fit'
 import { currentLine } from '../speech/reveal'
 import { saveText } from '../speech/save'
+import { HideTranscript } from '../speech/HideTranscript'
 import { SettingsToggle } from '../speech/SettingsToggle'
 import { TextZoom, zoomStyle } from '../speech/TextZoom'
 import type { Line } from '../speech/session'
@@ -39,6 +40,7 @@ export function SavedTranscript({ id }: { id: string }) {
   const settings = usePrefs((s) => s.transcriptSettings)
   const place = useCallback(() => playerElement.current?.currentTime ?? null, [])
   const dialogue = useDialogue(lines)
+  const hidden = usePrefs((s) => s.transcriptHidden)
   const spokenAt = useSpoken(lines, here === null ? null : place)
   const current = spokenAt ? spokenAt[0] : here === null ? -1 : currentLine(lines, here)
   useEffect(() => {
@@ -50,13 +52,15 @@ export function SavedTranscript({ id }: { id: string }) {
     if (!follow || !box || !line) return
     fitInPlayer(box)
     box.scrollTo?.({ top: line.offsetTop - (box.clientHeight - line.offsetHeight) / 2 })
+    // The player itself may have been scrolled away from the list.
+    bringIntoView(line)
   }, [follow, current, zoom, settings])
   if (!recording) return null
   return (
     <div className={`transcript-card w-full${!settings && lines.length > 0 ? ' transcript-bare' : ''}`}>
       <div className="transcript-controls">
         <div className="transcript-head">
-          {recording.capture === 'on' && <button className="btn stop-button" onClick={() => useRecordings.getState().stop(id)}><Icon name="stopSave" size={18} />{t('stopSaving')}</button>}
+          {recording.capture === 'on' && !lines.length && <button className="btn stop-button" onClick={() => useRecordings.getState().stop(id)}><Icon name="stopSave" size={18} />{t('stopSaving')}</button>}
           {(recording.text === 'paused' || recording.text === 'failed') && <button className="btn-primary" onClick={() => useRecordings.getState().resume(id)}>{t('finishText')}</button>}
           {recording.capture === 'on' && <RecordingTimer recording={recording} />}
           {lines.length > 0 && <SettingsToggle />}
@@ -74,8 +78,13 @@ export function SavedTranscript({ id }: { id: string }) {
         <p role="status" className="model-line">{t(recordingState(recording))}{recording.capture !== 'on' && ` — ${formatTime(recording.seconds)}`}</p>
         {recording.text === 'on' && model && <ProgressBar value={model.percent / 100} label={t(model.download ? 'downloadingModel' : 'loadingModel')} />}
       </div>
-      {lines.length > 0 && <VocabularyBar list={list} lines={lines} language={recording.language} track={recording.track} take={pieceOfRecording(recording)} />}
       {lines.length > 0 && (
+        <VocabularyBar list={list} lines={lines} language={recording.language} track={recording.track} take={pieceOfRecording(recording)}>
+          {recording.capture === 'on' && <button className="btn stop-button" onClick={() => useRecordings.getState().stop(id)}><Icon name="stopSave" size={18} />{t('stopSaving')}</button>}
+          <HideTranscript />
+        </VocabularyBar>
+      )}
+      {lines.length > 0 && !hidden && (
         <ol ref={list} className="transcript" style={zoomStyle(zoom)}>
           {lines.map((l, i) => (
             <li key={`${l.start}-${i}`} aria-current={i === current ? 'true' : undefined} className="flex gap-2">

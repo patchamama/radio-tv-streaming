@@ -79,5 +79,5 @@ export const useVocabulary = create<State>()(
   ),
 )
 
-/** While on, touching a word of a transcript keeps it. */
-export const usePicking = create<{ on: boolean }>(() => ({ on: false }))
+/** While on, touching a word of a transcript keeps it. It starts on: that is what vocabulary is for. */
+export const usePicking = create<{ on: boolean }>(() => ({ on: true }))

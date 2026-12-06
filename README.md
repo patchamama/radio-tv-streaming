@@ -125,7 +125,8 @@ Ideas, none of them built yet:
 - All headlines window from the moving ticker: search, summary on unfold, keyboard navigation, link to the article
 - Vocabulary review and learn modes, sound with highlighted words on every card, one-card refresh and improve-all with a language model
 - Transcripts write a repeated line once and translate sentence by sentence
-- Vocabulary saved to a GitHub repository of yours, words and sound, merged between devices; a public repository is only written after a second confirmation
+- Vocabulary updated from a GitHub repository of yours, words and sound: every device writes only its own file (`vocabulary/<device>.json`) and reads those of the others, so devices never overwrite each other; the token is asked for on the spot and the name of the data repository is set in Settings; a public repository is only written after a second confirmation
+- Programmes shown in the frame of another publisher (ARTE) can be transcribed through the microphone; hiding and stopping the transcript sit beside the Vocabulary button
 - Playback that stops by itself is resumed: unexpected pauses, broadcasts that end, fail or stop moving are retried; a pause you ask for is respected
 - Every saved word keeps the sound of its sentence: MP3 copied out of saved recordings, or encoded from the audio just transcribed; replay with word highlighting and download
 - Word cards from an outside language model if wanted (OpenAI, Claude, or any OpenAI-compatible server such as Ollama): translation in context, the three most frequent ones, five examples and the English translation, with an editable prompt; keys stay in the encrypted vault, and the device translates when the model cannot be reached
@@ -362,6 +363,7 @@ Every push to `main` runs the tests and publishes the site to GitHub Pages: http
 | Speaker change detection and dialogue format | 2.66.0 | Done |
 | Paragraphs per voice within a block, styles for further voices, night mode in the banner | 2.67.0 | Done |
 | Playback goes on after an update | 2.68.0 | Done |
+| ARTE transcription, hide and stop beside Vocabulary, vocabulary updated from GitHub with one file per device | 2.69.0 | Done |
 
 ## Pending
 

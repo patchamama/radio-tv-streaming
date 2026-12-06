@@ -25,7 +25,8 @@ import { useRecordings } from '../../shared/recording/store'
 import type { Track } from '../../shared/types'
 import { createEngine, modelKept } from '../../shared/speech/engine'
 import { createTranslator } from '../../shared/speech/translator'
-import { fitInPlayer } from '../../shared/speech/fit'
+import { bringIntoView, fitInPlayer } from '../../shared/speech/fit'
+import { HideTranscript } from '../../shared/speech/HideTranscript'
 import { currentLine, shownLines, useHeardLine, useWordFlow } from '../../shared/speech/reveal'
 import { createDelay, MARGIN, nextDelay, SHORTEST, type Delay } from './delay'
 import { holdForText } from './hold'
@@ -60,7 +61,9 @@ export function TranscriptPanel({ track }: { track: Track }) {
     void spokenLanguage(track).then((spoken) => !gone && !chosen.current && setLanguage(spoken))
     return () => void (gone = true)
   }, [track])
-  const [input, setInput] = useState(() => useKeepWriting.getState().input)
+  /** A programme in the frame of its publisher: its sound cannot be read, only heard. */
+  const framed = isFramed(track)
+  const [input, setInput] = useState(() => (framed ? 'microphone' : useKeepWriting.getState().input))
   const [mode, setMode] = useState<'live' | 'full'>('live')
   const [progress, setProgress] = useState<number | null>(null)
   const [running, setRunning] = useState(false)
@@ -87,6 +90,7 @@ export function TranscriptPanel({ track }: { track: Track }) {
   /** Why there is no translation although one was asked for. */
   const [untranslated, setUntranslated] = useState(false)
   const settings = usePrefs((s) => s.transcriptSettings)
+  const hidden = usePrefs((s) => s.transcriptHidden)
   /** Which way the sound is being delayed: a delayed copy of the player, or its own reading. */
   const [way, setWay] = useState<'copy' | 'reading' | null>(null)
   const [first, setFirst] = useState(0)
@@ -169,6 +173,9 @@ export function TranscriptPanel({ track }: { track: Track }) {
     const line = box.children[current] as HTMLElement | undefined
     if (writing && !karaoke) box.scrollTo?.({ top: box.scrollHeight })
     else if (line) box.scrollTo?.({ top: line.offsetTop - (box.clientHeight - line.offsetHeight) / 2 })
+    // The player itself may have been scrolled away from the list.
+    const shown = writing && !karaoke ? box.lastElementChild : line
+    if (shown instanceof HTMLElement) bringIntoView(shown)
   }, [follow, writing, karaoke, current, count, zoom, settings])
 
   const start = async () => {
@@ -193,7 +200,7 @@ export function TranscriptPanel({ track }: { track: Track }) {
       setTimed(false)
       holding.current = false
     }
-    const position = () => (track.live ? null : usePlayer.getState().time)
+    const position = () => (track.live || framed ? null : usePlayer.getState().time)
     const wait = (waiting: boolean) => {
       holding.current = waiting
       setHeld(waiting)
@@ -508,7 +515,7 @@ export function TranscriptPanel({ track }: { track: Track }) {
               <Icon name={running ? 'stopSave' : 'text'} />
             </button>,
             bar.element,
-          ) : (
+          ) : running && visible.length > 0 ? null : (
             <button className={running ? 'btn stop-button' : 'btn-primary start-button'} onClick={toggle}>
               <Icon name={running ? 'stopSave' : 'text'} size={18} />
               {label}
@@ -543,8 +550,9 @@ export function TranscriptPanel({ track }: { track: Track }) {
                   setLanguage(v)
                 }} options={LANGUAGES} />
                 <Pick label={t('translateTo')} value={into} onChange={(v) => usePrefs.setState({ translateTo: v })} options={[['', t('noTranslation')], ...LANGUAGES]} />
-                {!track.live && <Pick label={t('transcriptMode')} value={mode} onChange={(v) => setMode(v as typeof mode)} options={[['live', t('modeLive')], ['full', t('modeFull')]]} />}
-                {(track.live || mode === 'live') && <Pick label={t('audioInput')} value={input} onChange={(v) => setInput(v as typeof input)} options={[['player', t('inputPlayer')], ['stream', t('inputStream')], ['microphone', t('inputMic')]]} />}
+                {!track.live && !framed && <Pick label={t('transcriptMode')} value={mode} onChange={(v) => setMode(v as typeof mode)} options={[['live', t('modeLive')], ['full', t('modeFull')]]} />}
+                {framed && <p className="hint">{t('framedMic')}</p>}
+                {!framed && (track.live || mode === 'live') && <Pick label={t('audioInput')} value={input} onChange={(v) => setInput(v as typeof input)} options={[['player', t('inputPlayer')], ['stream', t('inputStream')], ['microphone', t('inputMic')]]} />}
               </div>
             )}
             {!running && syncable && (
@@ -573,14 +581,20 @@ export function TranscriptPanel({ track }: { track: Track }) {
         </p>
       )}
       {progress !== null && <div className="mt-2"><ProgressBar value={progress} label={status} /></div>}
-      {visible.length > 0 && <VocabularyBar list={list} lines={visible} language={language} track={track} />}
       {visible.length > 0 && (
+        <VocabularyBar list={list} lines={visible} language={language} track={track}>
+          {running && <button type="button" className="btn stop-button" onClick={toggle}><Icon name="stopSave" size={16} />{t('stopTranscript')}</button>}
+          <HideTranscript />
+        </VocabularyBar>
+      )}
+      {visible.length > 0 && !hidden && (
         <ol ref={list} aria-live="polite" aria-relevant="additions" className="transcript" style={zoomStyle(zoom)}>
           {visible.map((l, i) => (
             <li key={`${l.start}-${i}`} aria-current={i === current ? 'true' : undefined} className="flex gap-2">
               <button className="link shrink-0 self-start whitespace-nowrap" onClick={() => {
                 // Going to a moment means reading on from there, not being taken back to the end.
                 usePrefs.setState({ followTranscript: false })
+                if (framed) return
                 if (!track.live) return usePlayer.getState().play(track, Math.floor(l.start))
                 carryOn.current?.()
                 back.to(l.start)

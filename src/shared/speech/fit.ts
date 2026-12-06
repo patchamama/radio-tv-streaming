@@ -19,3 +19,13 @@ export function fitInPlayer(list: HTMLElement) {
   const hidden = list.getBoundingClientRect().bottom - body.getBoundingClientRect().bottom
   if (hidden > 1) body.scrollTop += hidden
 }
+
+/** Scrolls the player so that a line of its transcript is in view, however far its panel was scrolled. */
+export function bringIntoView(line: HTMLElement) {
+  const body = line.closest<HTMLElement>('.panel-body')
+  if (!body) return
+  const at = line.getBoundingClientRect()
+  const room = body.getBoundingClientRect()
+  if (at.bottom > room.bottom) body.scrollTop += at.bottom - room.bottom + 6
+  else if (at.top < room.top) body.scrollTop -= room.top - at.top + 6
+}

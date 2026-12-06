@@ -1,3 +1,4 @@
+import { usePrefs } from './i18n/prefs'
 import { merge, type Collection, type Stamped } from './library/merge'
 import { fromBase64, toBase64 } from './vault/crypto'
 
@@ -11,7 +12,7 @@ export const DEFAULT_REPO = 'radio-tv-streaming-data'
 export function parseRepo(input: string): string {
   let path = input.trim().replace(/^https:\/\/github\.com\//, '').replace(/(\.git)?\/?$/, '')
   // A bare user or organization gets the default data repository.
-  if (/^[\w-]+$/.test(path)) path += `/${DEFAULT_REPO}`
+  if (/^[\w-]+$/.test(path)) path += `/${usePrefs.getState().dataRepo.trim() || DEFAULT_REPO}`
   if (!/^[\w-]+\/(?!\.\.?$)[\w.-]+$/.test(path)) throw new Error('Invalid GitHub repository')
   return path
 }

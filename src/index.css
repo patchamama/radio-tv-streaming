@@ -297,9 +297,8 @@ section:has(#player-options.flex .transcript) .ticker { display: none; }
 .card-blank { display: none; }
 .cards:has(> li > .has-picture) > li > .card-blank { display: flex; }
 
-/* Cards whose sound and text are kept stand out in their own colour; those being saved, in red. */
-.card[data-recorded], .card:has([data-recorded]) { border-color: #0d9488; border-width: 2px; background-color: #ccfbf1; }
-.dark .card[data-recorded], .dark .card:has([data-recorded]) { background-color: #134e4a; }
+/* Cards whose sound and text are kept stand out by the colour of their border; those being saved, in red. */
+.card[data-recorded], .card:has([data-recorded]) { border-color: #0d9488; border-width: 2px; }
 .card:has([data-recording]) { border-color: #dc2626; border-width: 2px; }
 .icon-action.is-recording { border-color: #dc2626; background: #dc2626; color: #fff; }
 .record-mark { position: absolute; left: -0.1rem; top: -0.1rem; width: 0.7rem; height: 0.7rem; border-radius: 9999px; background: #ef4444; box-shadow: 0 0 0 2px #fff; pointer-events: none; }

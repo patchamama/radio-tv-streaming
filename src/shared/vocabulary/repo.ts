@@ -1,12 +1,16 @@
 import { GitHubError, githubHeaders, readFile, repoApi, syncFile, type GitHubAccount } from '../github'
 import { alive } from '../library/store'
-import { merge } from '../library/merge'
+import { merge, type Collection } from '../library/merge'
 import { toBase64 } from '../vault/crypto'
 import { extensionOf, readClip, removeClip, writeClip } from './clips'
+import { deviceId } from './device'
 import { useVocabulary, type Entry } from './store'
 import { isEntry } from './valid'
 
-const FILE = 'vocabulary.json'
+/** The file of before, when every device wrote the same one: it is still read, never written. */
+const LEGACY = 'vocabulary.json'
+/** One file per device, written by that device alone: devices never overwrite each other's. */
+const WORDS = 'vocabulary'
 const FOLDER = 'vocabulary-audio'
 
 async function hashOf(text: string, bytes: number) {
@@ -22,11 +26,28 @@ export async function isPublic(account: GitHubAccount) {
 
 interface Listed { name: string; path: string; sha: string }
 
-async function listSounds(account: GitHubAccount): Promise<Listed[]> {
-  const res = await fetch(`${repoApi(account)}/contents/${FOLDER}`, { headers: githubHeaders(account), cache: 'no-store' })
+async function list(account: GitHubAccount, folder: string): Promise<Listed[]> {
+  const res = await fetch(`${repoApi(account)}/contents/${folder}`, { headers: githubHeaders(account), cache: 'no-store' })
   if (res.status === 404) return []
   if (!res.ok) throw new GitHubError(res.status)
-  return (await res.json()) as Listed[]
+  const found = (await res.json()) as unknown
+  return Array.isArray(found) ? (found as Listed[]) : []
+}
+
+/** The words another device (or the old shared file) left in the repository; what is not whole is left out. */
+async function othersWords(account: GitHubAccount, own: string): Promise<Collection<Entry>[]> {
+  const paths = (await list(account, WORDS)).filter((f) => /^[\w-]+\.json$/.test(f.name) && `${WORDS}/${f.name}` !== own).map((f) => `${WORDS}/${f.name}`)
+  const read = async (path: string, missing: boolean) => {
+    try {
+      const found = JSON.parse(new TextDecoder().decode(await readFile(account, path))) as Collection<Entry>
+      return Object.fromEntries(Object.entries(found && typeof found === 'object' ? found : {}).filter(([, e]) => isEntry(e)))
+    } catch (error) {
+      // A file that is not JSON, or an old one that is not there, says nothing.
+      if (error instanceof GitHubError && !(missing && error.status === 404)) throw error
+      return {}
+    }
+  }
+  return Promise.all([read(LEGACY, true), ...paths.map((p) => read(p, false))])
 }
 
 async function send(account: GitHubAccount, method: 'PUT' | 'DELETE', path: string, body: object) {
@@ -36,13 +57,16 @@ async function send(account: GitHubAccount, method: 'PUT' | 'DELETE', path: stri
 
 /** Brings the words of this device and of the repository together, with their sound. Answers how many words there are. */
 export async function syncVocabulary(account: GitHubAccount): Promise<number> {
-  const merged = await syncFile<Entry>(account, FILE, useVocabulary.getState().words, isEntry)
-  // A word heard elsewhere in another sentence leaves the sound kept here behind.
+  const own = `${WORDS}/${deviceId()}.json`
   const before = useVocabulary.getState().words
+  const brought = (await othersWords(account, own)).reduce((all, theirs) => merge(all, theirs), before)
+  // This device's file holds what this device knows, others' words included; it is the only file it writes.
+  const merged = await syncFile<Entry>(account, own, brought, isEntry)
+  // A word heard elsewhere in another sentence leaves the sound kept here behind.
   for (const e of Object.values(merged)) if (before[e.id]?.clip && before[e.id].clip!.text !== e.clip?.text) await removeClip(e.id)
   // Merge again: a word may have been kept while the request was on its way.
   useVocabulary.setState({ words: merge(useVocabulary.getState().words, merged) })
-  const listed = await listSounds(account)
+  const listed = await list(account, FOLDER)
   for (const e of Object.values(merged)) {
     // Letters of any language would not make safe file names. The sentence is part of the name: another one, another sound.
     const word = await hashOf(e.id, 12)

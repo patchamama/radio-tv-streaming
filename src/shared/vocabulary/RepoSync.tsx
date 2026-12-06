@@ -1,10 +1,10 @@
-import { useState } from 'react'
-import { GitHubError } from '../github'
+import { useState, type FormEvent } from 'react'
+import { GitHubError, parseRepo } from '../github'
 import { useT } from '../i18n/prefs'
-import { useSecrets } from '../secrets'
+import { hasVault, useSecrets } from '../secrets'
 import { isPublic, syncVocabulary } from './repo'
 
-/** Saves the vocabulary in one of the GitHub repositories already defined in the vault. */
+/** Brings the vocabulary of this device and of the others together, through one of the GitHub repositories of the vault. */
 export function RepoSync() {
   const t = useT()
   const accounts = useSecrets((s) => s.accounts)
@@ -14,11 +14,9 @@ export function RepoSync() {
   const [message, setMessage] = useState('')
   const account = repos.find((a) => a.id === chosen) ?? repos[0]
 
-  if (!account) {
-    return <p className="text-sm opacity-70">{t(accounts ? 'noRepoYet' : 'repoLocked')} <a className="link" href="#settings">{t('accounts')}</a></p>
-  }
+  if (!account) return <Connect />
 
-  const save = async (confirmed: boolean) => {
+  const update = async (confirmed: boolean) => {
     const target = { repo: account.fields.repo, token: account.fields.token }
     setState('busy')
     setMessage('…')
@@ -44,9 +42,54 @@ export function RepoSync() {
           {repos.map((a) => <option key={a.id} value={a.id}>{a.label}</option>)}
         </select>
       </label>
-      <button type="button" className="btn-primary" disabled={state === 'busy'} onClick={() => void save(false)}>{t('saveToRepo')}</button>
-      {state === 'public' && <button type="button" className="btn" onClick={() => void save(true)}>{t('saveAnyway')}</button>}
+      <button type="button" className="btn-primary" disabled={state === 'busy'} onClick={() => void update(false)}>{t('updateRepo')}</button>
+      {state === 'public' && <button type="button" className="btn" onClick={() => void update(true)}>{t('saveAnyway')}</button>}
       <p role="status" className="w-full">{message}</p>
+      <p className="w-full opacity-70">{t('repoSyncNote')}</p>
     </div>
+  )
+}
+
+/** No repository with a token yet: it is asked for here, and kept in the vault with the rest. */
+function Connect() {
+  const t = useT()
+  const unlocked = useSecrets((s) => !!s.accounts)
+  const [repo, setRepo] = useState('')
+  const [token, setToken] = useState('')
+  const [password, setPassword] = useState('')
+  const [message, setMessage] = useState('')
+  const submit = async (e: FormEvent) => {
+    e.preventDefault()
+    setMessage('…')
+    try {
+      const target = parseRepo(repo)
+      if (!unlocked) await useSecrets.getState().unlock(password)
+      const kept = useSecrets.getState().accounts ?? []
+      await useSecrets.getState().save([...kept, { id: crypto.randomUUID(), platform: 'github', label: target, fields: { repo: target, token: token.trim() } }])
+      setMessage('')
+    } catch (error) {
+      setMessage(error instanceof Error && error.name !== 'OperationError' ? error.message : t('wrongPassword'))
+    }
+  }
+  return (
+    <form onSubmit={(e) => void submit(e)} className="space-y-2 text-sm">
+      <p>{t('connectRepo')}</p>
+      <label className="block">
+        {t('repoOrUser')}{' '}
+        <input className="field" required autoComplete="off" value={repo} onChange={(e) => setRepo(e.target.value)} />
+      </label>
+      <label className="block">
+        {t('githubToken')}{' '}
+        <input className="field" type="password" required autoComplete="off" value={token} onChange={(e) => setToken(e.target.value)} />
+      </label>
+      {!unlocked && (
+        <label className="block">
+          {t('vaultPasswordHere')}{' '}
+          <input className="field" type="password" required minLength={8} autoComplete={hasVault() ? 'current-password' : 'new-password'} value={password} onChange={(e) => setPassword(e.target.value)} />
+        </label>
+      )}
+      <button className="btn-primary">{t('connectAndUpdate')}</button>
+      {message && <p role="status">{message}</p>}
+    </form>
   )
 }
