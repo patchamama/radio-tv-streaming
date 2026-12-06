@@ -68,11 +68,13 @@ export function Clip({ entry: e, clip, folded }: { entry: Entry; clip: NonNullab
 
   return (
     <div className="word-example">
-      <div className={`flex items-start gap-2${folded && !playing ? ' justify-center' : ''}`}>
+      <div className="flex flex-col gap-1">
+      <div className={`flex items-center gap-2${folded && !playing ? ' justify-center' : ''}`}>
         <button type="button" className="icon-action shrink-0" aria-label={`${t('hearIt')}: ${e.word}`} title={t('hearIt')} onClick={() => void play()}><Icon name="play" /></button>
         {playing && <button type="button" className="icon-action shrink-0" aria-label={`${t('stopSound')}: ${e.word}`} title={t('stopSound')} onClick={finish}><Icon name="stopSave" /></button>}
         <button type="button" className="icon-action shrink-0" aria-label={`${t('downloadSound')}: ${e.word}`} title={t('downloadSound')} onClick={() => void read().then((found) => found && saveFile(`${e.word.replace(/[^\p{L}\p{N} -]/gu, '')}.${extensionOf(clip.type)}`, found))}><Icon name="download" /></button>
-        {/* Folded, the sentence shows only while it sounds: it would give the meaning away. */}
+      </div>
+        {/* Under the controls, not beside them. Folded, the sentence shows only while it sounds: it would give the meaning away. */}
         <span lang={e.lang} className="min-w-0" hidden={folded && !playing}>
           {folded && !playing ? null : clip.words
             ? clip.words.map((w, i) => (

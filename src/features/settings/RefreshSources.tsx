@@ -2,6 +2,7 @@ import { useQueryClient } from '@tanstack/react-query'
 import { useState, type FormEvent } from 'react'
 import { mergeCatalog } from '../../shared/catalog/merge-catalog'
 import { useSubscriptions } from '../../shared/catalog/subscriptions'
+import { SYNCED } from '../../shared/vocabulary/repo'
 import { dataUrl, fetchJson } from '../../shared/catalog/useCatalog'
 import { useT } from '../../shared/i18n/prefs'
 import { useLibrary } from '../../shared/library/store'
@@ -38,7 +39,7 @@ export function RefreshSources() {
       if (accounts) {
         // A list whose account is gone is never read again and would hide a newer one.
         const kept = new Set(accounts.map((a) => a.id))
-        for (const id of Object.keys(useSubscriptions.getState().repos)) if (!kept.has(id)) useSubscriptions.getState().drop(id)
+        for (const id of Object.keys(useSubscriptions.getState().repos)) if (!kept.has(id) && id !== SYNCED) useSubscriptions.getState().drop(id)
       } else if (subscribed) problems.push(t('reposSkipped'))
       const repositories = (accounts ?? []).filter((a) => a.platform === 'github' && a.fields.use === 'sources')
       for (const account of repositories) {

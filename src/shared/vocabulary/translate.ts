@@ -100,6 +100,39 @@ async function translateGroup(all: Entry[]) {
   }
 }
 
+/** Words whose English translation was tried and could not be made: not asked again until the app restarts. */
+const triedEnglish = new Set<string>()
+
+/** Lets the words be tried again, as when the app starts. */
+export const forgetEnglishTries = () => triedEnglish.clear()
+
+const lackingEnglish = () =>
+  alive(useVocabulary.getState().words).filter((e) => e.state === 'done' && !!e.translation && e.lang !== 'en' && e.into !== 'en' && !e.english && !e.details?.english && !triedEnglish.has(e.id))
+
+/** Where neither language of the pair is English, the word is also put into English, on the device. */
+async function fillEnglish() {
+  for (let next = lackingEnglish(); next.length; next = lackingEnglish()) {
+    const [{ lang }] = next
+    const group = next.filter((e) => e.lang === lang)
+    for (const e of group) triedEnglish.add(e.id)
+    const translator = createTranslator(lang, 'en')
+    try {
+      await translator.load((percent) => useTranslating.setState({ percent }))
+      useTranslating.setState({ percent: null })
+      for (const e of group) {
+        const english = await translator.translate(e.word)
+        // What was written by hand meanwhile stays.
+        if (english && !useVocabulary.getState().words[e.id]?.english) useVocabulary.getState().change(e.id, { english })
+      }
+    } catch (error) {
+      console.warn('The English translation failed:', error)
+    } finally {
+      useTranslating.setState({ percent: null })
+      translator.close()
+    }
+  }
+}
+
 let running: Promise<void> | null = null
 
 async function translateAll() {
@@ -107,6 +140,7 @@ async function translateAll() {
     const [{ lang, into }] = next
     await translateGroup(next.filter((e) => e.lang === lang && e.into === into))
   }
+  await fillEnglish()
 }
 
 /** Translates every word still waiting, one pair of languages at a time. */

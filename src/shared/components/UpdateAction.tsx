@@ -1,11 +1,12 @@
 import { useState } from 'react'
 import { useT } from '../i18n/prefs'
 import { Icon } from './Icon'
-import { applyUpdate } from '../update'
+import { applyUpdate, useInstalled } from '../update'
 
 export function UpdateAction({ version }: { version: string }) {
   const t = useT()
   const [busy, setBusy] = useState(false)
+  const waiting = useInstalled((s) => s.ready)
   return (
     <button
       type="button"
@@ -20,6 +21,7 @@ export function UpdateAction({ version }: { version: string }) {
     >
       {busy ? <span className="spinner" aria-hidden="true" /> : <Icon name="update" size={16} />}
       v{version}
+      {waiting && <span>{t('updateWhenStopped')}</span>}
     </button>
   )
 }

@@ -96,6 +96,7 @@ export function WordCard({ entry: e, show, learning, open, onToggle, selected, o
       <div className="word-foot">
         <label className="flex items-center gap-1 text-xs">
           <input type="checkbox" aria-label={`${t('vSelect')}: ${e.word}`} checked={selected} onChange={onSelect} />
+          {t(selected ? 'vSelectedOne' : 'vSelectOne')}
         </label>
         <label className="flex items-center gap-1 text-xs">
           <input type="checkbox" aria-label={`${t('vKnown')}: ${e.word}`} checked={!!e.known} onChange={(ev) => useVocabulary.getState().setKnown([e.id], ev.target.checked)} />

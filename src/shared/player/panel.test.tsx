@@ -64,3 +64,8 @@ it('gives the title the whole row on wide screens, so the sound controls go one 
   await userEvent.click(screen.getByRole('button', { name: 'Minimize player' }))
   expect(screen.getByText('Channel').closest('.panel-keep')).not.toHaveClass('md:basis-full')
 })
+
+it('writes the size actions out in words next to their icons, for wide screens', () => {
+  render(<PlayerBar />)
+  expect(screen.getByRole('button', { name: 'Minimize player' })).toHaveTextContent('Minimize')
+})

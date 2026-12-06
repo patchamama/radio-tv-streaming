@@ -2,6 +2,20 @@ export const LANGS = ['es', 'en', 'de'] as const
 export type Lang = (typeof LANGS)[number]
 
 const es = {
+  reorder: "Ordenar tarjetas",
+  reorderDone: "Terminar de ordenar",
+  moveEarlier: "Subir",
+  moveLater: "Bajar",
+  reorderNote: "Los favoritos van primero. Mueve las tarjetas con los botones de cada una.",
+  updateAllTitle: "Actualizar todo",
+  updateAllNote: "Sube y descarga con un solo botón el vocabulario con su sonido, los canales importados, los favoritos, las marcas y tus fuentes. Cada dispositivo escribe solo su archivo de vocabulario.",
+  updateAllButton: "Actualizar vocabulario y canales",
+  updateAllDone: "Listo: {words} palabras y {channels} canales importados; favoritos, marcas y fuentes al día.",
+  updateAllNeedsRepo: "Primero conecta un repositorio de GitHub con token en Cuentas, o en las opciones de conexión del vocabulario.",
+  updateAllLocked: "Desbloquea la bóveda en Cuentas para usar tu repositorio.",
+  vSelectOne: "Seleccionar",
+  vSelectedOne: "Seleccionada",
+  updateWhenStopped: "Instalada: se aplica al parar el sonido",
   searchSpotify: "Buscar en Spotify: {text}",
   searchYoutube: "Buscar en YouTube: {text}",
   vCards: "Tarjetas",
@@ -607,6 +621,20 @@ const es = {
 export type MessageKey = keyof typeof es
 
 const en: typeof es = {
+  reorder: "Arrange cards",
+  reorderDone: "Done arranging",
+  moveEarlier: "Move earlier",
+  moveLater: "Move later",
+  reorderNote: "Favourites come first. Move the cards with the buttons on each one.",
+  updateAllTitle: "Update everything",
+  updateAllNote: "One button uploads and downloads the vocabulary with its sound, the imported channels, favourites, bookmarks and your sources. Each device writes only its own vocabulary file.",
+  updateAllButton: "Update vocabulary and channels",
+  updateAllDone: "Done: {words} words and {channels} imported channels; favourites, bookmarks and sources up to date.",
+  updateAllNeedsRepo: "First connect a GitHub repository with a token in Accounts, or in the connection options of the vocabulary.",
+  updateAllLocked: "Unlock the vault in Accounts to use your repository.",
+  vSelectOne: "Select",
+  vSelectedOne: "Selected",
+  updateWhenStopped: "Installed: applied when the sound stops",
   searchSpotify: "Search on Spotify: {text}",
   searchYoutube: "Search on YouTube: {text}",
   vCards: "Cards",
@@ -1210,6 +1238,20 @@ const en: typeof es = {
 }
 
 const de: typeof es = {
+  reorder: "Karten anordnen",
+  reorderDone: "Anordnen beenden",
+  moveEarlier: "Nach vorn",
+  moveLater: "Nach hinten",
+  reorderNote: "Favoriten stehen zuerst. Verschiebe die Karten mit den Knöpfen auf jeder Karte.",
+  updateAllTitle: "Alles aktualisieren",
+  updateAllNote: "Mit einem Knopf werden Wortschatz mit Ton, importierte Sender, Favoriten, Markierungen und eigene Quellen hoch- und heruntergeladen. Jedes Gerät schreibt nur seine eigene Wortschatzdatei.",
+  updateAllButton: "Wortschatz und Sender aktualisieren",
+  updateAllDone: "Fertig: {words} Wörter und {channels} importierte Sender; Favoriten, Markierungen und Quellen sind aktuell.",
+  updateAllNeedsRepo: "Verbinde zuerst ein GitHub-Repository mit Token unter Konten oder in den Verbindungsoptionen des Wortschatzes.",
+  updateAllLocked: "Entsperre den Tresor unter Konten, um dein Repository zu nutzen.",
+  vSelectOne: "Auswählen",
+  vSelectedOne: "Ausgewählt",
+  updateWhenStopped: "Installiert: wird angewendet, wenn der Ton stoppt",
   searchSpotify: "Auf Spotify suchen: {text}",
   searchYoutube: "Auf YouTube suchen: {text}",
   vCards: "Karten",

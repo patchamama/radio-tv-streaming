@@ -1,3 +1,5 @@
+import { useSubscriptions } from '../catalog/subscriptions'
+import type { Source } from '../types'
 import { GitHubError, githubHeaders, parseRepo, readFile, repoApi, syncFile, type GitHubAccount } from '../github'
 import { alive } from '../library/store'
 import { merge, type Collection } from '../library/merge'
@@ -100,6 +102,8 @@ export async function syncVocabulary(account: GitHubAccount): Promise<number> {
       await writeClip(e.id, await readFile(account, `${FOLDER}/${file}`))
     }
   }
+  // The channels imported from other repositories travel along.
+  await syncChannels(account)
   return alive(useVocabulary.getState().words).length
 }
 
@@ -114,4 +118,43 @@ export async function importVocabulary(account: GitHubAccount): Promise<number> 
     await writeClip(e.id, await readFile(account, file)).catch(() => {})
   }
   return alive(brought).length
+}
+
+/** Where the channels brought from the data repository are kept, apart from those read from the repositories of the vault. */
+export const SYNCED = 'synced'
+const CHANNELS = 'sources.imported.json'
+type Channel = Source & { updatedAt: number; deleted?: boolean }
+
+/** A channel read from another repository is a snapshot: all of them carry the same stamp, so nothing is rewritten without a change. */
+const STAMP = 1
+
+const isChannel = (record: unknown) => {
+  const r = record as Record<string, unknown> | null
+  return !!r && typeof r === 'object' && typeof r.id === 'string' && typeof r.name === 'string' && typeof r.url === 'string' && /^https?:\/\//i.test(r.url) && typeof r.updatedAt === 'number'
+}
+
+async function readChannels(account: GitHubAccount): Promise<Collection<Channel>> {
+  try {
+    const found = JSON.parse(new TextDecoder().decode(await readFile(account, CHANNELS))) as Collection<Channel>
+    return Object.fromEntries(Object.entries(found && typeof found === 'object' ? found : {}).filter(([, c]) => isChannel(c)))
+  } catch (error) {
+    if (error instanceof GitHubError && error.status !== 404) throw error
+    return {}
+  }
+}
+
+/** Sends the channels imported from other repositories to the data repository, and brings those another device sent. Answers how many there are. */
+export async function syncChannels(account: GitHubAccount): Promise<number> {
+  const { repos, set } = useSubscriptions.getState()
+  const local: Collection<Channel> = {}
+  for (const [key, sources] of Object.entries(repos)) {
+    if (key !== SYNCED) for (const s of sources) local[s.id] = { ...s, updatedAt: STAMP }
+  }
+  // With nothing to send, the file is only read: none is made for an empty list.
+  const merged = Object.keys(local).length ? await syncFile<Channel>(account, CHANNELS, local, isChannel) : await readChannels(account)
+  const own = new Set(Object.keys(local))
+  // What came from elsewhere is kept apart; a channel this device already reads from its own repository is not repeated.
+  const brought = Object.values(merged).filter((c) => !c.deleted && !own.has(c.id)).map(({ updatedAt: _stamp, deleted: _deleted, ...source }) => source as Source)
+  set(SYNCED, brought)
+  return Object.keys(local).length + brought.length
 }

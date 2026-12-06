@@ -117,7 +117,7 @@ body {
 
 /* A playing video keeps its place, fills the window or floats in a corner. Only styles change, so it never restarts. */
 .size-tools { @apply mb-1 flex justify-end gap-1; }
-.size-button { @apply flex h-8 w-8 cursor-pointer items-center justify-center rounded-full border border-slate-300 hover:border-accent hover:text-accent-text dark:border-slate-700; }
+.size-button { @apply flex h-8 w-8 cursor-pointer items-center justify-center gap-1.5 rounded-full border border-slate-300 hover:border-accent hover:text-accent-text md:w-auto md:px-3 dark:border-slate-700; }
 .sizeable.size-large { @apply fixed inset-0 m-0 flex max-w-none flex-col bg-white p-3 text-slate-900 dark:bg-slate-950 dark:text-slate-100; z-index: 60; padding-top: max(0.75rem, env(safe-area-inset-top)); padding-bottom: max(0.75rem, env(safe-area-inset-bottom)); }
 /* The video takes what is left after the buttons, the bar and the subtitles: they never leave the window. */
 .sizeable.size-large > .size-body { display: flex; min-height: 0; width: 100%; flex: 1 1 0; flex-direction: column; }

@@ -1,4 +1,12 @@
+import { create } from 'zustand'
 import { rememberPlaying } from './player/carry-on'
+import { usePlayer } from './player/store'
+
+/** True once the new version is installed and the page only waits for the sound to stop before it reloads. */
+export const useInstalled = create<{ ready: boolean }>(() => ({ ready: false }))
+
+/** How long nothing may sound before the page reloads: a stall or a change of station is not a stop. */
+const QUIET = 3000
 
 /** Is `candidate` a later version than `current`? Anything that is not x.y.z never is. */
 export function isNewer(candidate: string, current: string): boolean {
@@ -35,7 +43,28 @@ export async function applyUpdate(): Promise<void> {
       })
     }
   } finally {
-    rememberPlaying()
-    window.location.reload()
+    // What sounds is not cut off: the new version is installed and the page reloads once the sound stops.
+    if (usePlayer.getState().sounding) waitForQuiet()
+    else reload()
   }
+}
+
+function reload() {
+  useInstalled.setState({ ready: false })
+  rememberPlaying()
+  window.location.reload()
+}
+
+function waitForQuiet() {
+  useInstalled.setState({ ready: true })
+  let timer: ReturnType<typeof setTimeout> | undefined
+  const off = usePlayer.subscribe((state) => {
+    clearTimeout(timer)
+    if (state.sounding) return
+    timer = setTimeout(() => {
+      if (usePlayer.getState().sounding) return
+      off()
+      reload()
+    }, QUIET)
+  })
 }

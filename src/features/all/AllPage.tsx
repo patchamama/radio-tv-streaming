@@ -1,5 +1,7 @@
 import { useState } from 'react'
 import { available } from '../../shared/catalog/available'
+import { useArranged } from '../../shared/catalog/order'
+import { ReorderButton } from '../../shared/components/ReorderButton'
 import { filterSources } from '../../shared/catalog/filter'
 import { isLive, sourceTrack } from '../../shared/catalog/source-track'
 import { useSourceFilter } from '../../shared/catalog/useSourceFilter'
@@ -28,7 +30,8 @@ export function AllPage() {
   const [filter, setFilter] = useSourceFilter()
   const [only, setOnly] = useState<Source | null>(null)
   const play = usePlayer((s) => s.play)
-  const matching = filterSources(catalog.data ?? [], { ...filter, kinds: kind ? [kind] : undefined })
+  const { list: arranged, mover } = useArranged(filterSources(catalog.data ?? [], { ...filter, kinds: kind ? [kind] : undefined }))
+  const matching = arranged
   const list = only ? matching.filter((s) => s.id === only.id) : matching
   const present = available(catalog.data ?? [], { edition: filter.edition }).kinds
   useRandomPick(matching, (source) => {
@@ -50,10 +53,11 @@ export function AllPage() {
             ]} />
         } />
       {only && <OnlyChip name={only.name} onClear={() => setOnly(null)} />}
+      {list.length > 1 && <ReorderButton />}
       <Status loading={catalog.isLoading} error={catalog.isError} empty={list.length === 0} />
       <ul className="cards">
         {list.map((s) => (
-          <SourceCard key={s.id} source={s} latest={latest.get(s.id)}>
+          <SourceCard key={s.id} source={s} latest={latest.get(s.id)} move={mover(s.id)}>
             {(s.kind === 'radio' || s.kind === 'tv') && <LiveActions source={s} />}
             {(s.kind === 'news' || s.kind === 'podcast' || s.kind === 'youtube') && (
               <a className="icon-action" href={`#${s.kind}`} aria-label={`${t(`nav.${s.kind}`)}: ${s.name}`} title={t(`nav.${s.kind}`)}>

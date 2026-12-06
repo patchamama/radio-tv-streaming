@@ -352,6 +352,7 @@ Static web app to listen/watch information in German (plus en-GB, en-US, es-ES, 
 | T148 | bold and colour for third and further voices | S193 | inline | done (tag v2.67.0) |
 | T149 | playback goes on after an update | S194 | inline | done (tag v2.68.0) |
 | T150 | ARTE transcription, hide/stop beside vocabulary, follow last line scrolls player, vocabulary on by default, border-only cached cards | S195 | inline | done (tag v2.69.0); ARTE verified in headless Chromium |
+| T156 | favourites first + movable cards, English auto-translation, select label, clip layout, channel export, update-all section, deferred update reload, labelled size buttons | S201 | inline | done (tag v2.74.0) |
 | T155 | Spotify/YouTube search links for the on-air title in player options | S200 | inline | done (tag v2.73.0) |
 | T154 | player title row full width on md+, audio one level below | S199 | inline | done (tag v2.72.0) |
 | T153 | vocabulary table, meaning practice with beeps, known words, categories, bulk actions, English field, AI options panel with model list and test | S198 | inline | done (tag v2.71.0) |

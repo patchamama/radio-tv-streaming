@@ -257,3 +257,21 @@ async function hashFor(text: string, bytes: number) {
   const hash = new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(text)))
   return Array.from(hash.slice(0, bytes), (b) => b.toString(16).padStart(2, '0')).join('')
 }
+
+const channel = (id: string) => ({ id, name: id, kind: 'radio', edition: 'de', category: 'news', url: `https://${id}.test/live`, homepage: `https://${id}.test`, cors: true })
+
+it('sends the channels imported from other repositories along with the vocabulary, and keeps those another device sent apart', async () => {
+  const { useSubscriptions } = await import('../catalog/subscriptions')
+  useSubscriptions.setState({ repos: { other: [channel('mine') as never] } })
+  files.set('sources.imported.json', text(JSON.stringify({ theirs: { ...channel('theirs'), updatedAt: 1 }, bad: { id: 'bad', name: 'bad', url: 'javascript:1', updatedAt: 1 } })))
+  await syncVocabulary(account)
+  expect(Object.keys(JSON.parse(read('sources.imported.json')) as object).sort()).toEqual(['mine', 'theirs'])
+  const state = useSubscriptions.getState().repos
+  expect(state.other.map((s) => s.id)).toEqual(['mine'])
+  expect(state.synced.map((s) => s.id)).toEqual(['theirs'])
+  expect(writes.filter((w) => w.includes('sources.imported'))).toHaveLength(1)
+  // Nothing changed: nothing is written again.
+  writes.length = 0
+  await syncVocabulary(account)
+  expect(writes.filter((w) => w.includes('sources.imported'))).toEqual([])
+})

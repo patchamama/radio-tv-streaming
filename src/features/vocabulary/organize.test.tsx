@@ -78,3 +78,11 @@ it('says so when there is nothing to practise', async () => {
   await userEvent.click(screen.getByRole('button', { name: 'Start' }))
   expect(screen.getByText('There are no words to practise with these options.')).toBeInTheDocument()
 })
+
+it('writes Select on the selection box of a card, and Selected once it is', async () => {
+  render(<VocabularyPage />)
+  const card = screen.getAllByRole('listitem')[0]
+  expect(within(card).getByText('Select')).toBeInTheDocument()
+  await userEvent.click(within(card).getByRole('checkbox', { name: /^Select: / }))
+  expect(within(card).getByText('Selected')).toBeInTheDocument()
+})

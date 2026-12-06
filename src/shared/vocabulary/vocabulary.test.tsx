@@ -84,7 +84,8 @@ it('keeps a word that could not be translated, to try again', async () => {
 })
 
 it('still translates after being asked when nothing was waiting', async () => {
-  const { translatePending } = await import('./translate')
+  const { translatePending, forgetEnglishTries } = await import('./translate')
+  forgetEnglishTries()
   await translatePending()
   useVocabulary.getState().add({ word: 'Baum', lang: 'de', line: 'Ein Baum', source: { title: 'x' } })
   await translatePending()
@@ -98,4 +99,26 @@ it('shows the vocabulary section only once there is a word', async () => {
   act(() => void useVocabulary.getState().add({ word: 'Haus', lang: 'de', line: 'Das Haus', source: { title: 'x' } }))
   expect(await screen.findByRole('link', { name: 'Vocabulary' })).toBeInTheDocument()
   vi.unstubAllGlobals()
+})
+
+it('also puts a word into English on the device when neither language of the pair is English, once', async () => {
+  const { translatePending, forgetEnglishTries } = await import('./translate')
+  forgetEnglishTries()
+  useVocabulary.getState().add({ word: 'Haus', lang: 'de', line: 'Das Haus', source: { title: 'Dlf' } })
+  await translatePending()
+  await vi.waitFor(() => expect(alive(useVocabulary.getState().words)[0]).toMatchObject({ translation: 'es:Haus', english: 'en:Haus' }))
+  expect(made).toContain('de>en')
+  await translatePending()
+  made.length = 0
+  await translatePending()
+  expect(made).toEqual([])
+})
+
+it('does not translate into English a pair that already has English', async () => {
+  const { translatePending, forgetEnglishTries } = await import('./translate')
+  forgetEnglishTries()
+  useVocabulary.setState({ pair: ['de', 'en'] })
+  useVocabulary.getState().add({ word: 'Katze', lang: 'de', line: 'Die Katze', source: { title: 'Dlf' } })
+  await translatePending()
+  expect(alive(useVocabulary.getState().words)[0].english).toBeUndefined()
 })

@@ -15,7 +15,7 @@ import { Logo } from './Logo'
 import { Marquee } from './Marquee'
 import { NowBadge, usePlayingCard } from './NowBadge'
 
-export function SourceCard({ source, latest, children }: { source: Source; latest?: FeedItem; children?: ReactNode }) {
+export function SourceCard({ source, latest, move, children }: { source: Source; latest?: FeedItem; move?: { earlier?: () => void; later?: () => void }; children?: ReactNode }) {
   const t = useT()
   const lang = usePrefs((s) => s.lang)
   const playing = usePlayingCard(source.url)
@@ -50,6 +50,12 @@ export function SourceCard({ source, latest, children }: { source: Source; lates
           <Icon name="web" />
         </a>
         <HideButton source={source} />
+        {move && (
+          <span className="flex items-center gap-1" role="group" aria-label={`${t('reorder')}: ${source.name}`}>
+            <button type="button" className="icon-action" disabled={!move.earlier} onClick={move.earlier} aria-label={`${t('moveEarlier')}: ${source.name}`} title={t('moveEarlier')}><span aria-hidden="true">↑</span></button>
+            <button type="button" className="icon-action" disabled={!move.later} onClick={move.later} aria-label={`${t('moveLater')}: ${source.name}`} title={t('moveLater')}><span aria-hidden="true">↓</span></button>
+          </span>
+        )}
         <ShareButton item={live ? sharedTrack(sourceTrack(source)) : { title: source.name, logo: source.logo, page: source.homepage, channel: source.id }} />
       </div>
     </li>
