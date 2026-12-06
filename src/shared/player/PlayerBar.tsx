@@ -3,6 +3,7 @@ import { ShareButton } from '../share/ShareButton'
 import { useEffect, useState, type ReactNode } from 'react'
 import { Icon } from '../components/Icon'
 import { LiveNow } from '../components/LiveNow'
+import { SearchOnAir } from '../components/SearchOnAir'
 import { Logo } from '../components/Logo'
 import { Marquee } from '../components/Marquee'
 import { Labeled } from '../components/Labeled'
@@ -97,6 +98,7 @@ export function PlayerBar({ tools, below }: { tools?: (track: Track) => ReactNod
         </div>
         {/* Hidden rather than unmounted, so a running transcription survives folding. */}
         <div id="player-options" className={`player-options w-full flex-wrap items-center gap-3 ${expanded ? 'flex' : 'hidden'}`}>
+          {track.live && !framed && <SearchOnAir guide={track.nowPlaying} stream={track.video || spotify ? undefined : track.url} />}
           {!track.live && !framed && (
             <div className="player-extras flex w-full flex-wrap items-center gap-2">
               {!spotify && (

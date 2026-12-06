@@ -2,6 +2,8 @@ export const LANGS = ['es', 'en', 'de'] as const
 export type Lang = (typeof LANGS)[number]
 
 const es = {
+  searchSpotify: "Buscar en Spotify: {text}",
+  searchYoutube: "Buscar en YouTube: {text}",
   vCards: "Tarjetas",
   vTable: "Tabla",
   vPractice: "Practicar",
@@ -605,6 +607,8 @@ const es = {
 export type MessageKey = keyof typeof es
 
 const en: typeof es = {
+  searchSpotify: "Search on Spotify: {text}",
+  searchYoutube: "Search on YouTube: {text}",
   vCards: "Cards",
   vTable: "Table",
   vPractice: "Practice",
@@ -1206,6 +1210,8 @@ const en: typeof es = {
 }
 
 const de: typeof es = {
+  searchSpotify: "Auf Spotify suchen: {text}",
+  searchYoutube: "Auf YouTube suchen: {text}",
   vCards: "Karten",
   vTable: "Tabelle",
   vPractice: "Üben",
