@@ -367,6 +367,7 @@ Every push to `main` runs the tests and publishes the site to GitHub Pages: http
 | Paragraphs per voice within a block, styles for further voices, night mode in the banner | 2.67.0 | Done |
 | Playback goes on after an update | 2.68.0 | Done |
 | ARTE transcription, hide and stop beside Vocabulary, vocabulary updated from GitHub with one file per device | 2.69.0 | Done |
+| Player: title and what is on air take the whole row on wide screens | 2.72.0 | Done |
 | Vocabulary table, meaning practice (context and sound with beeps), known words, categories, English field, AI model options with tests | 2.71.0 | Done |
 | radioeins, TED and TEDx channels, Diana Uribe and Aprender de Grandes, titles of what radios are playing, example data repository | 2.70.0 | Done |
 

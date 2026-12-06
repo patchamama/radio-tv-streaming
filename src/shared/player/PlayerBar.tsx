@@ -72,7 +72,8 @@ export function PlayerBar({ tools, below }: { tools?: (track: Track) => ReactNod
       <div className={`panel-row mx-auto flex max-w-6xl flex-wrap items-center gap-3 ${side ? 'md:content-start' : ''}`}>
         {track.logo && !slot && <Logo src={track.logo} name={track.title} />}
         {/* On its card the title is already there. */}
-        <div className={slot ? 'sr-only' : 'panel-keep min-w-0 flex-1'}>
+        {/* On tablets and desktops the title takes the whole row, and the sound controls go one level below, so what is on air has room. */}
+        <div className={slot ? 'sr-only' : `panel-keep min-w-0 flex-1${panel === 'normal' ? (track.logo ? ' md:basis-[calc(100%-5rem)]' : ' md:basis-full') : ''}`}>
           <p className="font-semibold"><Marquee text={track.title} /></p>
           {track.live && <LiveNow guide={track.nowPlaying} stream={track.video || framed || spotify ? undefined : track.url} />}
           <p className="truncate text-sm opacity-70">{[!track.live && track.subtitle, !autoplay && t('resume')].filter(Boolean).join(' — ')}</p>

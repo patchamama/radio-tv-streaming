@@ -56,3 +56,11 @@ it('changes the width of a side player and keeps it within limits', () => {
   fireEvent.pointerMove(line, { pointerId: 1, clientX: 1190 })
   expect(usePrefs.getState().playerSizes.w).toBe(240)
 })
+
+it('gives the title the whole row on wide screens, so the sound controls go one level below and what is on air has room', async () => {
+  render(<PlayerBar />)
+  const title = screen.getByText('Channel').closest('.panel-keep')!
+  expect(title).toHaveClass('md:basis-full')
+  await userEvent.click(screen.getByRole('button', { name: 'Minimize player' }))
+  expect(screen.getByText('Channel').closest('.panel-keep')).not.toHaveClass('md:basis-full')
+})
