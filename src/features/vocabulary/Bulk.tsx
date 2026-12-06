@@ -19,6 +19,8 @@ export function Bulk({ ids, categories, everyone, clear }: { ids: string[]; cate
         <>
           <button type="button" className="btn" onClick={() => setKnown(ids, true)}>{t('vMarkKnown')}</button>
           <button type="button" className="btn" onClick={() => setKnown(ids, false)}>{t('vMarkUnknown')}</button>
+          <button type="button" className="btn" onClick={() => useVocabulary.getState().setFavorite(ids, true)}>{t('vMarkFavourite')}</button>
+          <button type="button" className="btn" onClick={() => useVocabulary.getState().setFavorite(ids, false)}>{t('vMarkNotFavourite')}</button>
           {categories.length > 0 && (
             <span className="flex flex-wrap items-center gap-1">
               <select className="field" aria-label={t('vCategory')} value={chosen} onChange={(e) => setCategory(e.target.value)}>

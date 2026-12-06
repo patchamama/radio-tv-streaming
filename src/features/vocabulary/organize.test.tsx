@@ -20,11 +20,11 @@ it('shows every word with its meaning, and the English one when neither language
   expect(within(row).getByText('house')).toBeInTheDocument()
   expect(screen.getByRole('columnheader', { name: 'English' })).toBeInTheDocument()
   // The sentence is not a column: it unfolds from an icon of its row.
-  expect(screen.queryByText('Das ist Haus')).not.toBeInTheDocument()
+  expect(screen.queryByText((_, el) => el?.tagName === 'P' && el.textContent === 'Das ist Haus')).not.toBeInTheDocument()
   await userEvent.click(screen.getByRole('button', { name: 'Show the sentence: Haus' }))
-  expect(screen.getByText('Das ist Haus')).toBeInTheDocument()
+  expect(screen.getByText((_, el) => el?.tagName === 'P' && el.textContent === 'Das ist Haus')).toBeInTheDocument()
   await userEvent.click(screen.getByRole('button', { name: 'Hide the sentence: Haus' }))
-  expect(screen.queryByText('Das ist Haus')).not.toBeInTheDocument()
+  expect(screen.queryByText((_, el) => el?.tagName === 'P' && el.textContent === 'Das ist Haus')).not.toBeInTheDocument()
 })
 
 it('marks words as known, hides them on request, and makes a card editable in English', async () => {

@@ -7,6 +7,8 @@ import { useVocabulary, type Entry } from '../../shared/vocabulary/store'
 import { askModel, retry } from '../../shared/vocabulary/translate'
 import { NAMES } from '../../shared/vocabulary/words'
 import { Clip } from './Clip'
+import { WordSoundButton } from './WordSoundButton'
+import { EditWord } from './EditWord'
 
 /** The sentence with the word marked where it stands. */
 function Marked({ line, word }: { line: string; word: string }): ReactNode {
@@ -24,6 +26,7 @@ export function WordCard({ entry: e, show, learning, open, onToggle, selected, o
   const front = side(e, show)
   const model = useLlm((s) => s.kind)
   const [asking, setAsking] = useState(false)
+  const [editing, setEditing] = useState(false)
   const refresh = t(model === 'off' ? 'translateAgain' : 'improveCard')
   const languages = t('fromTo').replace('{from}', NAMES[e.lang] ?? e.lang).replace('{to}', NAMES[e.into] ?? e.into)
   return (
@@ -40,6 +43,12 @@ export function WordCard({ entry: e, show, learning, open, onToggle, selected, o
           <span className="word-tap">{t('touchForMeaning')}</span>
         )}
       </button>
+      <div className="word-tools">
+        <WordSoundButton entry={e} />
+        <button type="button" className="icon-action" aria-pressed={!!e.favorite} aria-label={`${t(e.favorite ? 'wUnfavourite' : 'wFavourite')}: ${e.word}`} title={t(e.favorite ? 'wUnfavourite' : 'wFavourite')} onClick={() => useVocabulary.getState().setFavorite([e.id], !e.favorite)}>{e.favorite ? '★' : '☆'}</button>
+        {open && <button type="button" className="btn" aria-expanded={editing} onClick={() => setEditing(!editing)}>{t('editWord')}</button>}
+      </div>
+      {editing && <EditWord entry={e} close={() => setEditing(false)} />}
       {open && <h3 className="word-part">{t('inThisSentence')}</h3>}
       {/* The sound is at hand on the card itself; unfolded, with its sentence. */}
       <div className={open ? 'word-quote' : undefined}>

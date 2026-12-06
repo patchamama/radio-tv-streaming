@@ -12,6 +12,7 @@ import { NAMES } from '../../shared/vocabulary/words'
 import { AddWord } from './AddWord'
 import { Bulk } from './Bulk'
 import { Practice } from './Practice'
+import { LearnAudio } from './LearnAudio'
 import { WordTable } from './WordTable'
 import { toCsv } from './export'
 import { MIME, toDocx, toMarkdown, toPdf, toXlsx } from './doc-export'
@@ -32,9 +33,10 @@ export function VocabularyPage() {
   const [open, setOpen] = useState<string | null>(null)
   const [order, setOrder] = useState<Record<string, number> | null>(null)
   const [text, setText] = useState('')
-  const [view, setView] = useState<'cards' | 'table' | 'practice'>('cards')
+  const [view, setView] = useState<'cards' | 'table' | 'practice' | 'audio'>('cards')
   const [category, setCategory] = useState('')
   const [hideKnown, setHideKnown] = useState(false)
+  const [onlyFavourites, setOnlyFavourites] = useState(false)
   const [picked, setPicked] = useState<Set<string>>(new Set())
   const categories = useVocabulary((s) => s.categories)
   const toggle = (id: string) => setPicked((now) => {
@@ -46,7 +48,7 @@ export function VocabularyPage() {
   useEffect(() => void translatePending(), [])
   const entries = alive(words).sort((a, b) => (order ? (order[a.id] ?? 0) - (order[b.id] ?? 0) : b.at - a.at))
   const wanted = normalize(text.trim())
-  const listed = entries.filter((e) => (!wanted || normalize(`${e.word} ${e.translation ?? ''}`).includes(wanted)) && (!category || e.categories?.includes(category)) && !(hideKnown && e.known))
+  const listed = entries.filter((e) => (!wanted || normalize(`${e.word} ${e.translation ?? ''}`).includes(wanted)) && (!category || e.categories?.includes(category)) && !(hideKnown && e.known) && (!onlyFavourites || !!e.favorite))
   // What was deleted meanwhile cannot stay selected.
   const ids = listed.filter((e) => picked.has(e.id)).map((e) => e.id)
   const languages = [...new Set([...pair, ...entries.flatMap((e) => [e.lang, e.into])])]
@@ -68,7 +70,7 @@ export function VocabularyPage() {
       <div className="vocab-toolbar">
         <div className="vocab-modes">
           <span role="group" aria-label={t('vocabulary')} className="seg">
-            {([['cards', 'vCards', 'vocabulary'], ['table', 'vTable', 'index'], ['practice', 'vPractice', 'learning']] as const).map(([mode, label, icon]) => (
+            {([['cards', 'vCards', 'vocabulary'], ['table', 'vTable', 'index'], ['practice', 'vPractice', 'learning'], ['audio', 'vAudio', 'play']] as const).map(([mode, label, icon]) => (
               <button key={mode} type="button" className="seg-item" aria-pressed={view === mode} onClick={() => setView(mode)}><Icon name={icon} size={16} />{t(label)}</button>
             ))}
           </span>
@@ -92,6 +94,7 @@ export function VocabularyPage() {
                 {categories.map((c) => <option key={c} value={c}>{c}</option>)}
               </select>
             )}
+            <label className="flex items-center gap-2 text-sm"><input type="checkbox" checked={onlyFavourites} onChange={(e) => setOnlyFavourites(e.target.checked)} />{t('vOnlyFavourites')}</label>
             <label className="flex items-center gap-2 text-sm"><input type="checkbox" checked={hideKnown} onChange={(e) => setHideKnown(e.target.checked)} />{t('vHideKnown')}</label>
             {view === 'cards' && (
               <>
@@ -134,7 +137,8 @@ export function VocabularyPage() {
       <div className="mb-3"><RepoSync /></div>
       {!entries.length && <p>{t('noWords')}</p>}
       {view === 'practice' && <Practice entries={entries} categories={categories} />}
-      {view !== 'practice' && <Bulk ids={ids} categories={categories} everyone={() => setPicked(new Set(listed.map((e) => e.id)))} clear={() => setPicked(new Set())} />}
+      {view === 'audio' && <LearnAudio entries={ids.length ? listed.filter((e) => picked.has(e.id)) : listed} selected={ids.length} />}
+      {(view === 'cards' || view === 'table') && <Bulk ids={ids} categories={categories} everyone={() => setPicked(new Set(listed.map((e) => e.id)))} clear={() => setPicked(new Set())} />}
       {view === 'table' && <WordTable entries={listed} selected={picked} toggle={toggle} />}
       {view === 'cards' && (
         <ul className="cards">

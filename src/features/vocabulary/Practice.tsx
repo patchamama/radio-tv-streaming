@@ -30,6 +30,7 @@ export function Practice({ entries, categories }: { entries: Entry[]; categories
   const [mode, setMode] = useState<Mode>('context')
   const [withKnown, setWithKnown] = useState(false)
   const [category, setCategory] = useState('')
+  const [onlyFavourites, setOnlyFavourites] = useState(false)
   const giphy = usePrefs((s) => s.giphy)
   /** Whether a round was ever begun: from then on the button says to repeat. */
   const [started, setStarted] = useState(false)
@@ -38,7 +39,7 @@ export function Practice({ entries, categories }: { entries: Entry[]; categories
   const current = round && round.at < round.ids.length ? entries.find((e) => e.id === round.ids[round.at]) : undefined
 
   const start = () => {
-    const pool = askable(entries, { known: withKnown, category, sound: mode === 'audio' })
+    const pool = askable(entries, { known: withKnown, category, favorite: onlyFavourites, sound: mode === 'audio' })
     setEmpty(!pool.length)
     setStarted(true)
     setRound(pool.length ? { ids: shuffled(pool).slice(0, ROUND).map((e) => e.id), at: 0, right: 0, log: [] } : null)
@@ -61,6 +62,7 @@ export function Practice({ entries, categories }: { entries: Entry[]; categories
             {categories.map((c) => <option key={c} value={c}>{c}</option>)}
           </select>
         )}
+        <label className="flex items-center gap-2 text-sm"><input type="checkbox" checked={onlyFavourites} onChange={(e) => setOnlyFavourites(e.target.checked)} />{t('vOnlyFavourites')}</label>
         <label className="flex items-center gap-2 text-sm"><input type="checkbox" checked={withKnown} onChange={(e) => setWithKnown(e.target.checked)} />{t('vIncludeKnown')}</label>
         <label className="flex items-center gap-2 text-sm"><input type="checkbox" checked={giphy} onChange={(e) => usePrefs.setState({ giphy: e.target.checked })} />{t('practiceGif')}</label>
         <button type="button" className="btn-primary" onClick={start}>{t(started ? 'vRepeat' : 'vStart')}</button>

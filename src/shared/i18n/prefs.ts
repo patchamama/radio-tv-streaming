@@ -36,6 +36,18 @@ interface Prefs {
   feedback: boolean
   /** The language of the spoken praise: that of the word asked, that of the app, or none. */
   voice: 'word' | 'app' | 'off'
+  /** The icon that plays the sound of the word alone, after the word in the table and on the cards. */
+  wordSound: boolean
+  /** The audio to learn from: which way the words go, the wait before the meaning, and where each sound comes from. */
+  learnDirection: 'forward' | 'reverse' | 'both'
+  learnGap: number
+  learnSource: 'original' | 'voice'
+  /** Spoken by the voices of the browser, or by the language model. Only the second can be kept in an MP3. */
+  ttsEngine: 'browser' | 'llm'
+  /** The voice of the browser chosen for each language, by its name. */
+  ttsVoices: Record<string, string>
+  /** The voice of the language model. */
+  llmVoice: string
   /** The owl that now and then shows a word of encouragement. */
   owl: boolean
   ticker: boolean
@@ -99,7 +111,7 @@ const isTouchApple = () => /iPhone|iPad|iPod/.test(navigator.userAgent) || (/Mac
 
 export const usePrefs = create<Prefs>()(
   persist(
-    (set) => ({ lang: systemLanguage(), langChosen: false, model: 'base', display: 'auto', playerPosition: 'right', playerPanel: 'normal', playerInCard: false, playerSizes: {}, edition: 'de', menuExpanded: true, showEmpty: false, followTranscript: true, keepPlaying: true, gpu: true, recordMinutes: 60, syncText: true, syncDelay: 10, waitArt: true, translateTo: '', keepScreen: isTouchApple(), textZoom: 1, transcriptSettings: true, speakers: true, transcriptHidden: false, dataRepo: 'radio-tv-streaming-data', beepPause: 0.5, beepSound: 'beep', giphy: false, feedback: true, voice: 'word', owl: true, ticker: true, tickerSpeed: 'normal', setPlayerPosition: (playerPosition) => set({ playerPosition }), setDisplay: (display) => set({ display }), palette: 'grape', mode: 'system', setTheme: (theme) => set(theme), setLang: (lang) => set({ lang, langChosen: true }), setModel: (model) => set({ model }) }),
+    (set) => ({ lang: systemLanguage(), langChosen: false, model: 'base', display: 'auto', playerPosition: 'right', playerPanel: 'normal', playerInCard: false, playerSizes: {}, edition: 'de', menuExpanded: true, showEmpty: false, followTranscript: true, keepPlaying: true, gpu: true, recordMinutes: 60, syncText: true, syncDelay: 10, waitArt: true, translateTo: '', keepScreen: isTouchApple(), textZoom: 1, transcriptSettings: true, speakers: true, transcriptHidden: false, dataRepo: 'radio-tv-streaming-data', beepPause: 0.5, beepSound: 'beep', giphy: false, feedback: true, voice: 'word', wordSound: true, learnDirection: 'forward', learnGap: 1.5, learnSource: 'original', ttsEngine: 'browser', ttsVoices: {}, llmVoice: 'alloy', owl: true, ticker: true, tickerSpeed: 'normal', setPlayerPosition: (playerPosition) => set({ playerPosition }), setDisplay: (display) => set({ display }), palette: 'grape', mode: 'system', setTheme: (theme) => set(theme), setLang: (lang) => set({ lang, langChosen: true }), setModel: (model) => set({ model }) }),
     {
       name: 'rg-prefs',
       version: 4,

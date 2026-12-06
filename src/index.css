@@ -559,3 +559,7 @@ html.study-open { overflow: hidden; }
 .practice-log li { display: flex; gap: 0.5rem; align-items: baseline; }
 .practice-log .is-ok { @apply text-green-700 dark:text-green-400; }
 .practice-log .is-ko { @apply text-red-700 dark:text-red-400; }
+.word-sound { display: inline-flex; vertical-align: middle; margin-left: 0.35rem; min-width: 1.75rem; min-height: 1.75rem; }
+.word-tools { display: flex; flex-wrap: wrap; align-items: center; gap: 0.35rem; margin-top: 0.25rem; }
+.word-tools .word-sound { margin-left: 0; }
+.word-tools [aria-pressed="true"] { @apply text-amber-600 dark:text-amber-400; }

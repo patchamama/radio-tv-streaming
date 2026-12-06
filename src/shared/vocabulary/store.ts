@@ -24,6 +24,8 @@ export interface Entry extends Stamped {
   clip?: { type: string; text: string; words?: Word[] }
   /** Known already: it is no longer asked in practice. */
   known?: boolean
+  /** Marked to come back to: it can be listed and practised on its own. */
+  favorite?: boolean
   /** Names of the categories it belongs to. */
   categories?: string[]
   /** Its translation into English, when neither language of the pair is English. */
@@ -48,6 +50,7 @@ interface State {
   /** Puts the words in a category, or takes them out of it. */
   assign: (ids: string[], category: string, on: boolean) => void
   setKnown: (ids: string[], known: boolean) => void
+  setFavorite: (ids: string[], favorite: boolean) => void
   removeMany: (ids: string[]) => void
   /** Keeps a word; heard again, its newer sentence is kept. Answers its id, or null for no word. */
   add: (found: Found) => string | null
@@ -82,6 +85,12 @@ export const useVocabulary = create<State>()(
         const now = Date.now()
         const words = { ...get().words }
         for (const id of ids) if (words[id] && !words[id].deleted && !!words[id].known !== known) words[id] = { ...words[id], known: known || undefined, updatedAt: now }
+        set({ words })
+      },
+      setFavorite: (ids, favorite) => {
+        const now = Date.now()
+        const words = { ...get().words }
+        for (const id of ids) if (words[id] && !words[id].deleted && !!words[id].favorite !== favorite) words[id] = { ...words[id], favorite: favorite || undefined, updatedAt: now }
         set({ words })
       },
       removeMany: (ids) => ids.forEach((id) => get().remove(id)),

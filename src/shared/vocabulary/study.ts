@@ -3,8 +3,8 @@ import type { Entry } from './store'
 const same = (a: string, b: string) => a.trim().toLowerCase() === b.trim().toLowerCase()
 
 /** The words that can be asked: with a meaning, not known yet unless wanted, in the category if one is chosen. */
-export function askable(words: Entry[], { known = false, category = '', sound = false }: { known?: boolean; category?: string; sound?: boolean } = {}) {
-  return words.filter((e) => !e.deleted && !!e.translation && (known || !e.known) && (!category || e.categories?.includes(category)) && (!sound || !!e.clip))
+export function askable(words: Entry[], { known = false, category = '', sound = false, favorite = false }: { known?: boolean; category?: string; sound?: boolean; favorite?: boolean } = {}) {
+  return words.filter((e) => !e.deleted && !!e.translation && (known || !e.known) && (!category || e.categories?.includes(category)) && (!favorite || !!e.favorite) && (!sound || !!e.clip))
 }
 
 /** The right meaning among up to `count` of them, the others taken from other words into the same language. */

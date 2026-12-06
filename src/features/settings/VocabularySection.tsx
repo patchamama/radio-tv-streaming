@@ -1,6 +1,8 @@
 import { usePrefs, useT, type BeepSound } from '../../shared/i18n/prefs'
 import { beep } from '../vocabulary/beep'
+import { VoiceOptions } from '../vocabulary/VoiceOptions'
 import { giphyKey } from '../../shared/giphy'
+import { SyncSections } from '../../shared/vocabulary/SyncSections'
 import { SyncGuide } from '../../shared/vocabulary/SyncGuide'
 import { RepoSync } from '../../shared/vocabulary/RepoSync'
 import { LlmSettings } from './LlmSettings'
@@ -15,6 +17,7 @@ export function VocabularySection() {
   const giphy = usePrefs((s) => s.giphy)
   const feedback = usePrefs((s) => s.feedback)
   const owl = usePrefs((s) => s.owl)
+  const wordSound = usePrefs((s) => s.wordSound)
   const voice = usePrefs((s) => s.voice)
   const choose = (at: 0 | 1, value: string) => {
     const next: Pair = [...pair]
@@ -65,6 +68,10 @@ export function VocabularySection() {
         </select>
       </label>
       <label className="mt-2 flex items-center gap-2">
+        <input type="checkbox" checked={wordSound} onChange={(e) => usePrefs.setState({ wordSound: e.target.checked })} />
+        {t('wordSoundLabel')}
+      </label>
+      <label className="mt-2 flex items-center gap-2">
         <input type="checkbox" checked={owl} onChange={(e) => usePrefs.setState({ owl: e.target.checked })} />
         {t('owlLabel')}
       </label>
@@ -73,8 +80,10 @@ export function VocabularySection() {
         {t('giphyLabel')}
       </label>
       {giphy && <p className="mt-1 text-sm opacity-70">{giphyKey() ? t('giphyKeyFound') : t('giphyNeedKey')}</p>}
+      <div className="mt-3"><VoiceOptions languages={[...pair]} /></div>
       <LlmSettings />
       <div className="mt-4"><SyncGuide /></div>
+      <div className="mt-3"><SyncSections /></div>
       <div className="mt-4"><RepoSync /></div>
     </>
   )
