@@ -74,7 +74,7 @@ export function PlayerBar({ tools, below }: { tools?: (track: Track) => ReactNod
         {/* On its card the title is already there. */}
         <div className={slot ? 'sr-only' : 'panel-keep min-w-0 flex-1'}>
           <p className="font-semibold"><Marquee text={track.title} /></p>
-          {track.live && <LiveNow guide={track.nowPlaying} />}
+          {track.live && <LiveNow guide={track.nowPlaying} stream={track.video || framed || spotify ? undefined : track.url} />}
           <p className="truncate text-sm opacity-70">{[!track.live && track.subtitle, !autoplay && t('resume')].filter(Boolean).join(' — ')}</p>
         </div>
         {panel === 'min' && !framed && <PlayToggle className="panel-keep" />}

@@ -9,6 +9,10 @@ export interface GitHubAccount {
 
 export const DEFAULT_REPO = 'radio-tv-streaming-data'
 
+/** A public repository with words, sound and transcripts to practise with. */
+export const EXAMPLE_REPO = 'patchamama/radio-tv-streaming-data-example'
+export const EXAMPLE_VIEWER = 'https://patchamama.github.io/radio-tv-streaming-data-example/'
+
 export function parseRepo(input: string): string {
   let path = input.trim().replace(/^https:\/\/github\.com\//, '').replace(/(\.git)?\/?$/, '')
   // A bare user or organization gets the default data repository.
@@ -19,7 +23,7 @@ export function parseRepo(input: string): string {
 
 export const repoApi = (account: GitHubAccount) => `https://api.github.com/repos/${parseRepo(account.repo)}`
 
-export const githubHeaders = (account: GitHubAccount, accept = 'application/vnd.github+json') => ({ accept, authorization: `Bearer ${account.token}` })
+export const githubHeaders = (account: GitHubAccount, accept = 'application/vnd.github+json') => ({ accept, ...(account.token && { authorization: `Bearer ${account.token}` }) })
 
 export class GitHubError extends Error {
   readonly status: number

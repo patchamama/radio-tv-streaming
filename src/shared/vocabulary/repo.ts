@@ -1,4 +1,4 @@
-import { GitHubError, githubHeaders, readFile, repoApi, syncFile, type GitHubAccount } from '../github'
+import { GitHubError, githubHeaders, parseRepo, readFile, repoApi, syncFile, type GitHubAccount } from '../github'
 import { alive } from '../library/store'
 import { merge, type Collection } from '../library/merge'
 import { toBase64 } from '../vault/crypto'
@@ -22,6 +22,22 @@ export async function isPublic(account: GitHubAccount) {
   const res = await fetch(repoApi(account), { headers: githubHeaders(account), cache: 'no-store' })
   if (!res.ok) throw new GitHubError(res.status)
   return ((await res.json()) as { private?: boolean }).private === false
+}
+
+export type Connection = { state: 'ok' | 'read' | 'missing' | 'token' | 'offline'; repo: string; public: boolean }
+
+/** Asks GitHub whether the repository exists, whether the token is accepted and whether it may write. */
+export async function testRepo(account: GitHubAccount): Promise<Connection> {
+  const repo = parseRepo(account.repo)
+  try {
+    const res = await fetch(repoApi(account), { headers: githubHeaders(account), cache: 'no-store' })
+    if (res.status === 401) return { state: 'token', repo, public: false }
+    if (!res.ok) return { state: 'missing', repo, public: false }
+    const found = (await res.json()) as { private?: boolean; permissions?: { push?: boolean } }
+    return { state: found.permissions?.push ? 'ok' : 'read', repo, public: found.private === false }
+  } catch {
+    return { state: 'offline', repo, public: false }
+  }
 }
 
 interface Listed { name: string; path: string; sha: string }
@@ -85,4 +101,17 @@ export async function syncVocabulary(account: GitHubAccount): Promise<number> {
     }
   }
   return alive(useVocabulary.getState().words).length
+}
+
+/** Reads the vocabulary of a repository, with its sound, and writes nothing there: for a public one, or one that is only read. */
+export async function importVocabulary(account: GitHubAccount): Promise<number> {
+  const brought = (await othersWords(account, '')).reduce((all, theirs) => merge(all, theirs), {} as Collection<Entry>)
+  useVocabulary.setState({ words: merge(useVocabulary.getState().words, brought) })
+  for (const e of alive(brought)) {
+    if (!e.clip || useVocabulary.getState().words[e.id]?.clip?.text !== e.clip.text || (await readClip(e.id, e.clip.type))) continue
+    const file = `${FOLDER}/${await hashOf(e.id, 12)}-${await hashOf(e.clip.text, 4)}.${extensionOf(e.clip.type)}`
+    // A sound that cannot be read leaves the word without it, as when it was kept without one.
+    await writeClip(e.id, await readFile(account, file)).catch(() => {})
+  }
+  return alive(brought).length
 }

@@ -352,6 +352,7 @@ Static web app to listen/watch information in German (plus en-GB, en-US, es-ES, 
 | T148 | bold and colour for third and further voices | S193 | inline | done (tag v2.67.0) |
 | T149 | playback goes on after an update | S194 | inline | done (tag v2.68.0) |
 | T150 | ARTE transcription, hide/stop beside vocabulary, follow last line scrolls player, vocabulary on by default, border-only cached cards | S195 | inline | done (tag v2.69.0); ARTE verified in headless Chromium |
+| T152 | new sources (radioeins, TED/TEDx/TED-Ed, Diana Uribe, Aprender de Grandes), stream titles, example data repo with viewer, collapsible vocabulary connection options with test | S197 | inline | done (tag v2.70.0); Cosmos en español added to audios-privados (122b059) |
 | T151 | vocabulary update from GitHub, one file per device, token form, data repo name in settings | S196 | inline | done (tag v2.69.0); tested against a simulated API |
 
 ## Log

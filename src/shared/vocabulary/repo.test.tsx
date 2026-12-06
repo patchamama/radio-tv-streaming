@@ -122,6 +122,8 @@ it('removes the sound of a deleted word from the repository', async () => {
 it('saves from the settings to a repository already defined, also with nothing kept yet', async () => {
   files.set('vocabulary/d-other.json', text(JSON.stringify({ a: entry('a') })))
   render(<VocabularySection />)
+  expect(screen.queryByLabelText('Repository')).not.toBeInTheDocument()
+  await userEvent.click(screen.getByRole('button', { name: 'Connection options' }))
   expect(screen.getByLabelText('Repository')).toHaveDisplayValue('mine')
   await userEvent.click(screen.getByRole('button', { name: 'Update vocabulary' }))
   expect(await screen.findByText('Vocabulary updated: 1 words')).toBeInTheDocument()
@@ -169,15 +171,57 @@ it('takes the newer record of a word that two devices keep, and a deletion trave
   expect(alive(useVocabulary.getState().words).map((e) => e.id)).toEqual(['a'])
 })
 
-it('asks for the repository and its token when there is none, and keeps them in the vault', async () => {
+it('keeps the options folded, and opens them when there is no repository to update through', async () => {
+  useSecrets.setState({ accounts: [], password: 'a long password' })
+  render(<VocabularySection />)
+  expect(screen.queryByLabelText('GitHub token')).not.toBeInTheDocument()
+  expect(screen.getByRole('button', { name: 'Connection options' })).toHaveAttribute('aria-expanded', 'false')
+  await userEvent.click(screen.getByRole('button', { name: 'Update vocabulary' }))
+  expect(screen.getByLabelText('GitHub token')).toBeInTheDocument()
+  expect(screen.getByRole('button', { name: 'Connection options' })).toHaveAttribute('aria-expanded', 'true')
+  expect(screen.getByRole('status')).toHaveTextContent('No repository is connected yet')
+})
+
+it('asks for the repository and its token, keeps them in the vault and updates', async () => {
   useSecrets.setState({ accounts: [], password: 'a long password' })
   files.set('vocabulary/d-phone.json', text(JSON.stringify({ phone: entry('phone') })))
   render(<VocabularySection />)
+  await userEvent.click(screen.getByRole('button', { name: 'Connection options' }))
   await userEvent.type(screen.getByLabelText(/Repository \(user\/repository\)/), 'me/audios')
   await userEvent.type(screen.getByLabelText('GitHub token'), 'secret')
   await userEvent.click(screen.getByRole('button', { name: 'Connect and update' }))
-  expect(await screen.findByLabelText('Repository')).toHaveDisplayValue('me/audios')
+  expect(await screen.findByText('Vocabulary updated: 1 words')).toBeInTheDocument()
   expect(useSecrets.getState().accounts?.[0]).toMatchObject({ platform: 'github', fields: { repo: 'me/audios', token: 'secret' } })
+})
+
+it('tests the connection: the repository exists and may be written, only read, is missing, or the token is refused', async () => {
+  const answer = (init: ResponseInit, body: object = {}) => vi.stubGlobal('fetch', async () => Response.json(body, init))
+  render(<VocabularySection />)
+  await userEvent.click(screen.getByRole('button', { name: 'Connection options' }))
+  const test = () => userEvent.click(screen.getByRole('button', { name: 'Test connection' }))
+  answer({}, { private: true, permissions: { push: true } })
+  await test()
+  expect(await screen.findByText(/Connection works: the repository me\/audios exists and can be written to\./)).toBeInTheDocument()
+  answer({}, { private: true, permissions: { push: false } })
+  await test()
+  expect(await screen.findByText(/the token can only read/)).toBeInTheDocument()
+  answer({ status: 404 })
+  await test()
+  expect(await screen.findByText(/does not exist, or the token has no access/)).toBeInTheDocument()
+  answer({ status: 401 })
+  await test()
+  expect(await screen.findByText(/does not accept the token/)).toBeInTheDocument()
+  answer({}, { private: false, permissions: { push: true } })
+  await test()
+  expect(await screen.findByText(/That repository is public/)).toBeInTheDocument()
+})
+
+it('asks for what is missing before testing with nothing connected', async () => {
+  useSecrets.setState({ accounts: [], password: 'a long password' })
+  render(<VocabularySection />)
+  await userEvent.click(screen.getByRole('button', { name: 'Connection options' }))
+  await userEvent.click(screen.getByRole('button', { name: 'Test connection' }))
+  expect(screen.getByText('Write the repository and the token to test.')).toBeInTheDocument()
 })
 
 it('names the data repository of a bare user from the settings', async () => {
@@ -187,3 +231,29 @@ it('names the data repository of a bare user from the settings', async () => {
   expect(parseRepo('me')).toBe('me/my-data')
   usePrefs.setState({ dataRepo: 'radio-tv-streaming-data' })
 })
+
+it('loads the vocabulary of the public example repository and its sound, without writing or a token', async () => {
+  const seen: string[] = []
+  const inner = globalThis.fetch
+  vi.stubGlobal('fetch', async (url: string, init: RequestInit = {}) => {
+    seen.push(`${init.method ?? 'GET'} ${(init.headers as Record<string, string> | undefined)?.authorization ?? 'no token'}`)
+    return inner(url, init)
+  })
+  files.set('vocabulary/d-example.json', text(JSON.stringify({ a: entry('a', { clip: sound }) })))
+  files.set(`vocabulary-audio/${await hashFor('a', 12)}-${await hashFor('Haus', 4)}.mp3`, toBase64(new TextEncoder().encode('mp3')))
+  render(<VocabularySection />)
+  await userEvent.click(screen.getByRole('button', { name: 'Connection options' }))
+  expect(screen.getByRole('link', { name: 'Open the viewer' })).toHaveAttribute('href', 'https://patchamama.github.io/radio-tv-streaming-data-example/')
+  expect(screen.getByRole('link', { name: 'See the example repository' })).toHaveAttribute('href', 'https://github.com/patchamama/radio-tv-streaming-data-example')
+  await userEvent.click(screen.getByRole('button', { name: 'Load the example vocabulary' }))
+  expect(await screen.findByText(/Example words loaded: 1/)).toBeInTheDocument()
+  expect(alive(useVocabulary.getState().words).map((e) => e.id)).toEqual(['a'])
+  expect(await clips.get('https://vocabulary.invalid/a')!.clone().text()).toBe('mp3')
+  expect(seen.every((s) => s.endsWith('no token') && s.startsWith('GET'))).toBe(true)
+  expect(writes).toEqual([])
+})
+
+async function hashFor(text: string, bytes: number) {
+  const hash = new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(text)))
+  return Array.from(hash.slice(0, bytes), (b) => b.toString(16).padStart(2, '0')).join('')
+}

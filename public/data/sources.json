@@ -1471,5 +1471,129 @@
   "homepage": "https://www.ivoox.com/",
   "cors": false,
   "logo": "https://static-2.ivoox.com/canales/9/a/3/5/9a3506c5ea95d51146eaa1d04b6f7db9_XXL.jpg"
+ },
+ {
+  "id": "radioeins",
+  "name": "radioeins (rbb)",
+  "kind": "radio",
+  "edition": "de",
+  "category": "culture",
+  "url": "https://dispatcher.rndfnk.com/rbb/radioeins/live/mp3/mid",
+  "homepage": "https://www.radioeins.de/",
+  "cors": true
+ },
+ {
+  "id": "yt-ted",
+  "name": "TED",
+  "kind": "youtube",
+  "edition": "en-US",
+  "category": "learning",
+  "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCAuUUnT6oDeKwE6v1NGQxug",
+  "homepage": "https://www.youtube.com/channel/UCAuUUnT6oDeKwE6v1NGQxug",
+  "cors": false
+ },
+ {
+  "id": "yt-tedx",
+  "name": "TEDx Talks",
+  "kind": "youtube",
+  "edition": "en-US",
+  "category": "learning",
+  "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCsT0YIqwnpJCM-mx7-gSA4Q",
+  "homepage": "https://www.youtube.com/channel/UCsT0YIqwnpJCM-mx7-gSA4Q",
+  "cors": false
+ },
+ {
+  "id": "yt-ted-ed",
+  "name": "TED-Ed",
+  "kind": "youtube",
+  "edition": "en-US",
+  "category": "learning",
+  "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCsooa4yRKGN_zEE8iknghZA",
+  "homepage": "https://www.youtube.com/channel/UCsooa4yRKGN_zEE8iknghZA",
+  "cors": false
+ },
+ {
+  "id": "yt-ted-ed-es",
+  "name": "TED-Ed en español (Sé curioso)",
+  "kind": "youtube",
+  "edition": "es-ES",
+  "category": "learning",
+  "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCshVTOdmZLdLj8LTV1j_0uw",
+  "homepage": "https://www.youtube.com/channel/UCshVTOdmZLdLj8LTV1j_0uw",
+  "cors": false
+ },
+ {
+  "id": "yt-ted-ed-de",
+  "name": "TED-Ed auf Deutsch (Bleib neugierig)",
+  "kind": "youtube",
+  "edition": "de",
+  "category": "learning",
+  "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCjTgu60vMqFyPb2iPRQc9zw",
+  "homepage": "https://www.youtube.com/channel/UCjTgu60vMqFyPb2iPRQc9zw",
+  "cors": false
+ },
+ {
+  "id": "ted-talks-daily",
+  "name": "TED Talks Daily",
+  "kind": "podcast",
+  "edition": "en-US",
+  "category": "learning",
+  "url": "https://feeds.acast.com/public/shows/67587e77c705e441797aff96",
+  "homepage": "https://www.ted.com/podcasts/ted-talks-daily",
+  "cors": false,
+  "logo": "https://assets.pippa.io/shows/67587e77c705e441797aff96/show-cover.png"
+ },
+ {
+  "id": "ted-en-espanol",
+  "name": "TED en Español",
+  "kind": "podcast",
+  "edition": "es-MX",
+  "category": "learning",
+  "url": "https://feeds.acast.com/public/shows/c7c8d4c1-dcdb-4ed7-95e9-1aade928b5f9",
+  "homepage": "https://www.ted.com/podcasts/ted-en-espanol",
+  "cors": false,
+  "logo": "https://assets.pippa.io/shows/616ee27786d7b12c1220ba4e/show-cover.jpg"
+ },
+ {
+  "id": "ted-gesellschaft",
+  "name": "TEDTalks Gesellschaft und Kultur",
+  "kind": "podcast",
+  "edition": "de",
+  "category": "learning",
+  "url": "https://feeds.feedburner.com/GermanPodcastSocietyAndCulture",
+  "homepage": "https://www.ted.com/",
+  "cors": false
+ },
+ {
+  "id": "ted-sociedad",
+  "name": "TEDTalks Sociedad y Cultura",
+  "kind": "podcast",
+  "edition": "es-ES",
+  "category": "learning",
+  "url": "https://feeds.feedburner.com/SpanishPodcastSocietyAndCulture",
+  "homepage": "https://www.ted.com/",
+  "cors": false
+ },
+ {
+  "id": "diana-uribe",
+  "name": "Diana Uribe (DianaUribe.fm)",
+  "kind": "podcast",
+  "edition": "es-MX",
+  "category": "culture",
+  "url": "https://feeds.simplecast.com/QqY3SZ6G",
+  "homepage": "https://www.dianauribe.fm/",
+  "cors": true,
+  "logo": "https://image.simplecastcdn.com/images/cfca7741-36e2-4b1e-bcf7-64a4f84f0d6c/4b85ac6e-48c7-4f21-be64-48bece91ab71/3000x3000/cvvc.png?aid=rss_feed"
+ },
+ {
+  "id": "aprender-de-grandes",
+  "name": "Aprender de Grandes",
+  "kind": "podcast",
+  "edition": "es-MX",
+  "category": "learning",
+  "url": "https://anchor.fm/s/fd284b0c/podcast/rss",
+  "homepage": "https://anchor.fm/s/fd284b0c",
+  "cors": true,
+  "logo": "https://d3t3ozftmdmh3i.cloudfront.net/staging/podcast_uploaded_nologo/42372763/42372763-1731356784104-8a2e8b05e0a2c.jpg"
  }
 ]

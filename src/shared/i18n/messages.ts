@@ -2,6 +2,20 @@ export const LANGS = ['es', 'en', 'de'] as const
 export type Lang = (typeof LANGS)[number]
 
 const es = {
+  exampleNote: "Un repositorio público con palabras, sonido y transcripciones para practicar. Solo se lee: nunca se escribe en él.",
+  loadExample: "Cargar el vocabulario de ejemplo",
+  openViewer: "Abrir el visor",
+  openExampleRepo: "Ver el repositorio de ejemplo",
+  exampleLoaded: "Palabras de ejemplo cargadas: {count}. Ya están en tu vocabulario.",
+  connectionOptions: "Opciones de conexión",
+  testConnection: "Probar conexión",
+  connectFirst: "Falta conectar un repositorio: completa los datos de las opciones.",
+  connNeedData: "Escribe el repositorio y el token para probar.",
+  connOkWrite: "Conexión correcta: el repositorio {repo} existe y se puede escribir en él.",
+  connOkRead: "El repositorio {repo} existe, pero el token solo puede leer: necesita permiso de escritura sobre su contenido.",
+  connMissing: "El repositorio {repo} no existe, o el token no tiene acceso a él.",
+  connToken: "GitHub no acepta el token: no es válido o ha caducado.",
+  connOffline: "No se pudo contactar con GitHub.",
   vaultPasswordHere: "Clave maestra para guardar el token",
   connectRepo: "Conecta un repositorio de GitHub para tener el vocabulario en todos tus dispositivos.",
   repoOrUser: "Repositorio (usuario/repositorio) o solo tu usuario",
@@ -527,6 +541,20 @@ const es = {
 export type MessageKey = keyof typeof es
 
 const en: typeof es = {
+  exampleNote: "A public repository with words, sound and transcripts to practise with. It is only read: nothing is ever written to it.",
+  loadExample: "Load the example vocabulary",
+  openViewer: "Open the viewer",
+  openExampleRepo: "See the example repository",
+  exampleLoaded: "Example words loaded: {count}. They are in your vocabulary now.",
+  connectionOptions: "Connection options",
+  testConnection: "Test connection",
+  connectFirst: "No repository is connected yet: fill in the options.",
+  connNeedData: "Write the repository and the token to test.",
+  connOkWrite: "Connection works: the repository {repo} exists and can be written to.",
+  connOkRead: "The repository {repo} exists, but the token can only read: it needs write permission on its contents.",
+  connMissing: "The repository {repo} does not exist, or the token has no access to it.",
+  connToken: "GitHub does not accept the token: it is not valid or it has expired.",
+  connOffline: "GitHub could not be reached.",
   vaultPasswordHere: "Master password to keep the token",
   connectRepo: "Connect a GitHub repository to have the vocabulary on all your devices.",
   repoOrUser: "Repository (user/repository) or only your user name",
@@ -1050,6 +1078,20 @@ const en: typeof es = {
 }
 
 const de: typeof es = {
+  exampleNote: "Ein öffentliches Repository mit Wörtern, Ton und Transkripten zum Üben. Es wird nur gelesen, nie beschrieben.",
+  loadExample: "Beispiel-Wortschatz laden",
+  openViewer: "Viewer öffnen",
+  openExampleRepo: "Beispiel-Repository ansehen",
+  exampleLoaded: "Beispielwörter geladen: {count}. Sie sind jetzt in deinem Wortschatz.",
+  connectionOptions: "Verbindungsoptionen",
+  testConnection: "Verbindung testen",
+  connectFirst: "Es ist noch kein Repository verbunden: Fülle die Optionen aus.",
+  connNeedData: "Gib Repository und Token an, um zu testen.",
+  connOkWrite: "Verbindung in Ordnung: Das Repository {repo} existiert und ist beschreibbar.",
+  connOkRead: "Das Repository {repo} existiert, aber das Token darf nur lesen: Es braucht Schreibrecht auf die Inhalte.",
+  connMissing: "Das Repository {repo} existiert nicht, oder das Token hat keinen Zugriff.",
+  connToken: "GitHub akzeptiert das Token nicht: Es ist ungültig oder abgelaufen.",
+  connOffline: "GitHub war nicht erreichbar.",
   vaultPasswordHere: "Master-Passwort, um das Token zu speichern",
   connectRepo: "Verbinde ein GitHub-Repository, um den Wortschatz auf allen Geräten zu haben.",
   repoOrUser: "Repository (Nutzer/Repository) oder nur dein Nutzername",
