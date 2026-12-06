@@ -19,7 +19,7 @@ export function isEntry(v: unknown): v is Entry {
   if (!object(source) || !text(source.title) || !maybe(source.channel)) return false
   if (source.url !== undefined && !(typeof source.url === 'string' && /^https?:\/\//i.test(source.url))) return false
   return (
-    [v.word, v.lang, v.into, v.line].every(text) && [v.translation, v.lineTranslation, v.problem].every(maybe) &&
+    [v.word, v.lang, v.into, v.line].every(text) && [v.translation, v.lineTranslation, v.problem, v.english].every(maybe) && (v.known === undefined || typeof v.known === 'boolean') && (v.categories === undefined || all(v.categories, text)) &&
     ['waiting', 'done', 'failed'].includes(String(v.state)) && typeof v.at === 'number' && details(v.details) && clip(v.clip)
   )
 }

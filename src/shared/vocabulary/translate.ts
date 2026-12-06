@@ -14,7 +14,7 @@ const waiting = () => alive(useVocabulary.getState().words).filter((e) => e.stat
 /** The key for the chosen service; null while the vault that holds it is locked. A compatible server may need none. */
 function keyFor(kind: Exclude<LlmKind, 'off'>) {
   const account = useSecrets.getState().accounts?.find((a) => a.platform === KEY_PLATFORM[kind])
-  return account ? account.fields.key : kind === 'compatible' ? '' : null
+  return account ? account.fields.key : kind === 'compatible' || kind === 'ollama' ? '' : null
 }
 
 /** Fills a card with what the outside model says; answers whether it could. */
@@ -30,7 +30,7 @@ export async function askModel(id: string): Promise<boolean> {
   }
   try {
     const { translation, sentence, ...details } = await askCard(config, key, { word: entry.word, line: entry.line, from: entry.lang, to: entry.into })
-    change(id, { translation, lineTranslation: sentence || undefined, details, problem: undefined, state: 'done' })
+    change(id, { translation, lineTranslation: sentence || undefined, details, english: details.english || undefined, problem: undefined, state: 'done' })
     return true
   } catch (error) {
     console.warn('The language model could not be asked:', error)

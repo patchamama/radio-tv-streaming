@@ -18,7 +18,7 @@ function Marked({ line, word }: { line: string; word: string }): ReactNode {
 /** The text of a word in a language, and that language: the word itself or its translation. */
 const side = (e: Entry, language: string) => (language && e.into === language ? { text: e.translation ?? '…', lang: e.into } : { text: e.word, lang: e.lang })
 
-export function WordCard({ entry: e, show, learning, open, onToggle }: { entry: Entry; show: string; learning: boolean; open: boolean; onToggle: () => void }) {
+export function WordCard({ entry: e, show, learning, open, onToggle, selected, onSelect }: { entry: Entry; show: string; learning: boolean; open: boolean; onToggle: () => void; selected: boolean; onSelect: () => void }) {
   const t = useT()
   const lang = usePrefs((s) => s.lang)
   const front = side(e, show)
@@ -27,7 +27,7 @@ export function WordCard({ entry: e, show, learning, open, onToggle }: { entry: 
   const refresh = t(model === 'off' ? 'translateAgain' : 'improveCard')
   const languages = t('fromTo').replace('{from}', NAMES[e.lang] ?? e.lang).replace('{to}', NAMES[e.into] ?? e.into)
   return (
-    <li className={`card word-card${open ? ' is-open' : ''}`}>
+    <li className={`card word-card${open ? ' is-open' : ''}${e.known ? ' is-known' : ''}`} aria-selected={selected}>
       <p className="word-langs" aria-label={languages} title={languages}>
         <span>{e.lang.slice(0, 2).toUpperCase()}</span>
         <span>{e.into.slice(0, 2).toUpperCase()}</span>
@@ -73,6 +73,15 @@ export function WordCard({ entry: e, show, learning, open, onToggle }: { entry: 
               )}
             </>
           )}
+          {e.lang !== 'en' && e.into !== 'en' && !e.details && (
+            <label className="word-edit">
+              <span>{t('inEnglish')}</span>
+              <input key={e.english} className="field min-w-0 flex-1" lang="en" defaultValue={e.english ?? ''} onBlur={(event) => {
+                const value = event.target.value.trim()
+                if (value !== (e.english ?? '')) useVocabulary.getState().change(e.id, { english: value || undefined })
+              }} />
+            </label>
+          )}
           <label className="word-edit">
             <span>{t('translationLabel')}</span>
             <input key={e.translation} className="field min-w-0 flex-1" lang={e.into} defaultValue={e.translation ?? ''} onBlur={(event) => {
@@ -83,7 +92,15 @@ export function WordCard({ entry: e, show, learning, open, onToggle }: { entry: 
           {e.problem && <p role="status" className="hint">{e.problem === 'locked' ? t('vaultLocked') : `${t('modelFailed')}: ${e.problem}`}</p>}
         </div>
       )}
+      {(e.categories?.length ?? 0) > 0 && <p className="px-1">{e.categories!.map((c) => <span key={c} className="chip">{c}</span>)}</p>}
       <div className="word-foot">
+        <label className="flex items-center gap-1 text-xs">
+          <input type="checkbox" aria-label={`${t('vSelect')}: ${e.word}`} checked={selected} onChange={onSelect} />
+        </label>
+        <label className="flex items-center gap-1 text-xs">
+          <input type="checkbox" aria-label={`${t('vKnown')}: ${e.word}`} checked={!!e.known} onChange={(ev) => useVocabulary.getState().setKnown([e.id], ev.target.checked)} />
+          {t('vKnown')}
+        </label>
         {open && (
           <p className="min-w-0 flex-1 text-xs opacity-70">
             {e.source.url ? <a className="link" href={e.source.url} target="_blank" rel="noreferrer">{e.source.title}</a> : e.source.title}

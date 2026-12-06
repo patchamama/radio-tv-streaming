@@ -22,6 +22,12 @@ export interface Entry extends Stamped {
   problem?: string
   /** The sound of the sentence, kept in this browser; times count from its start. */
   clip?: { type: string; text: string; words?: Word[] }
+  /** Known already: it is no longer asked in practice. */
+  known?: boolean
+  /** Names of the categories it belongs to. */
+  categories?: string[]
+  /** Its translation into English, when neither language of the pair is English. */
+  english?: string
   /** Seconds into its source where the sentence begins. */
   start?: number
   source: { title: string; channel?: string; url?: string }
@@ -36,6 +42,13 @@ interface State {
   pair: Pair
   /** Reviewing hides what a word means until its card is chosen; learning shows every card unfolded. */
   study: 'review' | 'learn'
+  /** Names of the categories made, also those no word belongs to yet. */
+  categories: string[]
+  addCategory: (name: string) => void
+  /** Puts the words in a category, or takes them out of it. */
+  assign: (ids: string[], category: string, on: boolean) => void
+  setKnown: (ids: string[], known: boolean) => void
+  removeMany: (ids: string[]) => void
   /** Keeps a word; heard again, its newer sentence is kept. Answers its id, or null for no word. */
   add: (found: Found) => string | null
   change: (id: string, patch: Partial<Entry>) => void
@@ -48,6 +61,30 @@ export const useVocabulary = create<State>()(
       words: {},
       pair: ['de', 'es'],
       study: 'review',
+      categories: [],
+      addCategory: (name) => {
+        const clean = name.replace(/\s+/g, ' ').trim().slice(0, 40)
+        if (clean && !get().categories.some((c) => c.toLowerCase() === clean.toLowerCase())) set({ categories: [...get().categories, clean] })
+      },
+      assign: (ids, category, on) => {
+        const now = Date.now()
+        const words = { ...get().words }
+        for (const id of ids) {
+          const e = words[id]
+          if (!e || e.deleted) continue
+          const have = e.categories ?? []
+          const next = on ? (have.includes(category) ? have : [...have, category]) : have.filter((c) => c !== category)
+          if (next.length !== have.length) words[id] = { ...e, categories: next.length ? next : undefined, updatedAt: now }
+        }
+        set({ words })
+      },
+      setKnown: (ids, known) => {
+        const now = Date.now()
+        const words = { ...get().words }
+        for (const id of ids) if (words[id] && !words[id].deleted && !!words[id].known !== known) words[id] = { ...words[id], known: known || undefined, updatedAt: now }
+        set({ words })
+      },
+      removeMany: (ids) => ids.forEach((id) => get().remove(id)),
       add: (found) => {
         const word = cleanWord(found.word)
         if (!word) return null

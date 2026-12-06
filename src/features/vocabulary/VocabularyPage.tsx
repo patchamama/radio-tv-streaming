@@ -9,6 +9,9 @@ import { useVocabulary } from '../../shared/vocabulary/store'
 import { translatePending, useTranslating } from '../../shared/vocabulary/translate'
 import { NAMES } from '../../shared/vocabulary/words'
 import { AddWord } from './AddWord'
+import { Bulk } from './Bulk'
+import { Practice } from './Practice'
+import { WordTable } from './WordTable'
 import { toCsv } from './export'
 import { ImproveAll } from './ImproveAll'
 import { packWords } from './package'
@@ -26,11 +29,23 @@ export function VocabularyPage() {
   const [open, setOpen] = useState<string | null>(null)
   const [order, setOrder] = useState<Record<string, number> | null>(null)
   const [text, setText] = useState('')
+  const [view, setView] = useState<'cards' | 'table' | 'practice'>('cards')
+  const [category, setCategory] = useState('')
+  const [hideKnown, setHideKnown] = useState(false)
+  const [picked, setPicked] = useState<Set<string>>(new Set())
+  const categories = useVocabulary((s) => s.categories)
+  const toggle = (id: string) => setPicked((now) => {
+    const next = new Set(now)
+    if (!next.delete(id)) next.add(id)
+    return next
+  })
   // Words left waiting, for instance because the app was closed, are translated now.
   useEffect(() => void translatePending(), [])
   const entries = alive(words).sort((a, b) => (order ? (order[a.id] ?? 0) - (order[b.id] ?? 0) : b.at - a.at))
   const wanted = normalize(text.trim())
-  const listed = entries.filter((e) => !wanted || normalize(`${e.word} ${e.translation ?? ''}`).includes(wanted))
+  const listed = entries.filter((e) => (!wanted || normalize(`${e.word} ${e.translation ?? ''}`).includes(wanted)) && (!category || e.categories?.includes(category)) && !(hideKnown && e.known))
+  // What was deleted meanwhile cannot stay selected.
+  const ids = listed.filter((e) => picked.has(e.id)).map((e) => e.id)
   const languages = [...new Set([...pair, ...entries.flatMap((e) => [e.lang, e.into])])]
   const download = (name: string, content: string, type: string) => saveFile(name, new Blob([content], { type }))
   const [packed, setPacked] = useState<string | null>(null)
@@ -48,6 +63,22 @@ export function VocabularyPage() {
   return (
     <>
       <div className="mb-3 flex flex-wrap items-center gap-3">
+        <span role="group" aria-label={t('vTable')} className="flex gap-1">
+          {([['cards', 'vCards'], ['table', 'vTable'], ['practice', 'vPractice']] as const).map(([mode, label]) => (
+            <button key={mode} type="button" className={view === mode ? 'btn-primary' : 'btn'} aria-pressed={view === mode} onClick={() => setView(mode)}>{t(label)}</button>
+          ))}
+        </span>
+        {view !== 'practice' && (
+          <>
+            {categories.length > 0 && (
+              <select className="field" aria-label={t('vCategory')} value={category} onChange={(e) => setCategory(e.target.value)}>
+                <option value="">{t('vAllCategories')}</option>
+                {categories.map((c) => <option key={c} value={c}>{c}</option>)}
+              </select>
+            )}
+            <label className="flex items-center gap-2 text-sm"><input type="checkbox" checked={hideKnown} onChange={(e) => setHideKnown(e.target.checked)} />{t('vHideKnown')}</label>
+          </>
+        )}
         <span role="group" aria-label={t('studyMode')} className="flex gap-1">
           {(['review', 'learn'] as const).map((mode) => (
             <button key={mode} type="button" className={study === mode ? 'btn-primary' : 'btn'} aria-pressed={study === mode} onClick={() => {
@@ -84,10 +115,15 @@ export function VocabularyPage() {
       <p className="mb-3 text-sm"><a className="link" href="#offline/stats">{t('statsLink')}</a></p>
       <div className="mb-3"><RepoSync /></div>
       {!entries.length && <p>{t('noWords')}</p>}
-      <ul className="cards">
-        {listed.map((e) => <WordCard key={e.id} entry={e} show={show} learning={study === 'learn'} open={study === 'learn' || open === e.id} onToggle={() => setOpen(open === e.id ? null : e.id)} />)}
-        <AddWord />
-      </ul>
+      {view === 'practice' && <Practice entries={entries} categories={categories} />}
+      {view !== 'practice' && <Bulk ids={ids} categories={categories} everyone={() => setPicked(new Set(listed.map((e) => e.id)))} clear={() => setPicked(new Set())} />}
+      {view === 'table' && <WordTable entries={listed} selected={picked} toggle={toggle} />}
+      {view === 'cards' && (
+        <ul className="cards">
+          {listed.map((e) => <WordCard key={e.id} entry={e} show={show} learning={study === 'learn'} open={study === 'learn' || open === e.id} onToggle={() => setOpen(open === e.id ? null : e.id)} selected={picked.has(e.id)} onSelect={() => toggle(e.id)} />)}
+          <AddWord />
+        </ul>
+      )}
     </>
   )
 }

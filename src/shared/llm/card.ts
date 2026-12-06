@@ -1,4 +1,4 @@
-import { DEFAULT_MODEL, type LlmConfig } from './config'
+import { DEFAULT_MODEL, serverOf, type LlmConfig } from './config'
 
 export interface Card {
   translation: string
@@ -97,7 +97,8 @@ export async function askCard(config: LlmConfig, key: string, asked: Asked): Pro
   const model = config.model.trim() || DEFAULT_MODEL[config.kind]
   const content = question(config.prompt, asked)
   if (config.kind === 'claude') return parseCard(await askClaude(model, key, content))
-  const compatible = config.kind === 'compatible'
-  if (compatible && !/^https?:\/\//i.test(config.url)) throw new Error('The server address is missing')
-  return parseCard(await askCompletions(compatible ? config.url : 'https://api.openai.com/v1', model, key, content, !compatible))
+  const compatible = config.kind === 'compatible' || config.kind === 'ollama'
+  const server = serverOf(config)
+  if (compatible && !/^https?:\/\//i.test(server)) throw new Error('The server address is missing')
+  return parseCard(await askCompletions(compatible ? server : 'https://api.openai.com/v1', model, key, content, !compatible))
 }
