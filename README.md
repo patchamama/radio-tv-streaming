@@ -2,6 +2,10 @@
 
 Listen to and watch information in German, British and American English, Spanish (Spain, Mexico, Cuba) and Portuguese (Portugal, Brazil).
 
+## What it is for
+
+Radio TV Streaming gathers radio stations, podcasts, videos and public media libraries (Mediatheken) of many countries so that you can learn languages with real material. Listen or watch, read the transcript that is written as it plays, and keep the words you meet in a vocabulary register with their sentence and the original sound of the channel, the stream or the YouTube video. The register can be exported, practised and tested, and it can live in a GitHub repository of yours so that every device has it.
+
 <p align="center">
   <a href="https://patchamama.github.io/radio-tv-streaming/#radio">
     <img src="docs/demo.gif" width="640" alt="Tour of the app on a phone and then on a desktop: live radio and all headlines, transcription, vocabulary cards, word statistics, news, television and settings, each part announced by a title card">
@@ -128,6 +132,7 @@ Ideas, none of them built yet:
 - Vocabulary updated from a GitHub repository of yours, words and sound: every device writes only its own file (`vocabulary/<device>.json`) and reads those of the others, so devices never overwrite each other; the token is asked for on the spot and the name of the data repository is set in Settings; a public repository is only written after a second confirmation
 - Radio stations show the title of what is playing when they publish it inside their stream (Icecast and Shoutcast text) or in the playlist of their server; the browser can only ask for it where the station allows it, so some stations, such as Deutschlandfunk, publish only a programme title or nothing readable
 - The vocabulary has three views: cards, a table with every meaning, and a practice that asks for the meaning among five options, from the word in its sentence or from its sound (a beep marks where the word begins and ends while the sentence goes on); words can be marked as known so they are no longer asked, selected in groups to delete them or add them to categories, and carry an English translation when neither language of the pair is English; the AI model (OpenAI, Anthropic, Ollama or a compatible server) is set in a foldable panel that lists the models and tests that it answers
+- A study view takes the transcript to the whole screen, keeping the vocabulary bar to save words while it is written; practice can show a GIF of the word (Giphy, with your own key, looked up in English when the word has an English meaning); the beep of practice can be changed or removed in Settings, and the sounds kept in the data repository also have a copy with the beeps; the vocabulary exports to Excel, Word, Markdown and PDF
 - The moving headlines of the player are those of the country and language of the channel that plays, not of the language of the interface; the Spotify and YouTube search buttons for what is on air sit with the play, record, share and transcription buttons
 - Stations and channels marked as favourites are listed first, and the cards of the lists can be moved with buttons (the order is remembered on the device)
 - An app update never cuts what is playing: the new version is installed in the background and the page reloads once the sound has stopped
@@ -244,6 +249,20 @@ Ideas, none of them built yet:
 - After an update, what is new since the former version is shown; Settings keeps the whole history of changes
 - A drawing keeps company during long waits (can be switched off)
 - Source catalog filtered by edition, category and CEFR level
+
+## Your data and sync
+
+By default the app reads the channels published by `patchamama`. To keep your own vocabulary, sounds, channels and settings, and have them on every device, use your own GitHub user:
+
+1. Create a private repository in your account (by default it is called `radio-tv-streaming-data`; the name can be changed in Settings).
+2. Create a fine-grained token with read and write permission on the contents of that repository only.
+3. In Settings, add the token as a GitHub account (use: sync) or open the connection options of the vocabulary, then press Update.
+
+Every device writes its own file (`vocabulary/<device>.json`) and reads the others, so devices never overwrite each other. Sounds go to `vocabulary-audio/`, and when beeps are on, a copy of each sound with a beep as the word begins and another as it ends goes to `vocabulary-audio-beep/`.
+
+With the master password unlocked, the key of Giphy and the tokens of the repositories of channels travel to the data repository **sealed** (AES-GCM with a key derived from the master password) in `secrets.sealed.json`; without the master password nothing is sent or read. Another device with the same master password receives them on its next update. The token that writes the data repository is never sent.
+
+Publish the repository with GitHub Pages and copy the [viewer](https://github.com/patchamama/radio-tv-streaming-data-example/blob/main/index.html) into it to read the words and hear the sounds from any browser; the exports of the vocabulary (Excel, Word, Markdown, PDF) start with the link to that page and give a link to the sound of each word with its beeps.
 
 ## Getting started
 
@@ -371,6 +390,7 @@ Every push to `main` runs the tests and publishes the site to GitHub Pages: http
 | Paragraphs per voice within a block, styles for further voices, night mode in the banner | 2.67.0 | Done |
 | Playback goes on after an update | 2.68.0 | Done |
 | ARTE transcription, hide and stop beside Vocabulary, vocabulary updated from GitHub with one file per device | 2.69.0 | Done |
+| Study view of the transcript, Giphy in practice, sealed sync of keys and tokens, Excel/Word/Markdown/PDF export with beeped sounds, beep sound setting | 2.76.0 | Done |
 | Modern vocabulary views, table export, practice with visible options and paused beeps, headlines of the channel's country, viewer updated | 2.75.0 | Done |
 | Favourites first, movable cards, automatic English translation, update everything section, updates that do not cut the sound | 2.74.0 | Done |
 | Spotify and YouTube search icons for what is on air, in the player options | 2.73.0 | Done |

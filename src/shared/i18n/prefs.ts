@@ -18,6 +18,7 @@ export function systemLanguage(): Lang {
 
 /** `auto` shows only icons on phones and icons with text on larger screens. */
 export const DISPLAYS = ['auto', 'both', 'text', 'icons'] as const
+export type BeepSound = 'off' | 'beep' | 'soft' | 'sharp' | 'bell' | 'click'
 export type Display = (typeof DISPLAYS)[number]
 
 export const TICKER_SPEEDS = ['slow', 'normal', 'fast'] as const
@@ -27,6 +28,10 @@ interface Prefs {
   /** Moving headlines under the player. */
   /** Seconds the sentence waits around each beep that marks a word in practice. */
   beepPause: number
+  /** The sound that marks a word in practice, and in the sound kept for it; 'off' takes it away. */
+  beepSound: BeepSound
+  /** Whether practice shows a GIF of the word, when a Giphy key is at hand. */
+  giphy: boolean
   ticker: boolean
   tickerSpeed: TickerSpeed
   lang: Lang
@@ -88,7 +93,7 @@ const isTouchApple = () => /iPhone|iPad|iPod/.test(navigator.userAgent) || (/Mac
 
 export const usePrefs = create<Prefs>()(
   persist(
-    (set) => ({ lang: systemLanguage(), langChosen: false, model: 'base', display: 'auto', playerPosition: 'right', playerPanel: 'normal', playerInCard: false, playerSizes: {}, edition: 'de', menuExpanded: true, showEmpty: false, followTranscript: true, keepPlaying: true, gpu: true, recordMinutes: 60, syncText: true, syncDelay: 10, waitArt: true, translateTo: '', keepScreen: isTouchApple(), textZoom: 1, transcriptSettings: true, speakers: true, transcriptHidden: false, dataRepo: 'radio-tv-streaming-data', beepPause: 0.5, ticker: true, tickerSpeed: 'normal', setPlayerPosition: (playerPosition) => set({ playerPosition }), setDisplay: (display) => set({ display }), palette: 'grape', mode: 'system', setTheme: (theme) => set(theme), setLang: (lang) => set({ lang, langChosen: true }), setModel: (model) => set({ model }) }),
+    (set) => ({ lang: systemLanguage(), langChosen: false, model: 'base', display: 'auto', playerPosition: 'right', playerPanel: 'normal', playerInCard: false, playerSizes: {}, edition: 'de', menuExpanded: true, showEmpty: false, followTranscript: true, keepPlaying: true, gpu: true, recordMinutes: 60, syncText: true, syncDelay: 10, waitArt: true, translateTo: '', keepScreen: isTouchApple(), textZoom: 1, transcriptSettings: true, speakers: true, transcriptHidden: false, dataRepo: 'radio-tv-streaming-data', beepPause: 0.5, beepSound: 'beep', giphy: false, ticker: true, tickerSpeed: 'normal', setPlayerPosition: (playerPosition) => set({ playerPosition }), setDisplay: (display) => set({ display }), palette: 'grape', mode: 'system', setTheme: (theme) => set(theme), setLang: (lang) => set({ lang, langChosen: true }), setModel: (model) => set({ model }) }),
     {
       name: 'rg-prefs',
       version: 4,

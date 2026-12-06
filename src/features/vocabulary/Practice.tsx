@@ -7,6 +7,7 @@ import { askable, indexOfWord, meaningsFor } from '../../shared/vocabulary/study
 import { useVocabulary, type Entry } from '../../shared/vocabulary/store'
 import { NAMES } from '../../shared/vocabulary/words'
 import { watchWord } from './beep'
+import { WordGif } from './WordGif'
 import { WordCard } from './WordCard'
 
 type Mode = 'context' | 'audio'
@@ -152,6 +153,7 @@ function Question({ entry, all, mode, position, right, total, next }: { entry: E
           <p lang={entry.lang} className="practice-sentence"><Marked line={entry.line} word={entry.word} /></p>
         </>
       )}
+      {showWord && <WordGif entry={entry} />}
       {sound && !checked && transcript && <p lang={entry.lang} className="practice-sentence"><Marked line={entry.clip?.text ?? entry.line} word={entry.word} /></p>}
       <div className="practice-tools">
         {entry.clip && (

@@ -6,6 +6,7 @@ export const PLATFORMS = {
   youtube: ['key'],
   podcastindex: ['key', 'secret'],
   spotify: ['clientId'],
+  giphy: ['key'],
   openai: ['key'],
   anthropic: ['key'],
   compatible: ['key'],

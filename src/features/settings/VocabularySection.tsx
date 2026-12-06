@@ -1,4 +1,7 @@
-import { useT } from '../../shared/i18n/prefs'
+import { usePrefs, useT, type BeepSound } from '../../shared/i18n/prefs'
+import { beep } from '../vocabulary/beep'
+import { giphyKey } from '../../shared/giphy'
+import { SyncGuide } from '../../shared/vocabulary/SyncGuide'
 import { RepoSync } from '../../shared/vocabulary/RepoSync'
 import { LlmSettings } from './LlmSettings'
 import { useVocabulary } from '../../shared/vocabulary/store'
@@ -7,6 +10,9 @@ import { NAMES, type Pair } from '../../shared/vocabulary/words'
 export function VocabularySection() {
   const t = useT()
   const pair = useVocabulary((s) => s.pair)
+  const beepPause = usePrefs((s) => s.beepPause)
+  const beepSound = usePrefs((s) => s.beepSound)
+  const giphy = usePrefs((s) => s.giphy)
   const choose = (at: 0 | 1, value: string) => {
     const next: Pair = [...pair]
     // Choosing the other one swaps them: the two are never the same.
@@ -24,7 +30,32 @@ export function VocabularySection() {
         ))}
       </div>
       <p className="mt-1 text-sm opacity-70">{t('pairNote')}</p>
+      <div className="mt-3 flex flex-wrap items-center gap-2">
+        <label className="flex flex-wrap items-center gap-2">
+          {t('beepSoundLabel')}
+          <select className="field" value={beepSound} onChange={(e) => usePrefs.setState({ beepSound: e.target.value as BeepSound })}>
+            {([['off', 'beepOff'], ['beep', 'beepBeep'], ['soft', 'beepSoft'], ['sharp', 'beepSharp'], ['bell', 'beepBell'], ['click', 'beepClick']] as const).map(([value, label]) => <option key={value} value={value}>{t(label)}</option>)}
+          </select>
+        </label>
+        <button type="button" className="btn" disabled={beepSound === 'off'} onClick={() => {
+          beep('start')
+          setTimeout(() => beep('end'), 700)
+        }}>{t('beepTry')}</button>
+      </div>
+      <label className="mt-3 flex flex-wrap items-center gap-2">
+        {t('beepPauseLabel')}
+        <select className="field" value={beepPause} onChange={(e) => usePrefs.setState({ beepPause: Number(e.target.value) })}>
+          {[0, 0.25, 0.5, 0.75, 1, 1.5, 2].map((v) => <option key={v} value={v}>{v === 0 ? t('noPause') : `${v} ${t('seconds')}`}</option>)}
+        </select>
+      </label>
+      <p className="mt-1 text-sm opacity-70">{t('beepPauseNote')}</p>
+      <label className="mt-3 flex items-center gap-2">
+        <input type="checkbox" checked={giphy} onChange={(e) => usePrefs.setState({ giphy: e.target.checked })} />
+        {t('giphyLabel')}
+      </label>
+      {giphy && <p className="mt-1 text-sm opacity-70">{giphyKey() ? t('giphyKeyFound') : t('giphyNeedKey')}</p>}
       <LlmSettings />
+      <div className="mt-4"><SyncGuide /></div>
       <div className="mt-4"><RepoSync /></div>
     </>
   )

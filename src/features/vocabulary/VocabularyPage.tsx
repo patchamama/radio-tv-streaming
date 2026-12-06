@@ -14,6 +14,8 @@ import { Bulk } from './Bulk'
 import { Practice } from './Practice'
 import { WordTable } from './WordTable'
 import { toCsv } from './export'
+import { MIME, toDocx, toMarkdown, toPdf, toXlsx } from './doc-export'
+import { exportLinks } from './export-links'
 import { ImproveAll } from './ImproveAll'
 import { packWords } from './package'
 import { WordCard } from './WordCard'
@@ -115,6 +117,13 @@ export function VocabularyPage() {
           {t('download')}
           <button type="button" className="btn" onClick={() => download('vocabulary.csv', `\uFEFF${toCsv(entries)}`, 'text/csv;charset=utf-8')}>CSV</button>
           <button type="button" className="btn" onClick={() => download('vocabulary.json', JSON.stringify(entries, null, 1), 'application/json')}>JSON</button>
+          {([['md', 'Markdown'], ['xlsx', 'Excel'], ['docx', 'Word'], ['pdf', 'PDF']] as const).map(([kind, label]) => (
+            <button key={kind} type="button" className="btn" disabled={!entries.length} title={t('exportDocsNote')} onClick={() => void (async () => {
+              const links = await exportLinks(entries)
+              const make = { md: () => new Blob([toMarkdown(entries, links)], { type: MIME.md }), xlsx: () => toXlsx(entries, links), docx: () => toDocx(entries, links), pdf: () => toPdf(entries, links) }[kind]
+              saveFile(`vocabulary.${kind}`, make())
+            })()}>{label}</button>
+          ))}
           <button type="button" className="btn-primary" disabled={!entries.length || packed === '…'} title={t('zipNote')} onClick={() => void pack()}>ZIP</button>
         </span>
       </div>

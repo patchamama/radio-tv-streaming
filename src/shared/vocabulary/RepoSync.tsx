@@ -3,6 +3,7 @@ import { EXAMPLE_REPO, EXAMPLE_VIEWER, GitHubError, parseRepo } from '../github'
 import { usePrefs, useT } from '../i18n/prefs'
 import type { MessageKey } from '../i18n/messages'
 import { hasVault, useSecrets } from '../secrets'
+import { SyncGuide } from './SyncGuide'
 import { importVocabulary, isPublic, syncVocabulary, testRepo } from './repo'
 
 const VERDICT = { ok: 'connOkWrite', read: 'connOkRead', missing: 'connMissing', token: 'connToken', offline: 'connOffline' } as const satisfies Record<string, MessageKey>
@@ -93,6 +94,7 @@ export function RepoSync() {
       </div>
       {open && (
         <form id="repo-options" onSubmit={(e) => void connect(e)} className="card space-y-2">
+          <SyncGuide />
           {account ? (
             <label className="flex items-center gap-2">
               {t('repository')}

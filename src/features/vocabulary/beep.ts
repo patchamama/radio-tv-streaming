@@ -1,34 +1,38 @@
+import { usePrefs } from '../../shared/i18n/prefs'
 import { crossed } from '../../shared/vocabulary/study'
-
-/** How long a beep lasts, in seconds. */
-export const BEEP = 0.12
+import { toneOf, type Tone } from '../../shared/vocabulary/beep-sounds'
 
 let context: AudioContext | null = null
 
-/** A short tone, as a mark inside the sound. */
-export function beep(pitch = 880, seconds = BEEP) {
+/** The tone of the sound chosen, made once as the sound goes; nothing when beeps are off. */
+export function beep(which: 'start' | 'end', tone: Tone | null = toneOf(usePrefs.getState().beepSound)) {
+  if (!tone) return
   try {
     context ??= new AudioContext()
-    const tone = context.createOscillator()
+    const wave = context.createOscillator()
     const volume = context.createGain()
-    tone.frequency.value = pitch
-    volume.gain.value = 0.15
-    tone.connect(volume).connect(context.destination)
-    tone.start()
-    tone.stop(context.currentTime + seconds)
+    wave.type = tone.wave
+    wave.frequency.value = tone[which]
+    volume.gain.setValueAtTime(tone.volume, context.currentTime)
+    if (tone.decay) volume.gain.linearRampToValueAtTime(0, context.currentTime + tone.seconds)
+    wave.connect(volume).connect(context.destination)
+    wave.start()
+    wave.stop(context.currentTime + tone.seconds)
   } catch {
     // A browser without sound tones plays the sentence without them.
   }
 }
 
 type Mark = 'start' | 'end'
-const PITCH: Record<Mark, number> = { start: 880, end: 587 }
 
 /**
  * Beeps as the sound reaches the start and the end of a word. The sentence waits while each beep sounds and `pause` seconds
  * after it, so the two marks are heard apart from each other and from the words. Answers how to stop watching.
  */
-export function watchWord(audio: HTMLMediaElement, start: number, end: number, pause: number, mark: (which: Mark) => void = (which) => beep(PITCH[which])) {
+export function watchWord(audio: HTMLMediaElement, start: number, end: number, pause: number, mark: (which: Mark) => void = (which) => beep(which)) {
+  const tone = toneOf(usePrefs.getState().beepSound)
+  // With no beep chosen the sentence goes on without stopping.
+  if (!tone) return () => {}
   let before = audio.currentTime
   let frame = 0
   let resume: ReturnType<typeof setTimeout> | undefined
@@ -42,7 +46,7 @@ export function watchWord(audio: HTMLMediaElement, start: number, end: number, p
       before = which === 'start' ? start : end
       audio.pause()
       mark(which)
-      resume = setTimeout(() => void audio.play()?.catch(() => {}), (BEEP + Math.max(0, pause)) * 1000)
+      resume = setTimeout(() => void audio.play()?.catch(() => {}), (tone.seconds + Math.max(0, pause)) * 1000)
     } else before = now
     frame = requestAnimationFrame(look)
   }

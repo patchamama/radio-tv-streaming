@@ -5,7 +5,10 @@ import { alive } from '../library/store'
 import { merge, type Collection } from '../library/merge'
 import { toBase64 } from '../vault/crypto'
 import { extensionOf, readClip, removeClip, writeClip } from './clips'
+import { usePrefs } from '../i18n/prefs'
+import { beepedClip } from './beeped'
 import { deviceId } from './device'
+import { syncSecrets } from './secrets-sync'
 import { useVocabulary, type Entry } from './store'
 import { isEntry } from './valid'
 
@@ -14,6 +17,13 @@ const LEGACY = 'vocabulary.json'
 /** One file per device, written by that device alone: devices never overwrite each other's. */
 const WORDS = 'vocabulary'
 const FOLDER = 'vocabulary-audio'
+/** The same sounds with a beep at the start and at the end of the word, to listen to in the repository. */
+export const BEEP_FOLDER = 'vocabulary-audio-beep'
+
+/** The name of the sound of a word in the repository, apart from its extension. */
+export async function clipName(e: Pick<Entry, 'id' | 'clip'>) {
+  return e.clip ? `${await hashOf(e.id, 12)}-${await hashOf(e.clip.text, 4)}` : null
+}
 
 async function hashOf(text: string, bytes: number) {
   const hash = new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(text)))
@@ -102,9 +112,32 @@ export async function syncVocabulary(account: GitHubAccount): Promise<number> {
       await writeClip(e.id, await readFile(account, `${FOLDER}/${file}`))
     }
   }
+  await syncBeeped(account, Object.values(merged))
   // The channels imported from other repositories travel along.
   await syncChannels(account)
+  // The key of Giphy and the tokens of the channel repositories travel sealed, if the master password is at hand.
+  await syncSecrets(account).catch(() => 0)
   return alive(useVocabulary.getState().words).length
+}
+
+/** The sounds with their beeps, made here from the sound kept and put in the repository for whoever listens there: a link in an export, the viewer. */
+async function syncBeeped(account: GitHubAccount, entries: Entry[]) {
+  const { beepSound, beepPause } = usePrefs.getState()
+  if (beepSound === 'off' || typeof AudioContext === 'undefined') return
+  const listed = await list(account, BEEP_FOLDER)
+  for (const e of entries) {
+    const name = await clipName(e)
+    if (!name) continue
+    const file = `${name}-${beepSound}.wav`
+    const prefix = `${name.split('-')[0]}-`
+    const found = listed.filter((f) => f.name.startsWith(prefix))
+    for (const old of found) if (e.deleted || old.name !== file) await send(account, 'DELETE', `${BEEP_FOLDER}/${old.name}`, { message: 'chore: remove beeped vocabulary sound', sha: old.sha })
+    if (e.deleted || found.some((f) => f.name === file)) continue
+    const here = await readClip(e.id, e.clip!.type)
+    const beeped = here && (await beepedClip(e, here, beepSound, beepPause))
+    // A word whose sound cannot be marked is left without one there.
+    if (beeped) await send(account, 'PUT', `${BEEP_FOLDER}/${file}`, { message: 'chore: add beeped vocabulary sound', content: toBase64(new Uint8Array(await beeped.arrayBuffer())) })
+  }
 }
 
 /** Reads the vocabulary of a repository, with its sound, and writes nothing there: for a public one, or one that is only read. */

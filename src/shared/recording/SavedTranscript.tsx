@@ -12,6 +12,7 @@ import { bringIntoView, fitInPlayer } from '../speech/fit'
 import { currentLine } from '../speech/reveal'
 import { saveText } from '../speech/save'
 import { HideTranscript } from '../speech/HideTranscript'
+import { StudyViewButton, useStudyClass } from '../speech/study-view'
 import { SettingsToggle } from '../speech/SettingsToggle'
 import { TextZoom, zoomStyle } from '../speech/TextZoom'
 import type { Line } from '../speech/session'
@@ -55,9 +56,10 @@ export function SavedTranscript({ id }: { id: string }) {
     // The player itself may have been scrolled away from the list.
     bringIntoView(line)
   }, [follow, current, zoom, settings])
+  const study = useStudyClass()
   if (!recording) return null
   return (
-    <div className={`transcript-card w-full${!settings && lines.length > 0 ? ' transcript-bare' : ''}`}>
+    <div className={`transcript-card w-full${!settings && lines.length > 0 ? ' transcript-bare' : ''}${study ? ' transcript-study' : ''}`} {...(study && { role: 'dialog', 'aria-modal': true, 'aria-label': t('studyViewLabel') })}>
       <div className="transcript-controls">
         <div className="transcript-head">
           {recording.capture === 'on' && !lines.length && <button className="btn stop-button" onClick={() => useRecordings.getState().stop(id)}><Icon name="stopSave" size={18} />{t('stopSaving')}</button>}
@@ -82,6 +84,7 @@ export function SavedTranscript({ id }: { id: string }) {
         <VocabularyBar list={list} lines={lines} language={recording.language} track={recording.track} take={pieceOfRecording(recording)}>
           {recording.capture === 'on' && <button className="btn stop-button" onClick={() => useRecordings.getState().stop(id)}><Icon name="stopSave" size={18} />{t('stopSaving')}</button>}
           <HideTranscript />
+          <StudyViewButton />
         </VocabularyBar>
       )}
       {lines.length > 0 && !hidden && (

@@ -27,6 +27,7 @@ import { createEngine, modelKept } from '../../shared/speech/engine'
 import { createTranslator } from '../../shared/speech/translator'
 import { bringIntoView, fitInPlayer } from '../../shared/speech/fit'
 import { HideTranscript } from '../../shared/speech/HideTranscript'
+import { StudyViewButton, useStudyClass } from '../../shared/speech/study-view'
 import { currentLine, shownLines, useHeardLine, useWordFlow } from '../../shared/speech/reveal'
 import { createDelay, MARGIN, nextDelay, SHORTEST, type Delay } from './delay'
 import { holdForText } from './hold'
@@ -502,8 +503,9 @@ export function TranscriptPanel({ track }: { track: Track }) {
 
   const open = running || lines.length > 0
   const bare = !settings
+  const study = useStudyClass()
   return (
-    <div className={`transcript-card w-full${bare ? ' transcript-bare' : ''}`}>
+    <div className={`transcript-card w-full${bare ? ' transcript-bare' : ''}${study ? ' transcript-study' : ''}`} {...(study && { role: 'dialog', 'aria-modal': true, 'aria-label': t('studyViewLabel') })}>
       <div className="transcript-controls">
         <div className="transcript-head">
           {/* In a player the button stands with those always at hand. */}
@@ -585,6 +587,7 @@ export function TranscriptPanel({ track }: { track: Track }) {
         <VocabularyBar list={list} lines={visible} language={language} track={track}>
           {running && <button type="button" className="btn stop-button" onClick={toggle}><Icon name="stopSave" size={16} />{t('stopTranscript')}</button>}
           <HideTranscript />
+          <StudyViewButton />
         </VocabularyBar>
       )}
       {visible.length > 0 && !hidden && (

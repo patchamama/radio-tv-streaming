@@ -1,3 +1,5 @@
+import { usePrefs } from '../../shared/i18n/prefs'
+import { TONES, toneOf, toneSamples } from '../../shared/vocabulary/beep-sounds'
 import { watchWord } from './beep'
 
 let frames: (() => void)[] = []
@@ -56,4 +58,41 @@ it('goes on at once with no pause chosen beyond the beep, and stops watching whe
   await vi.advanceTimersByTimeAsync(130)
   expect(audio.play).toHaveBeenCalledTimes(1)
   stop()
+})
+
+describe('the sound of the beep', () => {
+  beforeEach(() => usePrefs.setState({ beepSound: 'beep' }))
+  afterEach(() => usePrefs.setState({ beepSound: 'beep' }))
+
+  it('goes on without stopping when beeps are taken away', () => {
+    usePrefs.setState({ beepSound: 'off' })
+    const audio = sound()
+    watchWord(audio, 1, 2, 0.5)
+    audio.currentTime = 1.5
+    expect(frames).toHaveLength(0)
+    expect(audio.pause).not.toHaveBeenCalled()
+  })
+
+  it('holds the sentence for as long as the chosen sound lasts, plus the pause', async () => {
+    usePrefs.setState({ beepSound: 'bell' })
+    const audio = sound()
+    watchWord(audio, 1, 2, 0.5, () => {})
+    audio.currentTime = 1.1
+    frame()
+    await vi.advanceTimersByTimeAsync(900)
+    expect(audio.play).not.toHaveBeenCalled()
+    await vi.advanceTimersByTimeAsync(100)
+    expect(audio.play).toHaveBeenCalledTimes(1)
+  })
+
+  it('makes samples of every sound, with its own pitch at the start and at the end of a word', () => {
+    for (const [name, tone] of Object.entries(TONES)) {
+      const start = toneSamples(tone, 'start', 8000)
+      expect(start.length, name).toBe(Math.round(tone.seconds * 8000))
+      expect(Math.max(...start.map(Math.abs)), name).toBeGreaterThan(0)
+      expect(Math.max(...start.map(Math.abs)), name).toBeLessThanOrEqual(tone.volume + 1e-6)
+    }
+    expect(toneOf('off')).toBeNull()
+    expect(Array.from(toneSamples(TONES.beep, 'start', 8000).slice(0, 40))).not.toEqual(Array.from(toneSamples(TONES.beep, 'end', 8000).slice(0, 40)))
+  })
 })
