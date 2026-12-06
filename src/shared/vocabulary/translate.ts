@@ -1,6 +1,7 @@
 import { create } from 'zustand'
 import { alive } from '../library/store'
 import { askCard } from '../llm/card'
+import { spokenForm } from './separable'
 import { KEY_PLATFORM, useLlm, type LlmKind } from '../llm/config'
 import { useSecrets } from '../secrets'
 import { createTranslator } from '../speech/translator'
@@ -29,7 +30,7 @@ export async function askModel(id: string): Promise<boolean> {
     return false
   }
   try {
-    const { translation, sentence, ...details } = await askCard(config, key, { word: entry.word, line: entry.line, from: entry.lang, to: entry.into })
+    const { translation, sentence, ...details } = await askCard(config, key, { word: spokenForm(entry.word), line: entry.line, from: entry.lang, to: entry.into })
     change(id, { translation, lineTranslation: sentence || undefined, details, english: details.english || undefined, problem: undefined, state: 'done' })
     return true
   } catch (error) {
@@ -50,7 +51,7 @@ export async function preview(word: string, line: string, from: string, into: st
     if (key === null) problem = 'locked'
     else {
       try {
-        const { translation, sentence, ...details } = await askCard(config, key, { word, line, from, to: into })
+        const { translation, sentence, ...details } = await askCard(config, key, { word: spokenForm(word), line, from, to: into })
         return { translation, lineTranslation: line === word ? undefined : sentence || undefined, details }
       } catch (error) {
         console.warn('The language model could not be asked:', error)
@@ -62,7 +63,7 @@ export async function preview(word: string, line: string, from: string, into: st
   try {
     await translator.load((percent) => useTranslating.setState({ percent }))
     useTranslating.setState({ percent: null })
-    const translation = await translator.translate(word)
+    const translation = await translator.translate(spokenForm(word))
     return { translation, lineTranslation: line === word ? undefined : await translator.translate(line), problem }
   } catch (error) {
     console.warn('Translation of vocabulary failed:', error)
@@ -85,7 +86,7 @@ async function translateGroup(all: Entry[]) {
     await translator.load((percent) => useTranslating.setState({ percent }))
     useTranslating.setState({ percent: null })
     for (const e of entries) {
-      const translation = await translator.translate(e.word)
+      const translation = await translator.translate(spokenForm(e.word))
       const lineTranslation = e.line && e.line !== e.word ? await translator.translate(e.line) : undefined
       // A translation corrected by hand meanwhile is not written over.
       const now = useVocabulary.getState().words[e.id]
@@ -120,7 +121,7 @@ async function fillEnglish() {
       await translator.load((percent) => useTranslating.setState({ percent }))
       useTranslating.setState({ percent: null })
       for (const e of group) {
-        const english = await translator.translate(e.word)
+        const english = await translator.translate(spokenForm(e.word))
         // What was written by hand meanwhile stays.
         if (english && !useVocabulary.getState().words[e.id]?.english) useVocabulary.getState().change(e.id, { english })
       }

@@ -1,4 +1,4 @@
-import { useState, type ReactNode } from 'react'
+import { useState } from 'react'
 import { Icon } from '../../shared/components/Icon'
 import { formatTime, formatWhen } from '../../shared/format'
 import { usePrefs, useT } from '../../shared/i18n/prefs'
@@ -8,14 +8,8 @@ import { askModel, retry } from '../../shared/vocabulary/translate'
 import { NAMES } from '../../shared/vocabulary/words'
 import { Clip } from './Clip'
 import { WordSoundButton } from './WordSoundButton'
+import { Marked } from './Marked'
 import { EditWord } from './EditWord'
-
-/** The sentence with the word marked where it stands. */
-function Marked({ line, word }: { line: string; word: string }): ReactNode {
-  const at = line.toLowerCase().indexOf(word.toLowerCase())
-  if (at < 0) return line
-  return <>{line.slice(0, at)}<mark>{line.slice(at, at + word.length)}</mark>{line.slice(at + word.length)}</>
-}
 
 /** The text of a word in a language, and that language: the word itself or its translation. */
 const side = (e: Entry, language: string) => (language && e.into === language ? { text: e.translation ?? '…', lang: e.into } : { text: e.word, lang: e.lang })

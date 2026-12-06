@@ -79,3 +79,15 @@ it('chooses which parts of the settings are synced, all by default', async () =>
   await userEvent.click(screen.getByRole('checkbox', { name: /App settings/ }))
   expect(useSyncChoice.getState().enabled).toEqual(['keys', 'llm', 'vocabulary'])
 })
+
+it('keeps a separable verb as its two parts, marks both and looks for the sound of the first', async () => {
+  const { useVocabulary: store } = await import('../../shared/vocabulary/store')
+  store.setState({ words: {} })
+  const id = store.getState().add({ word: 'rufe', lang: 'de', line: 'Ich rufe dich morgen an.', source: { title: 'x' } })
+  expect(store.getState().words[id!].word).toBe('rufe...an')
+  const { Marked } = await import('./Marked')
+  const { container } = render(<Marked line="Ich rufe dich morgen an." word="rufe...an" />)
+  expect([...container.querySelectorAll('mark')].map((m) => m.textContent)).toEqual(['rufe', 'an'])
+  const { indexOfWord } = await import('../../shared/vocabulary/study')
+  expect(indexOfWord([{ text: 'Ich' }, { text: 'rufe' }], 'rufe...an')).toBe(1)
+})

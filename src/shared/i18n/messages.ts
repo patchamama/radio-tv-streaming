@@ -2,6 +2,8 @@ export const LANGS = ['es', 'en', 'de'] as const
 export type Lang = (typeof LANGS)[number]
 
 const es = {
+  laBothSources: "Ambos: el original y después la voz",
+  laNoVoice: "No se oyó ninguna voz. En iPad y iPhone toca primero «Probar», comprueba que el interruptor de silencio no esté activo y que la voz esté descargada en Ajustes del sistema → Accesibilidad → Contenido hablado → Voces.",
   syncSectionsTitle: "Qué se sincroniza (cifrado con la contraseña maestra)",
   syncSecKeys: "Claves y tokens: Giphy, modelo de lenguaje, YouTube, Spotify, canales",
   syncSecLlm: "Modelo de lenguaje: servicio, modelo, dirección y consigna",
@@ -58,7 +60,7 @@ const es = {
   voiceWord: "En el idioma de la palabra",
   voiceApp: "En el idioma de la aplicación",
   voiceOff: "Sin voz (solo melodía)",
-  vRepeat: "Repetir",
+  vRepeat: "Próxima",
   vLastSeen: "Lo último visto",
   vLogRight: "Bien",
   vLogWrong: "Mal",
@@ -725,6 +727,8 @@ const es = {
 export type MessageKey = keyof typeof es
 
 const en: typeof es = {
+  laBothSources: "Both: the original and then the voice",
+  laNoVoice: "No voice was heard. On iPad and iPhone tap «Test» first, check that the silent switch is off and that the voice is downloaded in System Settings → Accessibility → Spoken Content → Voices.",
   syncSectionsTitle: "What is synced (encrypted with the master password)",
   syncSecKeys: "Keys and tokens: Giphy, language model, YouTube, Spotify, channels",
   syncSecLlm: "Language model: service, model, address and prompt",
@@ -781,7 +785,7 @@ const en: typeof es = {
   voiceWord: "In the language of the word",
   voiceApp: "In the language of the app",
   voiceOff: "No voice (tune only)",
-  vRepeat: "Repeat",
+  vRepeat: "Next round",
   vLastSeen: "Last seen",
   vLogRight: "Right",
   vLogWrong: "Wrong",
@@ -1446,6 +1450,8 @@ const en: typeof es = {
 }
 
 const de: typeof es = {
+  laBothSources: "Beides: das Original und dann die Stimme",
+  laNoVoice: "Es war keine Stimme zu hören. Auf iPad und iPhone zuerst «Testen» tippen, den Stummschalter prüfen und sicherstellen, dass die Stimme in Systemeinstellungen → Bedienungshilfen → Gesprochene Inhalte → Stimmen geladen ist.",
   syncSectionsTitle: "Was synchronisiert wird (mit dem Master-Passwort verschlüsselt)",
   syncSecKeys: "Schlüssel und Tokens: Giphy, Sprachmodell, YouTube, Spotify, Sender",
   syncSecLlm: "Sprachmodell: Dienst, Modell, Adresse und Prompt",
@@ -1502,7 +1508,7 @@ const de: typeof es = {
   voiceWord: "In der Sprache des Wortes",
   voiceApp: "In der Sprache der App",
   voiceOff: "Keine Stimme (nur Melodie)",
-  vRepeat: "Wiederholen",
+  vRepeat: "Nächste Runde",
   vLastSeen: "Zuletzt gesehen",
   vLogRight: "Richtig",
   vLogWrong: "Falsch",

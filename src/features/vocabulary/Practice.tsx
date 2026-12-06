@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { Icon } from '../../shared/components/Icon'
 import { usePrefs, useT } from '../../shared/i18n/prefs'
 import { readClip } from '../../shared/vocabulary/clips'
@@ -8,6 +8,7 @@ import { useVocabulary, type Entry } from '../../shared/vocabulary/store'
 import { NAMES } from '../../shared/vocabulary/words'
 import { watchWord } from './beep'
 import { WordGif } from './WordGif'
+import { Marked } from './Marked'
 import { cheer } from './feedback'
 import { Owl } from './Owl'
 import { OWL_CHANCE, phrase } from './owl-phrases'
@@ -17,12 +18,6 @@ type Mode = 'context' | 'audio'
 const ROUND = 10
 
 const shuffled = <T,>(list: T[]) => [...list].sort(() => Math.random() - 0.5)
-
-function Marked({ line, word }: { line: string; word: string }): ReactNode {
-  const at = line.toLowerCase().indexOf(word.toLowerCase())
-  if (at < 0) return line
-  return <>{line.slice(0, at)}<mark>{line.slice(at, at + word.length)}</mark>{line.slice(at + word.length)}</>
-}
 
 /** Asks for the meaning of words, from their sentence or from their sound, among others of the vocabulary. */
 export function Practice({ entries, categories }: { entries: Entry[]; categories: string[] }) {

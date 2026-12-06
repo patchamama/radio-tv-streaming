@@ -55,13 +55,13 @@ it('says the praise in the language of the word, of the app or not at all, and n
   vi.unstubAllGlobals()
 })
 
-it('starts with Start, then says Repeat, and lists what was seen with the word and the right answer', async () => {
+it('starts with Start, then says Next round, and lists what was seen with the word and the right answer', async () => {
   vi.spyOn(Math, 'random').mockReturnValue(0.9)
   render(<VocabularyPage />)
   await userEvent.click(screen.getByRole('button', { name: 'Practice' }))
-  expect(screen.queryByRole('button', { name: 'Repeat' })).not.toBeInTheDocument()
+  expect(screen.queryByRole('button', { name: 'Next round' })).not.toBeInTheDocument()
   await userEvent.click(screen.getByRole('button', { name: 'Start' }))
-  expect(screen.getByRole('button', { name: 'Repeat' })).toBeInTheDocument()
+  expect(screen.getByRole('button', { name: 'Next round' })).toBeInTheDocument()
   expect(screen.queryByRole('button', { name: 'Start' })).not.toBeInTheDocument()
   const word = screen.getByText(/^(Haus|Hund|Katze|Baum|Tisch)$/, { selector: '.practice-word' }).textContent!.trim().split(' ')[0]
   const right = Object.values(words).find((x) => x.word === word)!.translation!

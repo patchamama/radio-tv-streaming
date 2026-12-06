@@ -12,17 +12,71 @@ export function browserVoices(lang: string): SpeechSynthesisVoice[] {
   return speechSynthesis.getVoices().filter((v) => v.lang.toLowerCase().startsWith(lang.toLowerCase()))
 }
 
-/** Says a text with a voice of the browser and answers when it is over (or when it cannot be said). */
-export function speakInBrowser(text: string, lang: string, voiceName?: string): Promise<void> {
+/** The sentences being said: Safari forgets an utterance nobody holds, and then never tells that it ended. */
+const saying = new Set<SpeechSynthesisUtterance>()
+
+/**
+ * Wakes the voices where the browser only allows sound after a touch (iPad, iPhone): to be called as the button is pressed,
+ * before anything is waited for. Said at no volume, nobody hears it.
+ */
+export function unlockSpeech() {
+  if (typeof speechSynthesis === 'undefined' || typeof SpeechSynthesisUtterance === 'undefined') return
+  try {
+    const wake = new SpeechSynthesisUtterance(' ')
+    wake.volume = 0
+    saying.add(wake)
+    wake.onend = wake.onerror = () => saying.delete(wake)
+    speechSynthesis.speak(wake)
+  } catch {
+    // No voices, nothing to wake.
+  }
+}
+
+/**
+ * Says a text with a voice of the browser and answers when it is over. True if it was heard begin; false if the browser said nothing.
+ * It never waits for ever: some browsers do not tell when a voice is over, so it goes on after the time the text can take.
+ */
+export function speakInBrowser(text: string, lang: string, voiceName?: string): Promise<boolean> {
   return new Promise((resolve) => {
-    if (typeof speechSynthesis === 'undefined' || typeof SpeechSynthesisUtterance === 'undefined') return resolve()
+    if (typeof speechSynthesis === 'undefined' || typeof SpeechSynthesisUtterance === 'undefined' || !text.trim()) return resolve(false)
     const say = new SpeechSynthesisUtterance(text)
     say.lang = VOICE_LANG[lang] ?? lang
+    say.volume = 1
+    say.rate = 1
     const voice = voiceName ? browserVoices(lang).find((v) => v.name === voiceName) : undefined
-    if (voice) say.voice = voice
-    say.onend = () => resolve()
-    say.onerror = () => resolve()
-    speechSynthesis.speak(say)
+    if (voice) {
+      say.voice = voice
+      // The language of the voice, as it spells it, is the one Safari follows.
+      say.lang = voice.lang
+    }
+    saying.add(say)
+    let started = false
+    let over = false
+    const finish = () => {
+      if (over) return
+      over = true
+      clearTimeout(limit)
+      clearTimeout(silent)
+      saying.delete(say)
+      resolve(started)
+    }
+    say.onstart = () => void (started = true)
+    say.onend = finish
+    say.onerror = finish
+    const limit = setTimeout(finish, 4000 + text.length * 150)
+    // Nothing begun after a while: the browser is not going to say it.
+    const silent = setTimeout(() => {
+      if (!started && !speechSynthesis.speaking) finish()
+    }, 3000)
+    try {
+      if (speechSynthesis.paused) speechSynthesis.resume()
+      const busy = speechSynthesis.speaking || speechSynthesis.pending
+      // A queue left stuck by an earlier sentence is cleared; the new one goes after a breath, which Safari needs.
+      if (busy) speechSynthesis.cancel()
+      setTimeout(() => speechSynthesis.speak(say), busy ? 80 : 0)
+    } catch {
+      finish()
+    }
   })
 }
 

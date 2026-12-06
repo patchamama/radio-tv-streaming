@@ -23,7 +23,8 @@ export function meaningsFor(entry: Entry, pool: Entry[], count = 5, random: () =
 /** Position of the word in the words of a sound, or -1. */
 export function indexOfWord(words: { text: string }[] | undefined, word: string) {
   const bare = (s: string) => s.replace(/^[^\p{L}\p{N}]+|[^\p{L}\p{N}]+$/gu, '').toLowerCase()
-  return (words ?? []).findIndex((w) => bare(w.text) === bare(word))
+  // Of a separable verb (rufe...an) the first part is what is heard first.
+  return (words ?? []).findIndex((w) => bare(w.text) === bare(word.split('...')[0]))
 }
 
 /** Which of the two marks a sound has just gone past: the start of a word, its end, or both. */

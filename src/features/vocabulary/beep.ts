@@ -4,11 +4,22 @@ import { toneOf, type Tone } from '../../shared/vocabulary/beep-sounds'
 
 let context: AudioContext | null = null
 
+/** Makes the sound of beeps ready as a button is pressed: where sound needs a touch (iPad, iPhone) it would stay mute if it began later. */
+export function wakeBeeps() {
+  try {
+    context ??= new AudioContext()
+    void context.resume()
+  } catch {
+    // No sound tones, no beeps.
+  }
+}
+
 /** The tone of the sound chosen, made once as the sound goes; nothing when beeps are off. */
 export function beep(which: 'start' | 'end', tone: Tone | null = toneOf(usePrefs.getState().beepSound)) {
   if (!tone) return
   try {
     context ??= new AudioContext()
+    if (context.state === 'suspended') void context.resume()
     const wave = context.createOscillator()
     const volume = context.createGain()
     wave.type = tone.wave

@@ -352,6 +352,7 @@ Static web app to listen/watch information in German (plus en-GB, en-US, es-ES, 
 | T148 | bold and colour for third and further voices | S193 | inline | done (tag v2.67.0) |
 | T149 | playback goes on after an update | S194 | inline | done (tag v2.68.0) |
 | T150 | ARTE transcription, hide/stop beside vocabulary, follow last line scrolls player, vocabulary on by default, border-only cached cards | S195 | inline | done (tag v2.69.0); ARTE verified in headless Chromium |
+| T162 | Next round label, robust browser speech (iPad), both sources, separable verbs | S207 | inline | done (tag v2.80.0) |
 | T161 | word sound icon, table highlights, learning audio (live + MP3), TTS voices, favourites, edit word/phrase, settings sync by section | S206 | inline | done (tag v2.79.0) |
 | T160 | spoken praise language option (word/app/off) | S205 | inline | done (tag v2.78.0) |
 | T159 | practice: no-cut beeps (lead/tail), Super/Schade feedback, scholar owl + phrases, Repeat button, last-seen log, GIF/owl/sound options | S204 | inline | done (tag v2.77.0) |

@@ -7,10 +7,12 @@ import { ProgressBar } from '../../shared/speech/ProgressBar'
 import { readClip } from '../../shared/vocabulary/clips'
 import { encodeMp3 } from '../../shared/vocabulary/encode'
 import { assemble, decodeMono, passes, RATE, type Pieces } from '../../shared/vocabulary/learn-audio'
-import { canSpeak, llmKey, speakInBrowser, speakWithModel } from '../../shared/vocabulary/speech-out'
+import { canSpeak, llmKey, speakInBrowser, speakWithModel, unlockSpeech } from '../../shared/vocabulary/speech-out'
 import type { Entry } from '../../shared/vocabulary/store'
 import { playOnce, wordRange } from '../../shared/vocabulary/word-sound'
 import { toneOf, toneSamples } from '../../shared/vocabulary/beep-sounds'
+import { spokenForm } from '../../shared/vocabulary/separable'
+import { wakeBeeps } from './beep'
 import { VoiceOptions } from './VoiceOptions'
 
 /** The audio to study by ear: every word of the chosen ones, heard live or kept as one MP3. */
@@ -26,17 +28,25 @@ export function LearnAudio({ entries, selected }: { entries: Entry[]; selected: 
   const abort = useRef<AbortController | null>(null)
   useEffect(() => () => abort.current?.abort(), [])
   useEffect(() => () => void (mp3 && URL.revokeObjectURL(mp3)), [mp3])
-  const languages = [...new Set(words.flatMap((e) => (prefs.learnSource === 'voice' ? [e.lang, e.into] : [e.into])))]
+  const languages = [...new Set(words.flatMap((e) => (prefs.learnSource !== 'original' ? [e.lang, e.into] : [e.into])))]
   const talks = canSpeak(llm)
 
   /** The word, from the sound heard when it has one and that is what is wanted, and otherwise spoken. */
   const wordSound = async (e: Entry): Promise<Float32Array | null> => {
     const range = wordRange(e)
-    if (prefs.learnSource === 'original' && range && e.clip) {
+    let original: Float32Array | null = null
+    if (prefs.learnSource !== 'voice' && range && e.clip) {
       const clip = await readClip(e.id, e.clip.type).catch(() => null)
-      if (clip) return decodeMono(clip, RATE, range.start, range.end)
+      if (clip) original = await decodeMono(clip, RATE, range.start, range.end)
     }
-    return spoken(e.word)
+    if (original && prefs.learnSource === 'original') return original
+    const voice = await spoken(spokenForm(e.word))
+    if (!original || !voice) return original ?? voice
+    // Both: what was heard, a short wait, and the same word said by the voice.
+    const out = new Float32Array(original.length + RATE / 2 + voice.length)
+    out.set(original)
+    out.set(voice, original.length + RATE / 2)
+    return out
   }
   const spoken = async (text: string): Promise<Float32Array | null> => decodeMono(await speakWithModel(text, prefs.llmVoice, llm, llmKey(llm)), RATE)
 
@@ -64,6 +74,10 @@ export function LearnAudio({ entries, selected }: { entries: Entry[]; selected: 
   const listen = async () => {
     abort.current?.abort()
     const mine = (abort.current = new AbortController())
+    // Pressed by a touch: the voices are woken now, before any wait.
+    unlockSpeech()
+    wakeBeeps()
+    setMessage('')
     setPlaying(true)
     const wait = (seconds: number) => new Promise<void>((resolve) => {
       const timer = setTimeout(resolve, seconds * 1000)
@@ -76,10 +90,13 @@ export function LearnAudio({ entries, selected }: { entries: Entry[]; selected: 
             if (mine.signal.aborted) return
             if (kind === 'word') {
               const range = wordRange(e)
-              if (prefs.learnSource === 'original' && range) return playOnce(e, range, mine.signal)
-              return speakInBrowser(e.word, e.lang, prefs.ttsVoices[e.lang])
+              if (prefs.learnSource !== 'voice' && range) await playOnce(e, range, mine.signal)
+              if (prefs.learnSource === 'original' && range) return
+              if (prefs.learnSource === 'both' && range) await wait(0.4)
+              if (mine.signal.aborted) return
+              return void (await speakInBrowser(spokenForm(e.word), e.lang, prefs.ttsVoices[e.lang]) || setMessage(t('laNoVoice')))
             }
-            return speakInBrowser(e.translation ?? '', e.into, prefs.ttsVoices[e.into])
+            return void (await speakInBrowser(e.translation ?? '', e.into, prefs.ttsVoices[e.into]) || setMessage(t('laNoVoice')))
           }
           const beep = async () => {
             const { beep: sound } = await import('./beep')
@@ -119,9 +136,10 @@ export function LearnAudio({ entries, selected }: { entries: Entry[]; selected: 
         </label>
         <label className="flex items-center gap-2">
           {t('laSource')}
-          <select className="field" value={prefs.learnSource} onChange={(e) => usePrefs.setState({ learnSource: e.target.value as 'original' | 'voice' })}>
+          <select className="field" value={prefs.learnSource} onChange={(e) => usePrefs.setState({ learnSource: e.target.value as 'original' | 'voice' | 'both' })}>
             <option value="original">{t('laOriginal')}</option>
             <option value="voice">{t('laVoice')}</option>
+            <option value="both">{t('laBothSources')}</option>
           </select>
         </label>
       </div>

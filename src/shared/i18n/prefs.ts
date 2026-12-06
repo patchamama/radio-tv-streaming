@@ -41,7 +41,7 @@ interface Prefs {
   /** The audio to learn from: which way the words go, the wait before the meaning, and where each sound comes from. */
   learnDirection: 'forward' | 'reverse' | 'both'
   learnGap: number
-  learnSource: 'original' | 'voice'
+  learnSource: 'original' | 'voice' | 'both'
   /** Spoken by the voices of the browser, or by the language model. Only the second can be kept in an MP3. */
   ttsEngine: 'browser' | 'llm'
   /** The voice of the browser chosen for each language, by its name. */

@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import { useLlm } from '../../shared/llm/config'
 import { usePrefs, useT } from '../../shared/i18n/prefs'
-import { browserVoices, canSpeak, LLM_VOICES, llmKey, speakInBrowser, speakWithModel } from '../../shared/vocabulary/speech-out'
+import { browserVoices, canSpeak, LLM_VOICES, llmKey, speakInBrowser, speakWithModel, unlockSpeech } from '../../shared/vocabulary/speech-out'
 import { NAMES } from '../../shared/vocabulary/words'
 
 const SAMPLE: Record<string, string> = { de: 'Guten Tag, so klingt diese Stimme.', es: 'Buenos días, así suena esta voz.', en: 'Good morning, this is how this voice sounds.', pt: 'Bom dia, assim soa esta voz.', fr: 'Bonjour, voici cette voix.', it: 'Buongiorno, così suona questa voce.' }
@@ -33,6 +33,7 @@ export function VoiceOptions({ languages }: { languages: string[] }) {
           <option value="llm">{t('laModel')}</option>
         </select>
       </label>
+      {engine === 'browser' && problem && <p role="status" className="opacity-80">{problem}</p>}
       {engine === 'browser' ? (
         languages.map((lang) => (
           <div key={lang} className="flex flex-wrap items-center gap-2">
@@ -43,7 +44,11 @@ export function VoiceOptions({ languages }: { languages: string[] }) {
                 {browserVoices(lang).map((v) => <option key={v.name} value={v.name}>{v.name}</option>)}
               </select>
             </label>
-            <button type="button" className="btn" onClick={() => void speakInBrowser(SAMPLE[lang] ?? SAMPLE.en, lang, voices[lang])}>{t('laTest')}</button>
+            <button type="button" className="btn" onClick={() => {
+              setProblem('')
+              unlockSpeech()
+              void speakInBrowser(SAMPLE[lang] ?? SAMPLE.en, lang, voices[lang]).then((heard) => !heard && setProblem(t('laNoVoice')))
+            }}>{t('laTest')}</button>
           </div>
         ))
       ) : (

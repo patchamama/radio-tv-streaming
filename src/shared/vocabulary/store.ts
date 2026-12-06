@@ -4,6 +4,7 @@ import type { Collection, Stamped } from '../library/merge'
 import type { Card } from '../llm/card'
 import type { Word } from '../speech/session'
 import { removeClip } from './clips'
+import { joinSeparable } from './separable'
 import { cleanWord, targetOf, type Pair } from './words'
 
 export interface Entry extends Stamped {
@@ -95,8 +96,10 @@ export const useVocabulary = create<State>()(
       },
       removeMany: (ids) => ids.forEach((id) => get().remove(id)),
       add: (found) => {
-        const word = cleanWord(found.word)
-        if (!word) return null
+        const clean = cleanWord(found.word)
+        if (!clean) return null
+        // A verb heard in its first part with its particle later is kept as the two: rufe...an.
+        const word = joinSeparable(clean, found.line, found.lang)
         const into = targetOf(found.lang, get().pair)
         const id = `${found.lang}:${into}:${word.toLowerCase()}`
         const kept = get().words[id]
