@@ -15,6 +15,7 @@ export function VocabularySection() {
   const giphy = usePrefs((s) => s.giphy)
   const feedback = usePrefs((s) => s.feedback)
   const owl = usePrefs((s) => s.owl)
+  const voice = usePrefs((s) => s.voice)
   const choose = (at: 0 | 1, value: string) => {
     const next: Pair = [...pair]
     // Choosing the other one swaps them: the two are never the same.
@@ -54,6 +55,14 @@ export function VocabularySection() {
       <label className="mt-3 flex items-center gap-2">
         <input type="checkbox" checked={feedback} onChange={(e) => usePrefs.setState({ feedback: e.target.checked })} />
         {t('feedbackLabel')}
+      </label>
+      <label className="mt-2 flex flex-wrap items-center gap-2">
+        {t('voiceLabel')}
+        <select className="field" value={voice} onChange={(e) => usePrefs.setState({ voice: e.target.value as 'word' | 'app' | 'off' })}>
+          <option value="word">{t('voiceWord')}</option>
+          <option value="app">{t('voiceApp')}</option>
+          <option value="off">{t('voiceOff')}</option>
+        </select>
       </label>
       <label className="mt-2 flex items-center gap-2">
         <input type="checkbox" checked={owl} onChange={(e) => usePrefs.setState({ owl: e.target.checked })} />

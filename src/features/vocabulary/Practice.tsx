@@ -201,7 +201,7 @@ function Question({ entry, all, mode, position, right, total, next }: { entry: E
       {!checked ? (
         <div><button type="button" className="btn-primary" disabled={!chosen || !heard} onClick={() => {
           setChecked(true)
-          cheer(correct)
+          cheer(correct, entry.lang, lang)
           if (usePrefs.getState().owl && Math.random() < OWL_CHANCE) setOwl(phrase(lang, correct))
         }}>{t('vCheck')}</button></div>
       ) : (

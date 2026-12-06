@@ -36,19 +36,21 @@ it('draws an owl with a graduation cap, eyes and feet that move, and the phrase'
   expect(screen.getByRole('status')).toHaveTextContent('Well done!')
 })
 
-it('says Super or Schade only when the option is on', () => {
-  const speak = vi.fn()
-  vi.stubGlobal('speechSynthesis', { speak })
-  vi.stubGlobal('SpeechSynthesisUtterance', class { constructor(public text: string) {} lang = '' })
+it('says the praise in the language of the word, of the app or not at all, and nothing with the sound off', () => {
+  const spoken: string[] = []
+  vi.stubGlobal('speechSynthesis', { speak: (u: { text: string; lang: string }) => spoken.push(`${u.lang} ${u.text}`) })
+  vi.stubGlobal('SpeechSynthesisUtterance', class { lang = ''; constructor(public text: string) {} })
   vi.useFakeTimers()
-  cheer(true)
-  cheer(false)
-  vi.advanceTimersByTime(2000)
-  expect(speak.mock.calls.map((c) => (c[0] as { text: string }).text)).toEqual(['Super!', 'Schade!'])
-  usePrefs.setState({ feedback: false })
-  cheer(true)
-  vi.advanceTimersByTime(2000)
-  expect(speak).toHaveBeenCalledTimes(2)
+  const say = (right: boolean, word: string, app: string) => { cheer(right, word, app); vi.advanceTimersByTime(2000) }
+  say(true, 'de', 'es')
+  say(false, 'de', 'es')
+  usePrefs.setState({ voice: 'app' })
+  say(true, 'de', 'es')
+  usePrefs.setState({ voice: 'off' })
+  say(true, 'de', 'es')
+  usePrefs.setState({ voice: 'word', feedback: false })
+  say(true, 'de', 'es')
+  expect(spoken).toEqual(['de-DE Super!', 'de-DE Schade!', 'es-ES ¡Muy bien!'])
   vi.useRealTimers()
   vi.unstubAllGlobals()
 })

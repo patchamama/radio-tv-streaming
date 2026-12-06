@@ -391,6 +391,7 @@ Every push to `main` runs the tests and publishes the site to GitHub Pages: http
 | Paragraphs per voice within a block, styles for further voices, night mode in the banner | 2.67.0 | Done |
 | Playback goes on after an update | 2.68.0 | Done |
 | ARTE transcription, hide and stop beside Vocabulary, vocabulary updated from GitHub with one file per device | 2.69.0 | Done |
+| Spoken praise in the language of the word, configurable | 2.78.0 | Done |
 | Practice without cut words, Super/Schade sounds, scholar owl, last-seen list | 2.77.0 | Done |
 | Study view of the transcript, Giphy in practice, sealed sync of keys and tokens, Excel/Word/Markdown/PDF export with beeped sounds, beep sound setting | 2.76.0 | Done |
 | Modern vocabulary views, table export, practice with visible options and paused beeps, headlines of the channel's country, viewer updated | 2.75.0 | Done |

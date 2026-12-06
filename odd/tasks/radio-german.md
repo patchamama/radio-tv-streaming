@@ -352,6 +352,7 @@ Static web app to listen/watch information in German (plus en-GB, en-US, es-ES, 
 | T148 | bold and colour for third and further voices | S193 | inline | done (tag v2.67.0) |
 | T149 | playback goes on after an update | S194 | inline | done (tag v2.68.0) |
 | T150 | ARTE transcription, hide/stop beside vocabulary, follow last line scrolls player, vocabulary on by default, border-only cached cards | S195 | inline | done (tag v2.69.0); ARTE verified in headless Chromium |
+| T160 | spoken praise language option (word/app/off) | S205 | inline | done (tag v2.78.0) |
 | T159 | practice: no-cut beeps (lead/tail), Super/Schade feedback, scholar owl + phrases, Repeat button, last-seen log, GIF/owl/sound options | S204 | inline | done (tag v2.77.0) |
 | T158 | transcript study view, Giphy in practice, sealed secrets sync (Giphy key + channel tokens), beep sound setting + beeped sounds in data repo, Excel/Word/Markdown/PDF export with links, sync guide in Settings + README | S203 | inline | done (tag v2.76.0) |
 | T157 | vocabulary toolbar redesign, table sentence icon + export, practice (visible options, optional audio/transcript/card, paused beeps with chosen pause), headlines by channel country, Spotify/YouTube in toolbar, viewer deploy | S202 | inline | done (tag v2.75.0); viewer 2f3d97f in the example repo |

@@ -2,6 +2,10 @@ export const LANGS = ['es', 'en', 'de'] as const
 export type Lang = (typeof LANGS)[number]
 
 const es = {
+  voiceLabel: "Voz al responder",
+  voiceWord: "En el idioma de la palabra",
+  voiceApp: "En el idioma de la aplicación",
+  voiceOff: "Sin voz (solo melodía)",
   vRepeat: "Repetir",
   vLastSeen: "Lo último visto",
   vLogRight: "Bien",
@@ -669,6 +673,10 @@ const es = {
 export type MessageKey = keyof typeof es
 
 const en: typeof es = {
+  voiceLabel: "Voice when answering",
+  voiceWord: "In the language of the word",
+  voiceApp: "In the language of the app",
+  voiceOff: "No voice (tune only)",
   vRepeat: "Repeat",
   vLastSeen: "Last seen",
   vLogRight: "Right",
@@ -1334,6 +1342,10 @@ const en: typeof es = {
 }
 
 const de: typeof es = {
+  voiceLabel: "Stimme beim Antworten",
+  voiceWord: "In der Sprache des Wortes",
+  voiceApp: "In der Sprache der App",
+  voiceOff: "Keine Stimme (nur Melodie)",
   vRepeat: "Wiederholen",
   vLastSeen: "Zuletzt gesehen",
   vLogRight: "Richtig",

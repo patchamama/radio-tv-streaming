@@ -8,11 +8,19 @@ export const TUNES = {
   wrong: { notes: [392, 329.63, 261.63], wave: 'sine' as OscillatorType, step: 0.2 },
 }
 
-/** What is said with the tune, in German: the words the owl's students know. */
-export const SAYING = { right: 'Super!', wrong: 'Schade!' } as const
+/** What is said with the tune, by language: the first for a right answer, the second for a wrong one. */
+export const SAYING: Record<string, [string, string]> = {
+  de: ['Super!', 'Schade!'],
+  es: ['¡Muy bien!', '¡Qué pena!'],
+  en: ['Great!', 'Too bad!'],
+  pt: ['Muito bem!', 'Que pena!'],
+  fr: ['Super !', 'Dommage !'],
+  it: ['Bravo!', 'Peccato!'],
+}
+const VOICE: Record<string, string> = { de: 'de-DE', es: 'es-ES', en: 'en-GB', pt: 'pt-PT', fr: 'fr-FR', it: 'it-IT' }
 
 /** Plays the tune and says the word for an answer. Silent when the option is off or the browser has no sound for it. */
-export function cheer(right: boolean) {
+export function cheer(right: boolean, wordLang = 'de', appLang = 'en') {
   if (!usePrefs.getState().feedback) return
   const tune = TUNES[right ? 'right' : 'wrong']
   try {
@@ -33,9 +41,11 @@ export function cheer(right: boolean) {
     // Without tones the answer still shows.
   }
   try {
-    if (typeof speechSynthesis === 'undefined') return
-    const say = new SpeechSynthesisUtterance(SAYING[right ? 'right' : 'wrong'])
-    say.lang = 'de-DE'
+    const { voice } = usePrefs.getState()
+    if (voice === 'off' || typeof speechSynthesis === 'undefined') return
+    const lang = voice === 'app' ? appLang : wordLang
+    const say = new SpeechSynthesisUtterance(SAYING[lang]?.[right ? 0 : 1] ?? SAYING.en[right ? 0 : 1])
+    say.lang = VOICE[lang] ?? VOICE.en
     // After the tune, so the word is not covered by it.
     setTimeout(() => speechSynthesis.speak(say), tune.notes.length * tune.step * 1000)
   } catch {
