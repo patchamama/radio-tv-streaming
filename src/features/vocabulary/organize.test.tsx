@@ -19,6 +19,12 @@ it('shows every word with its meaning, and the English one when neither language
   expect(within(row).getByText('casa')).toBeInTheDocument()
   expect(within(row).getByText('house')).toBeInTheDocument()
   expect(screen.getByRole('columnheader', { name: 'English' })).toBeInTheDocument()
+  // The sentence is not a column: it unfolds from an icon of its row.
+  expect(screen.queryByText('Das ist Haus')).not.toBeInTheDocument()
+  await userEvent.click(screen.getByRole('button', { name: 'Show the sentence: Haus' }))
+  expect(screen.getByText('Das ist Haus')).toBeInTheDocument()
+  await userEvent.click(screen.getByRole('button', { name: 'Hide the sentence: Haus' }))
+  expect(screen.queryByText('Das ist Haus')).not.toBeInTheDocument()
 })
 
 it('marks words as known, hides them on request, and makes a card editable in English', async () => {
@@ -60,11 +66,12 @@ it('asks for the meaning of a word among five, says whether it is right, and can
   render(<VocabularyPage />)
   await userEvent.click(screen.getByRole('button', { name: 'Practice' }))
   await userEvent.click(screen.getByRole('button', { name: 'Start' }))
-  const list = screen.getByRole('listbox', { name: 'Meaning' })
-  expect(within(list).getAllByRole('option')).toHaveLength(5)
+  const list = screen.getByRole('radiogroup', { name: 'Meaning' })
+  // All five are on the screen at once, as a list to read, not a box to scroll.
+  expect(within(list).getAllByRole('radio')).toHaveLength(5)
   const word = screen.getByText(/^(Haus|Hund|Katze|Baum|Tisch)$/, { selector: '.practice-word' }).textContent!.trim().split(' ')[0]
   const right = Object.values(useVocabulary.getState().words).find((w) => w.word === word)!.translation!
-  await userEvent.selectOptions(list, right)
+  await userEvent.click(within(list).getByRole('radio', { name: right }))
   await userEvent.click(screen.getByRole('button', { name: 'Check' }))
   expect(screen.getByText('Correct!')).toBeInTheDocument()
   await userEvent.click(screen.getByRole('checkbox', { name: /I know it/ }))
@@ -85,4 +92,17 @@ it('writes Select on the selection box of a card, and Selected once it is', asyn
   expect(within(card).getByText('Select')).toBeInTheDocument()
   await userEvent.click(within(card).getByRole('checkbox', { name: /^Select: / }))
   expect(within(card).getByText('Selected')).toBeInTheDocument()
+})
+
+it('hears the sentence on request while the word is shown in it, and can show the whole card', async () => {
+  useVocabulary.setState({ words: { a: e('a', 'Haus', 'casa', { clip: { type: 'audio/mpeg', text: 'Das ist Haus' } }), b: e('b', 'Hund', 'perro') } })
+  render(<VocabularyPage />)
+  await userEvent.click(screen.getByRole('button', { name: 'Practice' }))
+  await userEvent.click(screen.getByRole('button', { name: 'Start' }))
+  const word = screen.getByText(/^(Haus|Hund)$/, { selector: '.practice-word' }).textContent!.trim().split(' ')[0]
+  expect(screen.queryByRole('button', { name: 'Hear it' })).toBe(word === 'Haus' ? screen.queryByRole('button', { name: 'Hear it' }) : null)
+  if (word === 'Haus') expect(screen.getByRole('button', { name: 'Hear it' })).toBeInTheDocument()
+  await userEvent.click(screen.getByRole('button', { name: 'See the card' }))
+  expect(screen.getAllByRole('listitem').length).toBeGreaterThan(0)
+  await userEvent.click(screen.getByRole('button', { name: 'Hide the card' }))
 })

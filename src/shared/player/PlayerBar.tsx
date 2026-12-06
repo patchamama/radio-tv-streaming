@@ -95,10 +95,11 @@ export function PlayerBar({ tools, below }: { tools?: (track: Track) => ReactNod
           {!spotify && !framed && <DownloadButton key={`keep:${track.url}`} track={track} />}
           {!isRecording(track.url) && <ShareButton key={`share:${track.url}`} item={sharedTrack(track)} />}
           <span ref={setSlotButton} className="contents" />
+          {/* With the other buttons of what plays: where the station says what is on air, it is searched on Spotify and YouTube. */}
+          {track.live && !framed && <SearchOnAir guide={track.nowPlaying} stream={track.video || spotify ? undefined : track.url} />}
         </div>
         {/* Hidden rather than unmounted, so a running transcription survives folding. */}
         <div id="player-options" className={`player-options w-full flex-wrap items-center gap-3 ${expanded ? 'flex' : 'hidden'}`}>
-          {track.live && !framed && <SearchOnAir guide={track.nowPlaying} stream={track.video || spotify ? undefined : track.url} />}
           {!track.live && !framed && (
             <div className="player-extras flex w-full flex-wrap items-center gap-2">
               {!spotify && (

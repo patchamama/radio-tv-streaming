@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import { Icon } from '../../shared/components/Icon'
 import { normalize } from '../../shared/catalog/filter'
 import { useT } from '../../shared/i18n/prefs'
 import { alive } from '../../shared/library/store'
@@ -62,14 +63,27 @@ export function VocabularyPage() {
   }
   return (
     <>
-      <div className="mb-3 flex flex-wrap items-center gap-3">
-        <span role="group" aria-label={t('vTable')} className="flex gap-1">
-          {([['cards', 'vCards'], ['table', 'vTable'], ['practice', 'vPractice']] as const).map(([mode, label]) => (
-            <button key={mode} type="button" className={view === mode ? 'btn-primary' : 'btn'} aria-pressed={view === mode} onClick={() => setView(mode)}>{t(label)}</button>
-          ))}
-        </span>
+      <div className="vocab-toolbar">
+        <div className="vocab-modes">
+          <span role="group" aria-label={t('vocabulary')} className="seg">
+            {([['cards', 'vCards', 'vocabulary'], ['table', 'vTable', 'index'], ['practice', 'vPractice', 'learning']] as const).map(([mode, label, icon]) => (
+              <button key={mode} type="button" className="seg-item" aria-pressed={view === mode} onClick={() => setView(mode)}><Icon name={icon} size={16} />{t(label)}</button>
+            ))}
+          </span>
+          {view === 'cards' && (
+            <span role="group" aria-label={t('studyMode')} className="seg">
+              {([['review', 'refresh'], ['learn', 'learning']] as const).map(([mode, icon]) => (
+                <button key={mode} type="button" className="seg-item" aria-pressed={study === mode} onClick={() => {
+                  useVocabulary.setState({ study: mode })
+                  setOpen(null)
+                }}><Icon name={icon} size={16} />{t(mode)}</button>
+              ))}
+            </span>
+          )}
+        </div>
         {view !== 'practice' && (
-          <>
+          <div className="vocab-filters">
+            <input type="search" className="field min-w-40 flex-1" aria-label={t('search')} placeholder={t('search')} value={text} onChange={(e) => setText(e.target.value)} />
             {categories.length > 0 && (
               <select className="field" aria-label={t('vCategory')} value={category} onChange={(e) => setCategory(e.target.value)}>
                 <option value="">{t('vAllCategories')}</option>
@@ -77,32 +91,27 @@ export function VocabularyPage() {
               </select>
             )}
             <label className="flex items-center gap-2 text-sm"><input type="checkbox" checked={hideKnown} onChange={(e) => setHideKnown(e.target.checked)} />{t('vHideKnown')}</label>
-          </>
+            {view === 'cards' && (
+              <>
+                <label className="flex items-center gap-2 text-sm">
+                  {t('showSide')}
+                  <select className="field" value={show} onChange={(e) => {
+                    setShow(e.target.value)
+                    setOpen(null)
+                  }}>
+                    <option value="">{t('asHeard')}</option>
+                    {languages.map((l) => <option key={l} value={l}>{t('onlySide').replace('{language}', NAMES[l] ?? l)}</option>)}
+                  </select>
+                </label>
+                <button type="button" className="btn" onClick={() => {
+                  setOrder(Object.fromEntries(entries.map((e) => [e.id, Math.random()])))
+                  setOpen(null)
+                }}><Icon name="random" size={16} />{t('shuffle')}</button>
+              </>
+            )}
+          </div>
         )}
-        <span role="group" aria-label={t('studyMode')} className="flex gap-1">
-          {(['review', 'learn'] as const).map((mode) => (
-            <button key={mode} type="button" className={study === mode ? 'btn-primary' : 'btn'} aria-pressed={study === mode} onClick={() => {
-              useVocabulary.setState({ study: mode })
-              setOpen(null)
-            }}>{t(mode)}</button>
-          ))}
-        </span>
-        <label className="flex items-center gap-2 text-sm">
-          {t('showSide')}
-          <select className="field" value={show} onChange={(e) => {
-            setShow(e.target.value)
-            setOpen(null)
-          }}>
-            <option value="">{t('asHeard')}</option>
-            {languages.map((l) => <option key={l} value={l}>{t('onlySide').replace('{language}', NAMES[l] ?? l)}</option>)}
-          </select>
-        </label>
-        <button type="button" className="btn" onClick={() => {
-          setOrder(Object.fromEntries(entries.map((e) => [e.id, Math.random()])))
-          setOpen(null)
-        }}>{t('shuffle')}</button>
-        <input type="search" className="field min-w-40 flex-1" aria-label={t('search')} placeholder={t('search')} value={text} onChange={(e) => setText(e.target.value)} />
-        <span className="flex items-center gap-2 text-sm">
+        <span className="vocab-export">
           {t('download')}
           <button type="button" className="btn" onClick={() => download('vocabulary.csv', `\uFEFF${toCsv(entries)}`, 'text/csv;charset=utf-8')}>CSV</button>
           <button type="button" className="btn" onClick={() => download('vocabulary.json', JSON.stringify(entries, null, 1), 'application/json')}>JSON</button>

@@ -5,6 +5,7 @@ import { useFeeds } from '../feeds/useFeeds'
 import { usePrefs, useT } from '../i18n/prefs'
 import type { FeedItem, Track } from '../types'
 import { AllHeadlines } from './AllHeadlines'
+import { tickerSources } from './ticker-sources'
 import { Icon } from './Icon'
 
 /** Pixels per second of each choice. */
@@ -38,8 +39,7 @@ function Headlines({ track }: { track: Track }) {
     },
   }
   const catalog = useCatalog().data ?? []
-  const edition = catalog.find((s) => s.url === track.url || s.id === track.id)?.edition ?? (chosen || 'de')
-  const { items } = useFeeds(catalog.filter((s) => s.kind === 'news' && s.edition === edition))
+  const { items } = useFeeds(tickerSources(catalog, track, chosen))
   const all = [...new Map(items.map((i) => [i.title, i])).values()]
   const latest = all.slice(0, HEADLINES)
   if (!latest.length) return null

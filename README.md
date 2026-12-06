@@ -128,6 +128,7 @@ Ideas, none of them built yet:
 - Vocabulary updated from a GitHub repository of yours, words and sound: every device writes only its own file (`vocabulary/<device>.json`) and reads those of the others, so devices never overwrite each other; the token is asked for on the spot and the name of the data repository is set in Settings; a public repository is only written after a second confirmation
 - Radio stations show the title of what is playing when they publish it inside their stream (Icecast and Shoutcast text) or in the playlist of their server; the browser can only ask for it where the station allows it, so some stations, such as Deutschlandfunk, publish only a programme title or nothing readable
 - The vocabulary has three views: cards, a table with every meaning, and a practice that asks for the meaning among five options, from the word in its sentence or from its sound (a beep marks where the word begins and ends while the sentence goes on); words can be marked as known so they are no longer asked, selected in groups to delete them or add them to categories, and carry an English translation when neither language of the pair is English; the AI model (OpenAI, Anthropic, Ollama or a compatible server) is set in a foldable panel that lists the models and tests that it answers
+- The moving headlines of the player are those of the country and language of the channel that plays, not of the language of the interface; the Spotify and YouTube search buttons for what is on air sit with the play, record, share and transcription buttons
 - Stations and channels marked as favourites are listed first, and the cards of the lists can be moved with buttons (the order is remembered on the device)
 - An app update never cuts what is playing: the new version is installed in the background and the page reloads once the sound has stopped
 - Updating the vocabulary also sends the channels imported from other repositories to the data repository, and Settings has a section that updates vocabulary, channels, favourites, bookmarks and sources with one button
@@ -370,6 +371,7 @@ Every push to `main` runs the tests and publishes the site to GitHub Pages: http
 | Paragraphs per voice within a block, styles for further voices, night mode in the banner | 2.67.0 | Done |
 | Playback goes on after an update | 2.68.0 | Done |
 | ARTE transcription, hide and stop beside Vocabulary, vocabulary updated from GitHub with one file per device | 2.69.0 | Done |
+| Modern vocabulary views, table export, practice with visible options and paused beeps, headlines of the channel's country, viewer updated | 2.75.0 | Done |
 | Favourites first, movable cards, automatic English translation, update everything section, updates that do not cut the sound | 2.74.0 | Done |
 | Spotify and YouTube search icons for what is on air, in the player options | 2.73.0 | Done |
 | Player: title and what is on air take the whole row on wide screens | 2.72.0 | Done |

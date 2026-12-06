@@ -1,11 +1,13 @@
-import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
-import { useT } from '../../shared/i18n/prefs'
+import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
+import { Icon } from '../../shared/components/Icon'
+import { usePrefs, useT } from '../../shared/i18n/prefs'
 import { readClip } from '../../shared/vocabulary/clips'
 import { takeFloor } from '../../shared/vocabulary/floor'
 import { askable, indexOfWord, meaningsFor } from '../../shared/vocabulary/study'
 import { useVocabulary, type Entry } from '../../shared/vocabulary/store'
 import { NAMES } from '../../shared/vocabulary/words'
 import { watchWord } from './beep'
+import { WordCard } from './WordCard'
 
 type Mode = 'context' | 'audio'
 const ROUND = 10
@@ -36,13 +38,13 @@ export function Practice({ entries, categories }: { entries: Entry[]; categories
 
   return (
     <section className="practice" aria-label={t('vPractice')}>
-      <div className="flex flex-wrap items-center gap-3 text-sm">
-        <span role="group" aria-label={t('vPractice')} className="flex gap-1">
+      <div className="practice-setup">
+        <span role="group" aria-label={t('vPractice')} className="seg">
           {(['context', 'audio'] as const).map((m) => (
-            <button key={m} type="button" className={mode === m ? 'btn-primary' : 'btn'} aria-pressed={mode === m} onClick={() => {
+            <button key={m} type="button" className="seg-item" aria-pressed={mode === m} onClick={() => {
               setMode(m)
               setRound(null)
-            }}>{t(m === 'context' ? 'vPracticeContext' : 'vPracticeAudio')}</button>
+            }}><Icon name={m === 'context' ? 'text' : 'play'} size={16} />{t(m === 'context' ? 'vPracticeContext' : 'vPracticeAudio')}</button>
           ))}
         </span>
         {categories.length > 0 && (
@@ -51,7 +53,7 @@ export function Practice({ entries, categories }: { entries: Entry[]; categories
             {categories.map((c) => <option key={c} value={c}>{c}</option>)}
           </select>
         )}
-        <label className="flex items-center gap-2"><input type="checkbox" checked={withKnown} onChange={(e) => setWithKnown(e.target.checked)} />{t('vIncludeKnown')}</label>
+        <label className="flex items-center gap-2 text-sm"><input type="checkbox" checked={withKnown} onChange={(e) => setWithKnown(e.target.checked)} />{t('vIncludeKnown')}</label>
         <button type="button" className="btn-primary" onClick={start}>{t('vStart')}</button>
       </div>
       {empty && <p role="status">{t(mode === 'audio' ? 'vNoSoundFor' : 'vNothingToAsk')}</p>}
@@ -73,86 +75,106 @@ export function Practice({ entries, categories }: { entries: Entry[]; categories
   )
 }
 
+/** Plays the sound of a card, once at a time. With `beeps`, the start and the end of the word are marked. */
+function useSound(entry: Entry) {
+  const stopNow = useRef(() => {})
+  const [playing, setPlaying] = useState(false)
+  const [problem, setProblem] = useState(false)
+  const [ended, setEnded] = useState(0)
+  const play = useCallback(async (beeps: boolean) => {
+    stopNow.current()
+    const clip = entry.clip
+    if (!clip) return
+    let gone = false
+    let stopWatching = () => {}
+    let audio: HTMLAudioElement | null = null
+    const quiet = () => {
+      gone = true
+      stopWatching()
+      audio?.pause()
+      if (audio) URL.revokeObjectURL(audio.src)
+      setPlaying(false)
+    }
+    const giveBack = takeFloor(quiet)
+    const stop = () => {
+      quiet()
+      giveBack()
+    }
+    stopNow.current = stop
+    setPlaying(true)
+    const blob = await readClip(entry.id, clip.type).catch(() => null)
+    if (gone) return
+    if (!blob) {
+      setProblem(true)
+      setEnded((n) => n + 1)
+      return stop()
+    }
+    audio = new Audio(URL.createObjectURL(blob))
+    const word = beeps ? clip.words?.[indexOfWord(clip.words, entry.word)] : undefined
+    if (word) stopWatching = watchWord(audio, word.start, word.end, usePrefs.getState().beepPause)
+    audio.onended = () => {
+      setEnded((n) => n + 1)
+      stop()
+    }
+    await audio.play().catch(() => {
+      setEnded((n) => n + 1)
+      stop()
+    })
+  }, [entry])
+  useEffect(() => () => stopNow.current(), [])
+  return { play, playing, problem, ended }
+}
+
 function Question({ entry, all, mode, position, right, total, next }: { entry: Entry; all: Entry[]; mode: Mode; position: number; right: number; total: number; next: (right: boolean) => void }) {
   const t = useT()
   const options = useMemo(() => meaningsFor(entry, all), [entry, all])
   const [chosen, setChosen] = useState('')
   const [checked, setChecked] = useState(false)
+  const [transcript, setTranscript] = useState(false)
+  const [card, setCard] = useState(false)
   const sound = mode === 'audio'
-  const [heard, setHeard] = useState(!sound)
-  const [replays, setReplays] = useState(0)
-  const [problem, setProblem] = useState(false)
-  const done = useRef(() => {})
-
+  const { play, playing, problem, ended } = useSound(entry)
+  // The sentence is heard first when the sound is what is asked about; the answer waits until it ends.
+  const heard = !sound || !entry.clip || ended > 0 || problem
   useEffect(() => {
-    if (!sound || !entry.clip) return
-    let gone = false
-    let stopWatching = () => {}
-    let audio: HTMLAudioElement | null = null
-    const quiet = () => {
-      stopWatching()
-      audio?.pause()
-    }
-    const giveBack = takeFloor(quiet)
-    done.current = giveBack
-    void readClip(entry.id, entry.clip.type).then(async (blob) => {
-      if (gone) return
-      if (!blob) {
-        setProblem(true)
-        setHeard(true)
-        return giveBack()
-      }
-      const url = URL.createObjectURL(blob)
-      audio = new Audio(url)
-      const at = indexOfWord(entry.clip!.words, entry.word)
-      const word = at >= 0 ? entry.clip!.words![at] : null
-      // A beep as the word begins and another as it ends, while the sentence goes on.
-      if (word) stopWatching = watchWord(audio, word.start, word.end)
-      audio.onended = () => {
-        stopWatching()
-        setHeard(true)
-        giveBack()
-      }
-      await audio.play().catch(() => {
-        setHeard(true)
-        giveBack()
-      })
-    })
-    return () => {
-      gone = true
-      quiet()
-      giveBack()
-      if (audio) URL.revokeObjectURL(audio.src)
-    }
-  }, [sound, entry, replays])
+    if (sound && entry.clip) void play(true)
+  }, [sound, entry, play])
 
   const correct = chosen === entry.translation
+  const showWord = !sound || checked
   return (
-    <div className="flex flex-col gap-3">
-      <p className="text-sm opacity-70" role="status">{t('vScore').replace('{right}', String(right)).replace('{total}', String(position))} · {position + 1}/{total}</p>
-      {sound && !checked ? (
-        <div className="flex flex-wrap items-center gap-3">
-          <p className="hint">{heard ? '' : t('vListenFirst')}</p>
-          <button type="button" className="btn" onClick={() => {
-            setHeard(false)
-            setReplays(replays + 1)
-          }}>{t('vReplay')}</button>
-          {problem && <p role="status" className="hint">{t('soundGone')}</p>}
-        </div>
-      ) : (
+    <div className="practice-question">
+      <p className="practice-progress" role="status">{t('vScore').replace('{right}', String(right)).replace('{total}', String(position))} · {position + 1}/{total}</p>
+      {sound && !checked && <p className="hint">{playing ? t('vListenFirst') : ''}</p>}
+      {showWord && (
         <>
           <p className="practice-word" lang={entry.lang}>{entry.word} <span className="chip">{NAMES[entry.lang] ?? entry.lang}</span></p>
-          <p lang={entry.lang}><Marked line={entry.line} word={entry.word} /></p>
+          <p lang={entry.lang} className="practice-sentence"><Marked line={entry.line} word={entry.word} /></p>
         </>
       )}
-      <label className="flex flex-col gap-1">
-        <span className="font-medium">{t('vChooseMeaning')}</span>
-        <select size={5} className="field practice-list" aria-label={t('vMeaningList')} lang={entry.into} value={chosen} disabled={checked || !heard} onChange={(e) => setChosen(e.target.value)}>
-          {options.map((o) => <option key={o} value={o}>{o}</option>)}
-        </select>
-      </label>
+      {sound && !checked && transcript && <p lang={entry.lang} className="practice-sentence"><Marked line={entry.clip?.text ?? entry.line} word={entry.word} /></p>}
+      <div className="practice-tools">
+        {entry.clip && (
+          <button type="button" className="btn" onClick={() => void play(sound)}><Icon name="play" size={16} />{t(sound ? 'vReplay' : 'hearIt')}</button>
+        )}
+        {sound && !checked && <button type="button" className="btn" aria-pressed={transcript} onClick={() => setTranscript(!transcript)}>{t(transcript ? 'vHideTranscript' : 'vShowTranscript')}</button>}
+        <button type="button" className="btn" aria-pressed={card} onClick={() => setCard(!card)}>{t(card ? 'vHideCard' : 'vSeeCard')}</button>
+        {problem && <p role="status" className="hint">{t('soundGone')}</p>}
+      </div>
+      {card && <ul className="cards"><WordCard entry={entry} show="" learning={false} open selected={false} onSelect={() => {}} onToggle={() => {}} /></ul>}
+      <fieldset className="practice-options" disabled={checked || !heard}>
+        <legend className="font-medium">{t('vChooseMeaning')}</legend>
+        <div role="radiogroup" aria-label={t('vMeaningList')} lang={entry.into} className="practice-choices">
+          {options.map((o) => {
+            const state = checked ? (o === entry.translation ? ' is-right' : o === chosen ? ' is-wrong' : '') : ''
+            return (
+              <button key={o} type="button" role="radio" aria-checked={chosen === o} className={`practice-choice${chosen === o ? ' is-chosen' : ''}${state}`} onClick={() => setChosen(o)}>{o}</button>
+            )
+          })}
+        </div>
+      </fieldset>
       {!checked ? (
-        <div><button type="button" className="btn-primary" disabled={!chosen} onClick={() => setChecked(true)}>{t('vCheck')}</button></div>
+        <div><button type="button" className="btn-primary" disabled={!chosen || !heard} onClick={() => setChecked(true)}>{t('vCheck')}</button></div>
       ) : (
         <>
           <p role="status" className={correct ? 'practice-answer-right' : 'practice-answer-wrong'}>{correct ? t('vRight') : t('vWrong').replace('{answer}', entry.translation ?? '')}</p>

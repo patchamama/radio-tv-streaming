@@ -13,7 +13,7 @@ export const searchAddress = {
 function Links({ text }: { text: string }) {
   const t = useT()
   return (
-    <div className="flex items-center gap-2" role="group" aria-label={text}>
+    <span className="contents" role="group" aria-label={text}>
       {(['spotify', 'youtube'] as const).map((service) => {
         const label = t(service === 'spotify' ? 'searchSpotify' : 'searchYoutube').replace('{text}', text)
         return (
@@ -22,7 +22,7 @@ function Links({ text }: { text: string }) {
           </a>
         )
       })}
-    </div>
+    </span>
   )
 }
 
