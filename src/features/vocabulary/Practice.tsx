@@ -8,6 +8,9 @@ import { useVocabulary, type Entry } from '../../shared/vocabulary/store'
 import { NAMES } from '../../shared/vocabulary/words'
 import { watchWord } from './beep'
 import { WordGif } from './WordGif'
+import { cheer } from './feedback'
+import { Owl } from './Owl'
+import { OWL_CHANCE, phrase } from './owl-phrases'
 import { WordCard } from './WordCard'
 
 type Mode = 'context' | 'audio'
@@ -27,14 +30,18 @@ export function Practice({ entries, categories }: { entries: Entry[]; categories
   const [mode, setMode] = useState<Mode>('context')
   const [withKnown, setWithKnown] = useState(false)
   const [category, setCategory] = useState('')
-  const [round, setRound] = useState<{ ids: string[]; at: number; right: number } | null>(null)
+  const giphy = usePrefs((s) => s.giphy)
+  /** Whether a round was ever begun: from then on the button says to repeat. */
+  const [started, setStarted] = useState(false)
+  const [round, setRound] = useState<{ ids: string[]; at: number; right: number; log: { id: string; word: string; answer: string; right: boolean }[] } | null>(null)
   const [empty, setEmpty] = useState(false)
   const current = round && round.at < round.ids.length ? entries.find((e) => e.id === round.ids[round.at]) : undefined
 
   const start = () => {
     const pool = askable(entries, { known: withKnown, category, sound: mode === 'audio' })
     setEmpty(!pool.length)
-    setRound(pool.length ? { ids: shuffled(pool).slice(0, ROUND).map((e) => e.id), at: 0, right: 0 } : null)
+    setStarted(true)
+    setRound(pool.length ? { ids: shuffled(pool).slice(0, ROUND).map((e) => e.id), at: 0, right: 0, log: [] } : null)
   }
 
   return (
@@ -55,7 +62,8 @@ export function Practice({ entries, categories }: { entries: Entry[]; categories
           </select>
         )}
         <label className="flex items-center gap-2 text-sm"><input type="checkbox" checked={withKnown} onChange={(e) => setWithKnown(e.target.checked)} />{t('vIncludeKnown')}</label>
-        <button type="button" className="btn-primary" onClick={start}>{t('vStart')}</button>
+        <label className="flex items-center gap-2 text-sm"><input type="checkbox" checked={giphy} onChange={(e) => usePrefs.setState({ giphy: e.target.checked })} />{t('practiceGif')}</label>
+        <button type="button" className="btn-primary" onClick={start}>{t(started ? 'vRepeat' : 'vStart')}</button>
       </div>
       {empty && <p role="status">{t(mode === 'audio' ? 'vNoSoundFor' : 'vNothingToAsk')}</p>}
       {mode === 'audio' && !round && !empty && <p className="hint">{t('vListenFirst')}</p>}
@@ -69,8 +77,21 @@ export function Practice({ entries, categories }: { entries: Entry[]; categories
           position={round.at}
           right={round.right}
           total={round.ids.length}
-          next={(right) => setRound({ ...round, at: round.at + 1, right: round.right + (right ? 1 : 0) })}
+          next={(right) => setRound({ ...round, at: round.at + 1, right: round.right + (right ? 1 : 0), log: [...round.log, { id: current.id, word: current.word, answer: current.translation ?? '', right }] })}
         />
+      )}
+      {round && round.log.length > 0 && (
+        <section aria-label={t('vLastSeen')}>
+          <h4 className="mt-3 text-sm font-medium">{t('vLastSeen')}</h4>
+          <ol className="practice-log">
+            {round.log.slice(-8).map((l, i) => (
+              <li key={`${l.id}:${i}`}>
+                <span className={l.right ? 'is-ok' : 'is-ko'} role="img" aria-label={t(l.right ? 'vLogRight' : 'vLogWrong')}>{l.right ? '✓' : '✗'}</span>
+                <span lang={entries.find((e) => e.id === l.id)?.lang}>{l.word}</span> → <span>{l.answer}</span>
+              </li>
+            ))}
+          </ol>
+        </section>
       )}
     </section>
   )
@@ -133,6 +154,8 @@ function Question({ entry, all, mode, position, right, total, next }: { entry: E
   const [checked, setChecked] = useState(false)
   const [transcript, setTranscript] = useState(false)
   const [card, setCard] = useState(false)
+  const lang = usePrefs((s) => s.lang)
+  const [owl, setOwl] = useState<string | null>(null)
   const sound = mode === 'audio'
   const { play, playing, problem, ended } = useSound(entry)
   // The sentence is heard first when the sound is what is asked about; the answer waits until it ends.
@@ -176,9 +199,14 @@ function Question({ entry, all, mode, position, right, total, next }: { entry: E
         </div>
       </fieldset>
       {!checked ? (
-        <div><button type="button" className="btn-primary" disabled={!chosen || !heard} onClick={() => setChecked(true)}>{t('vCheck')}</button></div>
+        <div><button type="button" className="btn-primary" disabled={!chosen || !heard} onClick={() => {
+          setChecked(true)
+          cheer(correct)
+          if (usePrefs.getState().owl && Math.random() < OWL_CHANCE) setOwl(phrase(lang, correct))
+        }}>{t('vCheck')}</button></div>
       ) : (
         <>
+          {owl && <Owl phrase={owl} right={correct} />}
           <p role="status" className={correct ? 'practice-answer-right' : 'practice-answer-wrong'}>{correct ? t('vRight') : t('vWrong').replace('{answer}', entry.translation ?? '')}</p>
           <label className="flex items-center gap-2 text-sm">
             <input type="checkbox" checked={!!entry.known} onChange={(e) => useVocabulary.getState().setKnown([entry.id], e.target.checked)} />

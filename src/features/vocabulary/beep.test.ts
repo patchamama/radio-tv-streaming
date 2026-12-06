@@ -21,10 +21,11 @@ it('beeps once at the start and once at the end of the word, holding the sentenc
   const audio = sound()
   const marks: string[] = []
   watchWord(audio, 1, 1.3, 0.5, (m) => marks.push(m))
+  // The start is marked a little before the word, so that the stopped sentence does not cut its first sound.
   audio.currentTime = 0.5
   frame()
   expect(marks).toEqual([])
-  audio.currentTime = 1.01
+  audio.currentTime = 0.76
   frame()
   expect(marks).toEqual(['start'])
   expect(audio.pause).toHaveBeenCalledTimes(1)
@@ -33,7 +34,11 @@ it('beeps once at the start and once at the end of the word, holding the sentenc
   expect(audio.play).not.toHaveBeenCalled()
   await vi.advanceTimersByTimeAsync(200)
   expect(audio.play).toHaveBeenCalledTimes(1)
-  audio.currentTime = 1.31
+  // And the end a little after the word, so that its last sound is heard whole.
+  audio.currentTime = 1.35
+  frame()
+  expect(marks).toEqual(['start'])
+  audio.currentTime = 1.43
   frame()
   expect(marks).toEqual(['start', 'end'])
   expect(audio.pause).toHaveBeenCalledTimes(2)

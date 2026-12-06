@@ -533,3 +533,29 @@ html.study-open { overflow: hidden; }
 .transcript-study .transcript, .transcript-study .vocabulary-bar { max-width: 60rem; width: 100%; margin-inline: auto; }
 .practice-gif { margin: 0.5rem 0; display: flex; flex-direction: column; gap: 0.25rem; align-items: flex-start; }
 .practice-gif img { max-height: 11rem; max-width: 100%; border-radius: 0.75rem; }
+
+/* The scholar owl of practice. */
+.owl { display: flex; align-items: flex-end; gap: 0.5rem; margin: 0.5rem 0; animation: owl-in 1.1s ease-out both; }
+.owl-bird { width: 5.5rem; height: auto; flex: none; overflow: visible; animation: owl-bob 2.4s ease-in-out 1.1s infinite; }
+.owl-bubble { position: relative; padding: 0.55rem 0.8rem; border-radius: 1rem; font-weight: 600; @apply bg-violet-100 text-violet-950 dark:bg-violet-900 dark:text-violet-50; }
+.owl-wrong .owl-bubble { @apply bg-amber-100 text-amber-950 dark:bg-amber-900 dark:text-amber-50; }
+.owl-pupil { animation: owl-look 3.2s ease-in-out infinite; }
+.owl-foot { transform-box: fill-box; transform-origin: 50% 0; }
+.owl-foot-left { animation: owl-step 0.9s ease-in-out infinite; }
+.owl-foot-right { animation: owl-step 0.9s ease-in-out 0.45s infinite; }
+.owl-wing { transform-box: fill-box; }
+.owl-wing-left { transform-origin: 100% 20%; animation: owl-flap-left 0.22s ease-in-out 5; }
+.owl-wing-right { transform-origin: 0 20%; animation: owl-flap-right 0.22s ease-in-out 5; }
+.owl-tassel { animation: owl-sway 2.6s ease-in-out infinite; transform-box: fill-box; transform-origin: 50% 0; }
+@keyframes owl-in { 0% { transform: translate(-60vw, -3rem) rotate(-8deg); opacity: 0; } 70% { transform: translate(0.5rem, 0.3rem) rotate(2deg); opacity: 1; } 100% { transform: none; opacity: 1; } }
+@keyframes owl-bob { 50% { transform: translateY(-0.2rem); } }
+@keyframes owl-look { 0%, 15% { transform: translateX(0); } 25%, 45% { transform: translateX(-3px); } 55%, 75% { transform: translateX(3px); } 85%, 100% { transform: translateX(0); } }
+@keyframes owl-step { 50% { transform: rotate(14deg) translateY(-2px); } }
+@keyframes owl-flap-left { 50% { transform: rotate(-35deg); } }
+@keyframes owl-flap-right { 50% { transform: rotate(35deg); } }
+@keyframes owl-sway { 50% { transform: rotate(10deg); } }
+@media (prefers-reduced-motion: reduce) { .owl, .owl-bird, .owl-pupil, .owl-foot, .owl-wing, .owl-tassel { animation: none; } }
+.practice-log { margin-top: 0.75rem; display: flex; flex-direction: column; gap: 0.2rem; font-size: 0.9rem; }
+.practice-log li { display: flex; gap: 0.5rem; align-items: baseline; }
+.practice-log .is-ok { @apply text-green-700 dark:text-green-400; }
+.practice-log .is-ko { @apply text-red-700 dark:text-red-400; }

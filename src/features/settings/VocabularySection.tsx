@@ -13,6 +13,8 @@ export function VocabularySection() {
   const beepPause = usePrefs((s) => s.beepPause)
   const beepSound = usePrefs((s) => s.beepSound)
   const giphy = usePrefs((s) => s.giphy)
+  const feedback = usePrefs((s) => s.feedback)
+  const owl = usePrefs((s) => s.owl)
   const choose = (at: 0 | 1, value: string) => {
     const next: Pair = [...pair]
     // Choosing the other one swaps them: the two are never the same.
@@ -50,6 +52,14 @@ export function VocabularySection() {
       </label>
       <p className="mt-1 text-sm opacity-70">{t('beepPauseNote')}</p>
       <label className="mt-3 flex items-center gap-2">
+        <input type="checkbox" checked={feedback} onChange={(e) => usePrefs.setState({ feedback: e.target.checked })} />
+        {t('feedbackLabel')}
+      </label>
+      <label className="mt-2 flex items-center gap-2">
+        <input type="checkbox" checked={owl} onChange={(e) => usePrefs.setState({ owl: e.target.checked })} />
+        {t('owlLabel')}
+      </label>
+      <label className="mt-2 flex items-center gap-2">
         <input type="checkbox" checked={giphy} onChange={(e) => usePrefs.setState({ giphy: e.target.checked })} />
         {t('giphyLabel')}
       </label>

@@ -2,6 +2,14 @@ export const LANGS = ['es', 'en', 'de'] as const
 export type Lang = (typeof LANGS)[number]
 
 const es = {
+  vRepeat: "Repetir",
+  vLastSeen: "Lo último visto",
+  vLogRight: "Bien",
+  vLogWrong: "Mal",
+  feedbackLabel: "Sonido y voz al responder (Super / Schade)",
+  owlLabel: "Mostrar de vez en cuando la lechuza con una frase de ánimo",
+  owlAlt: "Lechuza con birrete de graduación",
+  practiceGif: "GIF de la palabra",
   syncGuideTitle: "Guardar y sincronizar tus datos",
   syncGuideStep1: "Crea un repositorio privado en tu propio usuario de GitHub (por defecto se llama radio-tv-streaming-data).",
   syncGuideStep2: "Crea un token con permiso de contenidos solo para ese repositorio y añádelo en Cuentas (o en las opciones de conexión).",
@@ -661,6 +669,14 @@ const es = {
 export type MessageKey = keyof typeof es
 
 const en: typeof es = {
+  vRepeat: "Repeat",
+  vLastSeen: "Last seen",
+  vLogRight: "Right",
+  vLogWrong: "Wrong",
+  feedbackLabel: "Sound and voice when answering (Super / Schade)",
+  owlLabel: "Show the owl with a word of encouragement now and then",
+  owlAlt: "Owl with a graduation cap",
+  practiceGif: "GIF of the word",
   syncGuideTitle: "Keep and sync your data",
   syncGuideStep1: "Create a private repository under your own GitHub user (by default it is called radio-tv-streaming-data).",
   syncGuideStep2: "Create a token with contents permission for that repository only and add it in Accounts (or in the connection options).",
@@ -1318,6 +1334,14 @@ const en: typeof es = {
 }
 
 const de: typeof es = {
+  vRepeat: "Wiederholen",
+  vLastSeen: "Zuletzt gesehen",
+  vLogRight: "Richtig",
+  vLogWrong: "Falsch",
+  feedbackLabel: "Ton und Stimme beim Antworten (Super / Schade)",
+  owlLabel: "Ab und zu die Eule mit einem Ermunterungssatz zeigen",
+  owlAlt: "Eule mit Doktorhut",
+  practiceGif: "GIF zum Wort",
   syncGuideTitle: "Daten speichern und synchronisieren",
   syncGuideStep1: "Lege unter deinem eigenen GitHub-Benutzer ein privates Repository an (standardmäßig radio-tv-streaming-data).",
   syncGuideStep2: "Erstelle ein Token mit Inhaltsrechten nur für dieses Repository und füge es unter Konten (oder in den Verbindungsoptionen) hinzu.",

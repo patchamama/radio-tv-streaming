@@ -25,6 +25,10 @@ export function beep(which: 'start' | 'end', tone: Tone | null = toneOf(usePrefs
 
 type Mark = 'start' | 'end'
 
+/** The marks fall a little early at the start and a little late at the end: the sound goes on for a moment after the sentence is stopped, and the times of the words are not exact. */
+export const LEAD = 0.25
+export const TAIL = 0.12
+
 /**
  * Beeps as the sound reaches the start and the end of a word. The sentence waits while each beep sounds and `pause` seconds
  * after it, so the two marks are heard apart from each other and from the words. Answers how to stop watching.
@@ -33,6 +37,8 @@ export function watchWord(audio: HTMLMediaElement, start: number, end: number, p
   const tone = toneOf(usePrefs.getState().beepSound)
   // With no beep chosen the sentence goes on without stopping.
   if (!tone) return () => {}
+  const from = Math.max(0, start - LEAD)
+  const to = end + TAIL
   let before = audio.currentTime
   let frame = 0
   let resume: ReturnType<typeof setTimeout> | undefined
@@ -40,10 +46,10 @@ export function watchWord(audio: HTMLMediaElement, start: number, end: number, p
     const now = audio.currentTime
     // Going back (a sound heard again) starts the marks over.
     if (now < before) before = now
-    const [which] = crossed(before, now, start, end)
+    const [which] = crossed(before, now, from, to)
     if (which) {
       // One mark at a time: the other, if it was passed too, is met again once the sound goes on.
-      before = which === 'start' ? start : end
+      before = which === 'start' ? from : to
       audio.pause()
       mark(which)
       resume = setTimeout(() => void audio.play()?.catch(() => {}), (tone.seconds + Math.max(0, pause)) * 1000)
