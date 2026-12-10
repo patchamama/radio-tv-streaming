@@ -92,11 +92,10 @@ it('still translates after being asked when nothing was waiting', async () => {
   expect(alive(useVocabulary.getState().words)[0]).toMatchObject({ translation: 'es:Baum', state: 'done' })
 })
 
-it('shows the vocabulary section only once there is a word', async () => {
+it('shows the vocabulary section even with no word kept', async () => {
   vi.stubGlobal('fetch', async () => new Response('[]'))
+  useVocabulary.setState({ words: {} })
   render(<App />)
-  expect(screen.queryByRole('link', { name: 'Vocabulary' })).not.toBeInTheDocument()
-  act(() => void useVocabulary.getState().add({ word: 'Haus', lang: 'de', line: 'Das Haus', source: { title: 'x' } }))
   expect(await screen.findByRole('link', { name: 'Vocabulary' })).toBeInTheDocument()
   vi.unstubAllGlobals()
 })

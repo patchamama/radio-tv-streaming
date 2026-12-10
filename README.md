@@ -395,6 +395,7 @@ Every push to `main` runs the tests and publishes the site to GitHub Pages: http
 | Playback goes on after an update | 2.68.0 | Done |
 | ARTE transcription, hide and stop beside Vocabulary, vocabulary updated from GitHub with one file per device | 2.69.0 | Done |
 | Next-round button, browser voices fixed for iPad, both sources for the word sound, separable German verbs (rufe...an) | 2.80.0 | Done |
+| Vocabulary tab always shown, also with no words | 2.81.0 | Done |
 | Word sound icon, learning audio (MP3), favourites, edit word or phrase, synced settings by section | 2.79.0 | Done |
 | Spoken praise in the language of the word, configurable | 2.78.0 | Done |
 | Practice without cut words, Super/Schade sounds, scholar owl, last-seen list | 2.77.0 | Done |

@@ -55,7 +55,6 @@ import { sectionOf } from './shared/player/section'
 import { PlayerBar } from './shared/player/PlayerBar'
 import { usePlayer } from './shared/player/store'
 import { applyTheme } from './shared/theme'
-import { useVocabulary } from './shared/vocabulary/store'
 import { VocabularyPage } from './features/vocabulary/VocabularyPage'
 import { handleSpotifyRedirect } from './shared/spotify'
 
@@ -125,9 +124,8 @@ function Shell() {
   const saving = useRecordings((r) => Object.values(r.items).some((i) => i.capture === 'on'))
   const showEmpty = usePrefs((s) => s.showEmpty)
   const hasContent = (p: string) => !catalog || !(CHANNELS as readonly string[]).includes(p) || kinds.has(p as SourceKind)
-  const learning = useVocabulary((s) => Object.values(s.words).some((w) => !w.deleted))
-  // The vocabulary is a section once there is a word in it.
-  const sections = NAV.filter((p) => p === page || (p === 'vocabulary' ? learning : showEmpty || hasContent(p)))
+  // The vocabulary is always a section: words can be written there by hand.
+  const sections = NAV.filter((p) => p === page || showEmpty || hasContent(p))
   // Another language of the sources starts over: fresh data, and out of a section that has none.
   const client = useQueryClient()
   const shownEdition = useRef(edition)
